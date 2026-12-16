@@ -1,0 +1,16 @@
+{
+  "name": "교회·법인 통합 행정·재정 관리",
+  "short_name": "교회행정",
+  "description": "교회 행정과 헌금·재정, 사단법인 후원·회계를 함께 관리합니다.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#1f5fbf",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
