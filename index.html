@@ -3864,6 +3864,14 @@ const Cloud = {
 
 /* ---------------- 사용자 관리 (관리자) ---------------- */
 Views.users = async el => {
+  if (!Cloud.on) { // 이 기기 전용 모드: 계정이 없으므로 안내와 권한 체험만
+    el.innerHTML = `<div class="page-head"><div><h2>사용자 관리</h2><p class="muted">담당자별 계정과 권한(담임목사·행정·재정·부서 담당)을 관리하는 화면입니다.</p></div></div>
+      <div class="banner">ℹ️ <span class="grow">지금은 <b>이 기기 전용 모드</b>라 로그인 계정이 없습니다. 클라우드 서버를 연결하면 직원들이 가입 신청을 하고, 여기서 승인과 권한 지정을 합니다.</span><button class="btn sm" onclick="location.hash='#/settings'">클라우드 연결 설정</button></div>
+      <div class="card"><h3>권한 안내</h3><ul class="list-plain">${Object.entries({ admin: '모든 메뉴 + 사용자 관리', staff: '교적·행정 메뉴 (헌금 내역 볼 수 없음)', finance: '재정 메뉴 전체 + 교인 이름·주소 조회 (상세 정보 볼 수 없음)', leader: '맡은 구역·부서 교인 조회, 구역예배 기록 입력', pending: '접근 불가 (가입 승인 전 / 접근 차단)' }).map(([k, v]) => `<li><b>${ROLE_LABEL[k]}</b><span class="muted">${v}</span></li>`).join('')}</ul></div>
+      ${Demo.card()}`;
+    Demo.bindCard(el);
+    return;
+  }
   el.innerHTML = `<div class="page-head"><div><h2>사용자 관리</h2><p class="muted">가입 신청한 사람에게 권한을 주거나 바꿉니다. 부서 담당자는 맡은 ${esc(S().terms.cell)}·교회학교 부서의 교인만 볼 수 있습니다.</p></div></div><div class="card"><p class="empty-s">불러오는 중…</p></div>`;
   const { data, error } = Cloud.demo ? { data: Demo.users() } : await Cloud.sb.from('profiles').select('*').order('created_at');
   if (error) { el.innerHTML = `<div class="card">사용자 목록을 불러오지 못했습니다: ${esc(error.message)}</div>`; return; }
@@ -4369,7 +4377,7 @@ const NAV = [
   { p: 'accounts', l: '계정·기초잔액', ic: '🧾', fin: true, org: 'corp' },
   { grp: '설정' },
   { p: 'settings', l: '환경설정', ic: '🛠' },
-  { p: 'users', l: '사용자 관리', ic: '👤', cloud: true },
+  { p: 'users', l: '사용자 관리', ic: '👤' }, // 클라우드 전에는 안내·권한 체험 화면
 ];
 const NAV_ROLES = { chome: 'admin staff finance leader', cmembers: 'admin staff', branches: 'admin staff finance leader', projects: 'admin staff finance', meetings: 'admin staff', officers: 'admin staff', sponsor: 'admin finance', home: 'admin staff leader', members: 'admin staff leader', cells: 'admin staff leader', depts: 'admin staff leader', attendance: 'admin staff leader', events: 'admin staff leader', settings: 'admin staff finance leader', users: 'admin', approve: 'admin finance' };
 const App = {
