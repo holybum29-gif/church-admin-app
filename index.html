@@ -800,7 +800,11 @@ function tablesToCSV(tables) {
   }
   return '﻿' + out.join('\r\n');
 }
-function downloadCSV(name, tables, okMsg) { return downloadFile(`${name}_${today()}.csv`, tablesToCSV(tables), 'text/csv;charset=utf-8', okMsg); }
+function downloadCSV(name, tables, okMsg) {
+  // 법인에서는 화면과 같이 교회 용어(헌금자·교적외 등)를 법인 용어로 바꿔 내보냄 (열 제목·표 제목·파일명·합계줄)
+  if (isCorp()) { name = Vocab.conv(name); tables = tables.map(t => Object.assign({}, t, { title: t.title && Vocab.conv(t.title), cols: t.cols.map(c => Object.assign({}, c, { label: Vocab.conv(c.label) })), foot: t.foot && t.foot.map(v => (typeof v === 'string' ? Vocab.conv(v) : v)) })); }
+  return downloadFile(`${name}_${today()}.csv`, tablesToCSV(tables), 'text/csv;charset=utf-8', okMsg);
+}
 /** 파일 내려받기. 저장되면 okMsg(없으면 기본 문구)를 보여 주고 true, 취소·실패면 false */
 async function downloadFile(name, content, type = 'application/octet-stream', okMsg) {
   if (IN_APP) { // 앱에서는 플랫폼의 저장 기능을 통해 내려받기
@@ -1759,7 +1763,7 @@ function ledgerView(kind) {
       (!st.q || [isIn ? Fin.donor(r) : r.payee, r.memo, isIn ? Fin.inName(r.itemId) : Fin.outName(r.itemId)].join(' ').includes(st.q)))
       .sort((a, b) => (b.date).localeCompare(a.date) || (b.id).localeCompare(a.id));
     const cols = isIn
-      ? [C('날짜', r => fmtDate(r.date)), C('항목', r => Fin.inName(r.itemId)), C('헌금자', r => Fin.donor(r), '', r => `${esc(Fin.donor(r))}${!r.memberId && Fin.donor(r) !== '무명' ? ' <span class="badge">교적외</span>' : ''}`), CM('금액', r => r.amount), C('방법', 'method', 'c'), C('비고', 'memo')]
+      ? [C('날짜', r => fmtDate(r.date)), C('항목', r => Fin.inName(r.itemId)), C('헌금자', r => Fin.donor(r), '', r => `${esc(Fin.donor(r))}${!r.memberId && Fin.donor(r) !== '무명' ? ` <span class="badge">${corp ? '명부외' : '교적외'}</span>` : ''}`), CM('금액', r => r.amount), C('방법', 'method', 'c'), C('비고', 'memo')]
       : [C('날짜', r => fmtDate(r.date)), C('관', r => Fin.outCat(r.itemId)), C('항목', r => Fin.outName(r.itemId)), C('지급처', 'payee'), C('적요', 'memo', '', r => `${esc(r.memo || '')} ${BCtl.badge(r)}`), CM('금액', r => r.amount), C('방법', 'method', 'c')];
     if (corp) cols.splice(cols.length - 1, 1, C('계좌', r => Corp.acctName(r.fund || Corp.defFund())), C('회계', r => (Corp.unitOf(r, isIn ? Fin.inItem(r.itemId) : Fin.outItem(r.itemId)) === 's' ? '수익' : '고유'), 'c'), C('사업', r => Corp.projName(r.proj)), C('지부', r => (r.branch ? Corp.branchName(r.branch) : '')), ...(isIn ? [] : [C('외화', r => (r.famt ? `${r.fcur || ''} ${won(r.famt)}` : ''))]));
     const apK = isIn ? 'inc' : 'exp';
@@ -1788,6 +1792,8 @@ function ledgerView(kind) {
       <div class="card tbl-wrap tbl-scroll" id="lTbl"></div>`;
     const form = $('#lf', el);
     bindMoney(form);
+    // 법인: 항목을 바꾸면 사업·지부·회계구분은 비움 (앞 기록의 사업이 다른 항목에 잘못 붙는 것을 막음)
+    if (corp) form.itemId.addEventListener('change', () => { for (const k of ['proj', 'branch', 'unit']) { form[k].value = ''; st[k] = ''; } });
     const redraw = () => {
       const rows = rowsNow();
       const total = Fin.sum(rows);
@@ -2038,7 +2044,7 @@ Views.stats = el => {
       });
       const rows = [...map.values()].sort((a, b) => sortKo(a.name, b.name));
       const ic = itemCols(rows);
-      const cols = [C('이름', 'name'), C('직분', r => r.m?.title || (r.m ? '' : '교적외')), ...ic, CM('합계', r => r.t)];
+      const cols = [C('이름', 'name'), C(isCorp() ? '직함' : '직분', r => r.m?.title || (r.m ? '' : isCorp() ? '명부외' : '교적외')), ...ic, CM('합계', r => r.t)];
       tables = [{ cols, rows, foot: ['합계', '', ...ic.map(c => rows.reduce((a, r) => a + c.get(r), 0)), rows.reduce((a, r) => a + r.t, 0)] }];
       title = '개인별 헌금 집계';
       break;
@@ -2646,12 +2652,13 @@ const Corp = {
 };
 window.Corp = Corp;
 
+const finLock = what => `<div class="lock" style="margin:10px auto;padding:14px"><div class="ic">🔒</div><p>${what}은(는) 재정 권한(재정 비밀번호 또는 관리자·재정 담당 계정)이 있어야 볼 수 있습니다.</p></div>`;
 function tabsHtml(list, cur) { return `<div class="tabs">${list.map(([k, l]) => `<button data-t="${k}" class="${cur === k ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`; }
 function bindTabs(el, st, redraw) { $$('.tabs button', el).forEach(b => b.onclick = () => { st.tab = b.dataset.t; redraw(); }); }
 
 /* ================= 법인 메인 ================= */
 Views.chome = el => {
-  const s = S(), t = today(), y = curYear(), ym = t.slice(0, 7), ch = s.church;
+  const s = S(), t = today(), y = curYear(), ym = t.slice(0, 7), ch = s.church, un = App.finUnlocked();
   const act = s.members.filter(m => m.status !== '탈퇴');
   const sps = s.sponsorships.filter(sp => Corp.spActive(sp, ym));
   const spAmt = sps.reduce((a, sp) => a + (Number(sp.amount) || 0), 0);
@@ -2664,12 +2671,12 @@ Views.chome = el => {
   const pbo = ch.pboDate
     ? `<span class="badge b-green">지정 ${fmtD(ch.pboDate)}</span> 영수증 발급기간 ${fmtD(ch.pboFrom) || '?'} ~ ${fmtD(ch.pboTo) || '?'}`
     : '<span class="badge b-amber">지정일 미입력</span> 환경설정 → 법인 정보에 공익법인 지정일을 입력하세요. 지정기간은 지정일이 속한 해의 1월 1일부터 6년이므로, 지정받은 해의 기부금도 영수증 대상입니다.';
-  el.innerHTML = Appr.notice() + BCtl.notice() + `<div class="page-head"><div><h2>${esc(ch.name || '사단법인')}</h2><p class="muted">${esc([ch.authority && '주무관청 ' + ch.authority, ch.pastor && '대표 ' + ch.pastor].filter(Boolean).join(' · '))} · ${fmtDate(t)}</p></div>
-      <div class="actions"><button class="btn primary" onclick="location.hash='#/cmembers'">＋ 회원 등록</button><button class="btn fin" onclick="location.hash='#/income'">＋ 후원금 입력</button></div></div>
+  el.innerHTML = (un ? Appr.notice() + BCtl.notice() : '') + `<div class="page-head"><div><h2>${esc(ch.name || '사단법인')}</h2><p class="muted">${esc([ch.authority && '주무관청 ' + ch.authority, ch.pastor && '대표 ' + ch.pastor].filter(Boolean).join(' · '))} · ${fmtDate(t)}</p></div>
+      <div class="actions">${App.allowed({ p: 'cmembers' }) ? `<button class="btn primary" onclick="location.hash='#/cmembers'">＋ 회원 등록</button>` : ''}${un ? `<button class="btn fin" onclick="location.hash='#/income'">＋ 후원금 입력</button>` : ''}</div></div>
     <div class="grid4" style="margin-bottom:14px">
       <div class="stat"><div class="k">회원·후원자</div><div class="v">${act.length}<small>명</small></div><div class="d">${MEMBER_KINDS.map(k => `${k} ${act.filter(m => m.kind === k).length}`).join(' · ')}</div></div>
-      <div class="stat fin"><div class="k">정기후원 (이번 달 약정)</div><div class="v">${won(spAmt)}<small>원</small></div><div class="d">${sps.length}건 중 납부 ${spPaidN}건 · 미납 ${sps.length - spPaidN}건</div></div>
-      <div class="stat fin"><div class="k">${y}년 수입 누계</div><div class="v">${won(yIn)}<small>원</small></div><div class="d">지출 ${won(yOut)}원</div></div>
+      ${un ? `<div class="stat fin"><div class="k">정기후원 (이번 달 약정)</div><div class="v">${won(spAmt)}<small>원</small></div><div class="d">${sps.length}건 중 납부 ${spPaidN}건 · 미납 ${sps.length - spPaidN}건</div></div>
+      <div class="stat fin"><div class="k">${y}년 수입 누계</div><div class="v">${won(yIn)}<small>원</small></div><div class="d">지출 ${won(yOut)}원</div></div>` : `<div class="stat"><div class="k">정기후원 약정</div><div class="v">${sps.length}<small>건</small></div><div class="d">금액은 재정 권한이 있어야 보입니다 🔒</div></div><div class="stat"><div class="k">${y}년 재정</div><div class="v">🔒</div><div class="d">재정 메뉴를 열면 보입니다</div></div>`}
       <div class="stat"><div class="k">지부 · 진행 사업</div><div class="v">${s.branches.filter(b => b.status !== '폐쇄').length}<small>곳</small> · ${projs.length}<small>개</small></div><div class="d">국내 ${s.branches.filter(b => b.type === '국내').length} · 해외 ${s.branches.filter(b => b.type === '해외').length}</div></div>
     </div>
     <div class="grid2">
@@ -2684,8 +2691,8 @@ Views.chome = el => {
       <div class="card"><h3>📅 다가오는 회의</h3>${meets.length ? `<ul class="list-plain">${meets.map(m => `<li><b>${fmtD(m.date)}</b><span>${esc(m.type)} · ${esc(m.title || '')}</span></li>`).join('')}</ul>` : '<p class="empty-s">예정된 회의가 없습니다.</p>'}
         <h3 style="margin-top:14px">⏰ 임기 만료 예정 (90일 이내)</h3>${exp90.length ? `<ul class="list-plain">${exp90.map(o => `<li><b>${esc(o.role)}</b><span>${esc(Members.display(o) || o.name || '')} · ${fmtD(o.end)}</span></li>`).join('')}</ul>` : '<p class="empty-s">없습니다.</p>'}</div>
     </div>
-    <div class="card"><h3>🏗 진행 중인 사업</h3>${tableHtml([C('사업명', 'name'), C('회계', r => UNITS[r.unit] || '', 'c'), C('지부', r => Corp.branchName(r.branch)), CM('예산', r => Number(r.budget) || 0), CM('수입', r => r._in), CM('지출', r => r._out), C('집행률', r => (Number(r.budget) ? pct(r._out, r.budget) : 0) + '%', 'num')],
-      projs.map(p => { const pp = Corp.postings(`${y}-01-01`, `${y}-12-31`).filter(x => x.proj === p.id); const sum = t2 => pp.filter(x => Corp.acct(x.acct)?.type === t2).reduce((a, x) => a + (t2 === 'R' ? x.cr - x.dr : x.dr - x.cr), 0); return Object.assign({ _in: sum('R'), _out: sum('E') }, p); }), { empty: '진행 중인 사업이 없습니다. [사업 관리]에서 등록하세요.' })}</div>`;
+    <div class="card"><h3>🏗 진행 중인 사업</h3>${tableHtml([C('사업명', 'name'), C('회계', r => UNITS[r.unit] || '', 'c'), C('지부', r => Corp.branchName(r.branch)), ...(un ? [CM('예산', r => Number(r.budget) || 0), CM('수입', r => r._in), CM('지출', r => r._out), C('집행률', r => (Number(r.budget) ? pct(r._out, r.budget) : 0) + '%', 'num')] : [C('담당자', 'manager'), C('기간', r => `${fmtD(r.start)} ~ ${fmtD(r.end)}`)])],
+      projs.map(p => { if (!un) return p; const pp = Corp.postings(`${y}-01-01`, `${y}-12-31`).filter(x => x.proj === p.id); const sum = t2 => pp.filter(x => Corp.acct(x.acct)?.type === t2).reduce((a, x) => a + (t2 === 'R' ? x.cr - x.dr : x.dr - x.cr), 0); return Object.assign({ _in: sum('R'), _out: sum('E') }, p); }), { empty: '진행 중인 사업이 없습니다. [사업 관리]에서 등록하세요.' })}</div>`;
 };
 
 /* ================= 회원·후원자 ================= */
@@ -2717,6 +2724,7 @@ Views.cmembers = crudView({
   onDelete: m => S().sponsorships.forEach(sp => { if (sp.memberId === m.id) { sp.memberId = null; sp.name = m.name; } }),
   detail: m => {
     const s = S(), y = curYear();
+    if (!App.finUnlocked()) return `<h3>${esc(m.name)} <span class="sub">${esc(m.kind || '')} · 회원번호 ${esc(m.no || '')}</span></h3>${finLock('후원 약정과 후원 내역')}`;
     const sps = s.sponsorships.filter(sp => sp.memberId === m.id);
     const ins = s.incomes.filter(r => r.memberId === m.id).sort((a, b) => b.date.localeCompare(a.date));
     const yt = Fin.sum(ins.filter(r => r.date.startsWith(String(y))));
@@ -2830,6 +2838,7 @@ Views.projects = crudView({
   sort: (a, b) => (a.status === b.status ? sortKo(a.name, b.name) : a.status === '진행' ? -1 : 1),
   onDelete: p => { for (const c of ['incomes', 'expenses', 'vouchers']) S()[c].forEach(r => { if (r.proj === p.id) r.proj = ''; }); S().sponsorships.forEach(sp => { if (sp.projId === p.id) sp.projId = ''; }); },
   detail: p => {
+    if (!App.finUnlocked()) return `<h3>${esc(p.name)}</h3><p style="white-space:pre-wrap;margin:0 0 6px">${esc(p.memo || '')}</p>${finLock('사업별 수입·지출')}`;
     const pp = Corp.postings('', '9999-12-31').filter(x => x.proj === p.id);
     const by = {}; pp.forEach(x => { const a = Corp.acct(x.acct); if (!a || (a.type !== 'R' && a.type !== 'E')) return; (by[x.acct] ||= { a, v: 0 }).v += a.type === 'R' ? x.cr - x.dr : x.dr - x.cr; });
     const rows = Object.values(by).sort((a, b) => String(a.a.code).localeCompare(String(b.a.code))).map(x => ({ id: x.a.id, k: x.a.type === 'R' ? '수입' : '지출', n: x.a.name, v: x.v }));
@@ -2847,6 +2856,7 @@ Views.branches = crudView({
   sort: (a, b) => (a.type === b.type ? sortKo(a.name, b.name) : a.type === '국내' ? -1 : 1),
   onDelete: b => { for (const c of ['members', 'incomes', 'expenses', 'vouchers', 'projects', 'sponsorships', 'officers']) S()[c].forEach(r => { if (r.branch === b.id) r.branch = ''; }); },
   detail: b => {
+    if (!App.finUnlocked()) return `<h3>${esc(b.name)} <span class="sub">회원 ${S().members.filter(m => m.branch === b.id && m.status !== '탈퇴').length}명</span></h3>${finLock('지부별 수입·지출')}`;
     const y = curYear(), r = Corp.results(`${y}-01-01`, `${y}-12-31`, { branch: b.id });
     const ti = Object.entries(r).filter(([id]) => Corp.acct(id)?.type === 'R').reduce((a, [, v]) => a + v.g + v.s, 0), to = Object.entries(r).filter(([id]) => Corp.acct(id)?.type === 'E').reduce((a, [, v]) => a + v.g + v.s, 0);
     const sp = S().sponsorships.filter(x => x.branch === b.id && Corp.spActive(x, today().slice(0, 7)));
@@ -3421,6 +3431,7 @@ const Appr = {
     });
   },
   approve(list, done) {
+    if (!list.length) return toast('결재할 기록을 골라 주세요.', 'err');
     const steps = Appr.steps();
     const idx = [...new Set(list.map(x => x.r.ap.sg.length))];
     if (idx.length > 1) return toast('결재 단계가 서로 다른 기록이 섞여 있습니다. 같은 단계끼리 골라 주세요.', 'err');
@@ -3436,6 +3447,7 @@ const Appr = {
     });
   },
   reject(list, done) {
+    if (!list.length) return toast('반려할 기록을 골라 주세요.', 'err');
     const steps = Appr.steps(), idx = [...new Set(list.map(x => x.r.ap.sg.length))];
     if (idx.length > 1) return toast('결재 단계가 서로 다른 기록이 섞여 있습니다.', 'err');
     const step = steps[idx[0]]; if (!step) return;
