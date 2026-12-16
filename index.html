@@ -283,6 +283,7 @@ body.role-leader main:not(.allow-write) [data-m=del],
 body.role-leader main:not(.allow-write) [data-x]{display:none!important}
 #userBox select{padding:4px 8px;border:1px solid var(--line2);border-radius:6px;background:#fff;font-size:13px}
 body.demo #saveInd{display:none}
+.auth-trial{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line2);text-align:center;font-size:13px}.auth-trial small{display:block;color:var(--muted);margin-top:4px}
 
 </style>
 </head>
@@ -335,7 +336,7 @@ window.CLOUD_CONFIG = {
   url: '',
   anonKey: '',
   orgs: [
-    // { id: 'church', name: '○○교회', type: 'church', url: 'https://xxxx.supabase.co', anonKey: '...' },
+    { id: 'church', name: '', type: 'church', url: 'https://lezalcwicckwyowygivi.supabase.co', anonKey: 'sb_publishable_DWjznRwkG0MGnNBHTeyD1w_47SW-HV9' },
     // { id: 'jwm', name: '사단법인 JWM', type: 'corp', url: 'https://yyyy.supabase.co', anonKey: '...' },
   ],
 };
@@ -3587,9 +3588,14 @@ const Cloud = {
     return `<select class="${cls}" id="cOrgSel" title="기관 전환">${list.map(o => opt(o.id, (o.type === 'corp' ? '🏛 ' : '⛪ ') + (o.name || o.id), cur && cur.id)).join('')}</select>`;
   },
   bindOrgPicker(root = document) { const s = $('#cOrgSel', root); if (s) s.onchange = () => this.switchOrg(s.value); },
+  /** 로그인 없이 이 기기에서만 샘플로 둘러보는 체험 모드 */
+  localTrial() { try { return localStorage.getItem('cs-local') === '1'; } catch (_) { return false; } },
+  setLocalTrial(on) { try { if (on) localStorage.setItem('cs-local', '1'); else localStorage.removeItem('cs-local'); } catch (_) { /* 없음 */ } location.href = location.href.split('#')[0]; },
   cfg() {
+    if (this.localTrial() || IN_APP) return null; // Claude 앱 미리보기는 외부 서버에 연결할 수 없음
     const list = this.orgs();
-    if (list.length) { const id = this.orgId(); return Object.assign({ baked: true }, list.find(o => o.id === id) || list[0]); }
+    // PC 전용 파일(교회행정재정.html)로 열면 배포 서버에 자동 연결하지 않음 (환경설정에서 직접 연결은 가능)
+    if (list.length && location.protocol !== 'file:') { const id = this.orgId(); return Object.assign({ baked: true }, list.find(o => o.id === id) || list[0]); }
     try { const l = JSON.parse(localStorage.getItem('cs-cloud') || 'null'); if (l && l.url && l.anonKey) return l; } catch (_) { /* 없음 */ }
     return null;
   },
@@ -3791,7 +3797,8 @@ const Cloud = {
           <form id="aF"><label class="fld"><span>이메일</span><input name="email" type="email" autocomplete="username" required></label>
           <label class="fld"><span>비밀번호</span><input name="pw" type="password" autocomplete="current-password" required></label>
           <p class="auth-msg">${msg}</p><button class="btn primary" style="width:100%">로그인</button></form>
-          <div class="auth-links"><a href="javascript:void 0" data-m="signup">처음이신가요? 가입 신청</a><a href="javascript:void 0" data-m="reset">비밀번호를 잊으셨나요?</a></div>`
+          <div class="auth-links"><a href="javascript:void 0" data-m="signup">처음이신가요? 가입 신청</a><a href="javascript:void 0" data-m="reset">비밀번호를 잊으셨나요?</a></div>
+          <div class="auth-trial"><a href="javascript:void 0" id="aTrial">로그인 없이 샘플로 둘러보기 (점검용)</a><small>서버에 연결하지 않고 이 기기에만 저장됩니다. 실제 자료는 입력하지 마세요.</small></div>`
           : mode === 'signup' ? `
           <h2>가입 신청</h2><p class="hint">가입 후 담임목사(관리자)가 승인하고 권한을 정해 주어야 사용할 수 있습니다.</p>
           <form id="aF"><label class="fld"><span>이름</span><input name="name" required></label>
@@ -3804,6 +3811,7 @@ const Cloud = {
           <p class="auth-msg">${msg}</p><button class="btn primary" style="width:100%">재설정 메일 보내기</button></form>
           <div class="auth-links"><a href="javascript:void 0" data-m="login">← 로그인으로</a></div>`);
         $$('[data-m]', el).forEach(a => a.onclick = () => show(a.dataset.m));
+        const tr = $('#aTrial', el); if (tr) tr.onclick = () => this.setLocalTrial(true);
         const f = $('#aF', el);
         f.onsubmit = async e => {
           e.preventDefault();
@@ -4227,6 +4235,7 @@ function bindOrgCard(el) {
 function cloudCard() {
   if (IN_APP && !Cloud.on) return ''; // 앱 미리보기에서는 외부 서버 연결이 막혀 있음
   if (Cloud.demo) return `<div class="card"><h3>🧪 체험 모드</h3><p style="margin:0 0 10px;line-height:1.8">지금 <b>${esc(ROLE_LABEL[Cloud.role])}</b> 권한으로 보고 있습니다. ${Cloud.role === 'leader' ? '담당: ' + esc(Demo.scopeText()) + '. ' : ''}바꾼 내용은 저장되지 않습니다.</p><div class="actions"><button class="btn primary" onclick="Demo.exit()">체험 끝내기</button></div></div>`;
+  if (Cloud.localTrial()) return `<div class="card"><h3>☁️ 클라우드 연결</h3><p style="margin:0 0 10px;line-height:1.8">지금은 <b>로그인 없이 둘러보는 점검 모드</b>입니다. 자료는 이 기기에만 저장되고 서버와 공유되지 않습니다.</p><div class="actions"><button class="btn primary" onclick="Cloud.setLocalTrial(false)">서버 로그인 화면으로 돌아가기</button></div></div>`;
   const c = Cloud.cfg();
   if (Cloud.on) return `<div class="card"><h3>☁️ 클라우드 연결</h3><p style="margin:0;line-height:1.8">${c.name ? `기관: <b>${c.type === 'corp' ? '🏛' : '⛪'} ${esc(c.name)}</b><br>` : ''}연결된 서버: <code>${esc(c.url)}</code><br>로그인: <b>${esc(Cloud.profile.name || '')}</b> ${esc(Cloud.user.email)} · 권한: <b>${esc(ROLE_LABEL[Cloud.role])}</b></p>
     <div class="actions" style="margin-top:10px"><button class="btn" id="cPw">비밀번호 변경</button><button class="btn" id="cOut">로그아웃</button>${c.baked ? '' : '<button class="btn ghost" id="cOff">이 기기에서 클라우드 연결 해제</button>'}</div>
