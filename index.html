@@ -266,6 +266,7 @@ html.standalone .top{padding-top:env(safe-area-inset-top)}
 body.auth-mode #app{display:none}
 #auth{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#14294b,#0f5a52);padding:20px;z-index:60}
 .auth-card{background:#fff;border-radius:14px;padding:28px;width:min(400px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.auth-card select.auth-org{width:100%}
 .auth-card h2{margin:0 0 12px;font-size:19px}
 .auth-card .fld{margin-bottom:10px}
 .auth-card .brand{min-width:0}
@@ -322,13 +323,21 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
  * 클라우드 연결 설정
  * Supabase 프로젝트의 Settings → API 화면에서 복사해 넣으세요.
  *   url     : Project URL      (예: https://abcdefgh.supabase.co)
- *   anonKey : anon public key  (공개용 키 — 보안은 데이터베이스 권한(RLS)이 담당합니다)
- * 비워 두면 '이 PC 전용(오프라인)' 모드로 동작합니다.
- * service_role 키는 절대 넣지 마세요.
+ *   anonKey : anon public key / publishable key (공개용 키 — 보안은 데이터베이스 권한(RLS)이 담당합니다)
+ * 비워 두면 '이 기기 전용(오프라인)' 모드로 동작합니다.
+ * service_role 키(secret key)는 절대 넣지 마세요.
+ *
+ * 기관을 여러 개(예: 교회 + 사단법인) 함께 쓸 때는 기관마다 Supabase 프로젝트를 하나씩 만들고
+ * 아래 orgs 목록에 적습니다. 로그인 화면과 화면 위 선택 상자에서 기관을 고를 수 있습니다.
+ *   type: 'church' 교회 / 'corp' 사단법인
  * ========================================================= */
 window.CLOUD_CONFIG = {
   url: '',
   anonKey: '',
+  orgs: [
+    // { id: 'church', name: '○○교회', type: 'church', url: 'https://xxxx.supabase.co', anonKey: '...' },
+    // { id: 'jwm', name: '사단법인 JWM', type: 'corp', url: 'https://yyyy.supabase.co', anonKey: '...' },
+  ],
 };
 
 </script>
@@ -3558,9 +3567,29 @@ const Cloud = {
   on: false, sb: null, user: null, profile: null, snap: new Map(),
   pushing: false, again: false, bulk: false, roWarned: false, retryT: null,
 
-  cfg() {
+  /** config.js에 적힌 클라우드 기관 목록 (교회·법인 등) */
+  orgs() {
     const c = window.CLOUD_CONFIG || {};
-    if (c.url && c.anonKey) return Object.assign({ baked: true }, c);
+    const list = (Array.isArray(c.orgs) ? c.orgs : []).filter(o => o && o.url && o.anonKey).map((o, i) => Object.assign({ id: o.id || 'org' + i, type: 'church' }, o));
+    if (!list.length && c.url && c.anonKey) list.push({ id: 'main', name: c.name || '', type: c.type || 'church', url: c.url, anonKey: c.anonKey });
+    return list;
+  },
+  orgId() { let v = null; try { v = localStorage.getItem('cs-cloud-org'); } catch (_) { /* 없음 */ } return v; },
+  /** 다른 클라우드 기관으로 전환 (기관마다 로그인이 따로 유지됩니다) */
+  async switchOrg(id) {
+    if (this.on && (Store.dirty || this.pushing)) await this.push();
+    try { localStorage.setItem('cs-cloud-org', id); } catch (_) { /* 없음 */ }
+    location.href = location.href.split('#')[0];
+  },
+  orgPicker(cls = '') {
+    const list = this.orgs(); if (list.length < 2) return '';
+    const cur = this.cfg();
+    return `<select class="${cls}" id="cOrgSel" title="기관 전환">${list.map(o => opt(o.id, (o.type === 'corp' ? '🏛 ' : '⛪ ') + (o.name || o.id), cur && cur.id)).join('')}</select>`;
+  },
+  bindOrgPicker(root = document) { const s = $('#cOrgSel', root); if (s) s.onchange = () => this.switchOrg(s.value); },
+  cfg() {
+    const list = this.orgs();
+    if (list.length) { const id = this.orgId(); return Object.assign({ baked: true }, list.find(o => o.id === id) || list[0]); }
     try { const l = JSON.parse(localStorage.getItem('cs-cloud') || 'null'); if (l && l.url && l.anonKey) return l; } catch (_) { /* 없음 */ }
     return null;
   },
@@ -3617,7 +3646,9 @@ const Cloud = {
     for (const c of ORDERED_COLLS) s[c].sort((a, b) => (a._o ?? 0) - (b._o ?? 0));
     const { data: kv } = await this.sb.from('kv').select('key,data');
     for (const r of kv || []) { s[r.key] = r.data; this.snap.set('kv|' + r.key, JSON.stringify(r.data)); }
-    const d = defaultState();
+    const oc = this.cfg() || {}, d = defaultState(oc.type === 'corp' ? 'corp' : 'church');
+    if (!s.church) { s.church = d.church; if (oc.name) s.church.name = oc.name; }
+    if (!s.terms) s.terms = d.terms;
     if (!s.incomeItems.length && this.canWrite('incomeItems')) s.incomeItems = d.incomeItems;
     if (!s.expenseItems.length && this.canWrite('expenseItems')) s.expenseItems = d.expenseItems;
     s.budgets = s.budgets || {}; s.carry = s.carry || {};
@@ -3745,7 +3776,10 @@ const Cloud = {
     let el = $('#auth');
     if (!el) { el = document.createElement('div'); el.id = 'auth'; document.body.appendChild(el); }
     document.body.classList.add('auth-mode');
-    el.innerHTML = `<div class="auth-card"><div class="brand" style="justify-content:center;margin-bottom:18px"><div class="logo">✝</div><div>교회 통합 관리<small>행정 · 재정 클라우드</small></div></div>${inner}</div>`;
+    const c = this.cfg() || {}, corp = c.type === 'corp';
+    const pick = this.orgPicker('auth-org');
+    el.innerHTML = `<div class="auth-card"><div class="brand" style="justify-content:center;margin-bottom:18px"><div class="logo">${corp ? '🏛' : '✝'}</div><div>${esc(c.name || (corp ? '법인 통합 관리' : '교회 통합 관리'))}<small>${corp ? '회원 · 후원 · 회계 클라우드' : '행정 · 재정 클라우드'}</small></div></div>${pick ? `<label class="fld" style="margin-bottom:14px"><span>기관 선택</span>${pick}</label>` : ''}${inner}</div>`;
+    this.bindOrgPicker(el);
     return el;
   },
   closeAuth() { const el = $('#auth'); if (el) el.remove(); document.body.classList.remove('auth-mode'); },
@@ -4076,7 +4110,7 @@ Views.settings = el => {
         <button class="btn primary" id="dBackup">⤓ 백업 저장하기</button><button class="btn" id="dRestore">⤒ 백업 복원하기</button>
         <button class="btn" id="dTpl">교적 엑셀(CSV) 양식 받기</button><button class="btn" id="dImport">교적 엑셀(CSV) 가져오기</button>
         <button class="btn" id="dSample">샘플 데이터 넣기</button><button class="btn danger" id="dReset">전체 초기화</button></div></div>
-    <div class="card"><h3>ℹ️ 프로그램 정보</h3><p class="muted" style="margin:0;line-height:1.7">${corp ? '<span class="nv">교회·법인 통합 관리 v1.8 · 법인 모드: 회원·후원자, 정기후원, 지부·사업, 이사회·총회, 임원 명부와 법인 회계(복식 대체전표, 운영성과표·재무상태표, 공익법인 기부금 영수증)가 하나의 회원 데이터로 연동됩니다.</span>' : '교회·법인 통합 관리 v1.8 · 행정(교적·새신자·태신자·심방·구역·교육·교회학교·찬양대·행사·출석)과 재정(헌금·지출·출납장·예결산·집계·작정헌금·기부금영수증)이 하나의 교적 데이터로 연동됩니다.'}<br>인터넷 연결 없이 동작하며, 크롬·엣지 브라우저 사용을 권장합니다.</p></div>`;
+    <div class="card"><h3>ℹ️ 프로그램 정보</h3><p class="muted" style="margin:0;line-height:1.7">${corp ? '<span class="nv">교회·법인 통합 관리 v1.9 · 법인 모드: 회원·후원자, 정기후원, 지부·사업, 이사회·총회, 임원 명부와 법인 회계(복식 대체전표, 운영성과표·재무상태표, 공익법인 기부금 영수증)가 하나의 회원 데이터로 연동됩니다.</span>' : '교회·법인 통합 관리 v1.9 · 행정(교적·새신자·태신자·심방·구역·교육·교회학교·찬양대·행사·출석)과 재정(헌금·지출·출납장·예결산·집계·작정헌금·기부금영수증)이 하나의 교적 데이터로 연동됩니다.'}<br>인터넷 연결 없이 동작하며, 크롬·엣지 브라우저 사용을 권장합니다.</p></div>`;
   if (corp) { const pd = $('[name=pboDate]', el); if (pd) pd.addEventListener('change', () => {
     const v = pd.value; if (!v) return; const y = Number(v.slice(0, 4)), f = $('[name=pboFrom]', el), t = $('[name=pboTo]', el);
     if (!f.value) f.value = `${y}-01-01`; if (!t.value) t.value = `${y + 5}-12-31`;
@@ -4186,8 +4220,9 @@ function cloudCard() {
   if (IN_APP && !Cloud.on) return ''; // 앱 미리보기에서는 외부 서버 연결이 막혀 있음
   if (Cloud.demo) return `<div class="card"><h3>🧪 체험 모드</h3><p style="margin:0 0 10px;line-height:1.8">지금 <b>${esc(ROLE_LABEL[Cloud.role])}</b> 권한으로 보고 있습니다. ${Cloud.role === 'leader' ? '담당: ' + esc(Demo.scopeText()) + '. ' : ''}바꾼 내용은 저장되지 않습니다.</p><div class="actions"><button class="btn primary" onclick="Demo.exit()">체험 끝내기</button></div></div>`;
   const c = Cloud.cfg();
-  if (Cloud.on) return `<div class="card"><h3>☁️ 클라우드 연결</h3><p style="margin:0;line-height:1.8">연결된 서버: <code>${esc(c.url)}</code><br>로그인: <b>${esc(Cloud.profile.name || '')}</b> ${esc(Cloud.user.email)} · 권한: <b>${esc(ROLE_LABEL[Cloud.role])}</b></p>
-    <div class="actions" style="margin-top:10px"><button class="btn" id="cPw">비밀번호 변경</button><button class="btn" id="cOut">로그아웃</button>${c.baked ? '' : '<button class="btn ghost" id="cOff">이 기기에서 클라우드 연결 해제</button>'}</div></div>`;
+  if (Cloud.on) return `<div class="card"><h3>☁️ 클라우드 연결</h3><p style="margin:0;line-height:1.8">${c.name ? `기관: <b>${c.type === 'corp' ? '🏛' : '⛪'} ${esc(c.name)}</b><br>` : ''}연결된 서버: <code>${esc(c.url)}</code><br>로그인: <b>${esc(Cloud.profile.name || '')}</b> ${esc(Cloud.user.email)} · 권한: <b>${esc(ROLE_LABEL[Cloud.role])}</b></p>
+    <div class="actions" style="margin-top:10px"><button class="btn" id="cPw">비밀번호 변경</button><button class="btn" id="cOut">로그아웃</button>${c.baked ? '' : '<button class="btn ghost" id="cOff">이 기기에서 클라우드 연결 해제</button>'}</div>
+    ${Cloud.orgs().length > 1 ? `<p class="hint" style="margin:10px 0 0">교회와 법인은 서로 다른 서버에 따로 저장됩니다. 화면 위 기관 선택 상자에서 바꾸면 그 기관의 계정으로 로그인합니다(한 번 로그인하면 기억됩니다).</p>` : ''}</div>`;
   return `<div class="card"><h3>☁️ 클라우드 연결 (여러 PC·휴대폰 함께 쓰기)</h3>
     <p class="hint" style="margin:0 0 10px">Supabase 프로젝트를 만든 뒤 <b>Project URL</b>과 <b>anon public key</b>를 넣으면 이 기기가 클라우드 서버에 연결됩니다. 설치 방법은 안내서(docs/클라우드_설치안내.md)를 보세요. 이 PC의 기존 자료는 연결 후 관리자가 [백업 복원하기]로 서버에 올릴 수 있습니다.</p>
     <div class="form-grid">${fieldHtml({ k: 'cUrl', label: 'Project URL', ph: 'https://xxxx.supabase.co', span: 3 }, '')}${fieldHtml({ k: 'cKey', label: 'anon public key', span: 3 }, '')}</div>
@@ -4389,9 +4424,10 @@ const App = {
     $('#lockBtn').textContent = un ? '🔓 재정 잠그기' : '🔒 재정 열기';
     $('#lockBtn').style.display = s.settings.finPwOn && !Cloud.on ? '' : 'none';
     const orgs = Cloud.on ? [] : Orgs.list;
-    $('#userBox').innerHTML = orgs.length > 1 && !Cloud.demo ? `<select id="orgSel" title="기관 전환">${orgs.map(o => opt(o.id, (o.type === 'corp' ? '🏛 ' : '⛪ ') + (o.name || '(이름 없음)'), Orgs.active)).join('')}</select>` : Cloud.demo ? Demo.bar() : Cloud.on ? `<span class="badge b-blue" title="${esc(Cloud.user.email)}">👤 ${esc(Cloud.profile.name || Cloud.user.email)} · ${esc(ROLE_LABEL[Cloud.role])}</span> <button class="btn sm ghost" onclick="Cloud.logout()">로그아웃</button>` : '';
+    $('#userBox').innerHTML = orgs.length > 1 && !Cloud.demo ? `<select id="orgSel" title="기관 전환">${orgs.map(o => opt(o.id, (o.type === 'corp' ? '🏛 ' : '⛪ ') + (o.name || '(이름 없음)'), Orgs.active)).join('')}</select>` : Cloud.demo ? Demo.bar() : Cloud.on ? `${Cloud.orgPicker()}<span class="badge b-blue" title="${esc(Cloud.user.email)}">👤 ${esc(Cloud.profile.name || Cloud.user.email)} · ${esc(ROLE_LABEL[Cloud.role])}</span> <button class="btn sm ghost" onclick="Cloud.logout()">로그아웃</button>` : '';
     if (Cloud.demo) Demo.bindBar();
     const os = $('#orgSel'); if (os) os.onchange = () => Orgs.switchTo(os.value);
+    if (Cloud.on) Cloud.bindOrgPicker($('#userBox'));
     App.markNav();
     const lb = s.settings.lastBackup;
     const days = Cloud.on ? 31 : 7;
@@ -4465,7 +4501,7 @@ const App = {
     let cloud = false;
     try { cloud = await Cloud.init(); } catch (e) { console.error(e); toast('클라우드 서버에 연결하지 못했습니다: ' + (e.message || e), 'err'); }
     if (cloud) {
-      try { Store.state = await Cloud.loadState(); Store.mode = 'cloud'; Cloud.subscribe(); }
+      try { Store.state = await Cloud.loadState(); Store.mode = 'cloud'; Cloud.subscribe(); if (!Cloud.snap.has('kv|church') && Cloud.canWriteKV('church')) Store.save(); /* 새 서버: 기관 기본 정보 저장 */ }
       catch (e) {
         console.error(e);
         $('#main').innerHTML = `<div class="lock card"><div class="ic">⚠️</div><h2>서버에서 자료를 불러오지 못했습니다</h2><p class="muted">${esc(e.message || e)}</p><button class="btn primary" onclick="location.reload()">다시 시도</button></div>`;
