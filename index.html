@@ -3922,7 +3922,11 @@ const Demo = {
     sessionStorage.setItem('cs-demo', JSON.stringify({ role, cells: cell ? [cell] : [], depts: dept ? [dept] : [] }));
     App.reboot('#/home');
   },
-  exit() { sessionStorage.removeItem('cs-demo'); App.reboot('#/settings'); },
+  exit() {
+    sessionStorage.removeItem('cs-demo');
+    // 서버가 설정된 경우: 완전히 다시 시작해 서버 로그인으로 돌아감 / 아니면 이 기기 자료로 바로 복귀
+    if (Cloud.cfg()) { location.href = location.href.split('#')[0] + '#/settings'; location.reload(); } else App.reboot('#/settings');
+  },
 
   /** 서버의 can_read 규칙과 같은 방식으로 자료를 거릅니다. */
   filter(full, role, cells, depts) {
@@ -4442,6 +4446,8 @@ const App = {
     $('#lockBtn').style.display = s.settings.finPwOn && !Cloud.on ? '' : 'none';
     const orgs = Cloud.on ? [] : Orgs.list;
     $('#userBox').innerHTML = orgs.length > 1 && !Cloud.demo ? `<select id="orgSel" title="기관 전환">${orgs.map(o => opt(o.id, (o.type === 'corp' ? '🏛 ' : '⛪ ') + (o.name || '(이름 없음)'), Orgs.active)).join('')}</select>` : Cloud.demo ? Demo.bar() : Cloud.on ? `${Cloud.orgPicker()}<span class="badge b-blue" title="${esc(Cloud.user.email)}">👤 ${esc(Cloud.profile.name || Cloud.user.email)} · ${esc(ROLE_LABEL[Cloud.role])}</span> <button class="btn sm ghost" onclick="Cloud.logout()">로그아웃</button>` : '';
+    if (!Cloud.on && Cloud.orgs().length && location.protocol !== 'file:' && !IN_APP) $('#userBox').insertAdjacentHTML('beforeend', ' <button class="btn sm primary" id="srvLogin" title="서버 계정으로 로그인">🔐 로그인</button>');
+    const sl = $('#srvLogin'); if (sl) sl.onclick = () => Cloud.setLocalTrial(false);
     if (Cloud.demo) Demo.bindBar();
     const os = $('#orgSel'); if (os) os.onchange = () => Orgs.switchTo(os.value);
     if (Cloud.on) Cloud.bindOrgPicker($('#userBox'));
