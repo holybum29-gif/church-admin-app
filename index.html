@@ -210,7 +210,7 @@ input.money{text-align:right;font-variant-numeric:tabular-nums}
 #print-area{display:none}
 @media print{
   body{background:#fff}
-  #app,#toasts,.overlay{display:none!important}
+  #app,#toasts,.overlay,#reviewBar,#updBar,#auth{display:none!important}
   #print-area{display:block;font-size:11pt;color:#000}
   #print-area .p-head{text-align:center;margin-bottom:10px}
   #print-area h1{font-size:18pt;margin:0 0 4px;letter-spacing:.2em}
@@ -896,7 +896,7 @@ function crudView(cfg) {
         <input type="search" class="search" placeholder="검색어 입력" value="${esc(st.q)}">
         ${cfg.filterHtml ? cfg.filterHtml(st.f) : ''}
         <span class="count"></span><span class="grow"></span>
-        <button class="btn" data-a="print">🖨 인쇄</button><button class="btn" data-a="csv">⤓ 엑셀(CSV)</button>
+        ${cfg.tools || ''}<button class="btn" data-a="print">🖨 인쇄</button><button class="btn" data-a="csv">⤓ 엑셀(CSV)</button>
       </div>
       <div class="card tbl-wrap tbl-scroll" id="crudTbl"></div>
       <div id="crudDetail"></div>`;
@@ -920,6 +920,7 @@ function crudView(cfg) {
       },
     });
     $('[data-a=add]', el).onclick = () => edit(null);
+    if (cfg.bindTools) cfg.bindTools(el);
     $('[data-a=print]', el).onclick = () => printTables(cfg.title, [{ cols: cfg.cols, rows: rowsNow() }], { landscape: cfg.printLandscape });
     $('[data-a=csv]', el).onclick = () => downloadCSV(cfg.title, [{ cols: cfg.cols, rows: rowsNow() }]);
     $('.search', el).addEventListener('input', e => { st.q = e.target.value; redraw(); });
@@ -1071,6 +1072,10 @@ function memberFields() {
     { k: 'anniversary', label: '결혼기념일', type: 'date' },
     { k: 'car', label: '차종' },
     { k: 'carNo', label: '차량번호' },
+    { section: '개인정보 동의' },
+    { k: 'consent', label: '수집·이용 동의일 (필수)', type: 'date' },
+    { k: 'consentS', label: '민감정보(신앙) 동의일', type: 'date' },
+    { k: 'consentOpt', label: '선택 항목 동의', type: 'select', options: ['전체 동의', '일부 동의', '동의 안 함'] },
     { section: '신앙생활 메모' },
     { k: 'gifts', label: '은사', span: 3 },
     { k: 'prayer', label: '기도제목', type: 'textarea', span: 3, rows: 2 },
@@ -1083,7 +1088,7 @@ function editMember(rec, after) {
   let photo = rec ? rec.photo || '' : '';
   const top = `<div style="display:flex;gap:14px;align-items:center;margin-bottom:12px">
     <div class="photo" id="mPhoto" style="${photo ? `background-image:url(${photo})` : ''}">${photo ? '' : '👤'}</div>
-    <div><button class="btn sm" id="mPhotoBtn" type="button">사진 선택</button> <button class="btn sm ghost" id="mPhotoDel" type="button">사진 삭제</button>
+    <div><button class="btn sm" id="mPhotoBtn" type="button">사진 선택</button> <button class="btn sm ghost" id="mPhotoDel" type="button">사진 삭제</button> <button class="btn sm" id="mConsent" type="button" title="입력한 이름·생일·연락처를 채워 인쇄합니다">📄 개인정보 동의서 인쇄</button>
     <p class="hint">교적번호: ${rec ? esc(rec.no) : '저장 시 자동 부여'} · <span style="color:var(--danger)">*</span> 표시는 필수 항목입니다. (Ctrl+Enter 저장)</p></div></div>`;
   editModal({
     title: rec ? `교인 정보 수정 — ${rec.name}` : '새 교인 등록',
@@ -1111,7 +1116,20 @@ function editMember(rec, after) {
     photo = await resizeImage(f);
     const p = $('#mPhoto', ov); p.style.backgroundImage = `url(${photo})`; p.textContent = '';
   };
+  $('#mConsent', ov).onclick = () => { const g = k => ($(`[name=${k}]`, ov) || {}).value || ''; Consent.print({ name: g('name'), birth: g('birth'), mobile: g('mobile') }); };
   $('#mPhotoDel', ov).onclick = () => { photo = ''; const p = $('#mPhoto', ov); p.style.backgroundImage = ''; p.textContent = '👤'; };
+}
+
+/** 동의서 인쇄 메뉴: 빈 서식 / 미제출자 일괄 */
+function consentMenu(people, who) {
+  const miss = Consent.missing(people);
+  modal({
+    title: '📄 개인정보 수집·이용 동의서',
+    body: `<p style="margin:0 0 8px;line-height:1.7">동의서를 받은 ${who}: <b>${people.length - miss.length}명</b> · 아직 받지 않은 ${who}: <b>${miss.length}명</b></p>
+      <p class="hint" style="margin:0">동의서를 받으면 ${who} 정보의 <b>[개인정보 동의]</b> 칸에 동의일을 적어 두세요. 서명한 원본은 잠금장치가 있는 곳에 보관합니다. 동의 여부 칸은 본인이 직접 표시하도록 비워 인쇄합니다.</p>`,
+    buttons: [{ label: '닫기' }, { label: '빈 서식 1장', onClick: c => { c(); Consent.print({}); } },
+      { label: `미제출자 ${miss.length}명 일괄 인쇄`, cls: 'primary', onClick: c => { if (!miss.length) return toast('모두 동의서를 받았습니다.'); c(); Consent.print(miss, '개인정보 동의서 (미제출자)'); } }],
+  });
 }
 
 /** 교인 삭제 시 연결 자료 정리 */
@@ -1249,7 +1267,7 @@ function memberListTab(body, st, pageEl) {
       <select id="mStatus">${[['active', '재적 (등록+미등록)'], ['등록', '등록'], ['미등록', '미등록'], ['전출', '전출'], ['소천', '소천'], ['all', '전체']].map(([v, l]) => opt(v, l, st.status)).join('')}</select>
       <select id="mSort">${[['name', '이름순'], ['no', '교적번호순'], ['reg', '최근 등록순'], ['family', '가족순']].map(([v, l]) => opt(v, l, st.sort)).join('')}</select>
       <span class="count" id="mCount"></span><span class="grow"></span>
-      <button class="btn" id="mPrint">🖨 인쇄</button><button class="btn" id="mCsv">⤓ 엑셀(CSV)</button>
+      <button class="btn" id="mConsentAll">📄 동의서</button><button class="btn" id="mPrint">🖨 인쇄</button><button class="btn" id="mCsv">⤓ 엑셀(CSV)</button>
     </div>
     <div class="split"><div class="card tbl-wrap tbl-scroll" id="mTbl" style="max-height:72vh"></div><div id="mDetail" class="sticky"></div></div>`;
   const cols = memberCols();
@@ -1267,6 +1285,7 @@ function memberListTab(body, st, pageEl) {
     $$('.tabs button', d).forEach(b => b.onclick = () => { st.dtab = b.dataset.d; drawDetail(); });
     $('[data-m=edit]', d).onclick = () => editMember(m, () => redraw());
     $('[data-m=card]', d).onclick = () => printMemberCard(m);
+    $('[data-m=consent]', d).onclick = () => Consent.print(m);
     $('[data-m=del]', d).onclick = async () => {
       if (!(await confirmBox(`'${m.name}' 님의 교적을 삭제할까요?\n전출·소천의 경우 삭제 대신 '교인구분'을 변경하시면 기록이 보존됩니다.\n헌금 기록은 이름만 남고 유지됩니다.`))) return;
       removeMember(m); st.sel = null; toast('삭제되었습니다.'); redraw();
@@ -1279,6 +1298,7 @@ function memberListTab(body, st, pageEl) {
   $('#mField').onchange = e => { st.field = e.target.value; redraw(); };
   $('#mStatus').onchange = e => { st.status = e.target.value; redraw(); };
   $('#mSort').onchange = e => { st.sort = e.target.value; redraw(); };
+  $('#mConsentAll').onclick = () => consentMenu(Members.active(), '교인');
   $('#mPrint').onclick = () => printTables('교인 명단', [{ cols: cols.slice(0, 10).concat([C('주소', 'addr'), C('구분', 'status', 'c')]), rows: memberFilter(st) }], { landscape: true });
   $('#mCsv').onclick = () => downloadCSV('교인명단', [{ cols: memberExportCols(), rows: memberFilter(st) }]);
   bindTable($('#mTbl'), { select: id => { st.sel = id; redraw(); }, edit: id => editMember(Members.byId(id), redraw) });
@@ -1345,7 +1365,7 @@ function memberDetailHtml(m, dtab) {
       <div style="flex:1"><h3>${esc(m.name)} <span class="badge ${STATUS_BADGE[m.status] || ''}">${esc(m.status)}</span></h3>
         <div class="meta">${esc([m.title, m.gender, age !== '' ? `만 ${age}세` : '', '교적번호 ' + m.no].filter(Boolean).join(' · '))}</div>
         <div class="meta">세대주 ${esc(Members.name(m.headId) || m.name)} · ${esc(m.headId === m.id ? '본인' : (m.relation || ''))}</div></div>
-      <div class="actions" style="flex-direction:column"><button class="btn sm primary" data-m="edit">수정</button><button class="btn sm" data-m="card">카드 인쇄</button><button class="btn sm ghost" data-m="del" style="color:var(--danger)">삭제</button></div></div>
+      <div class="actions" style="flex-direction:column"><button class="btn sm primary" data-m="edit">수정</button><button class="btn sm" data-m="card">카드 인쇄</button><button class="btn sm" data-m="consent">동의서 인쇄</button><button class="btn sm ghost" data-m="del" style="color:var(--danger)">삭제</button></div></div>
     <div class="tabs">${tabs.map(([k, l]) => `<button data-d="${k}" class="${dtab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     ${content}</div>`;
 }
@@ -2678,7 +2698,8 @@ const CMEMBER_FIELDS = () => [
   { section: '소속' },
   { k: 'org', label: '소속 교회·단체' }, { k: 'branch', label: '소속 지부', type: 'select', options: () => S().branches.map(b => [b.id, b.name]), blank: true }, { k: 'joinDate', label: '가입일', type: 'date', def: today },
   { section: '개인정보 동의 (민감정보 포함)' },
-  { k: 'consent', label: '개인정보 수집·이용 동의일', type: 'date' }, { k: 'consentS', label: '민감정보(종교) 처리 동의일', type: 'date' }, { k: 'leaveDate', label: '탈퇴일', type: 'date' },
+  { k: 'consent', label: '개인정보 수집·이용 동의일', type: 'date' }, { k: 'consentS', label: '민감정보(종교) 처리 동의일', type: 'date' }, { k: 'consentCms', label: 'CMS 제3자 제공 동의일', type: 'date' },
+  { k: 'consentOpt', label: '선택 항목 동의', type: 'select', options: ['전체 동의', '일부 동의', '동의 안 함'] }, { k: 'leaveDate', label: '탈퇴일', type: 'date' },
   { k: 'memo', label: '메모', type: 'textarea', span: 3 },
 ];
 Views.cmembers = crudView({
@@ -2687,6 +2708,9 @@ Views.cmembers = crudView({
   cols: [C('회원번호', 'no'), C('이름', 'name'), C('구분', 'kind', 'c'), C('상태', 'status', 'c', r => `<span class="badge ${r.status === '정상' ? 'b-green' : r.status === '탈퇴' ? 'b-red' : 'b-amber'}">${esc(r.status || '')}</span>`),
     C('휴대폰', 'mobile'), C('소속', r => [r.org, r.branch && Corp.branchName(r.branch)].filter(Boolean).join(' / ')), C('가입일', r => fmtD(r.joinDate)), C('동의', r => (r.consent ? '○' : '✕'), 'c')],
   sort: (a, b) => sortKo(a.name, b.name),
+  extra: [{ label: '동의서', run: m => Consent.print(m) }],
+  tools: '<button class="btn" data-a="consent">📄 동의서</button>',
+  bindTools: el => { $('[data-a=consent]', el).onclick = () => consentMenu(S().members.filter(m => m.status !== '탈퇴'), '회원'); },
   filterHtml: f => `<select data-ff="kind">${opt('', '전체 구분', f.kind)}${MEMBER_KINDS.map(k => opt(k, k, f.kind)).join('')}</select><select data-ff="status">${opt('', '정상+휴면', f.status)}${['정상', '휴면', '탈퇴', '전체'].map(k => opt(k, k, f.status)).join('')}</select>`,
   bindFilter: (tb, f, redraw) => $$('[data-ff]', tb).forEach(s => s.onchange = () => { f[s.dataset.ff] = s.value; redraw(); }),
   filter: (r, f) => (!f.kind || r.kind === f.kind) && (f.status === '전체' || (f.status ? r.status === f.status : r.status !== '탈퇴')),
@@ -3163,6 +3187,116 @@ function loadCorpSample() {
   s.expenses.filter(r => r.ap && r.ap.st !== '승인').forEach(r => { const k = BCtl.check(r); if (k && k.over) r.over = { bud: k.bud, after: k.after, why: '연말 긴급 집행 — 추가경정예산 예정(샘플)', at: r.ap.wat, by: r.ap.wr }; });
   Store.save(); refreshDatalist();
 }
+
+</script>
+<script>
+'use strict';
+/* =========================================================
+ * 개인정보 수집·이용 동의서 (교인용 / 법인 회원·후원자용)
+ *  - 교인·회원 등록 창과 상세 화면에서 이름·생년월일·연락처를 채워 인쇄합니다.
+ *  - 동의 여부 칸은 본인이 직접 표시하도록 비워 둡니다.
+ *  - 주민등록번호는 서식에 넣지 않습니다(기부금영수증 발급 때 법령 근거로만 처리).
+ * ========================================================= */
+const Consent = {
+  /** 만 나이 (생일이 없으면 null) */
+  age(birth) {
+    if (!birth || !/^\d{4}-\d{2}-\d{2}$/.test(birth)) return null;
+    const t = today(); let a = Number(t.slice(0, 4)) - Number(birth.slice(0, 4));
+    if (t.slice(5) < birth.slice(5)) a--;
+    return a;
+  },
+  box: '<span class="cs-box"></span>',
+  yn() { return `${this.box} 동의함 &nbsp;&nbsp; ${this.box} 동의하지 않음`; },
+  tbl(head, rows, cls = '') {
+    return `<table class="cs-t ${cls}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  },
+  /** 동의서 한 장 (m: 교인/회원 자료, 비우면 빈 서식) */
+  html(m = {}) {
+    const ch = S().church, corp = isCorp(), org = esc(ch.name || (corp ? '사단법인' : '교회'));
+    const keep = corp ? '탈퇴 또는 후원 종료 후 1년' : '교적 유지 기간. 이명·탈퇴·별세 후 1년이 지나면 파기';
+    const age = this.age(m.birth), minor = age != null && age < 14;
+    const B = this.box;
+    const opt = rows => this.tbl(['목적', '항목', '보유·이용 기간', '동의'], rows.map(r => [...r, `${B} 동의 ${B} 거부`]), 'cs-opt');
+    let n = 0; const h = t => `<h4>${++n}. ${t}</h4>`;
+    const body = corp ? `
+      <p>${org}은(는) 회원 관리와 후원금 처리, 기부금영수증 발급을 위해 아래와 같이 개인정보를 수집·이용합니다. 내용을 읽고 동의 여부를 표시해 주십시오.</p>
+      ${h('필수 항목 수집·이용 동의')}
+      ${this.tbl(['수집·이용 목적', '수집 항목', '보유·이용 기간'], [
+        ['회원·후원자 등록과 관리, 총회·행사 안내, 후원 내역 안내', '성명, 생년월일, 휴대전화, 이메일, 주소, 회원 구분, 소속 지부', keep],
+        ['후원금 수납·관리, 기부금영수증 발급, 공익법인 결산·공시', '성명, 후원 일자·금액·방법, 후원 약정 내용', '기부금영수증 발급 명세 5년(소득세법), 공익법인 장부·증빙 10년(상속세 및 증여세법)']])}
+      <p class="cs-n">동의를 거부할 권리가 있습니다. 다만 필수 항목에 동의하지 않으시면 회원 가입과 후원금 처리, 기부금영수증 발급이 어렵습니다.</p>
+      <p class="cs-yn">${this.yn()}</p>
+      ${h('민감정보(신앙 정보) 처리 동의')}
+      ${this.tbl(['수집·이용 목적', '수집 항목', '보유·이용 기간'], [['선교·교육 사업 참여 안내와 연계', '출석 교회, 직분', keep]])}
+      <p class="cs-n">신앙에 관한 정보는 개인정보 보호법 제23조의 민감정보에 해당할 수 있어 별도로 동의를 받습니다. 거부해도 회원 가입과 후원에는 제한이 없습니다.</p>
+      <p class="cs-yn">${this.yn()}</p>
+      ${h('정기후원(CMS 자동이체) 개인정보 제3자 제공 동의 — CMS 신청자만')}
+      ${this.tbl(['제공받는 자', '제공 목적', '제공 항목', '보유·이용 기간'], [[`${esc(ch.cmsAgent || '(CMS 대행사)')}, 금융결제원, 출금 금융기관`, '자동이체 출금 등록·실행·결과 통보', '성명, 생년월일, 휴대전화, 출금 은행, 계좌번호, 예금주', '자동이체 해지 후 관계 법령에 따른 기간']])}
+      <p class="cs-n">거부하시면 CMS 대신 계좌이체 등 다른 방법으로 후원하실 수 있습니다.</p>
+      <p class="cs-yn">${this.yn()}</p>
+      ${h('기부금영수증 발급과 국세청 제출 안내')}
+      <p class="cs-n">주민등록번호는 소득세법령에 근거하여 영수증 발급 시점에만 처리하며, 동의로 수집하거나 회원 프로그램에 저장하지 않습니다. 전자기부금영수증 발급과 기부금 명세 제출을 위해 성명, 주민등록번호, 기부 일자·금액이 관계 법령에 따라 국세청(홈택스)에 제출됩니다.</p>
+      ${h('선택 항목 동의')}
+      ${opt([['소식지·사업 안내·후원 요청 문자·이메일 발송', '휴대전화, 이메일, 주소', '동의 철회 또는 탈퇴 시까지'],
+        ['후원자 명단 게시(연차보고서·홈페이지)', '성명 또는 기관명', '동의 철회 시 다음 게시물부터 제외'],
+        ['사업 활동 사진·영상 게시', '사진, 영상', '동의 철회 시 게시물 삭제']])}
+      <p class="cs-n">선택 항목에 동의하지 않아도 회원 가입과 후원에는 아무 제한이 없습니다.</p>`
+      : `
+      <p>${org}는 교인 등록과 목회·행정, 헌금 관리를 위해 아래와 같이 개인정보를 수집·이용합니다. 내용을 읽고 동의 여부를 표시해 주십시오.</p>
+      ${h('필수 항목 수집·이용 동의')}
+      ${this.tbl(['수집·이용 목적', '수집 항목', '보유·이용 기간'], [
+        ['교적 등록·관리, 구역·부서 배정, 출석·심방, 교육과정 운영, 교회 소식 안내', '성명, 성별, 생년월일(양/음력), 휴대전화, 주소, 가족관계(세대주·관계), 직분, 소속 구역·부서, 등록일', keep],
+        ['헌금 기록, 기부금영수증 발급', '성명, 헌금 일자·종류·금액', '기부금영수증 발급 명세는 소득세법에 따라 5년, 회계 장부·증빙은 관계 법령에 따른 기간']])}
+      <p class="cs-n">동의를 거부할 권리가 있습니다. 다만 필수 항목에 동의하지 않으시면 교적 등록과 기부금영수증 발급이 어렵습니다.</p>
+      <p class="cs-yn">${this.yn()}</p>
+      ${h('민감정보(신앙 정보) 처리 동의')}
+      ${this.tbl(['수집·이용 목적', '수집 항목', '보유·이용 기간'], [['신앙 생활 지원, 교육·양육, 심방과 돌봄', '세례·입교 여부와 일자, 이전 교회, 신앙 이력, 기도제목, 심방 기록', keep]])}
+      <p class="cs-n">위 정보는 신앙에 관한 정보로 개인정보 보호법 제23조의 민감정보에 해당할 수 있어 별도로 동의를 받습니다. 거부해도 교적 등록은 가능하나 심방·양육 기록 관리가 제한됩니다.</p>
+      <p class="cs-yn">${this.yn()}</p>
+      ${h('선택 항목 동의')}
+      ${opt([['교회 소식·행사 안내 문자·카카오톡 발송', '휴대전화', '동의 철회 또는 교적 정리 시까지'],
+        ['생일·결혼기념일 축하와 교회 내 명단 공유(주보·요람)', '생일, 결혼기념일, 성명, 직분', '동의 철회 또는 교적 정리 시까지'],
+        ['교회 활동 사진·영상의 주보·홈페이지·SNS 게시', '사진, 영상', '동의 철회 시 게시물 삭제']])}
+      <p class="cs-n">선택 항목에 동의하지 않아도 교적 등록과 교회 생활에는 아무 제한이 없습니다.</p>
+      ${h('주민등록번호 처리 안내')}
+      <p class="cs-n">주민등록번호는 기부금영수증을 발급할 때 소득세법령에 근거하여 처리하며, 동의로 수집하지 않습니다. 영수증 발급 시점에만 입력하고 교적 프로그램에는 저장하지 않습니다.</p>`;
+    const officer = [ch.privOfficer, ch.privContact].filter(Boolean).map(esc).join(' · ');
+    const v = x => (x ? esc(x) : '');
+    return `<div class="cs-form">
+      <h2>개인정보 수집·이용 동의서</h2><div class="cs-sub">${org} ${corp ? '회원·후원자용' : '교인용'}</div>
+      ${body}
+      <h4>${++n}. 만 14세 미만</h4>
+      <p class="cs-n">만 14세 미만 아동의 개인정보는 법정대리인(부모 등)의 동의를 받아 처리합니다.${minor ? ' <b>※ 이 분은 만 14세 미만이므로 법정대리인 서명이 필요합니다.</b>' : ''}</p>
+      <p class="cs-n">개인정보의 열람·정정·삭제·처리정지와 동의 철회는 언제든지 요청할 수 있습니다.${officer ? ` 개인정보 보호책임자: ${officer}` : ''}</p>
+      <div class="cs-date">20&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년 &nbsp;&nbsp;&nbsp;&nbsp;월 &nbsp;&nbsp;&nbsp;&nbsp;일</div>
+      ${this.tbl(['구분', '성명', '생년월일', '연락처', '서명'], [
+        ['본인', v(m.name), v(m.birth ? fmtD(m.birth) : ''), v(m.mobile), '(서명)'],
+        [`법정대리인${minor ? ' <b>(필수)</b>' : '<br><small>만 14세 미만</small>'}`, '', '관계:', '', '(서명)']])}
+      <div class="cs-to">${org} 귀중</div></div>`;
+  },
+  css: `<style>
+    .cs-form{font-size:9.5pt;line-height:1.42;color:#000}
+    .cs-form h2{text-align:center;font-size:16pt;margin:0;letter-spacing:.15em}
+    .cs-form .cs-sub{text-align:center;margin:2px 0 8px;font-size:10pt}
+    .cs-form h4{font-size:10pt;margin:8px 0 3px}
+    .cs-form p{margin:3px 0}.cs-form .cs-n{font-size:8.6pt}.cs-form .cs-yn{text-align:right;font-weight:600}
+    .cs-form .cs-t{border-collapse:collapse;width:100%;margin:2px 0}
+    .cs-form .cs-t th,.cs-form .cs-t td{border:1px solid #555;padding:2px 5px;font-size:8.4pt;vertical-align:top;text-align:left;background:none;color:#000;position:static}
+    .cs-form .cs-t th{background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .cs-form .cs-box{display:inline-block;width:10px;height:10px;border:1px solid #000;vertical-align:-1px;margin-right:2px}
+    .cs-form .cs-date{text-align:center;margin:8px 0 4px;font-size:10pt}
+    .cs-form .cs-opt td:last-child{white-space:nowrap}
+    .cs-form .cs-to{text-align:right;font-weight:700;font-size:11pt;margin-top:6px}
+  </style>`,
+  /** 한 명 또는 여러 명(한 장씩) 인쇄 */
+  print(list, title = '개인정보 수집·이용 동의서') {
+    const arr = Array.isArray(list) ? list : [list || {}];
+    printHtml(title, this.css + arr.map((m, i) => this.html(m) + (i < arr.length - 1 ? '<div class="pb"></div>' : '')).join(''), { noHead: true });
+  },
+  /** 동의서를 아직 받지 않은 사람 */
+  missing(list) { return list.filter(m => !m.consent); },
+};
+window.Consent = Consent;
 
 </script>
 <script>
@@ -4101,6 +4235,7 @@ Views.settings = el => {
     { k: 'phone', label: '전화' }, { k: 'fax', label: '팩스' }, { k: 'email', label: '이메일', type: 'email' },
     { k: 'zip', label: '우편번호' }, { k: 'addr', label: '주소', span: 2 },
     { k: 'homepage', label: '홈페이지' }, { k: 'bizNo', label: '고유번호(기부금영수증용)', ph: '000-00-00000' },
+    { section: '개인정보 보호 (동의서에 인쇄)' }, { k: 'privOfficer', label: '개인정보 보호책임자', ph: '성명·직분' }, { k: 'privContact', label: '책임자 연락처', ph: '전화·이메일' },
   ];
   const corp = isCorp();
   if (corp) chFields.splice(0, chFields.length,
@@ -4108,7 +4243,8 @@ Views.settings = el => {
     { k: 'authority', label: '주무관청', ph: '예: 외교부, ○○시' }, { k: 'bizNo', label: '고유번호(사업자등록번호)', ph: '000-82-00000' }, { k: 'phone', label: '전화' },
     { k: 'email', label: '이메일', type: 'email' }, { k: 'fax', label: '팩스' }, { k: 'homepage', label: '홈페이지' }, { k: 'zip', label: '우편번호' }, { k: 'addr', label: '주소', span: 2 },
     { section: '공익법인(기부금단체) 지정' }, { k: 'pboDate', label: '지정일', type: 'date' }, { k: 'pboFrom', label: '영수증 발급기간 시작', type: 'date' }, { k: 'pboTo', label: '영수증 발급기간 종료', type: 'date' },
-    { k: 'donAcct', label: '기부금 전용계좌(은행·계좌번호)', span: 3 });
+    { k: 'donAcct', label: '기부금 전용계좌(은행·계좌번호)', span: 3 },
+    { section: '개인정보 보호 (동의서에 인쇄)' }, { k: 'privOfficer', label: '개인정보 보호책임자', ph: '성명·직위' }, { k: 'privContact', label: '책임자 연락처', ph: '전화·이메일' }, { k: 'cmsAgent', label: 'CMS 대행사', ph: '예: 효성CMS' });
   const lb = s.settings.lastBackup;
   el.innerHTML = `<div class="page-head"><div><h2>환경설정</h2><p class="muted">교회 정보, 사용 용어, 재정 비밀번호, 데이터 백업을 관리합니다.</p></div></div>
     <div class="grid2">
