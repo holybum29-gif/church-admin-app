@@ -213,6 +213,13 @@ input.money{text-align:right;font-variant-numeric:tabular-nums}
 
 /* print */
 #print-area{display:none}
+/* 프로그램 시작 암호 */
+body.app-locked .app,body.app-locked header,body.app-locked nav,body.app-locked main{visibility:hidden}
+#appLock{position:fixed;inset:0;z-index:9000;background:var(--bg,#f4f6f9);display:flex;align-items:center;justify-content:center;visibility:visible}
+#appLock .lock-box{width:min(380px,92vw);text-align:center}
+#appLock .ic{font-size:40px}
+#appLock input{width:100%;padding:10px;font-size:18px;text-align:center;letter-spacing:.2em;border:1px solid var(--line2);border-radius:8px;margin:14px 0 6px}
+.err-s{color:var(--danger,#c0392b);min-height:1.2em;margin:4px 0}
 @media print{
   body{background:#fff}
   #app,#toasts,.overlay,#reviewBar,#updBar,#auth{display:none!important}
@@ -303,6 +310,7 @@ body.demo #saveInd{display:none}
       <button class="btn sm" id="backupWarn" style="display:none;color:var(--warn);border-color:#f3d999" onclick="App.backup()">⚠ 백업한 지 7일 지남</button>
       <button class="btn sm" id="backupBtn">💾 백업</button>
       <button class="btn sm" id="lockBtn">🔒 재정 열기</button>
+      <button class="btn sm" id="appLockBtn" style="display:none" title="프로그램을 잠그고 시작 암호를 묻습니다">🔐 잠금</button>
       <span id="userBox"></span>
       <span class="save-ind" id="saveInd"></span>
     </div>
@@ -1951,7 +1959,7 @@ window.CLOUD_CONFIG = {
 "여러 {0}을(를) 이 프로그램에서 따로 관리 ({1}용)":"Manage several {0} separately in this program ({1} edition)",
 "교회와 사단법인을 한 프로그램에서 따로 관리":"Manage churches and associations separately in one program",
 "(이름 없음)":"(no name)",
-"사용 중":"In use",
+"사용 중":"On",
 "전환":"Switch",
 "○○교회":"○○ Church",
 "새 기관 이름 (예: {0})":"New organization name (e.g. {0})",
@@ -2469,7 +2477,174 @@ window.CLOUD_CONFIG = {
 "회계연도 시작을 {0}월에서 {1}월로 바꿀까요? 이미 입력한 예산·이월금·기초잔액은 그 해에 시작하는 회계연도의 것으로 읽힙니다(예: 2026년 예산 → 2026년도 예산). 바꾼 뒤 예산 화면에서 금액을 확인해 주세요.":"Change the fiscal year start from month {0} to month {1}? Budgets, carry-overs and opening balances already entered will be read as belonging to the fiscal year that starts in that year (e.g. 2026 budget → FY 2026 budget). Check the amounts on the Budget screen afterwards.",
 "회계연도 시작일({0}) 현재":"As of fiscal year start ({0})",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
-"(음 {0})":"(lunar {0})"};
+"(음 {0})":"(lunar {0})",
+"프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
+"🔐 잠금":"🔐 Lock",
+"도움말":"Help",
+"🔐 프로그램 시작 암호":"🔐 Start password",
+"이 컴퓨터에서 프로그램을 열 때마다 암호를 묻습니다. 여러 사람이 함께 쓰는 사무실 컴퓨터에 권합니다. 화면을 여는 것을 막는 잠금이므로, 컴퓨터 사용자 계정 암호도 함께 걸어 두세요.":"Asks for a password every time the program is opened on this computer. Recommended for shared office computers. It locks the screen only, so please also set a password on the computer's user account.",
+"현재 시작 암호":"Current start password",
+"새 시작 암호":"New start password",
+"새 시작 암호 (바꿀 때만)":"New start password (only to change it)",
+"새 시작 암호 확인":"Confirm new start password",
+"암호 힌트 (선택, 암호 자체는 적지 마세요)":"Password hint (optional; do not write the password itself)",
+"시작 암호 켜기":"Turn on start password",
+"🔐 지금 잠그기":"🔐 Lock now",
+"현재 시작 암호가 맞지 않습니다.":"The current start password is incorrect.",
+"암호 힌트를 저장했습니다.":"Password hint saved.",
+"시작 암호는 4자 이상으로 입력해 주세요.":"The start password must be at least 4 characters.",
+"새 시작 암호 확인이 일치하지 않습니다.":"The new start password confirmation does not match.",
+"힌트에 암호를 그대로 적을 수 없습니다.":"The hint cannot contain the password itself.",
+"시작 암호를 켭니다. 암호를 잊으면 백업 파일 없이는 자료를 되살릴 수 없습니다. 먼저 백업을 받아 두셨나요?":"Turning on the start password. If you forget it, your data cannot be recovered without a backup file. Have you made a backup first?",
+"켜기":"Turn on",
+"시작 암호를 바꿨습니다.":"Start password changed.",
+"시작 암호를 켰습니다. 다음에 프로그램을 열 때부터 암호를 묻습니다.":"Start password is on. The program will ask for it from the next time it is opened.",
+"시작 암호를 사용하지 않습니다.":"Start password turned off.",
+"프로그램 잠금":"Program locked",
+"이 컴퓨터의 자료를 보려면 시작 암호를 입력하세요.":"Enter the start password to view the data on this computer.",
+"시작 암호":"Start password",
+"암호 힌트":"Password hint",
+"암호를 잊었어요":"I forgot the password",
+"암호가 맞지 않습니다.":"Incorrect password.",
+"잠시 후 다시 입력해 주세요.":"Please try again in a moment.",
+"5번 틀렸습니다. 30초 후 다시 입력해 주세요.":"5 wrong attempts. Please try again in 30 seconds.",
+"힌트:":"Hint:",
+"시작 암호를 잊었을 때":"If you forgot the start password",
+"암호는 어디에도 그대로 저장되지 않아 찾아 드릴 수 없습니다.":"The password is not stored anywhere in readable form, so it cannot be recovered.",
+"백업 파일이 있다면 이 컴퓨터의 자료를 지운 뒤 환경설정의 [백업 복원하기]로 되살릴 수 있습니다. 복원한 백업에 시작 암호가 있었다면 그 암호가 다시 적용됩니다.":"If you have a backup file, erase the data on this computer and then restore it with [Restore backup] in Settings. If the restored backup had a start password, that password will apply again.",
+"백업 파일이 없다면 지우지 마시고, 암호를 아는 분께 먼저 문의하세요.":"If you have no backup file, do not erase anything; first ask someone who knows the password.",
+"이 컴퓨터 자료 지우기":"Erase data on this computer",
+"이 컴퓨터에 저장된 이 기관의 자료를 모두 지웁니다. 백업 파일이 있나요?":"This will erase all of this organization's data stored on this computer. Do you have a backup file?",
+"자료 지우기":"Erase data",
+"정말로 지울까요? 되돌릴 수 없습니다.":"Really erase? This cannot be undone.",
+"지우기":"Erase",
+"자료를 지웠습니다. 환경설정에서 백업 파일을 복원하세요.":"Data erased. Restore your backup file in Settings.",
+"🧹 자료 점검·정리":"🧹 Data check & cleanup",
+"중복으로 보이는 교인, 끊어진 가족 연결, 저장 용량, 큰 사진을 점검하고 정리합니다. 자료를 지우지 않으며, 고치기 전에 무엇을 바꾸는지 먼저 보여 드립니다.":"Checks for possible duplicate members, broken family links, storage size and large photos, and cleans them up. Nothing is deleted, and you will see what changes before anything is fixed.",
+"점검하기":"Run check",
+"자료 점검 결과":"Data check results",
+"저장된 자료 크기":"Stored data size",
+"사진":"Photos",
+"{0}장":"{0}",
+"큰 사진 {0}장":"{0} large photo(s)",
+"사진 줄이기":"Shrink photos",
+"중복 의심 교인":"Possible duplicate members",
+"{0}쌍":"{0} pair(s)",
+"끊어진 가족(세대주) 연결":"Broken family (head of household) links",
+"본인을 세대주로 고치기":"Set each as own head of household",
+"이름 없는 기록":"Records without a name",
+"지워진 교인과 연결된 기록":"Records linked to deleted members",
+"(기록은 그대로 두며 '(삭제된 교인)'으로 보입니다)":"(records are kept and shown as '(deleted member)')",
+"이상 없음":"No issues",
+"중복 의심 목록":"Possible duplicates",
+"— 이름을 누르면 해당 교인으로 갑니다. 같은 분이면 한쪽의 기록을 옮긴 뒤 지워 주세요.":"— Click a name to open that member. If they are the same person, move the records from one to the other and then delete it.",
+"이유":"Reason",
+"생년월일 같음":"Same date of birth",
+"휴대폰 같음":"Same mobile",
+"정리하기 전에 백업을 받아 두면 언제든 되돌릴 수 있습니다.":"Make a backup before cleaning up so you can always go back.",
+"💾 백업 저장하기":"💾 Save backup",
+"가족 연결 {0}명을 고쳤습니다.":"Fixed family links for {0} people.",
+"사진 {0}장을 줄였습니다.":"Shrank {0} photo(s).",
+"줄이는 중…":"Shrinking…",
+"다른 프로그램·엑셀의 헌금 내역 가져오기":"Import offering records from another program or Excel",
+"⤒ 가져오기":"⤒ Import",
+"헌금 내역 가져오기":"Import offering records",
+"다른 프로그램이나 엑셀에 있던 헌금 내역을 한 번에 옮겨 옵니다. 엑셀에서 CSV(쉼표로 분리) 형식으로 저장한 파일을 고르세요.":"Moves offering records from another program or Excel in one go. Choose a file saved from Excel in CSV (comma delimited) format.",
+"열 이름":"Column name",
+"설명":"Description",
+"2026-12-13, 2026.12.13, 20261213 모두 됩니다":"2026-12-13, 2026.12.13 and 20261213 all work",
+"주일헌금, 십일조 등 (없는 항목은 새로 만듭니다)":"Sunday offering, tithe, etc. (missing items are created)",
+"교적의 이름과 같으면 자동으로 연결됩니다. 비우면 무명":"Linked automatically when it matches a member's name. Leave blank for anonymous",
+"동명이인이 있을 때 적으면 정확히 연결됩니다 (선택)":"Fill in when there are people with the same name, for an exact link (optional)",
+"숫자 (쉼표 있어도 됩니다)":"Number (commas are fine)",
+"현금·계좌이체·카드·수표·기타 (선택)":"Cash · Bank transfer · Card · Check · Other (optional)",
+"방법 · 비고":"Method · Note",
+"양식 받기":"Download template",
+"미리보기":"Preview",
+"{0}건 · 합계":"{0} items · Total",
+"교적 연결 {0}건 · 교적외 이름 {1}건 · 동명이인이라 연결 안 됨 {2}건":"Linked to members: {0} · Names not on the roll: {1} · Not linked (same name): {2}",
+"새로 만들 항목:":"Items to be created:",
+"(기부금 영수증 대상으로 만듭니다. 기초항목에서 확인하세요)":"(created as eligible for donation receipts; please check in Base items)",
+"건너뛸 줄 {0}개 (날짜·금액·항목 확인):":"{0} line(s) will be skipped (check date, amount, item):",
+"확인할 줄:":"Lines to check:",
+"이미 있는 것과 같은 내역(날짜·항목·이름·금액) {0}건은 건너뛰기":"Skip {0} record(s) identical to existing ones (date, item, name, amount)",
+"헌금 내역 {0}건을 가져왔습니다.":"Imported {0} offering records.",
+"↶ 지난번 가져오기 되돌리기":"↶ Undo last import",
+"지난번에 가져온 헌금 내역 {0}건을 지울까요?":"Delete the {0} offering records from the last import?",
+"가져온 {0}건을 지웠습니다.":"Deleted {0} imported records.",
+"첫 줄에 '날짜', '항목', '금액' 열이 있어야 합니다. 양식을 내려받아 사용하세요.":"The first line must have 'Date', 'Item' and 'Amount' columns. Please use the template.",
+"가져올 수 있는 줄이 없습니다. 날짜·항목·금액을 확인해 주세요.":"No lines can be imported. Please check date, item and amount.",
+"법인 모드에서는 없는 항목을 새로 만들 수 없습니다. 기초항목에 먼저 추가해 주세요:":"In corporation mode, missing items cannot be created. Please add them in Base items first:",
+"처음 쓰시는 분을 위한 사용 안내입니다.":"A guide for first-time users.",
+"🚀 처음 시작하기":"🚀 Getting started",
+"환경설정에서 교회 정보와 사용 용어·회계연도를 입력합니다.":"Enter church information, terms and fiscal year in Settings.",
+"환경설정에서 법인 정보와 회계연도를 입력합니다.":"Enter corporation information and fiscal year in Settings.",
+"교인을 등록하거나 엑셀(CSV)로 한꺼번에 가져옵니다.":"Register members, or import them all at once from Excel (CSV).",
+"회원·후원자를 등록하거나 엑셀(CSV)로 한꺼번에 가져옵니다.":"Register members and donors, or import them all at once from Excel (CSV).",
+"재정 메뉴의 기초항목에서 수입·지출 항목을 확인합니다.":"Check income and expense items in Base items under Finance.",
+"주일마다 헌금을 입력하고, 연말에 기부금 영수증을 발급합니다.":"Enter offerings every Sunday and issue donation receipts at year end.",
+"후원금과 지출을 입력하고, 연말에 기부금 영수증을 발급합니다.":"Enter donations and expenses, and issue donation receipts at year end.",
+"매주 한 번 [💾 백업]을 눌러 파일을 안전한 곳에 보관합니다.":"Once a week, press [💾 Backup] and keep the file in a safe place.",
+"🔒 자료 지키기":"🔒 Protecting your data",
+"교인 정보와 헌금 내역은 민감한 개인정보입니다. 화면을 켜 둔 채 자리를 비우지 마세요.":"Member information and offering records are sensitive personal data. Do not leave the screen open unattended.",
+"로그인한 계정의 권한에 맞는 메뉴만 보입니다.":"You only see the menus allowed for your account's role.",
+"여러 사람이 쓰는 컴퓨터라면 환경설정에서 [프로그램 시작 암호]를 켜 두세요.":"On a shared computer, turn on [Start password] in Settings.",
+"재정 메뉴는 재정 비밀번호(또는 재정 권한)로 따로 보호됩니다.":"Finance menus are separately protected by the finance password (or finance role).",
+"주민등록번호는 저장하지 않고, 영수증을 인쇄할 때만 입력합니다.":"Resident registration numbers are not stored; they are entered only when printing receipts.",
+"📋 메뉴별 안내":"📋 Menu guide",
+"하는 일":"What it does",
+"❓ 자주 묻는 질문":"❓ Frequently asked questions",
+"☎ 문의":"☎ Contact",
+"사용 중 궁금한 점은 관리자(담당자)에게 먼저 문의해 주세요. 관리자는 환경설정의 [자료 점검·정리]로 자료 상태를 확인할 수 있습니다.":"For questions, please ask your administrator (person in charge) first. Administrators can check the data with [Data check & cleanup] in Settings.",
+"자료는 어디에 저장되나요?":"Where is the data stored?",
+"클라우드 서버에 저장되고, 권한이 있는 사용자끼리 실시간으로 함께 봅니다.":"On the cloud server; authorized users see it together in real time.",
+"이 컴퓨터의 이 브라우저 안에만 저장됩니다. 인터넷으로 전송되지 않으므로, 컴퓨터 고장에 대비해 매주 [💾 백업]을 눌러 USB 등에 보관하세요.":"Only inside this browser on this computer. Nothing is sent over the internet, so press [💾 Backup] every week and keep the file on a USB drive or similar in case the computer fails.",
+"다른 컴퓨터로 옮기려면?":"How do I move to another computer?",
+"지금 컴퓨터에서 [💾 백업]으로 파일을 저장한 뒤, 새 컴퓨터의 환경설정 → [백업 복원하기]에서 그 파일을 고르면 됩니다.":"Save a file with [💾 Backup] on this computer, then choose that file in Settings → [Restore backup] on the new computer.",
+"쓰던 프로그램의 자료를 옮기려면?":"How do I bring data from my old program?",
+"교적 자료는 환경설정 → [교적 엑셀(CSV) 가져오기], 헌금 내역은 수입 기록 화면의 [⤒ 가져오기]를 쓰세요. 각각 양식을 내려받아 열 이름을 맞추면 됩니다.":"Use Settings → [Import member roll from Excel (CSV)] for members and [⤒ Import] on the income screen for offerings. Download each template and match the column names.",
+"재정 비밀번호를 잊었어요.":"I forgot the finance password.",
+"관리자가 백업 파일을 복원하거나, 환경설정에서 재정 비밀번호를 다시 정해야 합니다. 처음 비밀번호는 1111입니다.":"An administrator must restore a backup file or set the finance password again in Settings. The initial password is 1111.",
+"음력 생일은 어떻게 보이나요?":"How are lunar birthdays shown?",
+"교적에서 양/음을 [음]으로 두면, 메인 화면의 이번 주 생일에 그해 양력 날짜로 바꿔 함께 보여 줍니다.":"If Solar/Lunar is set to [Lunar] in the member record, the home screen's birthdays this week shows it converted to that year's solar date.",
+"화면을 크게 보고 싶어요.":"I want to make the screen bigger.",
+"Ctrl 키를 누른 채 + 를 누르면 커지고, - 를 누르면 작아집니다. Ctrl + 0 은 원래 크기입니다.":"Hold Ctrl and press + to enlarge or - to reduce. Ctrl + 0 returns to the normal size.",
+"교인 현황, 이번 주 생일(음력 포함)·결혼기념일, 심방 일정, 월별 생일자를 한눈에 봅니다.":"See membership, this week's birthdays (incl. lunar) and anniversaries, visitation schedule and monthly birthdays at a glance.",
+"교인 등록·수정, 가족(세대) 연결, 사진, 심방·봉사·헌금 기록, 교적부 인쇄와 엑셀 내보내기.":"Register and edit members, family (household) links, photos, visitation, service and offering records, roll printing and Excel export.",
+"새신자 등록부터 정착 과정(교육·심방)까지 단계별로 관리합니다.":"Manage newcomers step by step, from registration to settling in (classes, visits).",
+"전도대상자(태신자)를 우선순위별로 관리하고 품은 사람을 기록합니다.":"Manage evangelism prospects by priority and record who is praying for them.",
+"심방 일정과 결과를 기록하고 날짜별로 찾아봅니다.":"Record visitation schedules and results and look them up by date.",
+"구역(속회·목장) 편성과 구역 예배 기록을 관리합니다.":"Manage small-group (cell) organization and group worship records.",
+"교육과정 개설, 수강생, 수료 여부를 관리합니다.":"Manage courses, students and completion.",
+"교회학교 부서별 학생·교사와 출석을 관리합니다.":"Manage church school students, teachers and attendance by department.",
+"찬양대원과 파트, 연습·출석을 관리합니다.":"Manage choir members, parts, rehearsals and attendance.",
+"교회 행사 일정과 참석자를 관리합니다.":"Manage church event schedules and attendees.",
+"주일·수요 예배 출석을 체크하고 출석부를 인쇄합니다.":"Check Sunday and Wednesday service attendance and print attendance sheets.",
+"기간별 수입·지출·잔액과 항목별 현황을 봅니다.":"See income, expenses and balance by period and by item.",
+"헌금을 빠르게 입력합니다. 다른 프로그램의 헌금 내역도 엑셀(CSV)로 가져올 수 있습니다.":"Enter offerings quickly. You can also import offering records from another program via Excel (CSV).",
+"지출을 입력하고 예산 초과 여부를 확인합니다.":"Enter expenses and check whether the budget is exceeded.",
+"현금출납장(날짜별 입출금과 잔액)을 봅니다.":"See the cash book (receipts, payments and balance by date).",
+"회계연도 예산을 항목별로 세웁니다.":"Set the fiscal-year budget by item.",
+"월별 예산 대비 집행 현황을 봅니다.":"See monthly spending against the budget.",
+"예산 대비 결산서를 만들고 인쇄합니다.":"Create and print the budget-vs-actual settlement.",
+"개인별·가정별·기간별·항목별·주별·월별 헌금 집계를 봅니다.":"See offering totals by person, family, period, item, week and month.",
+"건축·선교 등 작정헌금의 약정과 납입을 관리합니다.":"Manage pledges and payments for building, missions and other pledged offerings.",
+"기부금 영수증을 발급하고 발급 대장을 관리합니다.":"Issue donation receipts and keep the issuance register.",
+"수입·지출 항목과 지출 분류를 정합니다.":"Set income and expense items and expense categories.",
+"기관 정보, 용어, 암호, 백업·복원, 자료 점검, 언어·국가, 회계연도를 설정합니다.":"Set organization info, terms, passwords, backup/restore, data check, language/country and fiscal year.",
+"서버 사용자와 권한(관리자·사무·재정·지부장)을 관리합니다.":"Manage server users and roles (admin, office, finance, branch leader).",
+"회원·후원 현황, 지부별 현황, 회계 잔액을 한눈에 봅니다.":"See members and donations, branch status and account balances at a glance.",
+"회원·후원자 명부를 관리합니다.":"Manage the roll of members and donors.",
+"지부 정보와 지부별 회원·재정을 관리합니다.":"Manage branch information and each branch's members and finances.",
+"사업(프로젝트)별 예산과 수입·지출을 관리합니다.":"Manage budgets, income and expenses by project.",
+"이사회·총회 회의록과 안건을 기록합니다.":"Record board and general assembly minutes and agenda items.",
+"임원의 임기와 선임 정보를 관리합니다.":"Manage officers' terms and appointment details.",
+"정기후원 약정과 월별 납입을 관리합니다.":"Manage regular-giving pledges and monthly payments.",
+"결재를 올리고 승인·반려합니다.":"Submit items for approval and approve or reject them.",
+"계정 간 대체전표를 작성합니다.":"Create transfer vouchers between accounts.",
+"운영성과표·재무상태표 등 결산보고서를 만듭니다.":"Create year-end reports such as the statement of operations and the balance sheet.",
+"회계 계정과 기초잔액을 관리합니다.":"Manage accounts and opening balances.",
+"중복 의심 회원":"Possible duplicate members"};
 
 </script>
 <script>
@@ -4327,7 +4502,7 @@ window.CLOUD_CONFIG = {
 "결재 설정을 저장했습니다. (결재 사용 안 함)":"已保存审批设置。(不使用审批)",
 "경고 후 사유를 적으면 저장":"警告后填写理由即可保存",
 "저장 막기 (예산 조정 후 입력)":"阻止保存(调整预算后录入)",
-"사용 안 함":"不使用",
+"사용 안 함":"未使用",
 "⚠ '{0}' 예산의 {1}%를 썼습니다. (예산 {2}원 · 집행 {3}원)":"⚠ 已使用'{0}'预算的{1}%。(预算{2}원 · 执行{3}원)",
 "편성되지 않음":"未编制",
 "(집행률 {0}%)":"(执行率{0}%)",
@@ -4593,7 +4768,174 @@ window.CLOUD_CONFIG = {
 "회계연도 시작을 {0}월에서 {1}월로 바꿀까요? 이미 입력한 예산·이월금·기초잔액은 그 해에 시작하는 회계연도의 것으로 읽힙니다(예: 2026년 예산 → 2026년도 예산). 바꾼 뒤 예산 화면에서 금액을 확인해 주세요.":"要将会计年度起始从{0}月改为{1}月吗?已录入的预算、结转金和期初余额将视为该年开始的会计年度的数据(例:2026年预算 → 2026财年预算)。修改后请在预算页面确认金额。",
 "회계연도 시작일({0}) 현재":"截至会计年度开始日({0})",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
-"(음 {0})":"(农历 {0})"};
+"(음 {0})":"(农历 {0})",
+"프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
+"🔐 잠금":"🔐 锁定",
+"도움말":"帮助",
+"🔐 프로그램 시작 암호":"🔐 程序启动密码",
+"이 컴퓨터에서 프로그램을 열 때마다 암호를 묻습니다. 여러 사람이 함께 쓰는 사무실 컴퓨터에 권합니다. 화면을 여는 것을 막는 잠금이므로, 컴퓨터 사용자 계정 암호도 함께 걸어 두세요.":"每次在本电脑上打开程序时都会要求输入密码。建议多人共用的办公电脑使用。此功能只是锁定画面，请同时为电脑用户账户设置密码。",
+"현재 시작 암호":"当前启动密码",
+"새 시작 암호":"新启动密码",
+"새 시작 암호 (바꿀 때만)":"新启动密码（仅在更改时填写）",
+"새 시작 암호 확인":"确认新启动密码",
+"암호 힌트 (선택, 암호 자체는 적지 마세요)":"密码提示（可选，请勿写入密码本身）",
+"시작 암호 켜기":"启用启动密码",
+"🔐 지금 잠그기":"🔐 立即锁定",
+"현재 시작 암호가 맞지 않습니다.":"当前启动密码不正确。",
+"암호 힌트를 저장했습니다.":"已保存密码提示。",
+"시작 암호는 4자 이상으로 입력해 주세요.":"启动密码至少需要4个字符。",
+"새 시작 암호 확인이 일치하지 않습니다.":"新启动密码确认不一致。",
+"힌트에 암호를 그대로 적을 수 없습니다.":"提示中不能包含密码本身。",
+"시작 암호를 켭니다. 암호를 잊으면 백업 파일 없이는 자료를 되살릴 수 없습니다. 먼저 백업을 받아 두셨나요?":"即将启用启动密码。如果忘记密码，没有备份文件将无法恢复资料。是否已先做好备份？",
+"켜기":"启用",
+"시작 암호를 바꿨습니다.":"已更改启动密码。",
+"시작 암호를 켰습니다. 다음에 프로그램을 열 때부터 암호를 묻습니다.":"已启用启动密码。下次打开程序时将要求输入密码。",
+"시작 암호를 사용하지 않습니다.":"已停用启动密码。",
+"프로그램 잠금":"程序已锁定",
+"이 컴퓨터의 자료를 보려면 시작 암호를 입력하세요.":"请输入启动密码以查看本电脑上的资料。",
+"시작 암호":"启动密码",
+"암호 힌트":"密码提示",
+"암호를 잊었어요":"忘记密码",
+"암호가 맞지 않습니다.":"密码不正确。",
+"잠시 후 다시 입력해 주세요.":"请稍后再试。",
+"5번 틀렸습니다. 30초 후 다시 입력해 주세요.":"已输错5次。请30秒后再试。",
+"힌트:":"提示：",
+"시작 암호를 잊었을 때":"忘记启动密码时",
+"암호는 어디에도 그대로 저장되지 않아 찾아 드릴 수 없습니다.":"密码不会以原文形式保存在任何地方，因此无法找回。",
+"백업 파일이 있다면 이 컴퓨터의 자료를 지운 뒤 환경설정의 [백업 복원하기]로 되살릴 수 있습니다. 복원한 백업에 시작 암호가 있었다면 그 암호가 다시 적용됩니다.":"如有备份文件，可先删除本电脑上的资料，再在设置中用[恢复备份]还原。若还原的备份带有启动密码，该密码会再次生效。",
+"백업 파일이 없다면 지우지 마시고, 암호를 아는 분께 먼저 문의하세요.":"如果没有备份文件，请不要删除，先询问知道密码的人。",
+"이 컴퓨터 자료 지우기":"删除本电脑上的资料",
+"이 컴퓨터에 저장된 이 기관의 자료를 모두 지웁니다. 백업 파일이 있나요?":"将删除本电脑上保存的该机构全部资料。您有备份文件吗？",
+"자료 지우기":"删除资料",
+"정말로 지울까요? 되돌릴 수 없습니다.":"确定要删除吗？此操作无法撤销。",
+"지우기":"删除",
+"자료를 지웠습니다. 환경설정에서 백업 파일을 복원하세요.":"资料已删除。请在设置中恢复备份文件。",
+"🧹 자료 점검·정리":"🧹 资料检查与整理",
+"중복으로 보이는 교인, 끊어진 가족 연결, 저장 용량, 큰 사진을 점검하고 정리합니다. 자료를 지우지 않으며, 고치기 전에 무엇을 바꾸는지 먼저 보여 드립니다.":"检查并整理疑似重复的信徒、断开的家庭关联、存储容量和过大的照片。不会删除资料，修改前会先显示要更改的内容。",
+"점검하기":"开始检查",
+"자료 점검 결과":"资料检查结果",
+"저장된 자료 크기":"已保存资料大小",
+"사진":"照片",
+"{0}장":"{0}张",
+"큰 사진 {0}장":"{0}张大照片",
+"사진 줄이기":"缩小照片",
+"중복 의심 교인":"疑似重复信徒",
+"{0}쌍":"{0}对",
+"끊어진 가족(세대주) 연결":"断开的家庭（户主）关联",
+"본인을 세대주로 고치기":"改为本人为户主",
+"이름 없는 기록":"无姓名的记录",
+"지워진 교인과 연결된 기록":"与已删除信徒关联的记录",
+"(기록은 그대로 두며 '(삭제된 교인)'으로 보입니다)":"（记录保持不变，显示为“(已删除信徒)”）",
+"이상 없음":"无异常",
+"중복 의심 목록":"疑似重复列表",
+"— 이름을 누르면 해당 교인으로 갑니다. 같은 분이면 한쪽의 기록을 옮긴 뒤 지워 주세요.":"— 点击姓名可前往该信徒。若为同一人，请先移转其中一方的记录后再删除。",
+"이유":"原因",
+"생년월일 같음":"出生日期相同",
+"휴대폰 같음":"手机号相同",
+"정리하기 전에 백업을 받아 두면 언제든 되돌릴 수 있습니다.":"整理前先做备份，随时都能还原。",
+"💾 백업 저장하기":"💾 保存备份",
+"가족 연결 {0}명을 고쳤습니다.":"已修正{0}人的家庭关联。",
+"사진 {0}장을 줄였습니다.":"已缩小{0}张照片。",
+"줄이는 중…":"正在缩小…",
+"다른 프로그램·엑셀의 헌금 내역 가져오기":"从其他程序或Excel导入奉献记录",
+"⤒ 가져오기":"⤒ 导入",
+"헌금 내역 가져오기":"导入奉献记录",
+"다른 프로그램이나 엑셀에 있던 헌금 내역을 한 번에 옮겨 옵니다. 엑셀에서 CSV(쉼표로 분리) 형식으로 저장한 파일을 고르세요.":"一次性导入其他程序或Excel中的奉献记录。请选择在Excel中另存为CSV（逗号分隔）格式的文件。",
+"열 이름":"列名",
+"설명":"说明",
+"2026-12-13, 2026.12.13, 20261213 모두 됩니다":"2026-12-13、2026.12.13、20261213 均可",
+"주일헌금, 십일조 등 (없는 항목은 새로 만듭니다)":"主日奉献、十一奉献等（不存在的项目会新建）",
+"교적의 이름과 같으면 자동으로 연결됩니다. 비우면 무명":"与信徒名册中的姓名相同时自动关联。留空则为匿名",
+"동명이인이 있을 때 적으면 정확히 연결됩니다 (선택)":"有同名者时填写可准确关联（可选）",
+"숫자 (쉼표 있어도 됩니다)":"数字（可含逗号）",
+"현금·계좌이체·카드·수표·기타 (선택)":"现金·转账·刷卡·支票·其他（可选）",
+"방법 · 비고":"方式 · 备注",
+"양식 받기":"下载模板",
+"미리보기":"预览",
+"{0}건 · 합계":"{0}笔 · 合计",
+"교적 연결 {0}건 · 교적외 이름 {1}건 · 동명이인이라 연결 안 됨 {2}건":"已关联信徒 {0}笔 · 名册外姓名 {1}笔 · 因同名未关联 {2}笔",
+"새로 만들 항목:":"将新建的项目：",
+"(기부금 영수증 대상으로 만듭니다. 기초항목에서 확인하세요)":"（将设为可开具捐赠收据的项目，请在基础项目中确认）",
+"건너뛸 줄 {0}개 (날짜·금액·항목 확인):":"将跳过{0}行（请检查日期·金额·项目）：",
+"확인할 줄:":"需检查的行：",
+"이미 있는 것과 같은 내역(날짜·항목·이름·금액) {0}건은 건너뛰기":"跳过与现有记录相同的{0}笔（日期·项目·姓名·金额）",
+"헌금 내역 {0}건을 가져왔습니다.":"已导入{0}笔奉献记录。",
+"↶ 지난번 가져오기 되돌리기":"↶ 撤销上次导入",
+"지난번에 가져온 헌금 내역 {0}건을 지울까요?":"要删除上次导入的{0}笔奉献记录吗？",
+"가져온 {0}건을 지웠습니다.":"已删除导入的{0}笔记录。",
+"첫 줄에 '날짜', '항목', '금액' 열이 있어야 합니다. 양식을 내려받아 사용하세요.":"第一行必须包含“日期”“项目”“金额”列。请下载模板使用。",
+"가져올 수 있는 줄이 없습니다. 날짜·항목·금액을 확인해 주세요.":"没有可导入的行。请检查日期·项目·金额。",
+"법인 모드에서는 없는 항목을 새로 만들 수 없습니다. 기초항목에 먼저 추가해 주세요:":"法人模式下不能新建不存在的项目。请先在基础项目中添加：",
+"처음 쓰시는 분을 위한 사용 안내입니다.":"为初次使用者准备的使用说明。",
+"🚀 처음 시작하기":"🚀 开始使用",
+"환경설정에서 교회 정보와 사용 용어·회계연도를 입력합니다.":"在设置中输入教会信息、使用用语和会计年度。",
+"환경설정에서 법인 정보와 회계연도를 입력합니다.":"在设置中输入法人信息和会计年度。",
+"교인을 등록하거나 엑셀(CSV)로 한꺼번에 가져옵니다.":"登记信徒，或用Excel（CSV）一次性导入。",
+"회원·후원자를 등록하거나 엑셀(CSV)로 한꺼번에 가져옵니다.":"登记会员·赞助者，或用Excel（CSV）一次性导入。",
+"재정 메뉴의 기초항목에서 수입·지출 항목을 확인합니다.":"在财务菜单的基础项目中确认收入·支出项目。",
+"주일마다 헌금을 입력하고, 연말에 기부금 영수증을 발급합니다.":"每个主日输入奉献，年底开具捐赠收据。",
+"후원금과 지출을 입력하고, 연말에 기부금 영수증을 발급합니다.":"输入捐款和支出，年底开具捐赠收据。",
+"매주 한 번 [💾 백업]을 눌러 파일을 안전한 곳에 보관합니다.":"每周按一次[💾 备份]，并将文件保存在安全的地方。",
+"🔒 자료 지키기":"🔒 保护资料",
+"교인 정보와 헌금 내역은 민감한 개인정보입니다. 화면을 켜 둔 채 자리를 비우지 마세요.":"信徒信息和奉献记录属于敏感个人信息。请勿在画面开启时离开座位。",
+"로그인한 계정의 권한에 맞는 메뉴만 보입니다.":"只显示与登录账户权限相符的菜单。",
+"여러 사람이 쓰는 컴퓨터라면 환경설정에서 [프로그램 시작 암호]를 켜 두세요.":"如果是多人共用的电脑，请在设置中启用[程序启动密码]。",
+"재정 메뉴는 재정 비밀번호(또는 재정 권한)로 따로 보호됩니다.":"财务菜单另由财务密码（或财务权限）保护。",
+"주민등록번호는 저장하지 않고, 영수증을 인쇄할 때만 입력합니다.":"居民登记号码不会保存，仅在打印收据时输入。",
+"📋 메뉴별 안내":"📋 菜单说明",
+"하는 일":"功能",
+"❓ 자주 묻는 질문":"❓ 常见问题",
+"☎ 문의":"☎ 咨询",
+"사용 중 궁금한 점은 관리자(담당자)에게 먼저 문의해 주세요. 관리자는 환경설정의 [자료 점검·정리]로 자료 상태를 확인할 수 있습니다.":"使用中如有疑问，请先咨询管理员（负责人）。管理员可在设置的[资料检查与整理]中确认资料状态。",
+"자료는 어디에 저장되나요?":"资料保存在哪里？",
+"클라우드 서버에 저장되고, 권한이 있는 사용자끼리 실시간으로 함께 봅니다.":"保存在云服务器上，有权限的用户可实时共同查看。",
+"이 컴퓨터의 이 브라우저 안에만 저장됩니다. 인터넷으로 전송되지 않으므로, 컴퓨터 고장에 대비해 매주 [💾 백업]을 눌러 USB 등에 보관하세요.":"仅保存在本电脑的此浏览器中。资料不会通过网络传送，为防电脑故障，请每周按[💾 备份]并保存到U盘等处。",
+"다른 컴퓨터로 옮기려면?":"如何迁移到另一台电脑？",
+"지금 컴퓨터에서 [💾 백업]으로 파일을 저장한 뒤, 새 컴퓨터의 환경설정 → [백업 복원하기]에서 그 파일을 고르면 됩니다.":"在当前电脑用[💾 备份]保存文件，然后在新电脑的设置 → [恢复备份]中选择该文件即可。",
+"쓰던 프로그램의 자료를 옮기려면?":"如何迁移原来程序中的资料？",
+"교적 자료는 환경설정 → [교적 엑셀(CSV) 가져오기], 헌금 내역은 수입 기록 화면의 [⤒ 가져오기]를 쓰세요. 각각 양식을 내려받아 열 이름을 맞추면 됩니다.":"信徒资料请用设置 → [从Excel（CSV）导入信徒名册]，奉献记录请用收入记录画面的[⤒ 导入]。分别下载模板并对应列名即可。",
+"재정 비밀번호를 잊었어요.":"忘记了财务密码。",
+"관리자가 백업 파일을 복원하거나, 환경설정에서 재정 비밀번호를 다시 정해야 합니다. 처음 비밀번호는 1111입니다.":"需由管理员恢复备份文件，或在设置中重新设定财务密码。初始密码为1111。",
+"음력 생일은 어떻게 보이나요?":"农历生日如何显示？",
+"교적에서 양/음을 [음]으로 두면, 메인 화면의 이번 주 생일에 그해 양력 날짜로 바꿔 함께 보여 줍니다.":"在信徒名册中将阳/阴设为[阴]，主画面的本周生日会换算成当年的阳历日期一起显示。",
+"화면을 크게 보고 싶어요.":"想把画面放大。",
+"Ctrl 키를 누른 채 + 를 누르면 커지고, - 를 누르면 작아집니다. Ctrl + 0 은 원래 크기입니다.":"按住Ctrl键再按 + 放大，按 - 缩小。Ctrl + 0 恢复原始大小。",
+"교인 현황, 이번 주 생일(음력 포함)·결혼기념일, 심방 일정, 월별 생일자를 한눈에 봅니다.":"一目了然地查看信徒现况、本周生日（含农历）·结婚纪念日、探访日程和每月寿星。",
+"교인 등록·수정, 가족(세대) 연결, 사진, 심방·봉사·헌금 기록, 교적부 인쇄와 엑셀 내보내기.":"信徒登记·修改、家庭（户）关联、照片、探访·服事·奉献记录、名册打印和Excel导出。",
+"새신자 등록부터 정착 과정(교육·심방)까지 단계별로 관리합니다.":"从新人登记到定居过程（教育·探访）分阶段管理。",
+"전도대상자(태신자)를 우선순위별로 관리하고 품은 사람을 기록합니다.":"按优先顺序管理传福音对象（胎信者），并记录代祷人。",
+"심방 일정과 결과를 기록하고 날짜별로 찾아봅니다.":"记录探访日程和结果，按日期查询。",
+"구역(속회·목장) 편성과 구역 예배 기록을 관리합니다.":"管理小组（区域）编排和小组礼拜记录。",
+"교육과정 개설, 수강생, 수료 여부를 관리합니다.":"管理课程开设、学员和结业情况。",
+"교회학교 부서별 학생·교사와 출석을 관리합니다.":"按部门管理主日学学生·教师和出席。",
+"찬양대원과 파트, 연습·출석을 관리합니다.":"管理诗班成员、声部、练习和出席。",
+"교회 행사 일정과 참석자를 관리합니다.":"管理教会活动日程和参加者。",
+"주일·수요 예배 출석을 체크하고 출석부를 인쇄합니다.":"记录主日·周三礼拜出席并打印出席簿。",
+"기간별 수입·지출·잔액과 항목별 현황을 봅니다.":"按期间查看收入·支出·余额和各项目现况。",
+"헌금을 빠르게 입력합니다. 다른 프로그램의 헌금 내역도 엑셀(CSV)로 가져올 수 있습니다.":"快速输入奉献。也可通过Excel（CSV）导入其他程序的奉献记录。",
+"지출을 입력하고 예산 초과 여부를 확인합니다.":"输入支出并确认是否超出预算。",
+"현금출납장(날짜별 입출금과 잔액)을 봅니다.":"查看现金出纳账（按日期的收支和余额）。",
+"회계연도 예산을 항목별로 세웁니다.":"按项目编制会计年度预算。",
+"월별 예산 대비 집행 현황을 봅니다.":"查看每月预算执行情况。",
+"예산 대비 결산서를 만들고 인쇄합니다.":"编制并打印预算对比决算书。",
+"개인별·가정별·기간별·항목별·주별·월별 헌금 집계를 봅니다.":"按个人·家庭·期间·项目·周·月查看奉献统计。",
+"건축·선교 등 작정헌금의 약정과 납입을 관리합니다.":"管理建堂·宣教等认献的认定和缴纳。",
+"기부금 영수증을 발급하고 발급 대장을 관리합니다.":"开具捐赠收据并管理开具台账。",
+"수입·지출 항목과 지출 분류를 정합니다.":"设定收入·支出项目和支出分类。",
+"기관 정보, 용어, 암호, 백업·복원, 자료 점검, 언어·국가, 회계연도를 설정합니다.":"设置机构信息、用语、密码、备份·恢复、资料检查、语言·国家和会计年度。",
+"서버 사용자와 권한(관리자·사무·재정·지부장)을 관리합니다.":"管理服务器用户和权限（管理员·事务·财务·分部长）。",
+"회원·후원 현황, 지부별 현황, 회계 잔액을 한눈에 봅니다.":"一目了然地查看会员·赞助现况、各分部现况和会计余额。",
+"회원·후원자 명부를 관리합니다.":"管理会员·赞助者名册。",
+"지부 정보와 지부별 회원·재정을 관리합니다.":"管理分部信息及各分部的会员·财务。",
+"사업(프로젝트)별 예산과 수입·지출을 관리합니다.":"按事业（项目）管理预算和收支。",
+"이사회·총회 회의록과 안건을 기록합니다.":"记录理事会·总会的会议记录和议案。",
+"임원의 임기와 선임 정보를 관리합니다.":"管理理事等职员的任期和选任信息。",
+"정기후원 약정과 월별 납입을 관리합니다.":"管理定期赞助的约定和每月缴纳。",
+"결재를 올리고 승인·반려합니다.":"提交审批并批准·退回。",
+"계정 간 대체전표를 작성합니다.":"编制账户间转账凭证。",
+"운영성과표·재무상태표 등 결산보고서를 만듭니다.":"编制运营成果表·财务状况表等决算报告。",
+"회계 계정과 기초잔액을 관리합니다.":"管理会计科目和期初余额。",
+"중복 의심 회원":"疑似重复会员"};
 
 </script>
 <script>
@@ -6451,7 +6793,7 @@ window.CLOUD_CONFIG = {
 "결재 설정을 저장했습니다. (결재 사용 안 함)":"決裁設定を保存しました。(決裁を使わない)",
 "경고 후 사유를 적으면 저장":"警告後、理由を書けば保存",
 "저장 막기 (예산 조정 후 입력)":"保存を止める(予算調整後に入力)",
-"사용 안 함":"使わない",
+"사용 안 함":"使用しない",
 "⚠ '{0}' 예산의 {1}%를 썼습니다. (예산 {2}원 · 집행 {3}원)":"⚠ '{0}'予算の{1}%を使いました。(予算{2}원 · 執行{3}원)",
 "편성되지 않음":"未編成",
 "(집행률 {0}%)":"(執行率{0}%)",
@@ -6717,7 +7059,174 @@ window.CLOUD_CONFIG = {
 "회계연도 시작을 {0}월에서 {1}월로 바꿀까요? 이미 입력한 예산·이월금·기초잔액은 그 해에 시작하는 회계연도의 것으로 읽힙니다(예: 2026년 예산 → 2026년도 예산). 바꾼 뒤 예산 화면에서 금액을 확인해 주세요.":"会計年度の開始を{0}月から{1}月に変えますか?入力済みの予算・繰越金・期首残高は、その年に始まる会計年度のものとして読み込まれます(例:2026年の予算 → 2026年度の予算)。変更後、予算画面で金額を確認してください。",
 "회계연도 시작일({0}) 현재":"会計年度開始日({0})現在",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
-"(음 {0})":"(旧暦 {0})"};
+"(음 {0})":"(旧暦 {0})",
+"프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
+"🔐 잠금":"🔐 ロック",
+"도움말":"ヘルプ",
+"🔐 프로그램 시작 암호":"🔐 起動パスワード",
+"이 컴퓨터에서 프로그램을 열 때마다 암호를 묻습니다. 여러 사람이 함께 쓰는 사무실 컴퓨터에 권합니다. 화면을 여는 것을 막는 잠금이므로, 컴퓨터 사용자 계정 암호도 함께 걸어 두세요.":"このコンピューターでプログラムを開くたびにパスワードを求めます。複数人で使う事務所のコンピューターにおすすめです。画面を開けなくするロックなので、コンピューターのユーザーアカウントにもパスワードを設定してください。",
+"현재 시작 암호":"現在の起動パスワード",
+"새 시작 암호":"新しい起動パスワード",
+"새 시작 암호 (바꿀 때만)":"新しい起動パスワード（変更する場合のみ）",
+"새 시작 암호 확인":"新しい起動パスワード（確認）",
+"암호 힌트 (선택, 암호 자체는 적지 마세요)":"パスワードのヒント（任意。パスワードそのものは書かないでください）",
+"시작 암호 켜기":"起動パスワードをオンにする",
+"🔐 지금 잠그기":"🔐 今すぐロック",
+"현재 시작 암호가 맞지 않습니다.":"現在の起動パスワードが正しくありません。",
+"암호 힌트를 저장했습니다.":"パスワードのヒントを保存しました。",
+"시작 암호는 4자 이상으로 입력해 주세요.":"起動パスワードは4文字以上で入力してください。",
+"새 시작 암호 확인이 일치하지 않습니다.":"新しい起動パスワードの確認が一致しません。",
+"힌트에 암호를 그대로 적을 수 없습니다.":"ヒントにパスワードをそのまま書くことはできません。",
+"시작 암호를 켭니다. 암호를 잊으면 백업 파일 없이는 자료를 되살릴 수 없습니다. 먼저 백업을 받아 두셨나요?":"起動パスワードをオンにします。パスワードを忘れると、バックアップファイルがなければデータを復元できません。先にバックアップを取りましたか？",
+"켜기":"オンにする",
+"시작 암호를 바꿨습니다.":"起動パスワードを変更しました。",
+"시작 암호를 켰습니다. 다음에 프로그램을 열 때부터 암호를 묻습니다.":"起動パスワードをオンにしました。次にプログラムを開くときからパスワードを求めます。",
+"시작 암호를 사용하지 않습니다.":"起動パスワードを使用しません。",
+"프로그램 잠금":"プログラムロック",
+"이 컴퓨터의 자료를 보려면 시작 암호를 입력하세요.":"このコンピューターのデータを見るには起動パスワードを入力してください。",
+"시작 암호":"起動パスワード",
+"암호 힌트":"パスワードのヒント",
+"암호를 잊었어요":"パスワードを忘れました",
+"암호가 맞지 않습니다.":"パスワードが正しくありません。",
+"잠시 후 다시 입력해 주세요.":"しばらくしてから再入力してください。",
+"5번 틀렸습니다. 30초 후 다시 입력해 주세요.":"5回間違えました。30秒後に再入力してください。",
+"힌트:":"ヒント：",
+"시작 암호를 잊었을 때":"起動パスワードを忘れたとき",
+"암호는 어디에도 그대로 저장되지 않아 찾아 드릴 수 없습니다.":"パスワードはそのままの形でどこにも保存されていないため、お探しすることはできません。",
+"백업 파일이 있다면 이 컴퓨터의 자료를 지운 뒤 환경설정의 [백업 복원하기]로 되살릴 수 있습니다. 복원한 백업에 시작 암호가 있었다면 그 암호가 다시 적용됩니다.":"バックアップファイルがあれば、このコンピューターのデータを消してから環境設定の[バックアップを復元]で元に戻せます。復元したバックアップに起動パスワードがあった場合は、そのパスワードが再び適用されます。",
+"백업 파일이 없다면 지우지 마시고, 암호를 아는 분께 먼저 문의하세요.":"バックアップファイルがない場合は消さずに、まずパスワードを知っている方に問い合わせてください。",
+"이 컴퓨터 자료 지우기":"このコンピューターのデータを消す",
+"이 컴퓨터에 저장된 이 기관의 자료를 모두 지웁니다. 백업 파일이 있나요?":"このコンピューターに保存されたこの機関のデータをすべて消します。バックアップファイルはありますか？",
+"자료 지우기":"データを消す",
+"정말로 지울까요? 되돌릴 수 없습니다.":"本当に消しますか？元に戻せません。",
+"지우기":"消す",
+"자료를 지웠습니다. 환경설정에서 백업 파일을 복원하세요.":"データを消しました。環境設定でバックアップファイルを復元してください。",
+"🧹 자료 점검·정리":"🧹 データ点検・整理",
+"중복으로 보이는 교인, 끊어진 가족 연결, 저장 용량, 큰 사진을 점검하고 정리합니다. 자료를 지우지 않으며, 고치기 전에 무엇을 바꾸는지 먼저 보여 드립니다.":"重複と思われる教会員、切れた家族のつながり、保存容量、大きな写真を点検・整理します。データは削除せず、修正前に何を変えるかを先にお見せします。",
+"점검하기":"点検する",
+"자료 점검 결과":"データ点検の結果",
+"저장된 자료 크기":"保存データのサイズ",
+"사진":"写真",
+"{0}장":"{0}枚",
+"큰 사진 {0}장":"大きな写真 {0}枚",
+"사진 줄이기":"写真を縮小",
+"중복 의심 교인":"重複の疑いがある教会員",
+"{0}쌍":"{0}組",
+"끊어진 가족(세대주) 연결":"切れた家族（世帯主）のつながり",
+"본인을 세대주로 고치기":"本人を世帯主に修正",
+"이름 없는 기록":"名前のない記録",
+"지워진 교인과 연결된 기록":"削除された教会員に紐づく記録",
+"(기록은 그대로 두며 '(삭제된 교인)'으로 보입니다)":"（記録はそのまま残り、「(削除された教会員)」と表示されます）",
+"이상 없음":"問題なし",
+"중복 의심 목록":"重複の疑いリスト",
+"— 이름을 누르면 해당 교인으로 갑니다. 같은 분이면 한쪽의 기록을 옮긴 뒤 지워 주세요.":"— 名前を押すとその教会員に移動します。同じ方であれば、片方の記録を移してから削除してください。",
+"이유":"理由",
+"생년월일 같음":"生年月日が同じ",
+"휴대폰 같음":"携帯電話が同じ",
+"정리하기 전에 백업을 받아 두면 언제든 되돌릴 수 있습니다.":"整理する前にバックアップを取っておけば、いつでも元に戻せます。",
+"💾 백업 저장하기":"💾 バックアップを保存",
+"가족 연결 {0}명을 고쳤습니다.":"家族のつながりを{0}人分修正しました。",
+"사진 {0}장을 줄였습니다.":"写真を{0}枚縮小しました。",
+"줄이는 중…":"縮小中…",
+"다른 프로그램·엑셀의 헌금 내역 가져오기":"他のプログラム・Excelの献金記録を取り込む",
+"⤒ 가져오기":"⤒ 取り込み",
+"헌금 내역 가져오기":"献金記録の取り込み",
+"다른 프로그램이나 엑셀에 있던 헌금 내역을 한 번에 옮겨 옵니다. 엑셀에서 CSV(쉼표로 분리) 형식으로 저장한 파일을 고르세요.":"他のプログラムやExcelにあった献金記録を一度に移します。ExcelでCSV（コンマ区切り）形式で保存したファイルを選んでください。",
+"열 이름":"列名",
+"설명":"説明",
+"2026-12-13, 2026.12.13, 20261213 모두 됩니다":"2026-12-13、2026.12.13、20261213 のどれでも可",
+"주일헌금, 십일조 등 (없는 항목은 새로 만듭니다)":"主日献金、十分の一献金など（ない項目は新しく作ります）",
+"교적의 이름과 같으면 자동으로 연결됩니다. 비우면 무명":"教籍の名前と同じなら自動でつながります。空欄なら匿名",
+"동명이인이 있을 때 적으면 정확히 연결됩니다 (선택)":"同姓同名の方がいるときに書くと正確につながります（任意）",
+"숫자 (쉼표 있어도 됩니다)":"数字（カンマがあっても可）",
+"현금·계좌이체·카드·수표·기타 (선택)":"現金・振込・カード・小切手・その他（任意）",
+"방법 · 비고":"方法 · 備考",
+"양식 받기":"様式をダウンロード",
+"미리보기":"プレビュー",
+"{0}건 · 합계":"{0}件 · 合計",
+"교적 연결 {0}건 · 교적외 이름 {1}건 · 동명이인이라 연결 안 됨 {2}건":"教籍とつながった {0}件 · 教籍外の名前 {1}件 · 同姓同名のため未接続 {2}件",
+"새로 만들 항목:":"新しく作る項目：",
+"(기부금 영수증 대상으로 만듭니다. 기초항목에서 확인하세요)":"（寄付金領収書の対象として作ります。基礎項目で確認してください）",
+"건너뛸 줄 {0}개 (날짜·금액·항목 확인):":"スキップする行 {0}行（日付・金額・項目を確認）：",
+"확인할 줄:":"確認する行：",
+"이미 있는 것과 같은 내역(날짜·항목·이름·금액) {0}건은 건너뛰기":"既存と同じ内容（日付・項目・名前・金額）の{0}件はスキップ",
+"헌금 내역 {0}건을 가져왔습니다.":"献金記録を{0}件取り込みました。",
+"↶ 지난번 가져오기 되돌리기":"↶ 前回の取り込みを取り消す",
+"지난번에 가져온 헌금 내역 {0}건을 지울까요?":"前回取り込んだ献金記録{0}件を削除しますか？",
+"가져온 {0}건을 지웠습니다.":"取り込んだ{0}件を削除しました。",
+"첫 줄에 '날짜', '항목', '금액' 열이 있어야 합니다. 양식을 내려받아 사용하세요.":"1行目に「日付」「項目」「金額」の列が必要です。様式をダウンロードしてお使いください。",
+"가져올 수 있는 줄이 없습니다. 날짜·항목·금액을 확인해 주세요.":"取り込める行がありません。日付・項目・金額を確認してください。",
+"법인 모드에서는 없는 항목을 새로 만들 수 없습니다. 기초항목에 먼저 추가해 주세요:":"法人モードではない項目を新しく作れません。先に基礎項目に追加してください：",
+"처음 쓰시는 분을 위한 사용 안내입니다.":"初めてお使いの方のための使い方案内です。",
+"🚀 처음 시작하기":"🚀 はじめに",
+"환경설정에서 교회 정보와 사용 용어·회계연도를 입력합니다.":"環境設定で教会情報と使用用語・会計年度を入力します。",
+"환경설정에서 법인 정보와 회계연도를 입력합니다.":"環境設定で法人情報と会計年度を入力します。",
+"교인을 등록하거나 엑셀(CSV)로 한꺼번에 가져옵니다.":"教会員を登録するか、Excel（CSV）で一括取り込みします。",
+"회원·후원자를 등록하거나 엑셀(CSV)로 한꺼번에 가져옵니다.":"会員・後援者を登録するか、Excel（CSV）で一括取り込みします。",
+"재정 메뉴의 기초항목에서 수입·지출 항목을 확인합니다.":"財政メニューの基礎項目で収入・支出項目を確認します。",
+"주일마다 헌금을 입력하고, 연말에 기부금 영수증을 발급합니다.":"毎主日に献金を入力し、年末に寄付金領収書を発行します。",
+"후원금과 지출을 입력하고, 연말에 기부금 영수증을 발급합니다.":"後援金と支出を入力し、年末に寄付金領収書を発行します。",
+"매주 한 번 [💾 백업]을 눌러 파일을 안전한 곳에 보관합니다.":"週に一度[💾 バックアップ]を押して、ファイルを安全な場所に保管します。",
+"🔒 자료 지키기":"🔒 データを守る",
+"교인 정보와 헌금 내역은 민감한 개인정보입니다. 화면을 켜 둔 채 자리를 비우지 마세요.":"教会員情報と献金記録は機微な個人情報です。画面を開いたまま席を離れないでください。",
+"로그인한 계정의 권한에 맞는 메뉴만 보입니다.":"ログインしたアカウントの権限に合ったメニューだけが表示されます。",
+"여러 사람이 쓰는 컴퓨터라면 환경설정에서 [프로그램 시작 암호]를 켜 두세요.":"複数人で使うコンピューターなら、環境設定で[起動パスワード]をオンにしてください。",
+"재정 메뉴는 재정 비밀번호(또는 재정 권한)로 따로 보호됩니다.":"財政メニューは財政パスワード（または財政権限）で別に保護されます。",
+"주민등록번호는 저장하지 않고, 영수증을 인쇄할 때만 입력합니다.":"住民登録番号は保存せず、領収書を印刷するときだけ入力します。",
+"📋 메뉴별 안내":"📋 メニュー別案内",
+"하는 일":"できること",
+"❓ 자주 묻는 질문":"❓ よくある質問",
+"☎ 문의":"☎ お問い合わせ",
+"사용 중 궁금한 점은 관리자(담당자)에게 먼저 문의해 주세요. 관리자는 환경설정의 [자료 점검·정리]로 자료 상태를 확인할 수 있습니다.":"使用中の疑問は、まず管理者（担当者）にお問い合わせください。管理者は環境設定の[データ点検・整理]でデータの状態を確認できます。",
+"자료는 어디에 저장되나요?":"データはどこに保存されますか？",
+"클라우드 서버에 저장되고, 권한이 있는 사용자끼리 실시간으로 함께 봅니다.":"クラウドサーバーに保存され、権限のあるユーザー同士でリアルタイムに共有します。",
+"이 컴퓨터의 이 브라우저 안에만 저장됩니다. 인터넷으로 전송되지 않으므로, 컴퓨터 고장에 대비해 매주 [💾 백업]을 눌러 USB 등에 보관하세요.":"このコンピューターのこのブラウザーの中だけに保存されます。インターネットに送信されないので、故障に備えて毎週[💾 バックアップ]を押し、USBなどに保管してください。",
+"다른 컴퓨터로 옮기려면?":"別のコンピューターに移すには？",
+"지금 컴퓨터에서 [💾 백업]으로 파일을 저장한 뒤, 새 컴퓨터의 환경설정 → [백업 복원하기]에서 그 파일을 고르면 됩니다.":"今のコンピューターで[💾 バックアップ]からファイルを保存し、新しいコンピューターの環境設定 → [バックアップを復元]でそのファイルを選びます。",
+"쓰던 프로그램의 자료를 옮기려면?":"使っていたプログラムのデータを移すには？",
+"교적 자료는 환경설정 → [교적 엑셀(CSV) 가져오기], 헌금 내역은 수입 기록 화면의 [⤒ 가져오기]를 쓰세요. 각각 양식을 내려받아 열 이름을 맞추면 됩니다.":"教籍データは環境設定 → [教籍をExcel（CSV）から取り込み]、献金記録は収入記録画面の[⤒ 取り込み]を使ってください。それぞれ様式をダウンロードして列名を合わせます。",
+"재정 비밀번호를 잊었어요.":"財政パスワードを忘れました。",
+"관리자가 백업 파일을 복원하거나, 환경설정에서 재정 비밀번호를 다시 정해야 합니다. 처음 비밀번호는 1111입니다.":"管理者がバックアップファイルを復元するか、環境設定で財政パスワードを設定し直す必要があります。初期パスワードは1111です。",
+"음력 생일은 어떻게 보이나요?":"旧暦の誕生日はどう表示されますか？",
+"교적에서 양/음을 [음]으로 두면, 메인 화면의 이번 주 생일에 그해 양력 날짜로 바꿔 함께 보여 줍니다.":"教籍で陽/陰を[陰]にすると、メイン画面の今週の誕生日にその年の新暦の日付に換算して表示します。",
+"화면을 크게 보고 싶어요.":"画面を大きく見たいです。",
+"Ctrl 키를 누른 채 + 를 누르면 커지고, - 를 누르면 작아집니다. Ctrl + 0 은 원래 크기입니다.":"Ctrlキーを押したまま + で拡大、- で縮小します。Ctrl + 0 で元の大きさに戻ります。",
+"교인 현황, 이번 주 생일(음력 포함)·결혼기념일, 심방 일정, 월별 생일자를 한눈에 봅니다.":"教会員の現況、今週の誕生日（旧暦含む）・結婚記念日、訪問予定、月別の誕生者を一目で見ます。",
+"교인 등록·수정, 가족(세대) 연결, 사진, 심방·봉사·헌금 기록, 교적부 인쇄와 엑셀 내보내기.":"教会員の登録・修正、家族（世帯）のつながり、写真、訪問・奉仕・献金の記録、教籍簿の印刷とExcel出力。",
+"새신자 등록부터 정착 과정(교육·심방)까지 단계별로 관리합니다.":"新来者の登録から定着の過程（教育・訪問）まで段階別に管理します。",
+"전도대상자(태신자)를 우선순위별로 관리하고 품은 사람을 기록합니다.":"伝道対象者を優先順位別に管理し、祈っている人を記録します。",
+"심방 일정과 결과를 기록하고 날짜별로 찾아봅니다.":"訪問の予定と結果を記録し、日付別に探します。",
+"구역(속회·목장) 편성과 구역 예배 기록을 관리합니다.":"区域（小グループ）の編成と区域礼拝の記録を管理します。",
+"교육과정 개설, 수강생, 수료 여부를 관리합니다.":"教育課程の開設、受講生、修了の有無を管理します。",
+"교회학교 부서별 학생·교사와 출석을 관리합니다.":"教会学校の部署別に生徒・教師と出席を管理します。",
+"찬양대원과 파트, 연습·출석을 관리합니다.":"聖歌隊員とパート、練習・出席を管理します。",
+"교회 행사 일정과 참석자를 관리합니다.":"教会行事の日程と参加者を管理します。",
+"주일·수요 예배 출석을 체크하고 출석부를 인쇄합니다.":"主日・水曜礼拝の出席をチェックし、出席簿を印刷します。",
+"기간별 수입·지출·잔액과 항목별 현황을 봅니다.":"期間別の収入・支出・残高と項目別の現況を見ます。",
+"헌금을 빠르게 입력합니다. 다른 프로그램의 헌금 내역도 엑셀(CSV)로 가져올 수 있습니다.":"献金を素早く入力します。他のプログラムの献金記録もExcel（CSV）で取り込めます。",
+"지출을 입력하고 예산 초과 여부를 확인합니다.":"支出を入力し、予算超過かどうかを確認します。",
+"현금출납장(날짜별 입출금과 잔액)을 봅니다.":"現金出納帳（日付別の入出金と残高）を見ます。",
+"회계연도 예산을 항목별로 세웁니다.":"会計年度の予算を項目別に立てます。",
+"월별 예산 대비 집행 현황을 봅니다.":"月別の予算に対する執行状況を見ます。",
+"예산 대비 결산서를 만들고 인쇄합니다.":"予算対比の決算書を作成し、印刷します。",
+"개인별·가정별·기간별·항목별·주별·월별 헌금 집계를 봅니다.":"個人別・家庭別・期間別・項目別・週別・月別の献金集計を見ます。",
+"건축·선교 등 작정헌금의 약정과 납입을 관리합니다.":"建築・宣教などの約束献金の約定と納入を管理します。",
+"기부금 영수증을 발급하고 발급 대장을 관리합니다.":"寄付金領収書を発行し、発行台帳を管理します。",
+"수입·지출 항목과 지출 분류를 정합니다.":"収入・支出項目と支出の分類を決めます。",
+"기관 정보, 용어, 암호, 백업·복원, 자료 점검, 언어·국가, 회계연도를 설정합니다.":"機関情報、用語、パスワード、バックアップ・復元、データ点検、言語・国、会計年度を設定します。",
+"서버 사용자와 권한(관리자·사무·재정·지부장)을 관리합니다.":"サーバーのユーザーと権限（管理者・事務・財政・支部長）を管理します。",
+"회원·후원 현황, 지부별 현황, 회계 잔액을 한눈에 봅니다.":"会員・後援の現況、支部別の現況、会計残高を一目で見ます。",
+"회원·후원자 명부를 관리합니다.":"会員・後援者名簿を管理します。",
+"지부 정보와 지부별 회원·재정을 관리합니다.":"支部情報と支部別の会員・財政を管理します。",
+"사업(프로젝트)별 예산과 수입·지출을 관리합니다.":"事業（プロジェクト）別の予算と収入・支出を管理します。",
+"이사회·총회 회의록과 안건을 기록합니다.":"理事会・総会の議事録と議案を記録します。",
+"임원의 임기와 선임 정보를 관리합니다.":"役員の任期と選任情報を管理します。",
+"정기후원 약정과 월별 납입을 관리합니다.":"定期後援の約定と月別の納入を管理します。",
+"결재를 올리고 승인·반려합니다.":"決裁を上げ、承認・差し戻しします。",
+"계정 간 대체전표를 작성합니다.":"勘定間の振替伝票を作成します。",
+"운영성과표·재무상태표 등 결산보고서를 만듭니다.":"運営成果表・財務状態表などの決算報告書を作成します。",
+"회계 계정과 기초잔액을 관리합니다.":"会計勘定と期首残高を管理します。",
+"중복 의심 회원":"重複の疑いがある会員"};
 
 </script>
 <script>
@@ -8323,7 +8832,7 @@ window.CLOUD_CONFIG = {
 "여러 {0}을(를) 이 프로그램에서 따로 관리 ({1}용)":"Gestione varias {0} por separado ({1})",
 "교회와 사단법인을 한 프로그램에서 따로 관리":"Gestione iglesias y asociaciones por separado en un programa",
 "(이름 없음)":"(sin nombre)",
-"사용 중":"En uso",
+"사용 중":"Activada",
 "전환":"Cambiar",
 "○○교회":"Iglesia ○○",
 "새 기관 이름 (예: {0})":"Nombre de la nueva organización (p. ej. {0})",
@@ -8575,7 +9084,7 @@ window.CLOUD_CONFIG = {
 "결재 설정을 저장했습니다. (결재 사용 안 함)":"Configuración guardada. (Sin aprobación)",
 "경고 후 사유를 적으면 저장":"Advertir y guardar con motivo",
 "저장 막기 (예산 조정 후 입력)":"Bloquear (ajustar presupuesto primero)",
-"사용 안 함":"Desactivado",
+"사용 안 함":"Desactivada",
 "⚠ '{0}' 예산의 {1}%를 썼습니다. (예산 {2}원 · 집행 {3}원)":"⚠ Se usó el {1}% del presupuesto '{0}'. (Presupuesto {2}원 · Gastado {3}원)",
 "편성되지 않음":"Sin presupuesto",
 "(집행률 {0}%)":"(ejecutado {0}%)",
@@ -8841,7 +9350,174 @@ window.CLOUD_CONFIG = {
 "회계연도 시작을 {0}월에서 {1}월로 바꿀까요? 이미 입력한 예산·이월금·기초잔액은 그 해에 시작하는 회계연도의 것으로 읽힙니다(예: 2026년 예산 → 2026년도 예산). 바꾼 뒤 예산 화면에서 금액을 확인해 주세요.":"¿Cambiar el inicio del ejercicio del mes {0} al mes {1}? Los presupuestos, remanentes y saldos iniciales ya introducidos se leerán como del ejercicio que empieza ese año (p. ej., presupuesto 2026 → presupuesto del Ejercicio 2026). Revise los importes en la pantalla de Presupuesto.",
 "회계연도 시작일({0}) 현재":"A la fecha de inicio del ejercicio ({0})",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
-"(음 {0})":"(lunar {0})"};
+"(음 {0})":"(lunar {0})",
+"프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
+"🔐 잠금":"🔐 Bloquear",
+"도움말":"Ayuda",
+"🔐 프로그램 시작 암호":"🔐 Contraseña de inicio",
+"이 컴퓨터에서 프로그램을 열 때마다 암호를 묻습니다. 여러 사람이 함께 쓰는 사무실 컴퓨터에 권합니다. 화면을 여는 것을 막는 잠금이므로, 컴퓨터 사용자 계정 암호도 함께 걸어 두세요.":"Pide una contraseña cada vez que se abre el programa en este equipo. Recomendado para computadoras de oficina compartidas. Solo bloquea la pantalla; configure también una contraseña en la cuenta de usuario del equipo.",
+"현재 시작 암호":"Contraseña de inicio actual",
+"새 시작 암호":"Nueva contraseña de inicio",
+"새 시작 암호 (바꿀 때만)":"Nueva contraseña de inicio (solo para cambiarla)",
+"새 시작 암호 확인":"Confirmar nueva contraseña de inicio",
+"암호 힌트 (선택, 암호 자체는 적지 마세요)":"Pista de la contraseña (opcional; no escriba la contraseña)",
+"시작 암호 켜기":"Activar contraseña de inicio",
+"🔐 지금 잠그기":"🔐 Bloquear ahora",
+"현재 시작 암호가 맞지 않습니다.":"La contraseña de inicio actual no es correcta.",
+"암호 힌트를 저장했습니다.":"Pista guardada.",
+"시작 암호는 4자 이상으로 입력해 주세요.":"La contraseña de inicio debe tener al menos 4 caracteres.",
+"새 시작 암호 확인이 일치하지 않습니다.":"La confirmación de la nueva contraseña no coincide.",
+"힌트에 암호를 그대로 적을 수 없습니다.":"La pista no puede contener la contraseña.",
+"시작 암호를 켭니다. 암호를 잊으면 백업 파일 없이는 자료를 되살릴 수 없습니다. 먼저 백업을 받아 두셨나요?":"Se activará la contraseña de inicio. Si la olvida, no podrá recuperar los datos sin un archivo de copia. ¿Ya hizo una copia de seguridad?",
+"켜기":"Activar",
+"시작 암호를 바꿨습니다.":"Contraseña de inicio cambiada.",
+"시작 암호를 켰습니다. 다음에 프로그램을 열 때부터 암호를 묻습니다.":"Contraseña de inicio activada. Se pedirá a partir de la próxima vez que abra el programa.",
+"시작 암호를 사용하지 않습니다.":"Contraseña de inicio desactivada.",
+"프로그램 잠금":"Programa bloqueado",
+"이 컴퓨터의 자료를 보려면 시작 암호를 입력하세요.":"Introduzca la contraseña de inicio para ver los datos de este equipo.",
+"시작 암호":"Contraseña de inicio",
+"암호 힌트":"Pista",
+"암호를 잊었어요":"Olvidé la contraseña",
+"암호가 맞지 않습니다.":"Contraseña incorrecta.",
+"잠시 후 다시 입력해 주세요.":"Inténtelo de nuevo en un momento.",
+"5번 틀렸습니다. 30초 후 다시 입력해 주세요.":"5 intentos fallidos. Inténtelo de nuevo en 30 segundos.",
+"힌트:":"Pista:",
+"시작 암호를 잊었을 때":"Si olvidó la contraseña de inicio",
+"암호는 어디에도 그대로 저장되지 않아 찾아 드릴 수 없습니다.":"La contraseña no se guarda en forma legible en ningún lugar, por lo que no se puede recuperar.",
+"백업 파일이 있다면 이 컴퓨터의 자료를 지운 뒤 환경설정의 [백업 복원하기]로 되살릴 수 있습니다. 복원한 백업에 시작 암호가 있었다면 그 암호가 다시 적용됩니다.":"Si tiene un archivo de copia, borre los datos de este equipo y luego use [Restaurar copia] en Configuración. Si la copia restaurada tenía contraseña de inicio, esa contraseña volverá a aplicarse.",
+"백업 파일이 없다면 지우지 마시고, 암호를 아는 분께 먼저 문의하세요.":"Si no tiene copia, no borre nada; pregunte primero a quien conozca la contraseña.",
+"이 컴퓨터 자료 지우기":"Borrar los datos de este equipo",
+"이 컴퓨터에 저장된 이 기관의 자료를 모두 지웁니다. 백업 파일이 있나요?":"Se borrarán todos los datos de esta organización guardados en este equipo. ¿Tiene un archivo de copia?",
+"자료 지우기":"Borrar datos",
+"정말로 지울까요? 되돌릴 수 없습니다.":"¿Borrar de verdad? No se puede deshacer.",
+"지우기":"Borrar",
+"자료를 지웠습니다. 환경설정에서 백업 파일을 복원하세요.":"Datos borrados. Restaure su archivo de copia en Configuración.",
+"🧹 자료 점검·정리":"🧹 Revisión y limpieza de datos",
+"중복으로 보이는 교인, 끊어진 가족 연결, 저장 용량, 큰 사진을 점검하고 정리합니다. 자료를 지우지 않으며, 고치기 전에 무엇을 바꾸는지 먼저 보여 드립니다.":"Revisa posibles miembros duplicados, vínculos familiares rotos, el tamaño del almacenamiento y las fotos grandes, y los ordena. No se borra nada y verá los cambios antes de aplicarlos.",
+"점검하기":"Revisar",
+"자료 점검 결과":"Resultado de la revisión",
+"저장된 자료 크기":"Tamaño de los datos guardados",
+"사진":"Fotos",
+"{0}장":"{0}",
+"큰 사진 {0}장":"{0} foto(s) grande(s)",
+"사진 줄이기":"Reducir fotos",
+"중복 의심 교인":"Posibles miembros duplicados",
+"{0}쌍":"{0} par(es)",
+"끊어진 가족(세대주) 연결":"Vínculos familiares (cabeza de familia) rotos",
+"본인을 세대주로 고치기":"Asignar a cada uno como cabeza de familia",
+"이름 없는 기록":"Registros sin nombre",
+"지워진 교인과 연결된 기록":"Registros vinculados a miembros eliminados",
+"(기록은 그대로 두며 '(삭제된 교인)'으로 보입니다)":"(los registros se conservan y aparecen como '(miembro eliminado)')",
+"이상 없음":"Sin problemas",
+"중복 의심 목록":"Posibles duplicados",
+"— 이름을 누르면 해당 교인으로 갑니다. 같은 분이면 한쪽의 기록을 옮긴 뒤 지워 주세요.":"— Pulse un nombre para abrir ese miembro. Si es la misma persona, traslade los registros de uno y luego elimínelo.",
+"이유":"Motivo",
+"생년월일 같음":"Misma fecha de nacimiento",
+"휴대폰 같음":"Mismo móvil",
+"정리하기 전에 백업을 받아 두면 언제든 되돌릴 수 있습니다.":"Haga una copia antes de limpiar para poder volver atrás cuando quiera.",
+"💾 백업 저장하기":"💾 Guardar copia",
+"가족 연결 {0}명을 고쳤습니다.":"Se corrigieron los vínculos familiares de {0} personas.",
+"사진 {0}장을 줄였습니다.":"Se redujeron {0} foto(s).",
+"줄이는 중…":"Reduciendo…",
+"다른 프로그램·엑셀의 헌금 내역 가져오기":"Importar ofrendas de otro programa o de Excel",
+"⤒ 가져오기":"⤒ Importar",
+"헌금 내역 가져오기":"Importar ofrendas",
+"다른 프로그램이나 엑셀에 있던 헌금 내역을 한 번에 옮겨 옵니다. 엑셀에서 CSV(쉼표로 분리) 형식으로 저장한 파일을 고르세요.":"Traslada de una vez las ofrendas de otro programa o de Excel. Elija un archivo guardado en Excel en formato CSV (delimitado por comas).",
+"열 이름":"Nombre de columna",
+"설명":"Descripción",
+"2026-12-13, 2026.12.13, 20261213 모두 됩니다":"Valen 2026-12-13, 2026.12.13 y 20261213",
+"주일헌금, 십일조 등 (없는 항목은 새로 만듭니다)":"Ofrenda dominical, diezmo, etc. (los conceptos que falten se crean)",
+"교적의 이름과 같으면 자동으로 연결됩니다. 비우면 무명":"Se vincula automáticamente si coincide con el nombre de un miembro. En blanco = anónimo",
+"동명이인이 있을 때 적으면 정확히 연결됩니다 (선택)":"Rellénelo si hay personas con el mismo nombre, para vincular con exactitud (opcional)",
+"숫자 (쉼표 있어도 됩니다)":"Número (se admiten comas)",
+"현금·계좌이체·카드·수표·기타 (선택)":"Efectivo · Transferencia · Tarjeta · Cheque · Otro (opcional)",
+"방법 · 비고":"Método · Nota",
+"양식 받기":"Descargar plantilla",
+"미리보기":"Vista previa",
+"{0}건 · 합계":"{0} registros · Total",
+"교적 연결 {0}건 · 교적외 이름 {1}건 · 동명이인이라 연결 안 됨 {2}건":"Vinculados a miembros: {0} · Nombres fuera del registro: {1} · Sin vincular (mismo nombre): {2}",
+"새로 만들 항목:":"Conceptos que se crearán:",
+"(기부금 영수증 대상으로 만듭니다. 기초항목에서 확인하세요)":"(se crean como deducibles en recibos de donación; revíselos en Conceptos básicos)",
+"건너뛸 줄 {0}개 (날짜·금액·항목 확인):":"Se omitirán {0} línea(s) (revise fecha, importe y concepto):",
+"확인할 줄:":"Líneas para revisar:",
+"이미 있는 것과 같은 내역(날짜·항목·이름·금액) {0}건은 건너뛰기":"Omitir {0} registro(s) iguales a los existentes (fecha, concepto, nombre, importe)",
+"헌금 내역 {0}건을 가져왔습니다.":"Se importaron {0} ofrendas.",
+"↶ 지난번 가져오기 되돌리기":"↶ Deshacer la última importación",
+"지난번에 가져온 헌금 내역 {0}건을 지울까요?":"¿Eliminar las {0} ofrendas de la última importación?",
+"가져온 {0}건을 지웠습니다.":"Se eliminaron {0} registros importados.",
+"첫 줄에 '날짜', '항목', '금액' 열이 있어야 합니다. 양식을 내려받아 사용하세요.":"La primera línea debe tener las columnas 'Fecha', 'Concepto' e 'Importe'. Use la plantilla.",
+"가져올 수 있는 줄이 없습니다. 날짜·항목·금액을 확인해 주세요.":"No hay líneas para importar. Revise fecha, concepto e importe.",
+"법인 모드에서는 없는 항목을 새로 만들 수 없습니다. 기초항목에 먼저 추가해 주세요:":"En modo entidad no se pueden crear conceptos nuevos. Agréguelos primero en Conceptos básicos:",
+"처음 쓰시는 분을 위한 사용 안내입니다.":"Guía para quienes lo usan por primera vez.",
+"🚀 처음 시작하기":"🚀 Primeros pasos",
+"환경설정에서 교회 정보와 사용 용어·회계연도를 입력합니다.":"Introduzca en Configuración los datos de la iglesia, los términos y el año fiscal.",
+"환경설정에서 법인 정보와 회계연도를 입력합니다.":"Introduzca en Configuración los datos de la entidad y el año fiscal.",
+"교인을 등록하거나 엑셀(CSV)로 한꺼번에 가져옵니다.":"Registre a los miembros o impórtelos de una vez desde Excel (CSV).",
+"회원·후원자를 등록하거나 엑셀(CSV)로 한꺼번에 가져옵니다.":"Registre a socios y donantes o impórtelos de una vez desde Excel (CSV).",
+"재정 메뉴의 기초항목에서 수입·지출 항목을 확인합니다.":"Revise los conceptos de ingresos y gastos en Conceptos básicos del menú Finanzas.",
+"주일마다 헌금을 입력하고, 연말에 기부금 영수증을 발급합니다.":"Registre las ofrendas cada domingo y emita los recibos de donación a fin de año.",
+"후원금과 지출을 입력하고, 연말에 기부금 영수증을 발급합니다.":"Registre donaciones y gastos, y emita los recibos de donación a fin de año.",
+"매주 한 번 [💾 백업]을 눌러 파일을 안전한 곳에 보관합니다.":"Una vez por semana pulse [💾 Copia] y guarde el archivo en un lugar seguro.",
+"🔒 자료 지키기":"🔒 Proteger los datos",
+"교인 정보와 헌금 내역은 민감한 개인정보입니다. 화면을 켜 둔 채 자리를 비우지 마세요.":"Los datos de los miembros y las ofrendas son datos personales sensibles. No deje la pantalla abierta sin vigilancia.",
+"로그인한 계정의 권한에 맞는 메뉴만 보입니다.":"Solo verá los menús permitidos para el rol de su cuenta.",
+"여러 사람이 쓰는 컴퓨터라면 환경설정에서 [프로그램 시작 암호]를 켜 두세요.":"En un equipo compartido, active [Contraseña de inicio] en Configuración.",
+"재정 메뉴는 재정 비밀번호(또는 재정 권한)로 따로 보호됩니다.":"Los menús de finanzas están protegidos aparte con la contraseña de finanzas (o el rol de finanzas).",
+"주민등록번호는 저장하지 않고, 영수증을 인쇄할 때만 입력합니다.":"Los números de identificación no se guardan; solo se introducen al imprimir recibos.",
+"📋 메뉴별 안내":"📋 Guía de menús",
+"하는 일":"Qué hace",
+"❓ 자주 묻는 질문":"❓ Preguntas frecuentes",
+"☎ 문의":"☎ Contacto",
+"사용 중 궁금한 점은 관리자(담당자)에게 먼저 문의해 주세요. 관리자는 환경설정의 [자료 점검·정리]로 자료 상태를 확인할 수 있습니다.":"Si tiene dudas, consulte primero al administrador (responsable). Los administradores pueden revisar los datos con [Revisión y limpieza de datos] en Configuración.",
+"자료는 어디에 저장되나요?":"¿Dónde se guardan los datos?",
+"클라우드 서버에 저장되고, 권한이 있는 사용자끼리 실시간으로 함께 봅니다.":"En el servidor en la nube; los usuarios autorizados los ven juntos en tiempo real.",
+"이 컴퓨터의 이 브라우저 안에만 저장됩니다. 인터넷으로 전송되지 않으므로, 컴퓨터 고장에 대비해 매주 [💾 백업]을 눌러 USB 등에 보관하세요.":"Solo dentro de este navegador en este equipo. No se envía nada por internet, así que pulse [💾 Copia] cada semana y guarde el archivo en un USB por si el equipo falla.",
+"다른 컴퓨터로 옮기려면?":"¿Cómo paso a otro equipo?",
+"지금 컴퓨터에서 [💾 백업]으로 파일을 저장한 뒤, 새 컴퓨터의 환경설정 → [백업 복원하기]에서 그 파일을 고르면 됩니다.":"Guarde un archivo con [💾 Copia] en este equipo y elíjalo en Configuración → [Restaurar copia] en el equipo nuevo.",
+"쓰던 프로그램의 자료를 옮기려면?":"¿Cómo traigo los datos de mi programa anterior?",
+"교적 자료는 환경설정 → [교적 엑셀(CSV) 가져오기], 헌금 내역은 수입 기록 화면의 [⤒ 가져오기]를 쓰세요. 각각 양식을 내려받아 열 이름을 맞추면 됩니다.":"Use Configuración → [Importar registro de miembros desde Excel (CSV)] para los miembros y [⤒ Importar] en la pantalla de ingresos para las ofrendas. Descargue cada plantilla y haga coincidir los nombres de columna.",
+"재정 비밀번호를 잊었어요.":"Olvidé la contraseña de finanzas.",
+"관리자가 백업 파일을 복원하거나, 환경설정에서 재정 비밀번호를 다시 정해야 합니다. 처음 비밀번호는 1111입니다.":"Un administrador debe restaurar una copia o volver a fijar la contraseña de finanzas en Configuración. La contraseña inicial es 1111.",
+"음력 생일은 어떻게 보이나요?":"¿Cómo se muestran los cumpleaños lunares?",
+"교적에서 양/음을 [음]으로 두면, 메인 화면의 이번 주 생일에 그해 양력 날짜로 바꿔 함께 보여 줍니다.":"Si en la ficha del miembro Solar/Lunar es [Lunar], el inicio lo muestra en los cumpleaños de la semana convertido a la fecha solar de ese año.",
+"화면을 크게 보고 싶어요.":"Quiero ver la pantalla más grande.",
+"Ctrl 키를 누른 채 + 를 누르면 커지고, - 를 누르면 작아집니다. Ctrl + 0 은 원래 크기입니다.":"Mantenga Ctrl y pulse + para ampliar o - para reducir. Ctrl + 0 vuelve al tamaño normal.",
+"교인 현황, 이번 주 생일(음력 포함)·결혼기념일, 심방 일정, 월별 생일자를 한눈에 봅니다.":"Vea de un vistazo los miembros, cumpleaños (incl. lunares) y aniversarios de la semana, visitas y cumpleaños del mes.",
+"교인 등록·수정, 가족(세대) 연결, 사진, 심방·봉사·헌금 기록, 교적부 인쇄와 엑셀 내보내기.":"Alta y edición de miembros, vínculos familiares, fotos, visitas, servicio y ofrendas, impresión del registro y exportación a Excel.",
+"새신자 등록부터 정착 과정(교육·심방)까지 단계별로 관리합니다.":"Gestione a los recién llegados paso a paso, del registro a la integración (clases, visitas).",
+"전도대상자(태신자)를 우선순위별로 관리하고 품은 사람을 기록합니다.":"Gestione los contactos de evangelización por prioridad y anote quién ora por ellos.",
+"심방 일정과 결과를 기록하고 날짜별로 찾아봅니다.":"Registre las visitas y sus resultados y búsquelas por fecha.",
+"구역(속회·목장) 편성과 구역 예배 기록을 관리합니다.":"Gestione la organización de grupos pequeños (células) y sus cultos.",
+"교육과정 개설, 수강생, 수료 여부를 관리합니다.":"Gestione cursos, alumnos y finalización.",
+"교회학교 부서별 학생·교사와 출석을 관리합니다.":"Gestione alumnos, maestros y asistencia de la escuela dominical por departamento.",
+"찬양대원과 파트, 연습·출석을 관리합니다.":"Gestione coristas, voces, ensayos y asistencia.",
+"교회 행사 일정과 참석자를 관리합니다.":"Gestione el calendario de eventos y los asistentes.",
+"주일·수요 예배 출석을 체크하고 출석부를 인쇄합니다.":"Marque la asistencia a los cultos del domingo y miércoles e imprima las listas.",
+"기간별 수입·지출·잔액과 항목별 현황을 봅니다.":"Vea ingresos, gastos y saldo por período y por concepto.",
+"헌금을 빠르게 입력합니다. 다른 프로그램의 헌금 내역도 엑셀(CSV)로 가져올 수 있습니다.":"Registre ofrendas rápidamente. También puede importar ofrendas de otro programa mediante Excel (CSV).",
+"지출을 입력하고 예산 초과 여부를 확인합니다.":"Registre gastos y compruebe si se supera el presupuesto.",
+"현금출납장(날짜별 입출금과 잔액)을 봅니다.":"Vea el libro de caja (entradas, salidas y saldo por fecha).",
+"회계연도 예산을 항목별로 세웁니다.":"Elabore el presupuesto del año fiscal por concepto.",
+"월별 예산 대비 집행 현황을 봅니다.":"Vea la ejecución mensual frente al presupuesto.",
+"예산 대비 결산서를 만들고 인쇄합니다.":"Elabore e imprima la liquidación frente al presupuesto.",
+"개인별·가정별·기간별·항목별·주별·월별 헌금 집계를 봅니다.":"Vea los totales de ofrendas por persona, familia, período, concepto, semana y mes.",
+"건축·선교 등 작정헌금의 약정과 납입을 관리합니다.":"Gestione los compromisos y pagos de ofrendas prometidas (construcción, misiones, etc.).",
+"기부금 영수증을 발급하고 발급 대장을 관리합니다.":"Emita recibos de donación y lleve el registro de emisión.",
+"수입·지출 항목과 지출 분류를 정합니다.":"Defina conceptos de ingresos y gastos y categorías de gasto.",
+"기관 정보, 용어, 암호, 백업·복원, 자료 점검, 언어·국가, 회계연도를 설정합니다.":"Configure datos de la organización, términos, contraseñas, copias, revisión de datos, idioma/país y año fiscal.",
+"서버 사용자와 권한(관리자·사무·재정·지부장)을 관리합니다.":"Gestione los usuarios del servidor y sus roles (administrador, oficina, finanzas, jefe de sede).",
+"회원·후원 현황, 지부별 현황, 회계 잔액을 한눈에 봅니다.":"Vea de un vistazo socios y donaciones, sedes y saldos contables.",
+"회원·후원자 명부를 관리합니다.":"Gestione el registro de socios y donantes.",
+"지부 정보와 지부별 회원·재정을 관리합니다.":"Gestione los datos de las sedes y sus socios y finanzas.",
+"사업(프로젝트)별 예산과 수입·지출을 관리합니다.":"Gestione presupuesto, ingresos y gastos por proyecto.",
+"이사회·총회 회의록과 안건을 기록합니다.":"Registre actas y puntos del día de la junta y la asamblea.",
+"임원의 임기와 선임 정보를 관리합니다.":"Gestione los mandatos y nombramientos de los directivos.",
+"정기후원 약정과 월별 납입을 관리합니다.":"Gestione los compromisos de donación periódica y sus pagos mensuales.",
+"결재를 올리고 승인·반려합니다.":"Envíe a aprobación y apruebe o rechace.",
+"계정 간 대체전표를 작성합니다.":"Elabore comprobantes de traspaso entre cuentas.",
+"운영성과표·재무상태표 등 결산보고서를 만듭니다.":"Elabore los informes de cierre, como el estado de resultados y el balance.",
+"회계 계정과 기초잔액을 관리합니다.":"Gestione las cuentas y los saldos iniciales.",
+"중복 의심 회원":"Posibles socios duplicados"};
 
 </script>
 <script>
@@ -10653,7 +11329,7 @@ function ledgerView(kind) {
       <div class="toolbar">${periodBar(st)}
         <select id="lfItem">${isIn ? Fin.inOptions(st.fitem, true) : Fin.outOptions(st.fitem, true)}</select>
         <input type="search" id="lQ" placeholder="${isIn ? '헌금자·비고 검색' : '지급처·적요 검색'}" value="${esc(st.q)}">
-        <span class="grow"></span>${isIn ? '<button class="btn" id="lNames">📄 헌금자 명단(주보용)</button>' : ''}
+        <span class="grow"></span>${isIn ? '<button class="btn" id="lNames">📄 헌금자 명단(주보용)</button><button class="btn" id="lImp" title="다른 프로그램·엑셀의 헌금 내역 가져오기">⤒ 가져오기</button>' : ''}
         <button class="btn" id="lPrint">🖨 인쇄</button><button class="btn" id="lCsv">⤓ 엑셀(CSV)</button></div>
       <div class="chips" id="lSum"></div>
       <div class="card tbl-wrap tbl-scroll" id="lTbl"></div>`;
@@ -10730,6 +11406,7 @@ function ledgerView(kind) {
     const title = () => `${isIn ? '수입' : '지출'} 내역 (${fmtD(st.from)} ~ ${fmtD(st.to)})`;
     $('#lPrint').onclick = () => { const rows = rowsNow(); printTables(title(), [{ cols, rows, foot: cols.map((c, i) => (c.label === '금액' ? Fin.sum(rows) : i === 0 ? '합계' : '')) }], { landscape: !isIn }); };
     $('#lCsv').onclick = () => downloadCSV(isIn ? '수입내역' : '지출내역', [{ cols, rows: rowsNow() }]);
+    if (isIn) $('#lImp').onclick = () => IncImport.open((f, t) => { if (f) { st.from = f; st.to = t; if (st.per) st.per = 'custom'; } Views.income(el); });
     if (isIn) $('#lNames').onclick = () => {
       const rows = rowsNow();
       const html = S().incomeItems.map(it => {
@@ -13157,6 +13834,368 @@ window.Demo = Demo;
 
 </script>
 <script>
+/* 도구 모음: 프로그램 시작 암호, 자료 점검·정리, 헌금 내역 가져오기, 도움말 */
+
+/* ---------------- 프로그램 시작 암호 (이 컴퓨터 모드 전용) ----------------
+   여러 사람이 쓰는 사무실 컴퓨터에서 프로그램을 열 때 암호를 묻는 화면 잠금.
+   암호는 저장하지 않고, 소금값(salt)을 섞은 PBKDF2 해시만 저장한다. */
+const AppLock = {
+  SK: () => 'cs-app' + orgKey(),
+  cfg: () => S().settings.appLock || null,
+  isOn: () => !Cloud.on && Store.mode !== 'demo' && !!(AppLock.cfg() && AppLock.cfg().on),
+  open: () => sessionStorage.getItem(AppLock.SK()) === '1',
+  hex: b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''),
+  async hash(pw, salt) {
+    try {
+      if (window.crypto && crypto.subtle) {
+        const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+        const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 120000 }, k, 256);
+        return 'p:' + AppLock.hex(bits);
+      }
+    } catch (e) { /* 아래 방식으로 */ }
+    let h = hashPw(salt + pw); for (let i = 0; i < 5000; i++) h = hashPw(h + salt);
+    return 'f:' + h;
+  },
+  async check(pw) { const c = AppLock.cfg(); if (!c || !c.h) return false; return (await AppLock.hash(pw, c.s)) === c.h; },
+  async set(pw, hint) {
+    const salt = AppLock.hex(crypto.getRandomValues(new Uint8Array(16)));
+    S().settings.appLock = { on: true, s: salt, h: await AppLock.hash(pw, salt), hint: (hint || '').slice(0, 60) };
+    sessionStorage.setItem(AppLock.SK(), '1'); Store.save();
+  },
+  async lockNow() { sessionStorage.removeItem(AppLock.SK()); sessionStorage.removeItem('cs-fin'); Store.flush(); await new Promise(r => setTimeout(r, 300)); location.reload(); },
+  /** 잠겨 있으면 암호를 받을 때까지 기다린다 */
+  gate() {
+    if (!AppLock.isOn() || AppLock.open()) return Promise.resolve();
+    document.body.classList.add('app-locked');
+    return new Promise(res => {
+      const c = AppLock.cfg(), name = S().church.name || '';
+      const d = document.createElement('div');
+      d.id = 'appLock';
+      d.innerHTML = `<form class="card lock-box" autocomplete="off">
+        <div class="ic">🔐</div><h2>프로그램 잠금</h2>${name ? `<p class="nv"><b>${esc(name)}</b></p>` : ''}
+        <p class="muted">이 컴퓨터의 자료를 보려면 시작 암호를 입력하세요.</p>
+        <input type="password" id="alPw" placeholder="시작 암호" autofocus>
+        <p class="err-s" id="alMsg"></p>
+        <button class="btn primary" type="submit" style="width:100%">열기</button>
+        <div class="actions" style="justify-content:space-between;margin-top:12px">${c.hint ? '<button type="button" class="btn sm" id="alHint">암호 힌트</button>' : '<span></span>'}<button type="button" class="btn sm" id="alForgot">암호를 잊었어요</button></div>
+      </form>`;
+      document.body.appendChild(d);
+      let fails = 0, wait = 0;
+      const msg = t => { $('#alMsg', d).textContent = t; };
+      $('form', d).onsubmit = async e => {
+        e.preventDefault();
+        if (Date.now() < wait) return msg('잠시 후 다시 입력해 주세요.');
+        const pw = $('#alPw', d).value; if (!pw) return;
+        if (await AppLock.check(pw)) { sessionStorage.setItem(AppLock.SK(), '1'); d.remove(); document.body.classList.remove('app-locked'); return res(); }
+        fails++; $('#alPw', d).value = ''; $('#alPw', d).focus();
+        if (fails >= 5) { wait = Date.now() + 30000; fails = 0; msg('5번 틀렸습니다. 30초 후 다시 입력해 주세요.'); } else msg('암호가 맞지 않습니다.');
+      };
+      const hb = $('#alHint', d); if (hb) hb.onclick = () => { $('#alMsg', d).innerHTML = `<span>힌트:</span> <span class="nt">${esc(c.hint)}</span>`; };
+      $('#alForgot', d).onclick = () => modal({
+        title: '시작 암호를 잊었을 때',
+        body: `<p>암호는 어디에도 그대로 저장되지 않아 찾아 드릴 수 없습니다.</p>
+          <p>백업 파일이 있다면 이 컴퓨터의 자료를 지운 뒤 환경설정의 [백업 복원하기]로 되살릴 수 있습니다. 복원한 백업에 시작 암호가 있었다면 그 암호가 다시 적용됩니다.</p>
+          <p class="hint">백업 파일이 없다면 지우지 마시고, 암호를 아는 분께 먼저 문의하세요.</p>`,
+        buttons: [{ label: '닫기' }, { label: '이 컴퓨터 자료 지우기', cls: 'danger', onClick: async cl => {
+          if (!(await confirmBox('이 컴퓨터에 저장된 이 기관의 자료를 모두 지웁니다. 백업 파일이 있나요?', '자료 지우기'))) return;
+          if (!(await confirmBox('정말로 지울까요? 되돌릴 수 없습니다.', '지우기'))) return;
+          cl(); await App.replaceState(defaultState(S().church.orgType)); Store.flush && Store.flush();
+          sessionStorage.setItem(AppLock.SK(), '1'); d.remove(); document.body.classList.remove('app-locked'); res();
+          toast('자료를 지웠습니다. 환경설정에서 백업 파일을 복원하세요.'); setTimeout(() => App.go('settings'), 300);
+        } }],
+      });
+      setTimeout(() => $('#alPw', d).focus(), 50);
+    });
+  },
+  card() {
+    if (Cloud.on || Store.mode === 'demo') return '';
+    const c = AppLock.cfg(), on = !!(c && c.on);
+    return `<div class="card" id="alCard"><h3>🔐 프로그램 시작 암호 <span class="sub">${on ? '사용 중' : '사용 안 함'}</span></h3>
+      <p class="hint" style="margin:0 0 10px">이 컴퓨터에서 프로그램을 열 때마다 암호를 묻습니다. 여러 사람이 함께 쓰는 사무실 컴퓨터에 권합니다. 화면을 여는 것을 막는 잠금이므로, 컴퓨터 사용자 계정 암호도 함께 걸어 두세요.</p>
+      <div class="form-grid">${on ? fieldHtml({ k: 'alCur', label: '현재 시작 암호', type: 'password' }, '') : ''}${fieldHtml({ k: 'al1', label: on ? '새 시작 암호 (바꿀 때만)' : '새 시작 암호', type: 'password' }, '')}${fieldHtml({ k: 'al2', label: '새 시작 암호 확인', type: 'password' }, '')}${fieldHtml({ k: 'alHintIn', label: '암호 힌트 (선택, 암호 자체는 적지 마세요)' }, on ? c.hint || '' : '')}</div>
+      <div class="actions" style="justify-content:flex-end;margin-top:12px">${on ? '<button class="btn" id="alOff">사용 안 함</button><button class="btn" id="alLock">🔐 지금 잠그기</button>' : ''}<button class="btn primary" id="alSave">${on ? '저장' : '시작 암호 켜기'}</button></div></div>`;
+  },
+  bindCard(el) {
+    const cd = $('#alCard', el); if (!cd) return;
+    const v = k => ($(`[name=${k}]`, cd) || {}).value || '';
+    const on = !!(AppLock.cfg() && AppLock.cfg().on);
+    const curOk = async () => { if (!on) return true; if (await AppLock.check(v('alCur'))) return true; toast('현재 시작 암호가 맞지 않습니다.', 'err'); return false; };
+    $('#alSave', cd).onclick = async () => {
+      if (!(await curOk())) return;
+      const p1 = v('al1'), p2 = v('al2'), hint = v('alHintIn').trim();
+      if (on && !p1) { S().settings.appLock.hint = hint.slice(0, 60); Store.save(); toast('암호 힌트를 저장했습니다.'); return Views.settings(el); }
+      if (p1.length < 4) return toast('시작 암호는 4자 이상으로 입력해 주세요.', 'err');
+      if (p1 !== p2) return toast('새 시작 암호 확인이 일치하지 않습니다.', 'err');
+      if (hint && hint.includes(p1)) return toast('힌트에 암호를 그대로 적을 수 없습니다.', 'err');
+      if (!on && !(await confirmBox('시작 암호를 켭니다. 암호를 잊으면 백업 파일 없이는 자료를 되살릴 수 없습니다. 먼저 백업을 받아 두셨나요?', '켜기', false))) return;
+      await AppLock.set(p1, hint); toast(on ? '시작 암호를 바꿨습니다.' : '시작 암호를 켰습니다. 다음에 프로그램을 열 때부터 암호를 묻습니다.'); App.renderShell(); Views.settings(el);
+    };
+    const off = $('#alOff', cd); if (off) off.onclick = async () => {
+      if (!(await curOk())) return;
+      S().settings.appLock = { on: false }; Store.save(); toast('시작 암호를 사용하지 않습니다.'); App.renderShell(); Views.settings(el);
+    };
+    const lk = $('#alLock', cd); if (lk) lk.onclick = () => AppLock.lockNow();
+  },
+};
+
+/* ---------------- 자료 점검·정리 ---------------- */
+const DataCheck = {
+  size: v => { try { return new Blob([JSON.stringify(v)]).size; } catch (e) { return 0; } },
+  kb: n => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'),
+  digits: v => String(v || '').replace(/\D/g, ''),
+  run() {
+    const s = S(), ms = s.members, ids = new Set(ms.map(m => m.id));
+    const total = DataCheck.size(s);
+    const photos = ms.filter(m => m.photo), photoSize = photos.reduce((a, m) => a + m.photo.length, 0);
+    const bigPhotos = photos.filter(m => m.photo.length > 45000);
+    // 중복 의심: 이름이 같고 (생년월일 또는 휴대폰이 같음)
+    const groups = []; const seen = new Set();
+    const byName = {}; ms.forEach(m => { if (m.name) (byName[m.name] = byName[m.name] || []).push(m); });
+    for (const list of Object.values(byName)) {
+      if (list.length < 2) continue;
+      for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+        const a = list[i], b = list[j];
+        const sameB = a.birth && a.birth === b.birth, mob = DataCheck.digits(a.mobile), sameM = mob.length >= 7 && mob === DataCheck.digits(b.mobile);
+        if ((sameB || sameM) && !seen.has(a.id + b.id)) { seen.add(a.id + b.id); groups.push([a, b, sameB ? '생년월일 같음' : '휴대폰 같음']); }
+      }
+    }
+    const badHead = ms.filter(m => m.headId && !ids.has(m.headId));
+    // 지워진 교인과 연결된 기록 (그대로 두고 알려만 줌)
+    let orphan = 0;
+    for (const [k, arr] of Object.entries(s)) if (Array.isArray(arr) && k !== 'members') arr.forEach(r => { if (r && r.memberId && !ids.has(r.memberId)) orphan++; });
+    const noName = ms.filter(m => !String(m.name || '').trim());
+    return { total, photos: photos.length, photoSize, bigPhotos, groups, badHead, orphan, noName };
+  },
+  shrink(dataUrl, max = 240) {
+    return new Promise(res => {
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        const out = c.toDataURL('image/jpeg', 0.8); res(out.length < dataUrl.length ? out : dataUrl);
+      };
+      img.onerror = () => res(dataUrl); img.src = dataUrl;
+    });
+  },
+  card() {
+    if (Cloud.on && Cloud.role !== 'admin') return '';
+    return `<div class="card" id="dcCard"><h3>🧹 자료 점검·정리</h3><p class="hint" style="margin:0 0 10px">중복으로 보이는 교인, 끊어진 가족 연결, 저장 용량, 큰 사진을 점검하고 정리합니다. 자료를 지우지 않으며, 고치기 전에 무엇을 바꾸는지 먼저 보여 드립니다.</p>
+      <div class="actions" style="justify-content:flex-end"><button class="btn primary" id="dcRun">점검하기</button></div></div>`;
+  },
+  bindCard(el) { const b = $('#dcRun', el); if (b) b.onclick = () => DataCheck.open(); },
+  open() {
+    const r = DataCheck.run(), corp = isCorp();
+    const link = m => (corp ? `#/cmembers?q=${encodeURIComponent(m.name)}` : `#/members?id=${m.id}`);
+    const ok = '<span class="badge b-green">이상 없음</span>';
+    const row = (t, v, extra = '') => `<tr><th style="text-align:left;width:34%">${t}</th><td>${v}${extra}</td></tr>`;
+    const body = `<table class="tbl"><tbody>
+      ${row('저장된 자료 크기', DataCheck.kb(r.total))}
+      ${row('사진', r.photos ? `<span>${r.photos}장</span> · <span>${DataCheck.kb(r.photoSize)}</span>` : '없음', r.bigPhotos.length ? ` · <b>큰 사진 ${r.bigPhotos.length}장</b> <button class="btn sm" id="dcShrink">사진 줄이기</button>` : '')}
+      ${row(corp ? '중복 의심 회원' : '중복 의심 교인', r.groups.length ? `<b>${r.groups.length}쌍</b>` : ok)}
+      ${row('끊어진 가족(세대주) 연결', r.badHead.length ? `<b>${r.badHead.length}명</b> <button class="btn sm" id="dcHead">본인을 세대주로 고치기</button>` : ok)}
+      ${row('이름 없는 기록', r.noName.length ? `<b>${r.noName.length}건</b>` : ok)}
+      ${row('지워진 교인과 연결된 기록', r.orphan ? `<span>${r.orphan}건</span> <span class="muted">(기록은 그대로 두며 '(삭제된 교인)'으로 보입니다)</span>` : ok)}
+      </tbody></table>
+      ${r.groups.length ? `<h4 style="margin:14px 0 6px">중복 의심 목록 <span class="muted">— 이름을 누르면 해당 교인으로 갑니다. 같은 분이면 한쪽의 기록을 옮긴 뒤 지워 주세요.</span></h4>
+        <table class="tbl"><thead><tr><th>이름</th><th>교적번호</th><th>교적번호</th><th>이유</th></tr></thead><tbody>${r.groups.slice(0, 50).map(([a, b, why]) => `<tr><td class="nt"><a href="${link(a)}" data-go>${esc(a.name)}</a></td><td><a href="${link(a)}" data-go>${esc(a.no || '')}</a></td><td><a href="${link(b)}" data-go>${esc(b.no || '')}</a></td><td>${why}</td></tr>`).join('')}</tbody></table>` : ''}
+      <p class="hint" style="margin-top:12px">정리하기 전에 백업을 받아 두면 언제든 되돌릴 수 있습니다.</p>`;
+    modal({
+      title: '자료 점검 결과', wide: true, body, buttons: [{ label: '💾 백업 저장하기', onClick: () => App.backup() }, { label: '닫기', cls: 'primary' }],
+      onOpen: (ov, close) => {
+        $$('[data-go]', ov).forEach(a => a.addEventListener('click', () => close()));
+        const h = $('#dcHead', ov); if (h) h.onclick = async () => {
+          await App.bulk(() => { r.badHead.forEach(m => { m.headId = m.id; }); Store.save(); });
+          toast(`가족 연결 ${r.badHead.length}명을 고쳤습니다.`); close(); DataCheck.open();
+        };
+        const sp = $('#dcShrink', ov); if (sp) sp.onclick = async () => {
+          sp.disabled = true; sp.textContent = '줄이는 중…';
+          const before = r.bigPhotos.reduce((a, m) => a + m.photo.length, 0), out = [];
+          for (const m of r.bigPhotos) out.push([m, await DataCheck.shrink(m.photo)]);
+          await App.bulk(() => { out.forEach(([m, p]) => { m.photo = p; }); Store.save(); });
+          const after = out.reduce((a, [, p]) => a + p.length, 0);
+          toast(`사진 ${out.length}장을 줄였습니다.`); console.info('photos', before, '->', after); close(); DataCheck.open();
+        };
+      },
+    });
+  },
+};
+
+/* ---------------- 헌금(수입) 내역 엑셀(CSV) 가져오기 ---------------- */
+const IncImport = {
+  HEAD: { date: ['날짜', '일자', 'Date'], item: ['항목', '헌금항목', '구분', 'Item'], name: ['헌금자', '이름', '성명', '후원자', 'Donor', 'Name'], no: ['교적번호', '회원번호', 'Member No.'], amount: ['금액', 'Amount'], method: ['방법', '결제방법', 'Method'], memo: ['비고', '메모', '적요', 'Memo'] },
+  date(v) {
+    v = String(v || '').trim(); if (!v) return '';
+    if (/^\d{5}$/.test(v)) { const d = new Date(Date.UTC(1899, 11, 30) + Number(v) * 86400000); return d.toISOString().slice(0, 10); } // 엑셀 날짜 숫자
+    const k = v.replace(/[./년월]/g, '-').replace(/일/g, '').replace(/\s/g, '');
+    let m = k.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
+    if (/^\d{8}$/.test(k)) return `${k.slice(0, 4)}-${k.slice(4, 6)}-${k.slice(6)}`;
+    m = k.match(/^(\d{2})-(\d{1,2})-(\d{1,2})$/); if (m && isKR()) return `20${m[1]}-${pad(m[2])}-${pad(m[3])}`;
+    return Region.parse ? Region.parse(v) || '' : '';
+  },
+  method(v) { v = String(v || '').trim(); if (!v) return '현금'; if (METHODS.includes(v)) return v; if (/이체|계좌|transfer|bank/i.test(v)) return '계좌이체'; if (/카드|card/i.test(v)) return '카드'; if (/수표|check|cheque/i.test(v)) return '수표'; if (/현금|cash/i.test(v)) return '현금'; return '기타'; },
+  template() {
+    const d = lastSunday();
+    downloadCSV('헌금내역_가져오기_양식', [{ cols: [C('날짜', 'date'), C('항목', 'item'), C('헌금자', 'name'), C('교적번호', 'no'), C('금액', 'amount'), C('방법', 'method'), C('비고', 'memo')],
+      rows: [{ date: d, item: '주일헌금', name: '홍길동', no: '', amount: 10000, method: '현금', memo: '' }, { date: d, item: '십일조', name: '홍길동', no: '', amount: 300000, method: '계좌이체', memo: '' }, { date: d, item: '감사헌금', name: '무명', no: '', amount: 50000, method: '현금', memo: '' }] }]);
+  },
+  parse(text) {
+    const rows = parseCSV(text); if (rows.length < 2) return { err: '가져올 자료가 없습니다.' };
+    const head = rows[0].map(h => h.replace(/^\uFEFF/, '').trim());
+    const col = {}; for (const [k, names] of Object.entries(IncImport.HEAD)) col[k] = head.findIndex(h => names.includes(h));
+    const miss = ['date', 'item', 'amount'].filter(k => col[k] < 0);
+    if (miss.length) return { err: "첫 줄에 '날짜', '항목', '금액' 열이 있어야 합니다. 양식을 내려받아 사용하세요." };
+    const g = (r, k) => (col[k] >= 0 ? String(r[col[k]] ?? '').trim() : '');
+    const s = S(), items = s.incomeItems, out = [], bad = [], newItems = new Set();
+    let linked = 0, multi = 0, outside = 0;
+    rows.slice(1).forEach((r, i) => {
+      if (!r.some(x => String(x).trim())) return;
+      const line = i + 2, date = IncImport.date(g(r, 'date')), amount = num(g(r, 'amount')), iname = g(r, 'item');
+      if (!date || !amount || !iname) return bad.push(line);
+      if (!items.some(x => x.name === iname)) newItems.add(iname);
+      let name = g(r, 'name') || '무명', memberId = null;
+      const no = g(r, 'no');
+      const byNo = no ? s.members.find(m => m.no === no || Number(m.no) === Number(no)) : null;
+      if (byNo) { memberId = byNo.id; name = byNo.name; } else if (name !== '무명') {
+        const same = s.members.filter(m => m.name === name);
+        if (same.length === 1) memberId = same[0].id; else if (same.length > 1) multi++; else outside++;
+      }
+      if (memberId) linked++;
+      out.push({ date, iname, name, memberId, amount, method: IncImport.method(g(r, 'method')), memo: g(r, 'memo') });
+    });
+    if (!out.length) return { err: '가져올 수 있는 줄이 없습니다. 날짜·항목·금액을 확인해 주세요.', bad };
+    const key = x => [x.date, x.itemId || x.iname, x.name, x.amount].join('|');
+    const have = new Set(s.incomes.map(x => key({ date: x.date, itemId: Fin.inName(x.itemId), name: Fin.donor(x), amount: x.amount })));
+    const dup = out.filter(x => have.has(key(x))).length;
+    const dates = out.map(x => x.date).sort();
+    return { out, bad, newItems: [...newItems], linked, multi, outside, dup, from: dates[0], to: dates[dates.length - 1], sum: out.reduce((a, x) => a + x.amount, 0), have, key };
+  },
+  open(redraw) {
+    const s = S(), corp = isCorp(), last = s.settings.lastImp;
+    const lastOk = last && s.incomes.some(x => x.imp === last.id);
+    modal({
+      title: '헌금 내역 가져오기', wide: true,
+      body: `<p>다른 프로그램이나 엑셀에 있던 헌금 내역을 한 번에 옮겨 옵니다. 엑셀에서 CSV(쉼표로 분리) 형식으로 저장한 파일을 고르세요.</p>
+        <table class="tbl"><thead><tr><th>열 이름</th><th>설명</th></tr></thead><tbody>
+        <tr><td><b>날짜</b></td><td>2026-12-13, 2026.12.13, 20261213 모두 됩니다</td></tr>
+        <tr><td><b>항목</b></td><td>주일헌금, 십일조 등 (없는 항목은 새로 만듭니다)</td></tr>
+        <tr><td>헌금자</td><td>교적의 이름과 같으면 자동으로 연결됩니다. 비우면 무명</td></tr>
+        <tr><td>교적번호</td><td>동명이인이 있을 때 적으면 정확히 연결됩니다 (선택)</td></tr>
+        <tr><td><b>금액</b></td><td>숫자 (쉼표 있어도 됩니다)</td></tr>
+        <tr><td>방법 · 비고</td><td>현금·계좌이체·카드·수표·기타 (선택)</td></tr></tbody></table>
+        <div id="iiRes"></div>`,
+      buttons: [...(lastOk ? [{ label: '↶ 지난번 가져오기 되돌리기', onClick: async c => {
+        const n = s.incomes.filter(x => x.imp === last.id).length;
+        if (!(await confirmBox(`지난번에 가져온 헌금 내역 ${n}건을 지울까요?`, '되돌리기'))) return;
+        await App.bulk(() => { s.incomes = s.incomes.filter(x => x.imp !== last.id); delete s.settings.lastImp; Store.save(); });
+        c(); toast(`가져온 ${n}건을 지웠습니다.`); redraw && redraw();
+      } }] : []), { label: '양식 받기', onClick: () => IncImport.template() }, { label: '파일 고르기', cls: 'fin', onClick: async (c, ov) => {
+        const f = await pickFile('.csv,text/csv'); if (!f) return;
+        const p = IncImport.parse(await readFileText(f)), box = $('#iiRes', ov);
+        if (p.err) { box.innerHTML = `<p class="err-s">${esc(p.err)}</p>${(p.bad || []).length ? `<p class="muted"><span>확인할 줄:</span> <span class="nv">${p.bad.slice(0, 10).join(', ')}</span></p>` : ''}`; return; }
+        if (corp && p.newItems.length) { box.innerHTML = `<p class="err-s"><span>법인 모드에서는 없는 항목을 새로 만들 수 없습니다. 기초항목에 먼저 추가해 주세요:</span> <span class="nt">${esc(p.newItems.join(', '))}</span></p>`; return; }
+        box.innerHTML = `<div class="card" style="margin-top:12px;background:var(--bg2,#f7f8fa)"><h4 style="margin:0 0 8px">미리보기</h4>
+          <p><span>${p.out.length}건 · 합계</span> <b>${won(p.sum)}원</b> · <span class="nv">${fmtD(p.from)} ~ ${fmtD(p.to)}</span></p>
+          <p>교적 연결 ${p.linked}건 · 교적외 이름 ${p.outside}건 · 동명이인이라 연결 안 됨 ${p.multi}건</p>
+          ${p.newItems.length ? `<p><span>새로 만들 항목:</span> <b class="nt">${esc(p.newItems.join(', '))}</b> <span class="muted">(기부금 영수증 대상으로 만듭니다. 기초항목에서 확인하세요)</span></p>` : ''}
+          ${p.bad.length ? `<p class="err-s"><span>건너뛸 줄 ${p.bad.length}개 (날짜·금액·항목 확인):</span> <span class="nv">${p.bad.slice(0, 8).join(', ')}${p.bad.length > 8 ? ' …' : ''}</span></p>` : ''}
+          ${p.dup ? `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="iiSkip" checked> <span>이미 있는 것과 같은 내역(날짜·항목·이름·금액) ${p.dup}건은 건너뛰기</span></label>` : ''}
+          <div class="actions" style="justify-content:flex-end;margin-top:10px"><button class="btn fin" id="iiGo">가져오기</button></div></div>`;
+        $('#iiGo', ov).onclick = async () => {
+          const skip = p.dup && $('#iiSkip', ov).checked, id = 'imp' + Date.now().toString(36);
+          let n = 0;
+          await App.bulk(() => {
+            for (const nm of p.newItems) s.incomeItems.push({ id: uid(), name: nm, receipt: true });
+            for (const x of p.out) {
+              if (skip && p.have.has(p.key(x))) continue;
+              const it = s.incomeItems.find(i => i.name === x.iname);
+              const rec = { id: uid(), date: x.date, itemId: it.id, memberId: x.memberId, name: x.name, amount: x.amount, method: x.method, memo: x.memo, imp: id };
+              if (corp) rec.fund = Corp.defFund();
+              s.incomes.push(rec); n++;
+            }
+            if (n) s.settings.lastImp = { id, at: new Date().toISOString(), n };
+            Store.save();
+          });
+          c(); refreshDatalist(); toast(`헌금 내역 ${n}건을 가져왔습니다.`); redraw && redraw(p.from, p.to);
+        };
+      } }, { label: '닫기' }],
+    });
+  },
+};
+
+/* ---------------- 도움말 ---------------- */
+const HELP_DESC = {
+  home: '교인 현황, 이번 주 생일(음력 포함)·결혼기념일, 심방 일정, 월별 생일자를 한눈에 봅니다.',
+  members: '교인 등록·수정, 가족(세대) 연결, 사진, 심방·봉사·헌금 기록, 교적부 인쇄와 엑셀 내보내기.',
+  newcomers: '새신자 등록부터 정착 과정(교육·심방)까지 단계별로 관리합니다.',
+  prospects: '전도대상자(태신자)를 우선순위별로 관리하고 품은 사람을 기록합니다.',
+  visits: '심방 일정과 결과를 기록하고 날짜별로 찾아봅니다.',
+  cells: '구역(속회·목장) 편성과 구역 예배 기록을 관리합니다.',
+  courses: '교육과정 개설, 수강생, 수료 여부를 관리합니다.',
+  depts: '교회학교 부서별 학생·교사와 출석을 관리합니다.',
+  choirs: '찬양대원과 파트, 연습·출석을 관리합니다.',
+  events: '교회 행사 일정과 참석자를 관리합니다.',
+  attendance: '주일·수요 예배 출석을 체크하고 출석부를 인쇄합니다.',
+  chome: '회원·후원 현황, 지부별 현황, 회계 잔액을 한눈에 봅니다.',
+  cmembers: '회원·후원자 명부를 관리합니다.',
+  branches: '지부 정보와 지부별 회원·재정을 관리합니다.',
+  projects: '사업(프로젝트)별 예산과 수입·지출을 관리합니다.',
+  meetings: '이사회·총회 회의록과 안건을 기록합니다.',
+  officers: '임원의 임기와 선임 정보를 관리합니다.',
+  fin: '기간별 수입·지출·잔액과 항목별 현황을 봅니다.',
+  income: '헌금을 빠르게 입력합니다. 다른 프로그램의 헌금 내역도 엑셀(CSV)로 가져올 수 있습니다.',
+  sponsor: '정기후원 약정과 월별 납입을 관리합니다.',
+  expense: '지출을 입력하고 예산 초과 여부를 확인합니다.',
+  approve: '결재를 올리고 승인·반려합니다.',
+  voucher: '계정 간 대체전표를 작성합니다.',
+  journal: '현금출납장(날짜별 입출금과 잔액)을 봅니다.',
+  budget: '회계연도 예산을 항목별로 세웁니다.',
+  bmonth: '월별 예산 대비 집행 현황을 봅니다.',
+  settle: '예산 대비 결산서를 만들고 인쇄합니다.',
+  reports: '운영성과표·재무상태표 등 결산보고서를 만듭니다.',
+  stats: '개인별·가정별·기간별·항목별·주별·월별 헌금 집계를 봅니다.',
+  pledges: '건축·선교 등 작정헌금의 약정과 납입을 관리합니다.',
+  receipt: '기부금 영수증을 발급하고 발급 대장을 관리합니다.',
+  items: '수입·지출 항목과 지출 분류를 정합니다.',
+  accounts: '회계 계정과 기초잔액을 관리합니다.',
+  settings: '기관 정보, 용어, 암호, 백업·복원, 자료 점검, 언어·국가, 회계연도를 설정합니다.',
+  users: '서버 사용자와 권한(관리자·사무·재정·지부장)을 관리합니다.',
+};
+Views.help = el => {
+  const corp = isCorp(), s = S();
+  const navs = NAV.filter(n => n.p && n.p !== 'help' && App.allowed(n) && HELP_DESC[n.p]);
+  const lab = n => (n.t ? s.terms[n.t] + ' 관리' : (corp && n.lc) || n.l);
+  const faq = [
+    ['자료는 어디에 저장되나요?', Cloud.on ? '클라우드 서버에 저장되고, 권한이 있는 사용자끼리 실시간으로 함께 봅니다.' : '이 컴퓨터의 이 브라우저 안에만 저장됩니다. 인터넷으로 전송되지 않으므로, 컴퓨터 고장에 대비해 매주 [💾 백업]을 눌러 USB 등에 보관하세요.'],
+    ['다른 컴퓨터로 옮기려면?', '지금 컴퓨터에서 [💾 백업]으로 파일을 저장한 뒤, 새 컴퓨터의 환경설정 → [백업 복원하기]에서 그 파일을 고르면 됩니다.'],
+    ['쓰던 프로그램의 자료를 옮기려면?', '교적 자료는 환경설정 → [교적 엑셀(CSV) 가져오기], 헌금 내역은 수입 기록 화면의 [⤒ 가져오기]를 쓰세요. 각각 양식을 내려받아 열 이름을 맞추면 됩니다.'],
+    ['재정 비밀번호를 잊었어요.', '관리자가 백업 파일을 복원하거나, 환경설정에서 재정 비밀번호를 다시 정해야 합니다. 처음 비밀번호는 1111입니다.'],
+    ['음력 생일은 어떻게 보이나요?', '교적에서 양/음을 [음]으로 두면, 메인 화면의 이번 주 생일에 그해 양력 날짜로 바꿔 함께 보여 줍니다.'],
+    ['화면을 크게 보고 싶어요.', 'Ctrl 키를 누른 채 + 를 누르면 커지고, - 를 누르면 작아집니다. Ctrl + 0 은 원래 크기입니다.'],
+  ];
+  el.innerHTML = `<div class="page-head"><div><h2>도움말</h2><p class="muted">처음 쓰시는 분을 위한 사용 안내입니다.</p></div><div class="actions"><button class="btn" id="hPrint">🖨 인쇄</button></div></div>
+    <div class="grid2">
+      <div class="card"><h3>🚀 처음 시작하기</h3><ol style="line-height:1.9;margin:0;padding-left:20px">
+        <li>${corp ? '환경설정에서 법인 정보와 회계연도를 입력합니다.' : '환경설정에서 교회 정보와 사용 용어·회계연도를 입력합니다.'}</li>
+        <li>${corp ? '회원·후원자를 등록하거나 엑셀(CSV)로 한꺼번에 가져옵니다.' : '교인을 등록하거나 엑셀(CSV)로 한꺼번에 가져옵니다.'}</li>
+        <li>재정 메뉴의 기초항목에서 수입·지출 항목을 확인합니다.</li>
+        <li>${corp ? '후원금과 지출을 입력하고, 연말에 기부금 영수증을 발급합니다.' : '주일마다 헌금을 입력하고, 연말에 기부금 영수증을 발급합니다.'}</li>
+        <li>매주 한 번 [💾 백업]을 눌러 파일을 안전한 곳에 보관합니다.</li></ol></div>
+      <div class="card"><h3>🔒 자료 지키기</h3><ul style="line-height:1.9;margin:0;padding-left:20px">
+        <li>교인 정보와 헌금 내역은 민감한 개인정보입니다. 화면을 켜 둔 채 자리를 비우지 마세요.</li>
+        ${Cloud.on ? '<li>로그인한 계정의 권한에 맞는 메뉴만 보입니다.</li>' : '<li>여러 사람이 쓰는 컴퓨터라면 환경설정에서 [프로그램 시작 암호]를 켜 두세요.</li>'}
+        <li>재정 메뉴는 재정 비밀번호(또는 재정 권한)로 따로 보호됩니다.</li>
+        <li>주민등록번호는 저장하지 않고, 영수증을 인쇄할 때만 입력합니다.</li></ul></div>
+    </div>
+    <div class="card"><h3>📋 메뉴별 안내</h3><table class="tbl"><thead><tr><th style="width:24%">메뉴</th><th>하는 일</th></tr></thead><tbody>
+      ${navs.map(n => `<tr><td><a href="#/${n.p}"><span>${n.ic}</span> <span>${esc(lab(n))}</span></a></td><td>${HELP_DESC[n.p]}</td></tr>`).join('')}</tbody></table></div>
+    <div class="card"><h3>❓ 자주 묻는 질문</h3>${faq.map(([q, a]) => `<details style="margin:0 0 8px"><summary style="cursor:pointer;font-weight:600">${q}</summary><p style="margin:6px 0 0 16px;line-height:1.7">${a}</p></details>`).join('')}</div>
+    <div class="card"><h3>☎ 문의</h3><p class="muted" style="margin:0">사용 중 궁금한 점은 관리자(담당자)에게 먼저 문의해 주세요. 관리자는 환경설정의 [자료 점검·정리]로 자료 상태를 확인할 수 있습니다.</p></div>`;
+  $('#hPrint').onclick = () => { $$('details', el).forEach(d => { d.open = true; }); window.print(); };
+};
+
+</script>
+<script>
 /* =========================================================
  * 앱 설치(PWA)와 새 버전 알림
  * 웹 주소(https)로 배포했을 때만 동작합니다. 파일로 연 경우나 Claude 앱 안에서는 쉬고 있습니다.
@@ -13408,20 +14447,21 @@ Views.settings = el => {
           <div class="form-grid">${fieldHtml({ k: 'pwCur', label: '현재 비밀번호', type: 'password' }, '')}${fieldHtml({ k: 'pw1', label: '새 비밀번호', type: 'password' }, '')}${fieldHtml({ k: 'pw2', label: '새 비밀번호 확인', type: 'password' }, '')}</div>
           <div class="actions" style="justify-content:flex-end;margin-top:12px"><button class="btn fin" id="pwSave">비밀번호 저장</button></div></div>
       </div></div>
-    ${regionCard()}${regionFormCard()}${langPackCard()}${Appr.card()}${Cloud.on ? '' : orgCard()}${cloudCard()}${Pwa.card()}${Cloud.on ? '' : Demo.card()}
+    ${AppLock.card()}${regionCard()}${regionFormCard()}${langPackCard()}${Appr.card()}${Cloud.on ? '' : orgCard()}${cloudCard()}${Pwa.card()}${Cloud.on ? '' : Demo.card()}
     <div class="card"><h3>💾 데이터 관리 <span class="sub">마지막 백업: ${lb ? lb.replace('T', ' ').slice(0, 16) : '없음'} · 저장 방식: ${{ indexeddb: '브라우저 저장소(IndexedDB)', localstorage: '브라우저 저장소(localStorage)', memory: '임시 메모리 — 꼭 백업하세요', cloud: '클라우드 서버', demo: '체험 모드 (저장 안 됨)' }[Store.mode]}</span></h3>
       <p class="hint" style="margin:0 0 12px">모든 자료는 <b>이 컴퓨터의 이 브라우저</b>에만 저장되며 인터넷으로 전송되지 않습니다. 컴퓨터 고장·브라우저 초기화에 대비해 <b>매주 백업 파일을 USB나 클라우드에 보관</b>하세요. 다른 컴퓨터로 옮길 때도 백업 파일을 복원하면 됩니다.</p>
       <div class="actions">
         <button class="btn primary" id="dBackup">⤓ 백업 저장하기</button><button class="btn" id="dRestore">⤒ 백업 복원하기</button>
         <button class="btn" id="dTpl">교적 엑셀(CSV) 양식 받기</button><button class="btn" id="dImport">교적 엑셀(CSV) 가져오기</button>
         <button class="btn" id="dSample">샘플 데이터 넣기</button><button class="btn danger" id="dReset">전체 초기화</button></div></div>
+    ${DataCheck.card()}
     <div class="card"><h3>ℹ️ 프로그램 정보</h3><p class="muted" style="margin:0;line-height:1.7">${corp ? '<span class="nv">' + ED_NAME + '</span> <span class="nv">v1.9 · 법인 모드: 회원·후원자, 정기후원, 지부·사업, 이사회·총회, 임원 명부와 법인 회계(복식 대체전표, 운영성과표·재무상태표, 공익법인 기부금 영수증)가 하나의 회원 데이터로 연동됩니다.</span>' : '<span>' + ED_NAME + '</span> v1.9 · 행정(교적·새신자·태신자·심방·구역·교육·교회학교·찬양대·행사·출석)과 재정(헌금·지출·출납장·예결산·집계·작정헌금·기부금영수증)이 하나의 교적 데이터로 연동됩니다.'}<br>인터넷 연결 없이 동작하며, 크롬·엣지 브라우저 사용을 권장합니다.</p></div>`;
   if (corp) { const pd = $('[name=pboDate]', el); if (pd) pd.addEventListener('change', () => {
     const v = pd.value; if (!v) return; const y = Number(v.slice(0, 4)), f = $('[name=pboFrom]', el), t = $('[name=pboTo]', el);
     if (!f.value) f.value = `${y}-01-01`; if (!t.value) t.value = `${y + 5}-12-31`;
     toast(`발급기간을 ${y}.01.01 ~ ${y + 5}.12.31(6년)로 채웠습니다. 지정 고시 내용과 같은지 확인하세요.`);
   }); }
-  Appr.bindCard(el); Pwa.bindCard(el); bindRegionCard(el); bindRegionFormCard(el); bindLangPackCard(el);
+  Appr.bindCard(el); Pwa.bindCard(el); AppLock.bindCard(el); DataCheck.bindCard(el); bindRegionCard(el); bindRegionFormCard(el); bindLangPackCard(el);
   $('#chSave').onclick = async () => {
     const v = readForm($('#chForm'), chFields); if (!v) return;
     const was = FY.sm(), now = Number(v.fyStart) || 1;
@@ -13687,8 +14727,9 @@ const NAV = [
   { grp: '설정' },
   { p: 'settings', l: '환경설정', ic: '🛠' },
   { p: 'users', l: '사용자 관리', ic: '👤' }, // 클라우드 전에는 안내·권한 체험 화면
+  { p: 'help', l: '도움말', ic: '❓' },
 ];
-const NAV_ROLES = { chome: 'admin staff finance leader', cmembers: 'admin staff leader', branches: 'admin staff finance leader', projects: 'admin staff finance', meetings: 'admin staff', officers: 'admin staff', sponsor: 'admin finance', home: 'admin staff leader', members: 'admin staff leader', cells: 'admin staff leader', depts: 'admin staff leader', attendance: 'admin staff leader', events: 'admin staff leader', settings: 'admin staff finance leader', users: 'admin', approve: 'admin finance' };
+const NAV_ROLES = { chome: 'admin staff finance leader', cmembers: 'admin staff leader', branches: 'admin staff finance leader', projects: 'admin staff finance', meetings: 'admin staff', officers: 'admin staff', sponsor: 'admin finance', home: 'admin staff leader', members: 'admin staff leader', cells: 'admin staff leader', depts: 'admin staff leader', attendance: 'admin staff leader', events: 'admin staff leader', settings: 'admin staff finance leader', help: 'admin staff finance leader', users: 'admin', approve: 'admin finance' };
 const App = {
   finUnlocked: () => (Cloud.on ? Cloud.canFin() : (!S().settings.finPwOn || sessionStorage.getItem('cs-fin') === '1')),
   allowed: n => (n.cloud ? Cloud.on : true) && (n.p !== 'approve' || Appr.on()) && (!n.org || n.org === (isCorp() ? 'corp' : 'church')) && (!Cloud.on || (NAV_ROLES[n.p] || (n.fin ? 'admin finance' : 'admin staff')).split(' ').includes(Cloud.role)),
@@ -13740,6 +14781,7 @@ const App = {
       : `<a href="#/${n.p}" data-p="${n.p}" class="${n.fin ? 'fin' : ''}"><span class="ic">${n.ic}</span>${esc(n.t ? s.terms[n.t] + ' 관리' : lab(n))}${n.p === 'approve' && Appr.pending().length ? ` <span class="badge b-amber" style="margin-left:auto">${Appr.pending().length}</span>` : ''}</a>`).join('');
     $('#lockBtn').textContent = un ? '🔓 재정 잠그기' : '🔒 재정 열기';
     $('#lockBtn').style.display = s.settings.finPwOn && !Cloud.on ? '' : 'none';
+    $('#appLockBtn').style.display = AppLock.isOn() ? '' : 'none';
     const orgs = Cloud.on ? [] : Orgs.list;
     $('#userBox').innerHTML = orgs.length > 1 && !Cloud.demo ? `<select id="orgSel" title="기관 전환">${orgs.map(o => opt(o.id, (o.type === 'corp' ? '🏛 ' : '⛪ ') + (o.name || '(이름 없음)'), Orgs.active)).join('')}</select>` : Cloud.demo ? Demo.bar() : Cloud.on ? `${Cloud.orgPicker()}<span class="badge b-blue" title="${esc(Cloud.user.email)}">👤 ${esc(Cloud.profile.name || Cloud.user.email)} · ${esc(roleLabels()[Cloud.role])}</span> <button class="btn sm ghost" onclick="Cloud.logout()">로그아웃</button>` : '';
     if (!Cloud.on && Cloud.orgs().length && location.protocol !== 'file:' && !IN_APP) $('#userBox').insertAdjacentHTML('beforeend', ' <button class="btn sm primary" id="srvLogin" title="서버 계정으로 로그인">🔐 로그인</button>');
@@ -13792,6 +14834,7 @@ const App = {
     refreshDatalist();
     if (isCorp()) Vocab.start(); else Vocab.stop();
     I18N.start(); I18N.refresh(); LangPacks.sync();
+    await AppLock.gate();
     App.renderShell();
     if (hash != null && location.hash !== hash) { location.hash = hash; } else App.route();
     setSaveInd(Store.mode === 'demo' ? '체험 모드 · 저장 안 됨' : Store.mode === 'memory' ? '자동저장 불가' : '자동 저장됨');
@@ -13833,11 +14876,13 @@ const App = {
     if (ED_TYPE && S().church.orgType !== ED_TYPE) toast(`이 프로그램은 ${ED_TYPE === 'corp' ? '법인용' : '교회용'}인데 ${isCorp() ? '사단법인' : '교회'} 자료가 열렸습니다. 연결한 서버를 확인하세요.`, 'err');
     if (isCorp()) Vocab.start();
     I18N.start(); I18N.refresh(); LangPacks.sync();
+    await AppLock.gate();
     App.renderShell();
     window.addEventListener('hashchange', App.route);
     $('#langBtn').onclick = App_langPick; $('#langBtn').textContent = '🌐 ' + I18N.lang.toUpperCase();
     $('#lockBtn').onclick = () => (App.finUnlocked() ? App.lock() : App.askFinPw(() => App.route()));
     $('#backupBtn').onclick = App.backup;
+    $('#appLockBtn').onclick = () => AppLock.lockNow();
     $('#gq').addEventListener('keydown', e => { if (e.key === 'Enter') { Views.members.st = Object.assign(Views.members.st || {}, { status: 'all', field: 'all' }); location.hash = (isCorp() ? '#/cmembers' : '#/members') + '?q=' + encodeURIComponent(e.target.value.trim()); e.target.select(); } });
     if (Store.mode === 'memory') toast('이 환경에서는 자동 저장이 되지 않습니다. 작업 후 반드시 백업하세요.', 'err');
     App.route();
