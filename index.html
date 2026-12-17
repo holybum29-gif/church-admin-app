@@ -296,6 +296,8 @@ body.role-leader main:not(.allow-write) [data-x]{display:none!important}
 #userBox select{padding:4px 8px;border:1px solid var(--line2);border-radius:6px;background:#fff;font-size:13px}
 body.demo #saveInd{display:none}
 .auth-trial{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line2);text-align:center;font-size:13px}.auth-trial small{display:block;color:var(--muted);margin-top:4px}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 10px;max-height:340px;overflow:auto;padding:6px;border:1px solid #d8dee8;border-radius:8px}
+.pick-grid label{display:flex;gap:6px;align-items:center;font-size:13px;padding:2px 0}
 
 </style>
 </head>
@@ -1665,7 +1667,7 @@ window.CLOUD_CONFIG = {
 "학교":"School",
 "전도자(교인)":"Evangelist (member)",
 "접촉중":"In contact",
-"교회방문":"Visited church",
+"교회방문":"Church visit",
 "보류":"On hold",
 "기도제목·접촉 기록":"Prayer requests & contact log",
 "새신자로":"To newcomers",
@@ -1795,7 +1797,7 @@ window.CLOUD_CONFIG = {
 "주일 오후예배":"Sunday afternoon service",
 "새벽기도회":"Early morning prayer",
 "교회학교":"Church school",
-"출석 체크":"Check attendance",
+"출석 체크":"Checked in",
 "월별 출석 현황":"Monthly attendance",
 "장기 결석자":"Long-term absentees",
 "출석 관리":"Attendance",
@@ -1853,7 +1855,7 @@ window.CLOUD_CONFIG = {
 "기독교대한하나님의성회":"Assemblies of God of Korea",
 "대한기독교나사렛성결회":"Korea Nazarene Church",
 "담임목사(대표자)":"Senior Pastor (representative)",
-"전화":"Phone",
+"전화":"Phone call",
 "팩스":"Fax",
 "홈페이지":"Website",
 "고유번호(기부금영수증용)":"Registration no. (for donation receipts)",
@@ -2655,7 +2657,186 @@ window.CLOUD_CONFIG = {
 "월 교육횟수":"Sessions per month",
 "내용·메모":"Content · Memo",
 "교육 관리 — 추가":"Course management — Add",
-"교육 관리 — 수정":"Course management — Edit"};
+"교육 관리 — 수정":"Course management — Edit",
+"인쇄·엑셀로 내보낼 항목을 고릅니다":"Choose the fields to print or export to Excel",
+"☑ 항목 골라 인쇄":"☑ Print selected fields",
+"항목 골라 인쇄":"Print selected fields",
+"현재 목록의 교인을 고른 항목으로 인쇄하거나 엑셀(CSV)로 내려받습니다.":"Print the members in the current list with the chosen fields, or download them as Excel (CSV).",
+"대상:":"Records:",
+"기본값":"Default",
+"가로 방향으로 인쇄":"Print in landscape",
+"항목을 하나 이상 고르세요.":"Choose at least one field.",
+"이력 ({0})":"History ({0})",
+"은사·기도제목·소속 기관·봉사 이력을 날짜와 함께 쌓아 둡니다. 행을 클릭하면 고치거나 지울 수 있습니다.":"Keep a dated history of gifts, prayer requests, affiliations and service. Click a row to edit or delete it.",
+"확인일":"Identified on",
+"기도일":"Prayer date",
+"기도 대상자":"Prayed for",
+"기도 현황":"Prayer status",
+"기도 내용":"Prayer details",
+"응답됨":"Answered",
+"계속기도":"Keep praying",
+"마침":"Closed",
+"🎁 은사":"🎁 Spiritual gifts",
+"🙏 기도제목":"🙏 Prayer requests",
+"🏛 소속 기관":"🏛 Affiliations",
+"🤝 봉사 기관":"🤝 Ministries served",
+"소속 기관":"Affiliations",
+"봉사 기관":"Ministries served",
+"기관(선교회·위원회)":"Group (fellowship / committee)",
+"직분·직책":"Office / role",
+"임직·시작일":"Appointed / start date",
+"봉사처":"Ministry",
+"역할·직책":"Role / position",
+"은사 — 추가":"Spiritual gifts — Add",
+"은사 — 수정":"Spiritual gifts — Edit",
+"기도제목 — 추가":"Prayer requests — Add",
+"기도제목 — 수정":"Prayer requests — Edit",
+"소속 기관 — 추가":"Affiliations — Add",
+"소속 기관 — 수정":"Affiliations — Edit",
+"봉사 기관 — 추가":"Ministries served — Add",
+"봉사 기관 — 수정":"Ministries served — Edit",
+"이 항목을 삭제할까요?":"Delete this entry?",
+"등록된 내용이 없습니다.":"Nothing recorded yet.",
+"가르침":"Teaching",
+"섬김":"Serving",
+"중보기도":"Intercession",
+"구제":"Mercy / giving",
+"행정":"Administration",
+"상담":"Counseling",
+"방언":"Tongues",
+"치유":"Healing",
+"지혜":"Wisdom",
+"믿음":"Faith",
+"악기":"Instrument",
+"남선교회":"Men's mission society",
+"여선교회":"Women's mission society",
+"청년회":"Young adults' fellowship",
+"장년회":"Adults' fellowship",
+"권사회":"Kwonsa fellowship",
+"안수집사회":"Ordained deacons' fellowship",
+"제직회":"Church officers' council",
+"당회":"Session (elders' board)",
+"주차":"Parking",
+"안내":"Ushering",
+"식당":"Kitchen",
+"방송·영상":"Media / broadcast",
+"꽃꽂이":"Flowers",
+"차량":"Transportation",
+"새가족부":"New family ministry",
+"선교부":"Missions",
+"주관":"Organizer",
+"인원(예상/참여)":"Headcount (exp./actual)",
+"사용경비":"Spent",
+"세부일정":"Schedule",
+"행사 관리 — 추가":"Events — Add",
+"행사 관리 — 수정":"Events — Edit",
+"주관 기관":"Organizing group",
+"예상 인원":"Expected attendance",
+"참여 인원":"Actual attendance",
+"예산(예상 경비)":"Budget (expected cost)",
+"사용 경비":"Amount spent",
+"🗓 세부 일정":"🗓 Detailed schedule",
+"세부 일정":"Detailed schedule",
+"세부 일정 — 추가":"Detailed schedule — Add",
+"세부 일정 — 수정":"Detailed schedule — Edit",
+"강사·담당":"Speaker / in charge",
+"예) 10:00~12:00":"e.g. 10:00–12:00",
+"교육부":"Education dept.",
+"예배 기록":"Worship log",
+"예배마다 사회·설교·기도·찬양 담당과 참여 인원을 기록합니다. 행을 클릭하면 그날 출석·결석 교인이 보입니다.":"Record the leader, preacher, prayer, music and attendance for each service. Click a row to see who attended or was absent that day.",
+"사회":"Leader",
+"설교":"Sermon by",
+"설교 제목":"Sermon title",
+"기도":"Prayer",
+"찬양":"Music",
+"예배 기록 — 추가":"Worship log — Add",
+"예배 기록 — 수정":"Worship log — Edit",
+"사회자":"Leader (MC)",
+"설교자":"Preacher",
+"대표기도":"Pastoral prayer by",
+"찬양·특송":"Choir / special music",
+"비우면 출석 체크 수":"Leave blank to use check-in count",
+"메모 (광고·특이사항)":"Notes (announcements, remarks)",
+"재적 {0}명":"{0} enrolled",
+"남 {0}명":"Male {0}",
+"여 {0}명":"Female {0}",
+"교인 외 {0}명":"Guests {0}",
+"결석 교인":"Absent members",
+"결석한 교인이 없습니다.":"No one was absent.",
+"이 날짜·예배의 출석 체크 기록이 없습니다. [출석 체크] 탭에서 먼저 출석을 체크하면 결석 교인이 여기에 표시됩니다.":"There is no check-in for this date and service. Check attendance on the [Check-in] tab first and absentees will appear here.",
+"기도자":"Prayer by",
+"재적":"Enrolled",
+"예배 참석 교인":"Members present",
+"👥 재적 교인 모두 넣기":"👥 Add all enrolled members",
+"구역예배 기록 — 추가":"Cell meeting log — Add",
+"구역예배 기록 — 수정":"Cell meeting log — Edit",
+"비우면 참석 명단 수":"Leave blank to use the roster count",
+"함께 심방받은 교인":"Others visited together",
+"심방 관리 — 추가":"Pastoral visits — Add",
+"심방 관리 — 수정":"Pastoral visits — Edit",
+"심방 헌금":"Visit offering",
+"심방 내용·설교":"Visit notes / message",
+"상담 내용":"Counseling notes",
+"외 {0}명":" +{0} others",
+"새신자 양육 횟수를 정합니다":"Set the number of new-member nurture sessions",
+"⚙ 양육 횟수":"⚙ Nurture sessions",
+"양육":"Nurture",
+"양육 {0} / {1}회":"Nurture {0} / {1}",
+"양육 {0} / {1}회 · 이수":"Nurture {0} / {1} · Completed",
+"📖 양육 기록":"📖 Nurture log",
+"양육 기록":"Nurture log",
+"양육 기록 — 추가":"Nurture log — Add",
+"양육 기록 — 수정":"Nurture log — Edit",
+"양육일":"Session date",
+"과정·주제":"Course / topic",
+"양육자":"Mentor",
+"1주 구원의 확신":"Wk 1 Assurance of salvation",
+"2주 교회 생활":"Wk 2 Church life",
+"3주 말씀과 기도":"Wk 3 Word and prayer",
+"4주 섬김과 교제":"Wk 4 Service and fellowship",
+"면담":"Interview",
+"새신자 관리 — 추가":"New members — Add",
+"새신자 관리 — 수정":"New members — Edit",
+"전 교회":"Previous church",
+"전 교회 직분":"Office at previous church",
+"과정 및 결과 (면담 기록)":"Progress and outcome (interview notes)",
+"새신자 양육 설정":"New-member nurture settings",
+"양육 이수 기준 (횟수)":"Sessions required to complete",
+"양육 기록이 이 횟수 이상이면 '양육 이수'로 봅니다.":"A newcomer with at least this many sessions counts as having completed nurture.",
+"관찰여부 전체":"All follow-up states",
+"대상구분 전체":"All types",
+"양육 전체":"All nurture states",
+"양육 진행중":"Nurture in progress",
+"양육 이수":"Nurture completed",
+"가능성":"Likelihood",
+"접촉":"Contacts",
+"📝 접촉·전도 기록":"📝 Contact & outreach log",
+"접촉·전도 기록":"Contact & outreach log",
+"접촉·전도 기록 — 추가":"Contact log — Add",
+"접촉·전도 기록 — 수정":"Contact log — Edit",
+"접촉한 사람":"Contacted by",
+"내용·반응":"Notes / response",
+"만남":"Meeting",
+"문자":"Text message",
+"선물":"Gift",
+"초청":"Invitation",
+"태신자 관리 — 추가":"Prospects — Add",
+"태신자 관리 — 수정":"Prospects — Edit",
+"등록 가능성":"Likelihood of joining",
+"높음":"High",
+"보통":"Medium",
+"낮음":"Low",
+"기도제목·과정 및 결과":"Prayer requests / progress and outcome",
+"지도교사":"Faculty advisor",
+"회장":"President",
+"직업·직위":"Occupation / position",
+"교회학교 관리 — 추가":"Church school — Add",
+"교회학교 관리 — 수정":"Church school — Edit",
+"회장(학생)":"President (student)",
+"부회장·임원":"Vice president / officers",
+"찬양대 관리 — 추가":"Choirs — Add",
+"찬양대 관리 — 수정":"Choirs — Edit",
+"악기·오케스트라":"Instruments / orchestra"};
 
 </script>
 <script>
@@ -3956,7 +4137,7 @@ window.CLOUD_CONFIG = {
 "전도자":"传福音者",
 "우선순위":"优先顺序",
 "상태":"状态",
-"기도중":"祷告中",
+"기도중":"代祷中",
 "나이(대략)":"年龄(大约)",
 "전도자와의 관계":"与传福音者的关系",
 "가족":"家人",
@@ -3967,7 +4148,7 @@ window.CLOUD_CONFIG = {
 "학교":"学校",
 "전도자(교인)":"传福音者(信徒)",
 "접촉중":"接触中",
-"교회방문":"来过教会",
+"교회방문":"访问教会",
 "보류":"保留",
 "기도제목·접촉 기록":"代祷事项·接触记录",
 "새신자로":"转为新朋友",
@@ -4414,7 +4595,7 @@ window.CLOUD_CONFIG = {
 "결재를 사용하고 있습니다. 새로 입력하거나 고친 기록은 결재({0})를 거쳐 확정됩니다. 작성자: {1}":"正在使用审批。新录入或修改的记录须经审批({0})后确定。作成者: {1}",
 "작성자를 {0}(으)로 바꿨습니다.":"作成者已改为{0}。",
 "· 반려":"· 退回",
-"{0}건":"{0}笔",
+"{0}건":"{0}条",
 "승인 전 기록은 결산·보고서에 반영되지 않습니다.":"批准前的记录不反映在决算·报告中。",
 "결재 대기":"待审批",
 "{0}이 있습니다.{1}":"有{0}。{1}",
@@ -4957,7 +5138,186 @@ window.CLOUD_CONFIG = {
 "월 교육횟수":"每月教育次数",
 "내용·메모":"内容·备注",
 "교육 관리 — 추가":"教育管理 — 添加",
-"교육 관리 — 수정":"教育管理 — 修改"};
+"교육 관리 — 수정":"教育管理 — 修改",
+"인쇄·엑셀로 내보낼 항목을 고릅니다":"选择要打印或导出到Excel的项目",
+"☑ 항목 골라 인쇄":"☑ 选择项目打印",
+"항목 골라 인쇄":"选择项目打印",
+"현재 목록의 교인을 고른 항목으로 인쇄하거나 엑셀(CSV)로 내려받습니다.":"将当前名单中的教友按所选项目打印或下载为Excel(CSV)。",
+"대상:":"对象:",
+"기본값":"默认",
+"가로 방향으로 인쇄":"横向打印",
+"항목을 하나 이상 고르세요.":"请至少选择一个项目。",
+"이력 ({0})":"履历 ({0})",
+"은사·기도제목·소속 기관·봉사 이력을 날짜와 함께 쌓아 둡니다. 행을 클릭하면 고치거나 지울 수 있습니다.":"按日期累积记录恩赐、代祷事项、所属机构和服事履历。点击行可修改或删除。",
+"확인일":"确认日",
+"기도일":"代祷日",
+"기도 대상자":"代祷对象",
+"기도 현황":"代祷状况",
+"기도 내용":"代祷内容",
+"응답됨":"已蒙应允",
+"계속기도":"继续代祷",
+"마침":"结束",
+"🎁 은사":"🎁 恩赐",
+"🙏 기도제목":"🙏 代祷事项",
+"🏛 소속 기관":"🏛 所属机构",
+"🤝 봉사 기관":"🤝 服事机构",
+"소속 기관":"所属机构",
+"봉사 기관":"服事机构",
+"기관(선교회·위원회)":"机构(宣教会·委员会)",
+"직분·직책":"职分·职务",
+"임직·시작일":"任职·开始日",
+"봉사처":"服事处",
+"역할·직책":"角色·职务",
+"은사 — 추가":"恩赐 — 添加",
+"은사 — 수정":"恩赐 — 修改",
+"기도제목 — 추가":"代祷事项 — 添加",
+"기도제목 — 수정":"代祷事项 — 修改",
+"소속 기관 — 추가":"所属机构 — 添加",
+"소속 기관 — 수정":"所属机构 — 修改",
+"봉사 기관 — 추가":"服事机构 — 添加",
+"봉사 기관 — 수정":"服事机构 — 修改",
+"이 항목을 삭제할까요?":"要删除此项吗?",
+"등록된 내용이 없습니다.":"暂无记录。",
+"가르침":"教导",
+"섬김":"服侍",
+"중보기도":"代祷",
+"구제":"救济",
+"행정":"行政",
+"상담":"辅导",
+"방언":"方言",
+"치유":"医治",
+"지혜":"智慧",
+"믿음":"信心",
+"악기":"乐器",
+"남선교회":"男宣教会",
+"여선교회":"女宣教会",
+"청년회":"青年会",
+"장년회":"壮年会",
+"권사회":"劝师会",
+"안수집사회":"按立执事会",
+"제직회":"执事会",
+"당회":"堂会",
+"주차":"停车",
+"안내":"接待",
+"식당":"食堂",
+"방송·영상":"广播·影像",
+"꽃꽂이":"插花",
+"차량":"车辆",
+"새가족부":"新家庭部",
+"선교부":"宣教部",
+"주관":"主办",
+"인원(예상/참여)":"人数(预计/参加)",
+"사용경비":"使用经费",
+"세부일정":"详细日程",
+"행사 관리 — 추가":"活动管理 — 添加",
+"행사 관리 — 수정":"活动管理 — 修改",
+"주관 기관":"主办机构",
+"예상 인원":"预计人数",
+"참여 인원":"参加人数",
+"예산(예상 경비)":"预算(预计经费)",
+"사용 경비":"使用经费",
+"🗓 세부 일정":"🗓 详细日程",
+"세부 일정":"详细日程",
+"세부 일정 — 추가":"详细日程 — 添加",
+"세부 일정 — 수정":"详细日程 — 修改",
+"강사·담당":"讲师·负责人",
+"예) 10:00~12:00":"例) 10:00~12:00",
+"교육부":"教育部",
+"예배 기록":"礼拜记录",
+"예배마다 사회·설교·기도·찬양 담당과 참여 인원을 기록합니다. 행을 클릭하면 그날 출석·결석 교인이 보입니다.":"记录每次礼拜的司会、讲道、祷告、赞美负责人及参加人数。点击行可查看当天出席与缺席的教友。",
+"사회":"司会",
+"설교":"讲道",
+"설교 제목":"讲道题目",
+"기도":"祷告",
+"찬양":"赞美",
+"예배 기록 — 추가":"礼拜记录 — 添加",
+"예배 기록 — 수정":"礼拜记录 — 修改",
+"사회자":"司会者",
+"설교자":"讲道者",
+"대표기도":"代表祷告",
+"찬양·특송":"赞美·献唱",
+"비우면 출석 체크 수":"留空则使用出席登记人数",
+"메모 (광고·특이사항)":"备注(报告·特殊事项)",
+"재적 {0}명":"在籍 {0}人",
+"남 {0}명":"男 {0}人",
+"여 {0}명":"女 {0}人",
+"교인 외 {0}명":"教友外 {0}人",
+"결석 교인":"缺席教友",
+"결석한 교인이 없습니다.":"没有缺席的教友。",
+"이 날짜·예배의 출석 체크 기록이 없습니다. [출석 체크] 탭에서 먼저 출석을 체크하면 결석 교인이 여기에 표시됩니다.":"此日期与礼拜没有出席登记。请先在[出席登记]标签中登记,缺席教友即会显示在这里。",
+"기도자":"祷告者",
+"재적":"在籍",
+"예배 참석 교인":"礼拜出席教友",
+"👥 재적 교인 모두 넣기":"👥 加入全部在籍教友",
+"구역예배 기록 — 추가":"小组礼拜记录 — 添加",
+"구역예배 기록 — 수정":"小组礼拜记录 — 修改",
+"비우면 참석 명단 수":"留空则使用出席名单人数",
+"함께 심방받은 교인":"一同接受探访的教友",
+"심방 관리 — 추가":"探访管理 — 添加",
+"심방 관리 — 수정":"探访管理 — 修改",
+"심방 헌금":"探访奉献",
+"심방 내용·설교":"探访内容·讲道",
+"상담 내용":"辅导内容",
+"외 {0}명":" 等{0}人",
+"새신자 양육 횟수를 정합니다":"设定新人培育次数",
+"⚙ 양육 횟수":"⚙ 培育次数",
+"양육":"培育",
+"양육 {0} / {1}회":"培育 {0} / {1}次",
+"양육 {0} / {1}회 · 이수":"培育 {0} / {1}次 · 已结业",
+"📖 양육 기록":"📖 培育记录",
+"양육 기록":"培育记录",
+"양육 기록 — 추가":"培育记录 — 添加",
+"양육 기록 — 수정":"培育记录 — 修改",
+"양육일":"培育日",
+"과정·주제":"课程·主题",
+"양육자":"培育者",
+"1주 구원의 확신":"第1周 得救的确据",
+"2주 교회 생활":"第2周 教会生活",
+"3주 말씀과 기도":"第3周 圣言与祷告",
+"4주 섬김과 교제":"第4周 服侍与团契",
+"면담":"面谈",
+"새신자 관리 — 추가":"新人管理 — 添加",
+"새신자 관리 — 수정":"新人管理 — 修改",
+"전 교회":"原教会",
+"전 교회 직분":"原教会职分",
+"과정 및 결과 (면담 기록)":"过程及结果(面谈记录)",
+"새신자 양육 설정":"新人培育设置",
+"양육 이수 기준 (횟수)":"结业标准(次数)",
+"양육 기록이 이 횟수 이상이면 '양육 이수'로 봅니다.":"培育记录达到此次数即视为“培育结业”。",
+"관찰여부 전체":"全部观察状态",
+"대상구분 전체":"全部对象类型",
+"양육 전체":"全部培育状态",
+"양육 진행중":"培育进行中",
+"양육 이수":"培育结业",
+"가능성":"可能性",
+"접촉":"接触",
+"📝 접촉·전도 기록":"📝 接触·传福音记录",
+"접촉·전도 기록":"接触·传福音记录",
+"접촉·전도 기록 — 추가":"接触·传福音记录 — 添加",
+"접촉·전도 기록 — 수정":"接触·传福音记录 — 修改",
+"접촉한 사람":"接触者",
+"내용·반응":"内容·反应",
+"만남":"见面",
+"문자":"短信",
+"선물":"礼物",
+"초청":"邀请",
+"태신자 관리 — 추가":"福音对象管理 — 添加",
+"태신자 관리 — 수정":"福音对象管理 — 修改",
+"등록 가능성":"登记可能性",
+"높음":"高",
+"보통":"一般",
+"낮음":"低",
+"기도제목·과정 및 결과":"代祷事项·过程及结果",
+"지도교사":"指导老师",
+"회장":"会长",
+"직업·직위":"职业·职位",
+"교회학교 관리 — 추가":"主日学管理 — 添加",
+"교회학교 관리 — 수정":"主日学管理 — 修改",
+"회장(학생)":"会长(学生)",
+"부회장·임원":"副会长·干部",
+"찬양대 관리 — 추가":"诗班管理 — 添加",
+"찬양대 관리 — 수정":"诗班管理 — 修改",
+"악기·오케스트라":"乐器·乐团"};
 
 </script>
 <script>
@@ -7259,7 +7619,186 @@ window.CLOUD_CONFIG = {
 "월 교육횟수":"月の教育回数",
 "내용·메모":"内容・メモ",
 "교육 관리 — 추가":"教育管理 — 追加",
-"교육 관리 — 수정":"教育管理 — 修正"};
+"교육 관리 — 수정":"教育管理 — 修正",
+"인쇄·엑셀로 내보낼 항목을 고릅니다":"印刷・Excel出力する項目を選びます",
+"☑ 항목 골라 인쇄":"☑ 項目を選んで印刷",
+"항목 골라 인쇄":"項目を選んで印刷",
+"현재 목록의 교인을 고른 항목으로 인쇄하거나 엑셀(CSV)로 내려받습니다.":"現在の一覧の教会員を、選んだ項目で印刷またはExcel(CSV)でダウンロードします。",
+"대상:":"対象:",
+"기본값":"既定値",
+"가로 방향으로 인쇄":"横向きで印刷",
+"항목을 하나 이상 고르세요.":"項目を1つ以上選んでください。",
+"이력 ({0})":"履歴 ({0})",
+"은사·기도제목·소속 기관·봉사 이력을 날짜와 함께 쌓아 둡니다. 행을 클릭하면 고치거나 지울 수 있습니다.":"賜物・祈祷課題・所属機関・奉仕の履歴を日付とともに記録します。行をクリックすると修正・削除できます。",
+"확인일":"確認日",
+"기도일":"祈祷日",
+"기도 대상자":"祈りの対象者",
+"기도 현황":"祈りの状況",
+"기도 내용":"祈りの内容",
+"응답됨":"応答された",
+"계속기도":"祈り続ける",
+"마침":"終了",
+"🎁 은사":"🎁 賜物",
+"🙏 기도제목":"🙏 祈祷課題",
+"🏛 소속 기관":"🏛 所属機関",
+"🤝 봉사 기관":"🤝 奉仕機関",
+"소속 기관":"所属機関",
+"봉사 기관":"奉仕機関",
+"기관(선교회·위원회)":"機関(宣教会・委員会)",
+"직분·직책":"職分・役職",
+"임직·시작일":"任職・開始日",
+"봉사처":"奉仕先",
+"역할·직책":"役割・役職",
+"은사 — 추가":"賜物 — 追加",
+"은사 — 수정":"賜物 — 修正",
+"기도제목 — 추가":"祈祷課題 — 追加",
+"기도제목 — 수정":"祈祷課題 — 修正",
+"소속 기관 — 추가":"所属機関 — 追加",
+"소속 기관 — 수정":"所属機関 — 修正",
+"봉사 기관 — 추가":"奉仕機関 — 追加",
+"봉사 기관 — 수정":"奉仕機関 — 修正",
+"이 항목을 삭제할까요?":"この項目を削除しますか?",
+"등록된 내용이 없습니다.":"登録された内容はありません。",
+"가르침":"教え",
+"섬김":"仕え",
+"중보기도":"とりなしの祈り",
+"구제":"施し",
+"행정":"管理",
+"상담":"相談",
+"방언":"異言",
+"치유":"癒し",
+"지혜":"知恵",
+"믿음":"信仰",
+"악기":"楽器",
+"남선교회":"男性宣教会",
+"여선교회":"女性宣教会",
+"청년회":"青年会",
+"장년회":"壮年会",
+"권사회":"勧士会",
+"안수집사회":"按手執事会",
+"제직회":"諸職会",
+"당회":"長老会",
+"주차":"駐車",
+"안내":"案内",
+"식당":"食堂",
+"방송·영상":"放送・映像",
+"꽃꽂이":"生け花",
+"차량":"車両",
+"새가족부":"新家族部",
+"선교부":"宣教部",
+"주관":"主管",
+"인원(예상/참여)":"人数(予想/参加)",
+"사용경비":"使用経費",
+"세부일정":"詳細日程",
+"행사 관리 — 추가":"行事管理 — 追加",
+"행사 관리 — 수정":"行事管理 — 修正",
+"주관 기관":"主管機関",
+"예상 인원":"予想人数",
+"참여 인원":"参加人数",
+"예산(예상 경비)":"予算(予想経費)",
+"사용 경비":"使用経費",
+"🗓 세부 일정":"🗓 詳細日程",
+"세부 일정":"詳細日程",
+"세부 일정 — 추가":"詳細日程 — 追加",
+"세부 일정 — 수정":"詳細日程 — 修正",
+"강사·담당":"講師・担当",
+"예) 10:00~12:00":"例) 10:00~12:00",
+"교육부":"教育部",
+"예배 기록":"礼拝記録",
+"예배마다 사회·설교·기도·찬양 담당과 참여 인원을 기록합니다. 행을 클릭하면 그날 출석·결석 교인이 보입니다.":"礼拝ごとに司会・説教・祈り・賛美の担当と参加人数を記録します。行をクリックするとその日の出席・欠席者が表示されます。",
+"사회":"司会",
+"설교":"説教",
+"설교 제목":"説教題",
+"기도":"祈り",
+"찬양":"賛美",
+"예배 기록 — 추가":"礼拝記録 — 追加",
+"예배 기록 — 수정":"礼拝記録 — 修正",
+"사회자":"司会者",
+"설교자":"説教者",
+"대표기도":"代表祈祷",
+"찬양·특송":"賛美・特別賛美",
+"비우면 출석 체크 수":"空欄ならチェック数",
+"메모 (광고·특이사항)":"メモ(お知らせ・特記事項)",
+"재적 {0}명":"在籍 {0}名",
+"남 {0}명":"男 {0}名",
+"여 {0}명":"女 {0}名",
+"교인 외 {0}명":"教会員以外 {0}名",
+"결석 교인":"欠席者",
+"결석한 교인이 없습니다.":"欠席者はいません。",
+"이 날짜·예배의 출석 체크 기록이 없습니다. [출석 체크] 탭에서 먼저 출석을 체크하면 결석 교인이 여기에 표시됩니다.":"この日付・礼拝の出席チェック記録がありません。[出席チェック]タブで先に出席をチェックすると、欠席者がここに表示されます。",
+"기도자":"祈る人",
+"재적":"在籍",
+"예배 참석 교인":"礼拝出席者",
+"👥 재적 교인 모두 넣기":"👥 在籍者を全員追加",
+"구역예배 기록 — 추가":"区域礼拝記録 — 追加",
+"구역예배 기록 — 수정":"区域礼拝記録 — 修正",
+"비우면 참석 명단 수":"空欄なら出席名簿の人数",
+"함께 심방받은 교인":"一緒に訪問を受けた教会員",
+"심방 관리 — 추가":"訪問管理 — 追加",
+"심방 관리 — 수정":"訪問管理 — 修正",
+"심방 헌금":"訪問献金",
+"심방 내용·설교":"訪問内容・説教",
+"상담 내용":"相談内容",
+"외 {0}명":"ほか{0}名",
+"새신자 양육 횟수를 정합니다":"新来者の養育回数を設定します",
+"⚙ 양육 횟수":"⚙ 養育回数",
+"양육":"養育",
+"양육 {0} / {1}회":"養育 {0} / {1}回",
+"양육 {0} / {1}회 · 이수":"養育 {0} / {1}回 · 修了",
+"📖 양육 기록":"📖 養育記録",
+"양육 기록":"養育記録",
+"양육 기록 — 추가":"養育記録 — 追加",
+"양육 기록 — 수정":"養育記録 — 修正",
+"양육일":"養育日",
+"과정·주제":"課程・テーマ",
+"양육자":"養育者",
+"1주 구원의 확신":"第1週 救いの確信",
+"2주 교회 생활":"第2週 教会生活",
+"3주 말씀과 기도":"第3週 御言葉と祈り",
+"4주 섬김과 교제":"第4週 奉仕と交わり",
+"면담":"面談",
+"새신자 관리 — 추가":"新来者管理 — 追加",
+"새신자 관리 — 수정":"新来者管理 — 修正",
+"전 교회":"前の教会",
+"전 교회 직분":"前の教会での職分",
+"과정 및 결과 (면담 기록)":"経過と結果(面談記録)",
+"새신자 양육 설정":"新来者養育の設定",
+"양육 이수 기준 (횟수)":"修了基準(回数)",
+"양육 기록이 이 횟수 이상이면 '양육 이수'로 봅니다.":"養育記録がこの回数以上なら「養育修了」とみなします。",
+"관찰여부 전체":"観察状態すべて",
+"대상구분 전체":"対象区分すべて",
+"양육 전체":"養育すべて",
+"양육 진행중":"養育中",
+"양육 이수":"養育修了",
+"가능성":"可能性",
+"접촉":"接触",
+"📝 접촉·전도 기록":"📝 接触・伝道記録",
+"접촉·전도 기록":"接触・伝道記録",
+"접촉·전도 기록 — 추가":"接触・伝道記録 — 追加",
+"접촉·전도 기록 — 수정":"接触・伝道記録 — 修正",
+"접촉한 사람":"接触した人",
+"내용·반응":"内容・反応",
+"만남":"面会",
+"문자":"メッセージ",
+"선물":"贈り物",
+"초청":"招待",
+"태신자 관리 — 추가":"伝道対象者管理 — 追加",
+"태신자 관리 — 수정":"伝道対象者管理 — 修正",
+"등록 가능성":"登録の可能性",
+"높음":"高い",
+"보통":"普通",
+"낮음":"低い",
+"기도제목·과정 및 결과":"祈祷課題・経過と結果",
+"지도교사":"指導教師",
+"회장":"会長",
+"직업·직위":"職業・職位",
+"교회학교 관리 — 추가":"教会学校管理 — 追加",
+"교회학교 관리 — 수정":"教会学校管理 — 修正",
+"회장(학생)":"会長(生徒)",
+"부회장·임원":"副会長・役員",
+"찬양대 관리 — 추가":"聖歌隊管理 — 追加",
+"찬양대 관리 — 수정":"聖歌隊管理 — 修正",
+"악기·오케스트라":"楽器・オーケストラ"};
 
 </script>
 <script>
@@ -8571,7 +9110,7 @@ window.CLOUD_CONFIG = {
 "학교":"Escuela",
 "전도자(교인)":"Evangelizador (miembro)",
 "접촉중":"En contacto",
-"교회방문":"Visitó la iglesia",
+"교회방문":"Visita a la iglesia",
 "보류":"En espera",
 "기도제목·접촉 기록":"Peticiones y registro de contacto",
 "새신자로":"A recién llegados",
@@ -8701,7 +9240,7 @@ window.CLOUD_CONFIG = {
 "주일 오후예배":"Culto dominical vespertino",
 "새벽기도회":"Oración matutina",
 "교회학교":"Escuela dominical",
-"출석 체크":"Tomar asistencia",
+"출석 체크":"Registrados",
 "월별 출석 현황":"Asistencia mensual",
 "장기 결석자":"Ausentes prolongados",
 "출석 관리":"Asistencia",
@@ -8759,7 +9298,7 @@ window.CLOUD_CONFIG = {
 "기독교대한하나님의성회":"Asambleas de Dios de Corea",
 "대한기독교나사렛성결회":"Iglesia del Nazareno de Corea",
 "담임목사(대표자)":"Pastor principal (representante)",
-"전화":"Teléfono",
+"전화":"Llamada",
 "팩스":"Fax",
 "홈페이지":"Sitio web",
 "고유번호(기부금영수증용)":"N.º de registro (para recibos)",
@@ -9018,7 +9557,7 @@ window.CLOUD_CONFIG = {
 "결재를 사용하고 있습니다. 새로 입력하거나 고친 기록은 결재({0})를 거쳐 확정됩니다. 작성자: {1}":"La aprobación está activa. Los registros nuevos o editados se confirman tras aprobarse ({0}). Autor: {1}",
 "작성자를 {0}(으)로 바꿨습니다.":"Autor cambiado a {0}.",
 "· 반려":"· Rechazado",
-"{0}건":"{0} registros",
+"{0}건":"{0} elementos",
 "승인 전 기록은 결산·보고서에 반영되지 않습니다.":"Los registros no aprobados no se reflejan en el cierre ni en informes.",
 "결재 대기":"Pendiente de aprobación",
 "{0}이 있습니다.{1}":"Hay {0}.{1}",
@@ -9561,7 +10100,186 @@ window.CLOUD_CONFIG = {
 "월 교육횟수":"Sesiones al mes",
 "내용·메모":"Contenido · Nota",
 "교육 관리 — 추가":"Gestión de cursos — Añadir",
-"교육 관리 — 수정":"Gestión de cursos — Editar"};
+"교육 관리 — 수정":"Gestión de cursos — Editar",
+"인쇄·엑셀로 내보낼 항목을 고릅니다":"Elija los campos que desea imprimir o exportar a Excel",
+"☑ 항목 골라 인쇄":"☑ Imprimir campos elegidos",
+"항목 골라 인쇄":"Imprimir campos elegidos",
+"현재 목록의 교인을 고른 항목으로 인쇄하거나 엑셀(CSV)로 내려받습니다.":"Imprima los miembros de la lista actual con los campos elegidos o descárguelos en Excel (CSV).",
+"대상:":"Registros:",
+"기본값":"Predeterminado",
+"가로 방향으로 인쇄":"Imprimir en horizontal",
+"항목을 하나 이상 고르세요.":"Elija al menos un campo.",
+"이력 ({0})":"Historial ({0})",
+"은사·기도제목·소속 기관·봉사 이력을 날짜와 함께 쌓아 둡니다. 행을 클릭하면 고치거나 지울 수 있습니다.":"Guarde un historial con fechas de dones, peticiones de oración, afiliaciones y servicio. Pulse una fila para editarla o eliminarla.",
+"확인일":"Fecha de identificación",
+"기도일":"Fecha de oración",
+"기도 대상자":"Por quién se ora",
+"기도 현황":"Estado de la oración",
+"기도 내용":"Detalle de la oración",
+"응답됨":"Respondida",
+"계속기도":"Seguir orando",
+"마침":"Cerrada",
+"🎁 은사":"🎁 Dones espirituales",
+"🙏 기도제목":"🙏 Peticiones de oración",
+"🏛 소속 기관":"🏛 Afiliaciones",
+"🤝 봉사 기관":"🤝 Ministerios de servicio",
+"소속 기관":"Afiliaciones",
+"봉사 기관":"Ministerios de servicio",
+"기관(선교회·위원회)":"Grupo (sociedad / comité)",
+"직분·직책":"Cargo / función",
+"임직·시작일":"Nombramiento / inicio",
+"봉사처":"Ministerio",
+"역할·직책":"Función / puesto",
+"은사 — 추가":"Dones — Añadir",
+"은사 — 수정":"Dones — Editar",
+"기도제목 — 추가":"Peticiones de oración — Añadir",
+"기도제목 — 수정":"Peticiones de oración — Editar",
+"소속 기관 — 추가":"Afiliaciones — Añadir",
+"소속 기관 — 수정":"Afiliaciones — Editar",
+"봉사 기관 — 추가":"Ministerios — Añadir",
+"봉사 기관 — 수정":"Ministerios — Editar",
+"이 항목을 삭제할까요?":"¿Eliminar esta entrada?",
+"등록된 내용이 없습니다.":"Aún no hay registros.",
+"가르침":"Enseñanza",
+"섬김":"Servicio",
+"중보기도":"Intercesión",
+"구제":"Misericordia",
+"행정":"Administración",
+"상담":"Consejería",
+"방언":"Lenguas",
+"치유":"Sanidad",
+"지혜":"Sabiduría",
+"믿음":"Fe",
+"악기":"Instrumento",
+"남선교회":"Sociedad misionera de varones",
+"여선교회":"Sociedad misionera femenina",
+"청년회":"Comunión de jóvenes",
+"장년회":"Comunión de adultos",
+"권사회":"Comunión de kwonsas",
+"안수집사회":"Comunión de diáconos ordenados",
+"제직회":"Consejo de oficiales",
+"당회":"Consistorio",
+"주차":"Estacionamiento",
+"안내":"Ujieres",
+"식당":"Cocina",
+"방송·영상":"Medios / transmisión",
+"꽃꽂이":"Flores",
+"차량":"Transporte",
+"새가족부":"Ministerio de nuevas familias",
+"선교부":"Misiones",
+"주관":"Organizador",
+"인원(예상/참여)":"Asistentes (prev./real)",
+"사용경비":"Gastado",
+"세부일정":"Programa",
+"행사 관리 — 추가":"Eventos — Añadir",
+"행사 관리 — 수정":"Eventos — Editar",
+"주관 기관":"Grupo organizador",
+"예상 인원":"Asistencia prevista",
+"참여 인원":"Asistencia real",
+"예산(예상 경비)":"Presupuesto (costo previsto)",
+"사용 경비":"Monto gastado",
+"🗓 세부 일정":"🗓 Programa detallado",
+"세부 일정":"Programa detallado",
+"세부 일정 — 추가":"Programa — Añadir",
+"세부 일정 — 수정":"Programa — Editar",
+"강사·담당":"Ponente / encargado",
+"예) 10:00~12:00":"p. ej. 10:00–12:00",
+"교육부":"Dep. de educación",
+"예배 기록":"Registro de cultos",
+"예배마다 사회·설교·기도·찬양 담당과 참여 인원을 기록합니다. 행을 클릭하면 그날 출석·결석 교인이 보입니다.":"Registre el dirigente, predicador, oración, música y asistencia de cada culto. Pulse una fila para ver quién asistió o faltó ese día.",
+"사회":"Dirige",
+"설교":"Predica",
+"설교 제목":"Título del sermón",
+"기도":"Oración",
+"찬양":"Música",
+"예배 기록 — 추가":"Registro de cultos — Añadir",
+"예배 기록 — 수정":"Registro de cultos — Editar",
+"사회자":"Dirigente",
+"설교자":"Predicador",
+"대표기도":"Oración principal",
+"찬양·특송":"Coro / música especial",
+"비우면 출석 체크 수":"En blanco = número de registrados",
+"메모 (광고·특이사항)":"Notas (anuncios, observaciones)",
+"재적 {0}명":"{0} inscritos",
+"남 {0}명":"Hombres {0}",
+"여 {0}명":"Mujeres {0}",
+"교인 외 {0}명":"Visitantes {0}",
+"결석 교인":"Miembros ausentes",
+"결석한 교인이 없습니다.":"No faltó nadie.",
+"이 날짜·예배의 출석 체크 기록이 없습니다. [출석 체크] 탭에서 먼저 출석을 체크하면 결석 교인이 여기에 표시됩니다.":"No hay registro de asistencia para esta fecha y culto. Registre primero la asistencia en la pestaña [Registro] y aquí aparecerán los ausentes.",
+"기도자":"Ora",
+"재적":"Inscritos",
+"예배 참석 교인":"Miembros presentes",
+"👥 재적 교인 모두 넣기":"👥 Añadir todos los inscritos",
+"구역예배 기록 — 추가":"Registro de células — Añadir",
+"구역예배 기록 — 수정":"Registro de células — Editar",
+"비우면 참석 명단 수":"En blanco = número en la lista",
+"함께 심방받은 교인":"Otros visitados a la vez",
+"심방 관리 — 추가":"Visitas pastorales — Añadir",
+"심방 관리 — 수정":"Visitas pastorales — Editar",
+"심방 헌금":"Ofrenda de la visita",
+"심방 내용·설교":"Notas de la visita / mensaje",
+"상담 내용":"Notas de consejería",
+"외 {0}명":" y {0} más",
+"새신자 양육 횟수를 정합니다":"Defina el número de sesiones de discipulado para nuevos miembros",
+"⚙ 양육 횟수":"⚙ Sesiones de discipulado",
+"양육":"Discipulado",
+"양육 {0} / {1}회":"Discipulado {0} / {1}",
+"양육 {0} / {1}회 · 이수":"Discipulado {0} / {1} · Completado",
+"📖 양육 기록":"📖 Registro de discipulado",
+"양육 기록":"Registro de discipulado",
+"양육 기록 — 추가":"Registro de discipulado — Añadir",
+"양육 기록 — 수정":"Registro de discipulado — Editar",
+"양육일":"Fecha de sesión",
+"과정·주제":"Curso / tema",
+"양육자":"Mentor",
+"1주 구원의 확신":"Sem. 1 Seguridad de salvación",
+"2주 교회 생활":"Sem. 2 Vida de iglesia",
+"3주 말씀과 기도":"Sem. 3 Palabra y oración",
+"4주 섬김과 교제":"Sem. 4 Servicio y comunión",
+"면담":"Entrevista",
+"새신자 관리 — 추가":"Nuevos miembros — Añadir",
+"새신자 관리 — 수정":"Nuevos miembros — Editar",
+"전 교회":"Iglesia anterior",
+"전 교회 직분":"Cargo en la iglesia anterior",
+"과정 및 결과 (면담 기록)":"Proceso y resultado (notas de entrevista)",
+"새신자 양육 설정":"Ajustes de discipulado",
+"양육 이수 기준 (횟수)":"Sesiones necesarias para completar",
+"양육 기록이 이 횟수 이상이면 '양육 이수'로 봅니다.":"Con al menos estas sesiones se considera que completó el discipulado.",
+"관찰여부 전체":"Todos los estados",
+"대상구분 전체":"Todos los tipos",
+"양육 전체":"Todo el discipulado",
+"양육 진행중":"Discipulado en curso",
+"양육 이수":"Discipulado completado",
+"가능성":"Probabilidad",
+"접촉":"Contactos",
+"📝 접촉·전도 기록":"📝 Registro de contacto y evangelismo",
+"접촉·전도 기록":"Registro de contacto y evangelismo",
+"접촉·전도 기록 — 추가":"Registro de contacto — Añadir",
+"접촉·전도 기록 — 수정":"Registro de contacto — Editar",
+"접촉한 사람":"Contactado por",
+"내용·반응":"Notas / respuesta",
+"만남":"Encuentro",
+"문자":"Mensaje",
+"선물":"Regalo",
+"초청":"Invitación",
+"태신자 관리 — 추가":"Prospectos — Añadir",
+"태신자 관리 — 수정":"Prospectos — Editar",
+"등록 가능성":"Probabilidad de unirse",
+"높음":"Alta",
+"보통":"Media",
+"낮음":"Baja",
+"기도제목·과정 및 결과":"Peticiones / proceso y resultado",
+"지도교사":"Maestro consejero",
+"회장":"Presidente",
+"직업·직위":"Ocupación / puesto",
+"교회학교 관리 — 추가":"Escuela dominical — Añadir",
+"교회학교 관리 — 수정":"Escuela dominical — Editar",
+"회장(학생)":"Presidente (alumno)",
+"부회장·임원":"Vicepresidente / directiva",
+"찬양대 관리 — 추가":"Coros — Añadir",
+"찬양대 관리 — 수정":"Coros — Editar",
+"악기·오케스트라":"Instrumentos / orquesta"};
 
 </script>
 <script>
@@ -10428,6 +11146,7 @@ function rosterCols(spec) {
     C('이름', r => Members.name(r.memberId) || r.name || ''),
     C('직분', r => Members.byId(r.memberId)?.title || ''),
     C('휴대폰', r => Members.byId(r.memberId)?.mobile || ''),
+    ...(spec.org ? [C('집전화', r => Members.byId(r.memberId)?.phone || ''), C(S().terms.parish, r => Members.byId(r.memberId)?.parish || ''), C(S().terms.cell, r => Members.byId(r.memberId)?.cell || '')] : []),
     ...spec.extras.map(x => (x.type === 'date' ? C(x.label, r => fmtD(r[x.k]), 'c') : C(x.label, x.k))),
   ];
 }
@@ -10481,6 +11200,43 @@ function bindRosters(root, rec, specs, redraw) {
         ],
       });
     });
+  }
+}
+
+/* ---------------- 하위 목록 (교인 이력·행사 세부일정 등) ----------------
+ * spec = { key, title, fields:[formHtml 필드], icon? }  — rec[key] 배열에 저장합니다. */
+const itemCols = spec => spec.fields.filter(f => !f.noCol).map(f => (f.type === 'date' ? C(f.label, r => fmtD(r[f.k]), 'c') : f.type === 'money' ? CM(f.label, r => (r[f.k] === '' || r[f.k] == null ? '' : Number(r[f.k]))) : f.type === 'member' ? C(f.label, r => Members.display(r, f.k, f.nameKey || f.k + 'Name')) : C(f.label, r => (f.type === 'textarea' ? String(r[f.k] || '').slice(0, 40) : r[f.k]))));
+const itemRows = (spec, rec) => (rec[spec.key] || []).map((r, i) => Object.assign({ id: String(i) }, r));
+function itemsHtml(spec, rec, opts = {}) {
+  const list = rec[spec.key] || [];
+  return `<div class="roster" data-items="${spec.key}">
+    <h4>${spec.icon ? spec.icon + ' ' : ''}${esc(spec.title)} <span class="badge">${list.length}건</span><span class="grow"></span>${list.length && !opts.noPrint ? '<button class="btn sm i-print">🖨 인쇄</button><button class="btn sm i-csv">⤓ 엑셀(CSV)</button>' : ''}${opts.readOnly ? '' : '<button class="btn sm primary i-add">＋ 추가</button>'}</h4>
+    <div class="tbl-wrap">${tableHtml(itemCols(spec), itemRows(spec, rec), { rowNo: true, empty: spec.empty || '등록된 내용이 없습니다.' })}</div></div>`;
+}
+function bindItems(root, rec, specs, redraw, opts = {}) {
+  const save = opts.save || (() => Store.save());
+  for (const spec of specs) {
+    const box = root.querySelector(`[data-items="${spec.key}"]`);
+    if (!box) continue;
+    const title = () => `${opts.name || rec.name || ''} ${spec.title}`.trim();
+    const pb = $('.i-print', box); if (pb) pb.onclick = () => printTables(title(), [{ cols: itemCols(spec), rows: itemRows(spec, rec) }]);
+    const cb = $('.i-csv', box); if (cb) cb.onclick = () => downloadCSV(title(), [{ cols: itemCols(spec), rows: itemRows(spec, rec) }]);
+    const open = i => {
+      if (opts.readOnly) return;
+      const ent = i == null ? (spec.defaults ? spec.defaults() : {}) : rec[spec.key][i];
+      const buttons = [{ label: '취소' }, {
+        label: '저장', cls: 'primary', onClick: (c, ov) => {
+          const v = readForm(ov, spec.fields); if (!v) return;
+          if (i == null) { rec[spec.key] = rec[spec.key] || []; rec[spec.key].push(v); } else Object.assign(ent, v);
+          if (spec.sort) rec[spec.key].sort(spec.sort);
+          c(); save(); toast('저장되었습니다.'); redraw();
+        },
+      }];
+      if (i != null) buttons.unshift({ label: '삭제', cls: 'danger', onClick: async c => { if (await confirmBox('이 항목을 삭제할까요?')) { c(); rec[spec.key].splice(i, 1); save(); redraw(); } } });
+      modal({ title: `${spec.title} — ${i == null ? '추가' : '수정'}`, body: formHtml(spec.fields, ent), buttons });
+    };
+    const ab = $('.i-add', box); if (ab) ab.onclick = () => open(null);
+    box.querySelector('tbody').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) open(Number(tr.dataset.id)); });
   }
 }
 
@@ -10768,7 +11524,7 @@ Views.home = el => {
   const pc = k => pros.filter(p => p.priority === k).length;
   const visits = s.visits.filter(v => v.date >= t && v.date <= addDays(t, 7)).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
   const courses = s.courses.filter(c => (c.start || '') <= ym + '-31' && (c.end || c.start || '') >= ym + '-01');
-  const events = s.events.filter(e => (e.date || '') <= ym + '-31' && (e.endDate || e.date || '') >= ym + '-01').sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const events = s.events.filter(e => !e.svc && (e.date || '') <= ym + '-31' && (e.endDate || e.date || '') >= ym + '-01').sort((a, b) => (a.date || '').localeCompare(b.date || ''));
   const st = Views.home.st ||= { bm: curMonth() };
   const bdMonth = act.filter(m => m.birth && Number(m.birth.slice(5, 7)) === st.bm).sort((a, b) => a.birth.slice(8).localeCompare(b.birth.slice(8)));
   const unlocked = App.finUnlocked();
@@ -10833,6 +11589,27 @@ const memberExportCols = () => {
   return [C('교적번호', 'no'), ...map.map(f => f.k === 'headId' ? C('세대주', r => Members.name(r.headId)) : C(f.label, f.k))];
 };
 
+/** 인쇄 항목 고르기: 고른 항목은 다음에도 기억합니다. */
+const PICK_DEFAULT = ['no', 'name', 'title', 'gender', 'birth', '_age', 'mobile', 'cell', 'addr'];
+function memberPickPrint(rows) {
+  const fs = memberFields().filter(f => !f.section);
+  const all = memberExportCols().map((c, i) => ({ c, k: i === 0 ? 'no' : fs[i - 1].k })).filter(x => !['photo', 'consentOpt'].includes(x.k));
+  all.splice(3, 0, { c: C('나이', r => ageOf(r.birth), 'c'), k: '_age' });
+  const sel = new Set(S().settings.printCols || PICK_DEFAULT);
+  const body = `<p class="hint" style="margin-top:0">현재 목록의 교인을 고른 항목으로 인쇄하거나 엑셀(CSV)로 내려받습니다.</p><p class="hint">대상: <b class="nt">${rows.length}</b></p>
+    <div class="pick-grid">${all.map(x => `<label><input type="checkbox" value="${x.k}" ${sel.has(x.k) ? 'checked' : ''}><span>${esc(x.c.label)}</span></label>`).join('')}</div>
+    <div class="actions" style="margin-top:8px"><button class="btn sm" type="button" data-pk="all">전체 선택</button><button class="btn sm" type="button" data-pk="none">전체 해제</button><button class="btn sm" type="button" data-pk="def">기본값</button></div>
+    <label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="pkLand" checked> 가로 방향으로 인쇄</label>`;
+  const picked = ov => { const ks = $$('.pick-grid input:checked', ov).map(i => i.value); S().settings.printCols = ks; Store.save(); return all.filter(x => ks.includes(x.k)).map(x => x.c); };
+  modal({
+    title: '항목 골라 인쇄', body, wide: true,
+    buttons: [{ label: '취소' },
+      { label: '⤓ 엑셀(CSV)', onClick: (c, ov) => { const cols = picked(ov); if (!cols.length) return toast('항목을 하나 이상 고르세요.', 'err'); c(); downloadCSV('교인명단', [{ cols, rows }]); } },
+      { label: '🖨 인쇄', cls: 'primary', onClick: (c, ov) => { const cols = picked(ov); if (!cols.length) return toast('항목을 하나 이상 고르세요.', 'err'); const land = $('#pkLand', ov).checked; c(); printTables('교인 명단', [{ cols, rows }], { landscape: land }); } }],
+    onOpen: ov => $$('[data-pk]', ov).forEach(b => b.onclick = () => $$('.pick-grid input', ov).forEach(i => { i.checked = b.dataset.pk === 'all' || (b.dataset.pk === 'def' && PICK_DEFAULT.includes(i.value)); })),
+  });
+}
+
 Views.members = (el, params) => {
   const st = Views.members.st ||= { q: '', field: 'all', status: 'active', sort: 'name', sel: null, tab: 'list', dtab: 'basic', bm: curMonth() };
   if (params.q != null) { st.q = params.q; st.tab = 'list'; }
@@ -10875,7 +11652,7 @@ function memberListTab(body, st, pageEl) {
       <select id="mStatus">${[['active', '재적 (등록+미등록)'], ['등록', '등록'], ['미등록', '미등록'], ['전출', '전출'], ['소천', '소천'], ['all', '전체']].map(([v, l]) => opt(v, l, st.status)).join('')}</select>
       <select id="mSort">${[['name', '이름순'], ['no', '교적번호순'], ['reg', '최근 등록순'], ['family', '가족순']].map(([v, l]) => opt(v, l, st.sort)).join('')}</select>
       <span class="count" id="mCount"></span><span class="grow"></span>
-      <button class="btn" id="mConsentAll">📄 동의서</button><button class="btn" id="mPrint">🖨 인쇄</button><button class="btn" id="mCsv">⤓ 엑셀(CSV)</button>
+      <button class="btn" id="mConsentAll">📄 동의서</button><button class="btn" id="mPrint">🖨 인쇄</button><button class="btn" id="mPick" title="인쇄·엑셀로 내보낼 항목을 고릅니다">☑ 항목 골라 인쇄</button><button class="btn" id="mCsv">⤓ 엑셀(CSV)</button>
     </div>
     <div class="split"><div class="card tbl-wrap tbl-scroll" id="mTbl" style="max-height:72vh"></div><div id="mDetail" class="sticky"></div></div>`;
   const cols = memberCols();
@@ -10899,6 +11676,7 @@ function memberListTab(body, st, pageEl) {
       removeMember(m); st.sel = null; toast('삭제되었습니다.'); redraw();
     };
     $$('[data-goto]', d).forEach(a => a.onclick = () => { st.sel = a.dataset.goto; redraw(); });
+    if (st.dtab === 'hist') bindItems(d, m, MEMBER_HIST, drawDetail, { name: m.name, readOnly: Cloud.on && !Cloud.canAdm() });
     const unlock = $('[data-m=unlock]', d);
     if (unlock) unlock.onclick = () => App.askFinPw(() => drawDetail());
   };
@@ -10909,16 +11687,32 @@ function memberListTab(body, st, pageEl) {
   $('#mConsentAll').onclick = () => consentMenu(Members.active(), '교인');
   $('#mPrint').onclick = () => printTables('교인 명단', [{ cols: cols.slice(0, 10).concat([C('주소', 'addr'), C('구분', 'status', 'c')]), rows: memberFilter(st) }], { landscape: true });
   $('#mCsv').onclick = () => downloadCSV('교인명단', [{ cols: memberExportCols(), rows: memberFilter(st) }]);
+  $('#mPick').onclick = () => memberPickPrint(memberFilter(st));
   bindTable($('#mTbl'), { select: id => { st.sel = id; redraw(); }, edit: id => editMember(Members.byId(id), redraw) });
   redraw();
   const selRow = $('#mTbl tr.sel'); if (selRow) selRow.scrollIntoView({ block: 'center' });
 }
 
+/* 교인 이력 (은사·기도·소속기관·봉사) — 교인 자료 안에 목록으로 저장합니다. */
+const MEMBER_HIST = [
+  { key: 'giftLog', title: '은사', icon: '🎁', sort: (a, b) => (b.date || '').localeCompare(a.date || ''), defaults: () => ({ date: today() }),
+    fields: [{ k: 'name', label: '은사', type: 'list', options: ['가르침', '찬양', '봉사', '섬김', '전도', '중보기도', '구제', '행정', '상담', '방언', '치유', '지혜', '믿음', '악기', '기타'], req: true }, { k: 'date', label: '확인일', type: 'date' }, { k: 'memo', label: '메모' }] },
+  { key: 'prayerLog', title: '기도제목', icon: '🙏', sort: (a, b) => (b.date || '').localeCompare(a.date || ''), defaults: () => ({ date: today(), state: '기도중' }),
+    fields: [{ k: 'date', label: '기도일', type: 'date' }, { k: 'name', label: '기도제목', req: true }, { k: 'target', label: '기도 대상자' },
+      { k: 'state', label: '기도 현황', type: 'select', options: ['기도중', '응답됨', '계속기도', '마침'], blank: false }, { k: 'content', label: '기도 내용', type: 'textarea', span: 3, rows: 3 }] },
+  { key: 'orgLog', title: '소속 기관', icon: '🏛', sort: (a, b) => (b.start || '').localeCompare(a.start || ''), defaults: () => ({ start: today() }),
+    fields: [{ k: 'name', label: '기관(선교회·위원회)', type: 'list', options: ['남선교회', '여선교회', '청년회', '장년회', '권사회', '안수집사회', '제직회', '당회', '기타'], req: true }, { k: 'role', label: '직분·직책' },
+      { k: 'start', label: '임직·시작일', type: 'date' }, { k: 'end', label: '종료일', type: 'date' }, { k: 'memo', label: '메모', span: 2 }] },
+  { key: 'serveLog', title: '봉사 기관', icon: '🤝', sort: (a, b) => (b.start || '').localeCompare(a.start || ''), defaults: () => ({ start: today() }),
+    fields: [{ k: 'name', label: '봉사처', type: 'list', options: ['찬양대', '교회학교', '주차', '안내', '식당', '방송·영상', '꽃꽂이', '차량', '새가족부', '선교부', '기타'], req: true }, { k: 'role', label: '역할·직책' },
+      { k: 'start', label: '시작일', type: 'date' }, { k: 'end', label: '종료일', type: 'date' }, { k: 'memo', label: '메모', span: 2 }] },
+];
+
 function memberDetailHtml(m, dtab) {
   const s = S(), t = s.terms;
   const age = ageOf(m.birth);
   const fam = s.members.filter(x => Members.hh(x) === Members.hh(m)).sort((a, b) => (a.headId === a.id ? -1 : b.headId === b.id ? 1 : (a.birth || '9').localeCompare(b.birth || '9')));
-  const tabs = [['basic', '기본정보'], ['family', `가족 (${fam.length})`], ['visit', '심방'], ['serve', '교육·봉사'], ['offer', '헌금 🔒']].filter(t => t[0] !== 'offer' || !Cloud.on || Cloud.canFin());
+  const tabs = [['basic', '기본정보'], ['family', `가족 (${fam.length})`], ['visit', '심방'], ['serve', '교육·봉사'], ['hist', `이력 (${MEMBER_HIST.reduce((n, h) => n + (m[h.key] || []).length, 0)})`], ['offer', '헌금 🔒']].filter(t => t[0] !== 'offer' || !Cloud.on || Cloud.canFin());
   if (dtab === 'offer' && Cloud.on && !Cloud.canFin()) dtab = 'basic';
   const dd = (k, v, w) => `<dt>${esc(k)}</dt><dd${w ? ' class="w"' : ''}>${esc(v || '')}</dd>`;
   let content = '';
@@ -10943,7 +11737,7 @@ function memberDetailHtml(m, dtab) {
     content = `<table class="tbl"><thead><tr><th>관계</th><th>이름</th><th>직분</th><th class="c">나이</th><th>휴대폰</th><th class="c">구분</th></tr></thead><tbody>${fam.map(x => `<tr${x.id === m.id ? ' class="sel"' : ''}><td>${esc(x.headId === x.id ? '세대주' : x.relation)}</td><td><a href="javascript:void 0" data-goto="${x.id}">${esc(x.name)}</a></td><td>${esc(x.title || '')}</td><td class="c">${ageOf(x.birth)}</td><td>${esc(x.mobile || '')}</td><td class="c">${esc(x.status)}</td></tr>`).join('')}</tbody></table>
       <p class="hint">가족 추가: 새 교인 등록 시 '세대주' 칸에 <b>${esc(Members.name(Members.hh(m)))}</b> 님을 지정하세요.</p>`;
   } else if (dtab === 'visit') {
-    const vs = s.visits.filter(v => v.memberId === m.id || fam.some(f => f.id === v.memberId)).sort((a, b) => b.date.localeCompare(a.date));
+    const vs = s.visits.filter(v => v.memberId === m.id || fam.some(f => f.id === v.memberId) || (v.with || []).some(x => x.memberId === m.id)).sort((a, b) => b.date.localeCompare(a.date));
     content = vs.length ? `<ul class="list-plain">${vs.map(v => `<li style="display:block"><b>${fmtDate(v.date)}</b> <span class="badge">${esc(v.type || '심방')}</span> ${esc(Members.display(v))} · 심방자 ${esc(v.visitor || '')}<div class="muted" style="margin-top:3px">${esc(v.scripture ? '본문: ' + v.scripture + ' · ' : '')}${esc(v.content || '')}</div></li>`).join('')}</ul>` : '<p class="empty-s">심방 기록이 없습니다.</p>';
   } else if (dtab === 'serve') {
     const inG = (arr, key) => arr.filter(g => (g[key] || []).some(x => x.memberId === m.id));
@@ -10957,6 +11751,8 @@ function memberDetailHtml(m, dtab) {
       ${li('교회학교 (교사)', te, g => esc(g.name))}
       ${li('찬양대', ch, g => esc(g.name))}
       <li><span>최근 12주 출석</span><span>${attN}회</span></li></ul>`;
+  } else if (dtab === 'hist') {
+    content = `<p class="hint" style="margin-top:0">은사·기도제목·소속 기관·봉사 이력을 날짜와 함께 쌓아 둡니다. 행을 클릭하면 고치거나 지울 수 있습니다.</p>${MEMBER_HIST.map(h => itemsHtml(h, m, { noPrint: true, readOnly: Cloud.on && !Cloud.canAdm() })).join('')}`;
   } else if (dtab === 'offer') {
     if (!App.finUnlocked()) content = `<div class="lock" style="margin:20px auto"><div class="ic">🔒</div><p>헌금 내역은 재정 비밀번호 확인 후 볼 수 있습니다.</p><button class="btn fin" data-m="unlock">재정 잠금 해제</button></div>`;
     else {
@@ -10986,7 +11782,8 @@ function printMemberCard(m) {
     <div style="display:flex;gap:14px;align-items:center;margin-bottom:10px">${m.photo ? `<img src="${m.photo}" style="width:90px;border:1px solid #999">` : ''}
     <div><div style="font-size:16pt;font-weight:700">${esc(m.name)}</div><div>교적번호 ${esc(m.no)} · 세대주 ${esc(Members.name(m.headId))}</div></div></div>
     <dl class="dl" style="border:1px solid #999">${cells}</dl>
-    <h3>가족 사항</h3>${tableHtml([C('관계', r => r.headId === r.id ? '세대주' : r.relation), C('이름', 'name'), C('직분', 'title'), C('생일', r => fmtD(r.birth)), C('휴대폰', 'mobile'), C('구분', 'status')], fam)}</div>`);
+    <h3>가족 사항</h3>${tableHtml([C('관계', r => r.headId === r.id ? '세대주' : r.relation), C('이름', 'name'), C('직분', 'title'), C('생일', r => fmtD(r.birth)), C('휴대폰', 'mobile'), C('구분', 'status')], fam)}
+    ${MEMBER_HIST.filter(h => (m[h.key] || []).length).map(h => `<h3>${esc(h.title)}</h3>${tableHtml(itemCols(h), itemRows(h, m))}`).join('')}</div>`);
 }
 
 function memberFamilyTab(body) {
@@ -11040,13 +11837,26 @@ function memberOrgTab(body) {
 }
 
 /* ---------------- 새신자 관리 ---------------- */
+const careTimes = () => Number(S().settings.careTimes) || 4;
+const NEWC_CARE = { key: 'care', title: '양육 기록', icon: '📖', sort: (a, b) => (a.date || '').localeCompare(b.date || ''), defaults: () => ({ date: today() }),
+  fields: [{ k: 'date', label: '양육일', type: 'date', req: true }, { k: 'step', label: '과정·주제', type: 'list', options: ['1주 구원의 확신', '2주 교회 생활', '3주 말씀과 기도', '4주 섬김과 교제', '면담', '심방'] }, { k: 'teacher', label: '양육자' },
+    { k: 'memo', label: '내용·메모', type: 'textarea', span: 3, rows: 2 }] };
 Views.newcomers = crudView({
   coll: 'newcomers', title: '새신자 관리',
   desc: '새가족을 등록하고 정착 과정을 살핍니다. 정착하면 [교적등록] 버튼으로 교적에 옮길 수 있습니다.',
   sort: (a, b) => (b.regDate || '').localeCompare(a.regDate || ''),
   cols: [C('등록일', r => fmtD(r.regDate)), C('이름', 'name'), C('성별', 'gender', 'c'), C('나이', r => ageOf(r.birth), 'c'), C('대상구분', 'target'), C('휴대폰', 'mobile'), C('인도자', 'guide'), C('결혼여부', 'married', 'c'),
     C('관찰여부', 'observe', 'c', r => `<span class="badge ${r.observe === '정착' ? 'b-green' : r.observe === '이탈' ? 'b-red' : 'b-amber'}">${esc(r.observe || '관찰중')}</span>`),
-    C('교적', r => (r.memberId ? '등록됨' : ''), 'c')],
+    C('양육', r => `${(r.care || []).length} / ${careTimes()}`, 'c'), C('교적', r => (r.memberId ? '등록됨' : ''), 'c')],
+  filterHtml: f => `<select data-f="observe">${[['', '관찰여부 전체'], ['관찰중', '관찰중'], ['정착', '정착'], ['이탈', '이탈']].map(([v, l]) => opt(v, l, f.observe || '')).join('')}</select>
+    <select data-f="target">${[['', '대상구분 전체'], ['초신자', '초신자'], ['이명(타교회)', '이명(타교회)'], ['재등록', '재등록'], ['방문', '방문'], ['기타', '기타']].map(([v, l]) => opt(v, l, f.target || '')).join('')}</select>
+    <select data-f="care">${[['', '양육 전체'], ['ing', '양육 진행중'], ['done', '양육 이수']].map(([v, l]) => opt(v, l, f.care || '')).join('')}</select>`,
+  filter: (r, f) => (!f.observe || (r.observe || '관찰중') === f.observe) && (!f.target || r.target === f.target) && (!f.care || ((r.care || []).length >= careTimes()) === (f.care === 'done')),
+  bindFilter: (tb, f, redraw) => $$('[data-f]', tb).forEach(s => s.onchange = () => { f[s.dataset.f] = s.value; redraw(); }),
+  tools: '<button class="btn" data-a="careSet" title="새신자 양육 횟수를 정합니다">⚙ 양육 횟수</button>',
+  bindTools: el => { $('[data-a=careSet]', el).onclick = () => editModal({ title: '새신자 양육 설정', fields: [{ k: 'n', label: '양육 이수 기준 (횟수)', type: 'number', req: true }, { k: 'h', label: ' ', type: 'html', html: () => '<p class="hint">양육 기록이 이 횟수 이상이면 \'양육 이수\'로 봅니다.</p>' }], data: { n: careTimes() }, onSave: v => { S().settings.careTimes = Math.max(1, Number(v.n) || 4); Store.save(); toast('저장되었습니다.'); Views.newcomers(el); } }); },
+  detail: r => `<h3>🌱 <span class="nt">${esc(r.name)}</span> <span class="sub">양육 ${(r.care || []).length} / ${careTimes()}회${(r.care || []).length >= careTimes() ? ' · 이수' : ''}</span></h3>${itemsHtml(NEWC_CARE, r)}`,
+  bindDetail: (root, r, redraw) => bindItems(root, r, [NEWC_CARE], redraw),
   defaults: () => ({ regDate: lastSunday(), observe: '관찰중' }),
   fields: [
     { k: 'regDate', label: '등록일', type: 'date', req: true }, { k: 'name', label: '이름', req: true }, { k: 'gender', label: '성별', type: 'select', options: ['남', '여'] },
@@ -11054,13 +11864,15 @@ Views.newcomers = crudView({
     { k: 'email', label: '이메일', type: 'email' }, { k: 'job', label: '직업', type: 'list', options: ['회사원', '자영업', '공무원', '교사', '전문직', '주부', '학생', '무직', '기타'] }, { k: 'married', label: '결혼여부', type: 'select', options: ['결혼', '미혼', '기타'] },
     { k: 'target', label: '대상구분', type: 'select', options: ['초신자', '이명(타교회)', '재등록', '방문', '기타'] },
     { k: 'observe', label: '관찰여부', type: 'select', options: ['관찰중', '정착', '이탈'], blank: false },
-    { k: 'guide', label: '인도자' }, { k: 'addr', label: '주소', span: 3 },
-    { k: 'family', label: '가족사항', span: 3 }, { k: 'memo', label: '메모 (양육·면담 기록)', type: 'textarea', span: 3 },
+    { k: 'guide', label: '인도자' }, { k: 'faith', label: '신급', type: 'list', options: ['원입', '학습', '세례', '유아세례', '입교'] },
+    { k: 'prevChurch', label: '전 교회' }, { k: 'prevTitle', label: '전 교회 직분' }, { k: 'blank', label: ' ', type: 'html', html: () => '' },
+    { k: 'addr', label: '주소', span: 3 },
+    { k: 'family', label: '가족사항', span: 3 }, { k: 'memo', label: '과정 및 결과 (면담 기록)', type: 'textarea', span: 3 },
   ],
   extra: [{
     label: '교적등록', show: r => !r.memberId, run: async (r, redraw) => {
       if (!(await confirmBox(`'${r.name}' 님을 교적에 등록할까요?`, '교적 등록', false))) return;
-      const m = { id: uid(), no: Members.nextNo(), name: r.name, gender: r.gender || '', cal: '양', birth: r.birth || '', mobile: r.mobile || '', phone: r.phone || '', email: r.email || '', addr: r.addr || '', job: r.job || '', married: r.married || '', regDate: r.regDate || today(), guide: r.guide || '', status: '등록', relation: '세대주', memo: r.memo || '', faith: '원입', title: '성도' };
+      const m = { id: uid(), no: Members.nextNo(), name: r.name, gender: r.gender || '', cal: '양', birth: r.birth || '', mobile: r.mobile || '', phone: r.phone || '', email: r.email || '', addr: r.addr || '', job: r.job || '', married: r.married || '', regDate: r.regDate || today(), guide: r.guide || '', status: '등록', relation: '세대주', memo: r.memo || '', faith: r.faith || '원입', prevChurch: r.prevChurch || '', title: '성도' };
       m.headId = m.id;
       S().members.push(m); r.memberId = m.id; r.observe = '정착';
       Store.save(); refreshDatalist(); toast('교적에 등록되었습니다. 가족관계 등은 교적관리에서 보완해 주세요.'); redraw();
@@ -11069,12 +11881,15 @@ Views.newcomers = crudView({
 });
 
 /* ---------------- 태신자(전도대상자) ---------------- */
+const PROS_LOG = { key: 'log', title: '접촉·전도 기록', icon: '📝', sort: (a, b) => (a.date || '').localeCompare(b.date || ''), defaults: () => ({ date: today() }),
+  fields: [{ k: 'date', label: '날짜', type: 'date', req: true }, { k: 'way', label: '방법', type: 'list', options: ['만남', '전화', '문자', '선물', '초청', '교회방문', '기타'] }, { k: 'who', label: '접촉한 사람' },
+    { k: 'memo', label: '내용·반응', type: 'textarea', span: 3, rows: 2 }] };
 Views.prospects = crudView({
   coll: 'prospects', title: '태신자 관리',
   desc: '전도 대상자를 품고 기도하며 관리합니다. 교회에 등록하면 [새신자로] 버튼으로 새신자 관리로 넘깁니다.',
   sort: (a, b) => ['가장우선', '단기적', '계속관심', '장기적'].indexOf(a.priority) - ['가장우선', '단기적', '계속관심', '장기적'].indexOf(b.priority) || sortKo(a.name, b.name),
   cols: [C('작정일', r => fmtD(r.date)), C('이름', 'name'), C('성별', 'gender', 'c'), C('나이', 'age', 'c'), C('연락처', 'phone'), C('전도자', r => Members.display(r, 'evangelistId', 'evangelistIdName')), C('관계', 'relation'),
-    C('우선순위', 'priority', 'c', r => `<span class="badge ${r.priority === '가장우선' ? 'b-red' : r.priority === '단기적' ? 'b-amber' : 'b-blue'}">${esc(r.priority || '')}</span>`),
+    C('가능성', 'chance', 'c'), C('접촉', r => (r.log || []).length || '', 'c'), C('우선순위', 'priority', 'c', r => `<span class="badge ${r.priority === '가장우선' ? 'b-red' : r.priority === '단기적' ? 'b-amber' : 'b-blue'}">${esc(r.priority || '')}</span>`),
     C('상태', 'status', 'c')],
   defaults: () => ({ date: today(), priority: '계속관심', status: '기도중' }),
   fields: [
@@ -11083,18 +11898,23 @@ Views.prospects = crudView({
     { k: 'evangelistId', label: '전도자(교인)', type: 'member' },
     { k: 'priority', label: '우선순위', type: 'select', options: ['가장우선', '단기적', '계속관심', '장기적'], blank: false },
     { k: 'status', label: '상태', type: 'select', options: ['기도중', '접촉중', '교회방문', '등록완료', '보류'], blank: false },
-    { k: 'addr', label: '주소', span: 3 }, { k: 'memo', label: '기도제목·접촉 기록', type: 'textarea', span: 3 },
+    { k: 'chance', label: '등록 가능성', type: 'select', options: ['높음', '보통', '낮음'] }, { k: 'married', label: '결혼여부', type: 'select', options: ['결혼', '미혼', '기타'] }, { k: 'job', label: '직업' },
+    { k: 'tel2', label: '집전화', type: 'tel' }, { k: 'email', label: '이메일', type: 'email' }, { k: 'blank', label: ' ', type: 'html', html: () => '' },
+    { k: 'addr', label: '주소', span: 3 }, { k: 'memo', label: '기도제목·과정 및 결과', type: 'textarea', span: 3 },
   ],
+  detail: r => `<h3>💌 <span class="nt">${esc(r.name)}</span></h3>${itemsHtml(PROS_LOG, r)}`,
+  bindDetail: (root, r, redraw) => bindItems(root, r, [PROS_LOG], redraw),
   extra: [{
     label: '새신자로', show: r => r.status !== '등록완료', run: async (r, redraw) => {
       if (!(await confirmBox(`'${r.name}' 님을 새신자로 등록할까요?`, '새신자 등록', false))) return;
-      S().newcomers.push({ id: uid(), regDate: lastSunday(), name: r.name, gender: r.gender || '', mobile: r.phone || '', addr: r.addr || '', guide: Members.display(r, 'evangelistId', 'evangelistIdName'), target: '초신자', observe: '관찰중', memo: r.memo || '' });
+      S().newcomers.push({ id: uid(), regDate: lastSunday(), name: r.name, gender: r.gender || '', mobile: r.phone || '', phone: r.tel2 || '', email: r.email || '', job: r.job || '', married: r.married || '', addr: r.addr || '', guide: Members.display(r, 'evangelistId', 'evangelistIdName'), target: '초신자', observe: '관찰중', memo: r.memo || '' });
       r.status = '등록완료'; Store.save(); toast('새신자 관리에 등록되었습니다.'); redraw();
     },
   }],
 });
 
 /* ---------------- 심방 관리 ---------------- */
+const VISIT_ROSTER = [{ key: 'with', title: '함께 심방받은 교인', extras: [{ k: 'memo', label: '메모' }] }];
 Views.visits = crudView({
   coll: 'visits', title: '심방 관리', printLandscape: true,
   desc: '심방 일정과 기록을 관리합니다. 예정된 심방은 메인 화면에 표시됩니다.',
@@ -11103,7 +11923,7 @@ Views.visits = crudView({
     <select data-f="month"><option value="">전체 기간</option>${Array.from({ length: 12 }, (_, i) => { const d = new Date(curYear(), curMonth() - 1 - i, 1); const v = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; return opt(v, `${d.getFullYear()}년 ${d.getMonth() + 1}월`, f.month || ''); }).join('')}</select>`,
   filter: (r, f) => (!f.state || r.state === f.state) && (!f.month || (r.date || '').startsWith(f.month)),
   bindFilter: (tb, f, redraw) => $$('[data-f]', tb).forEach(s => s.onchange = () => { f[s.dataset.f] = s.value; redraw(); }),
-  cols: [C('날짜', r => fmtDate(r.date)), C('시간', 'time', 'c'), C('대상', r => Members.display(r)), C('구분', 'type'), C('심방자', 'visitor'), C('본문', 'scripture'), C('내용', r => (r.content || '').slice(0, 40)),
+  cols: [C('날짜', r => fmtDate(r.date)), C('시간', 'time', 'c'), C('대상', r => Members.display(r) + ((r.with || []).length ? ` 외 ${(r.with || []).length}명` : '')), C('구분', 'type'), C('심방자', 'visitor'), C('기도자', 'prayerBy'), C('본문', 'scripture'), C('내용', r => (r.content || '').slice(0, 40)),
     C('상태', 'state', 'c', r => `<span class="badge ${r.state === '완료' ? 'b-green' : 'b-amber'}">${esc(r.state || '')}</span>`)],
   defaults: () => ({ date: today(), state: '예정', visitor: S().church.pastor || '' }),
   fields: [
@@ -11113,8 +11933,11 @@ Views.visits = crudView({
     { k: 'type', label: '심방 구분', type: 'list', options: ['대심방', '정기심방', '새가족심방', '병원심방', '위로심방', '축복심방', '개업심방', '이사심방', '기타'] },
     { k: 'visitor', label: '심방자' }, { k: 'place', label: '장소' },
     { k: 'scripture', label: '본문 말씀' }, { k: 'hymn', label: '찬송' },
-    { k: 'content', label: '심방 내용', type: 'textarea', span: 3 }, { k: 'prayer', label: '기도제목', type: 'textarea', span: 3, rows: 2 },
+    { k: 'prayerBy', label: '기도자' }, { k: 'offering', label: '심방 헌금', type: 'money' }, { k: 'blank', label: ' ', type: 'html', html: () => '' },
+    { k: 'content', label: '심방 내용·설교', type: 'textarea', span: 3 }, { k: 'counsel', label: '상담 내용', type: 'textarea', span: 3, rows: 2 }, { k: 'prayer', label: '기도제목', type: 'textarea', span: 3, rows: 2 },
   ],
+  detail: r => `<h3>🏠 <span class="nt">${esc(Members.display(r))}</span> <span class="sub"><span class="nv">${esc(fmtDate(r.date))}</span> ${esc(r.type || '')}</span></h3>${rosterHtml(VISIT_ROSTER[0], r)}`,
+  bindDetail: (root, r, redraw) => bindRosters(root, r, VISIT_ROSTER, redraw),
 });
 
 /* ---------------- 구역 관리 (편성 + 구역예배 기록) ---------------- */
@@ -11127,17 +11950,30 @@ Views.cells = (el, params) => {
   if (st.tab === 'org') { body.innerHTML = `<div class="page-head"><h2>${t.cell} 편성 현황</h2></div><div id="cOrg"></div>`; memberOrgTab($('#cOrg', body)); }
   else cellLog(body);
 };
+const cellEnrolled = c => (c ? Members.active().filter(m => m.cell === c).length : '');
+const CELL_ROSTER = [{ key: 'att', title: '예배 참석 교인', extras: [{ k: 'memo', label: '메모' }] }];
 const cellLog = crudView({
   coll: 'cellWorship', get title() { return `${S().terms.cell}예배 기록`; },
   desc: '구역(속회·목장)별 예배 모임과 출석, 헌금을 기록합니다.',
   sort: (a, b) => b.date.localeCompare(a.date),
-  cols: [C('날짜', r => fmtDate(r.date)), C('구역', 'cell'), C('인도자', 'leader'), C('장소', 'place'), C('출석', 'count', 'c'), CM('헌금', r => Number(r.offering) || 0), C('본문', 'scripture'), C('나눔·기도제목', r => (r.content || '').slice(0, 30))],
+  cols: [C('날짜', r => fmtDate(r.date)), C('구역', 'cell'), C('인도자', 'leader'), C('기도자', 'prayerBy'), C('장소', 'place'), C('재적', r => cellEnrolled(r.cell), 'c'), C('출석', r => r.count || (r.att || []).length || '', 'c'), CM('헌금', r => Number(r.offering) || 0), C('본문', 'scripture'), C('나눔·기도제목', r => (r.content || '').slice(0, 30))],
   defaults: () => ({ date: today() }),
   fields: () => [
     { k: 'date', label: '날짜', type: 'date', req: true }, { k: 'cell', label: S().terms.cell, type: 'list', options: () => Members.distinct('cell'), req: true }, { k: 'leader', label: '인도자' },
-    { k: 'place', label: '장소(가정)' }, { k: 'count', label: '출석 인원', type: 'number' }, { k: 'offering', label: '헌금', type: 'money' },
-    { k: 'scripture', label: '본문' }, { k: 'content', label: '나눔·기도제목', type: 'textarea', span: 3 },
+    { k: 'place', label: '장소(가정)' }, { k: 'prayerBy', label: '기도자' }, { k: 'hymn', label: '찬송' },
+    { k: 'count', label: '출석 인원', type: 'number', ph: '비우면 참석 명단 수' }, { k: 'offering', label: '헌금', type: 'money' }, { k: 'scripture', label: '본문' },
+    { k: 'content', label: '나눔·기도제목', type: 'textarea', span: 3 },
   ],
+  detail: r => `<h3>🏘 <span class="nt">${esc(r.cell || '')}</span> <span class="sub nv">${esc(fmtDate(r.date))}</span> <span class="sub">재적 ${cellEnrolled(r.cell)}명</span></h3>
+    ${rosterHtml(CELL_ROSTER[0], r)}<div class="actions" style="margin-top:6px"><button class="btn sm" data-cw="fill">👥 재적 교인 모두 넣기</button></div>`,
+  bindDetail: (root, r, redraw) => {
+    bindRosters(root, r, CELL_ROSTER, redraw);
+    $('[data-cw=fill]', root).onclick = () => {
+      r.att = r.att || [];
+      Members.active().filter(m => m.cell === r.cell).forEach(m => { if (!r.att.some(x => x.memberId === m.id)) r.att.push({ memberId: m.id }); });
+      Store.save(); redraw();
+    };
+  },
 });
 
 /* ---------------- 교육 관리 ---------------- */
@@ -11163,16 +11999,17 @@ Views.courses = crudView({
 
 /* ---------------- 교회학교 ---------------- */
 const DEPT_ROSTER = [
-  { key: 'teachers', title: '교사 명단', extras: [{ k: 'role', label: '직책', options: ['교사', '부장', '총무', '서기', '회계', '보조교사'] }, { k: 'cls', label: '담당 반' }] },
-  { key: 'students', title: '학생 명단', extras: [{ k: 'cls', label: '반' }, { k: 'grade', label: '학년' }] },
+  { key: 'teachers', title: '교사 명단', extras: [{ k: 'role', label: '직책', options: ['교사', '부장', '총무', '서기', '회계', '보조교사'] }, { k: 'cls', label: '담당 반' }, { k: 'job', label: '직업·직위' }, { k: 'memo', label: '메모' }] },
+  { key: 'students', title: '학생 명단', extras: [{ k: 'cls', label: '반' }, { k: 'grade', label: '학년' }, { k: 'school', label: '학교' }, { k: 'memo', label: '메모' }] },
 ];
 Views.depts = crudView({
   coll: 'depts', title: '교회학교 관리',
   desc: '부서(영아부~청년부)별 목표·표어와 교사·학생을 관리합니다. 부서를 클릭하면 명단이 열립니다.',
-  cols: [C('부서명', 'name'), C('담당교역자', 'pastor'), C('부장', r => Members.name((r.teachers || []).find(x => x.role === '부장')?.memberId)), C('목표', 'goal'), C('표어', 'motto'), C('주제성구', 'verse'), C('교사', r => (r.teachers || []).length, 'c'), C('학생', r => (r.students || []).length, 'c')],
+  cols: [C('부서명', 'name'), C('담당교역자', 'pastor'), C('부장', r => Members.name((r.teachers || []).find(x => x.role === '부장')?.memberId)), C('지도교사', 'advisor'), C('회장', 'president'), C('목표', 'goal'), C('표어', 'motto'), C('주제성구', 'verse'), C('교사', r => (r.teachers || []).length, 'c'), C('학생', r => (r.students || []).length, 'c')],
   init: () => ({ students: [], teachers: [] }),
   fields: [
     { k: 'name', label: '부서명', type: 'list', options: ['영아부', '유치부', '유년부', '초등부', '소년부', '중등부', '고등부', '청년부', '장년부'], req: true }, { k: 'pastor', label: '담당교역자' }, { k: 'time', label: '예배 시간·장소' },
+    { k: 'advisor', label: '지도교사' }, { k: 'president', label: '회장(학생)' }, { k: 'vice', label: '부회장·임원' },
     { k: 'goal', label: '목표', span: 3 }, { k: 'motto', label: '표어', span: 3 }, { k: 'verse', label: '주제성구', span: 3 }, { k: 'memo', label: '메모', type: 'textarea', span: 3 },
   ],
   detail: r => `<h3>🏫 ${esc(r.name)} <span class="sub nt">${esc(r.motto || '')}</span></h3><div class="grid2">${DEPT_ROSTER.map(s => rosterHtml(s, r)).join('')}</div>`,
@@ -11180,7 +12017,7 @@ Views.depts = crudView({
 });
 
 /* ---------------- 찬양대 ---------------- */
-const CHOIR_ROSTER = [{ key: 'members', title: '대원 명단', extras: [{ k: 'part', label: '파트', options: ['소프라노', '알토', '테너', '베이스', '반주', '기타'] }, { k: 'role', label: '직책' }] }];
+const CHOIR_ROSTER = [{ key: 'members', title: '대원 명단', org: true, extras: [{ k: 'part', label: '파트', options: ['소프라노', '알토', '테너', '베이스', '반주', '기타'] }, { k: 'role', label: '직책' }, { k: 'memo', label: '메모' }] }];
 Views.choirs = crudView({
   coll: 'choirs', title: '찬양대 관리',
   desc: '찬양대(성가대)와 대원을 관리합니다. 찬양대를 클릭하면 대원 명단이 열립니다.',
@@ -11190,36 +12027,82 @@ Views.choirs = crudView({
     { k: 'name', label: '찬양대명', req: true }, { k: 'service', label: '예배', type: 'list', options: ['주일 1부', '주일 2부', '주일 오후', '수요예배', '금요기도회'] }, { k: 'practice', label: '연습 시간' },
     { k: 'leader', label: '대장' }, { k: 'manager', label: '총무' }, { k: 'conductor', label: '지휘자' },
     { k: 'pianist', label: '피아노 반주' }, { k: 'organist', label: '오르간 반주' }, { k: 'etc', label: '기타 섬김이' },
+    { k: 'secretary', label: '서기' }, { k: 'treasurer', label: '회계' }, { k: 'instrument', label: '악기·오케스트라' },
     { k: 'memo', label: '메모', type: 'textarea', span: 3 },
   ],
   detail: r => {
     const parts = {}; (r.members || []).forEach(x => { parts[x.part || '기타'] = (parts[x.part || '기타'] || 0) + 1; });
-    return `<h3>🎵 ${esc(r.name)} <span class="sub">${Object.entries(parts).map(([k, v]) => `${k} ${v}`).join(' · ')}</span></h3>${rosterHtml(CHOIR_ROSTER[0], r)}`;
+    return `<h3>🎵 <span class="nt">${esc(r.name)}</span> <span class="sub">${Object.entries(parts).map(([k, v]) => `${k} ${v}`).join(' · ')}</span></h3>${rosterHtml(CHOIR_ROSTER[0], r)}`;
   },
   bindDetail: (root, r, redraw) => bindRosters(root, r, CHOIR_ROSTER, redraw),
 });
 
 /* ---------------- 행사 관리 ---------------- */
+const EVENT_PLAN = { key: 'plan', title: '세부 일정', icon: '🗓', defaults: () => ({ date: today() }), sort: (a, b) => ((a.date || '') + (a.time || '')).localeCompare((b.date || '') + (b.time || '')),
+  fields: [{ k: 'date', label: '일자', type: 'date', req: true }, { k: 'time', label: '시간', ph: '예) 10:00~12:00' }, { k: 'speaker', label: '강사·담당' },
+    { k: 'content', label: '내용', span: 3, req: true }, { k: 'memo', label: '메모', span: 3 }] };
 Views.events = crudView({
   coll: 'events', title: '행사 관리',
   desc: '절기 행사, 수련회, 바자회 등 교회 행사 일정을 관리합니다.',
   sort: (a, b) => (b.date || '').localeCompare(a.date || ''),
-  cols: [C('시작일', r => fmtDate(r.date)), C('종료일', r => fmtD(r.endDate)), C('행사명', 'name'), C('구분', 'kind'), C('장소', 'place'), C('담당', 'manager'), C('대상', 'target'), CM('예산', r => Number(r.budget) || 0)],
+  printLandscape: true, filter: r => !r.svc,
+  cols: [C('시작일', r => fmtDate(r.date)), C('종료일', r => fmtD(r.endDate)), C('행사명', 'name'), C('구분', 'kind'), C('주관', 'org'), C('장소', 'place'), C('담당', 'manager'), C('대상', 'target'),
+    C('인원(예상/참여)', r => (r.expect || r.joined ? `${r.expect || '-'} / ${r.joined || '-'}` : ''), 'c'), CM('예산', r => Number(r.budget) || 0), CM('사용경비', r => (r.spent === '' || r.spent == null ? '' : Number(r.spent))), C('세부일정', r => (r.plan || []).length || '', 'c')],
   defaults: () => ({ date: today() }),
   fields: [
     { k: 'name', label: '행사명', req: true }, { k: 'kind', label: '구분', type: 'list', options: ['절기', '예배', '수련회', '전도', '친교', '교육', '봉사', '기타'] }, { k: 'target', label: '대상' },
     { k: 'date', label: '시작일', type: 'date', req: true }, { k: 'endDate', label: '종료일', type: 'date' }, { k: 'place', label: '장소' },
-    { k: 'manager', label: '담당자' }, { k: 'budget', label: '예산', type: 'money' }, { k: 'blank', label: ' ', type: 'html', html: () => '' },
+    { k: 'manager', label: '담당자' }, { k: 'org', label: '주관 기관', type: 'list', options: ['당회', '교육부', '선교부', '남선교회', '여선교회', '청년부', '교회학교', '기타'] }, { k: 'blank', label: ' ', type: 'html', html: () => '' },
+    { k: 'expect', label: '예상 인원', type: 'number' }, { k: 'joined', label: '참여 인원', type: 'number' }, { k: 'blank2', label: ' ', type: 'html', html: () => '' },
+    { k: 'budget', label: '예산(예상 경비)', type: 'money' }, { k: 'spent', label: '사용 경비', type: 'money' }, { k: 'blank3', label: ' ', type: 'html', html: () => '' },
     { k: 'content', label: '내용', type: 'textarea', span: 3 },
   ],
+  detail: r => `<h3>🎉 <span class="nt">${esc(r.name)}</span> <span class="sub">${esc(fmtD(r.date))}${r.endDate ? ' ~ ' + esc(fmtD(r.endDate)) : ''}</span></h3>${itemsHtml(EVENT_PLAN, r)}`,
+  bindDetail: (root, r, redraw) => bindItems(root, r, [EVENT_PLAN], redraw),
 });
 
 /* ---------------- 출석 관리 ---------------- */
 const SERVICES = ['주일 낮예배', '주일 오후예배', '수요예배', '금요기도회', '새벽기도회', '교회학교'];
+/* 예배 기록 — 행사 자료(events)에 svc 표시를 달아 저장합니다 (서버 구조를 바꾸지 않기 위해). */
+const attOf = r => S().attendance.find(a => a.date === r.date && a.service === r.service);
+const worshipLog = crudView({
+  coll: 'events', title: '예배 기록', printLandscape: true,
+  desc: '예배마다 사회·설교·기도·찬양 담당과 참여 인원을 기록합니다. 행을 클릭하면 그날 출석·결석 교인이 보입니다.',
+  filter: r => !!r.svc,
+  sort: (a, b) => ((b.date || '') + (b.time || '')).localeCompare((a.date || '') + (a.time || '')),
+  cols: [C('날짜', r => fmtDate(r.date)), C('예배', 'service'), C('시간', 'time', 'c'), C('사회', 'leader'), C('설교', 'preacher'), C('설교 제목', 'sermon'), C('본문', 'scripture'), C('기도', 'prayerBy'), C('찬양', 'choir'),
+    C('출석 체크', r => { const a = attOf(r); return a ? a.present.length + (Number(a.extra) || 0) : ''; }, 'c'), C('참여 인원', 'count', 'c')],
+  defaults: () => ({ date: lastSunday(), service: SERVICES[0] }), init: () => ({ svc: 1 }),
+  fields: [
+    { k: 'date', label: '날짜', type: 'date', req: true }, { k: 'service', label: '예배', type: 'list', options: SERVICES, req: true }, { k: 'time', label: '시간', type: 'time' },
+    { k: 'leader', label: '사회자' }, { k: 'preacher', label: '설교자' }, { k: 'prayerBy', label: '대표기도' },
+    { k: 'sermon', label: '설교 제목', span: 2 }, { k: 'scripture', label: '본문' },
+    { k: 'choir', label: '찬양·특송' }, { k: 'count', label: '참여 인원', type: 'number', ph: '비우면 출석 체크 수' }, { k: 'blank', label: ' ', type: 'html', html: () => '' },
+    { k: 'memo', label: '메모 (광고·특이사항)', type: 'textarea', span: 3, rows: 2 },
+  ],
+  detail: r => {
+    const a = attOf(r), pres = new Set(a ? a.present : []);
+    const act = Members.sorted(Members.active());
+    const absent = act.filter(m => !pres.has(m.id));
+    const n = act.length - absent.length;
+    const male = act.filter(m => pres.has(m.id) && m.gender === '남').length, female = act.filter(m => pres.has(m.id) && m.gender === '여').length;
+    return `<h3>⛪ <span class="sub">${esc(fmtDate(r.date))}</span> ${esc(r.service || '')}</h3>
+      ${a ? `<div class="chips"><span class="chip">재적 <b>${act.length}명</b></span><span class="chip total">출석 <b>${n}명</b></span><span class="chip">출석률 <b>${pct(n, act.length)}%</b></span><span class="chip">남 <b>${male}명</b></span><span class="chip">여 <b>${female}명</b></span><span class="chip">교인 외 <b>${Number(a.extra) || 0}명</b></span></div>
+      <div class="roster"><h4>결석 교인 <span class="badge">${absent.length}명</span><span class="grow"></span><button class="btn sm" data-ws="print">🖨 인쇄</button></h4>
+      <div class="tbl-wrap tbl-scroll" style="max-height:320px">${tableHtml(WS_ABS_COLS(), absent, { rowNo: true, empty: '결석한 교인이 없습니다.' })}</div></div>`
+    : '<p class="empty-s">이 날짜·예배의 출석 체크 기록이 없습니다. [출석 체크] 탭에서 먼저 출석을 체크하면 결석 교인이 여기에 표시됩니다.</p>'}`;
+  },
+  bindDetail: (root, r) => {
+    const b = $('[data-ws=print]', root);
+    if (b) b.onclick = () => { const pres = new Set(attOf(r)?.present || []); printTables(`${fmtD(r.date)} ${r.service} 결석 교인`, [{ cols: WS_ABS_COLS(), rows: Members.sorted(Members.active()).filter(m => !pres.has(m.id)) }]); };
+    const ro = $('.roster', root); if (ro) bindTable(ro, { select: id => { location.hash = '#/members?id=' + id; } });
+  },
+});
+const WS_ABS_COLS = () => [C('이름', 'name'), C('직분', 'title'), C(S().terms.cell, 'cell'), C('휴대폰', 'mobile')];
 Views.attendance = el => {
   const st = Views.attendance.st ||= { tab: 'check', date: lastSunday(), service: SERVICES[0], group: '', q: '', ym: today().slice(0, 7) };
   el.innerHTML = `<div class="page-head"><div><h2>출석 관리</h2><p class="muted">예배별로 출석을 체크하고, 월별 출석 현황과 장기 결석자를 확인합니다.</p></div></div>
-    <div class="tabs">${[['check', '출석 체크'], ['stat', '월별 출석 현황'], ['absent', '장기 결석자']].map(([k, l]) => `<button data-t="${k}" class="${st.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="aBody"></div>`;
+    <div class="tabs">${[['check', '출석 체크'], ['svc', '예배 기록'], ['stat', '월별 출석 현황'], ['absent', '장기 결석자']].map(([k, l]) => `<button data-t="${k}" class="${st.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="aBody"></div>`;
   if (Cloud.on && !Cloud.canAdm() && st.tab === 'check') { st.tab = 'stat'; return Views.attendance(el); }
   if (Cloud.on && !Cloud.canAdm()) $('.tabs [data-t=check]', el).remove();
   $$('.tabs button', el).forEach(b => b.onclick = () => { st.tab = b.dataset.t; Views.attendance(el); });
@@ -11274,6 +12157,8 @@ Views.attendance = el => {
     $('#aAll').onclick = () => { const r = rec(true); const ids = groupMembers().map(m => m.id); ids.forEach(id => { if (!r.present.includes(id)) r.present.push(id); }); attSave(r, ids, []); draw(); };
     $('#aNone').onclick = () => { const r = rec(false); if (!r) return; const ids = groupMembers().map(m => m.id); r.present = r.present.filter(x => !ids.includes(x)); attSave(r, [], ids); draw(); };
     draw();
+  } else if (st.tab === 'svc') {
+    worshipLog(body);
   } else if (st.tab === 'stat') {
     const recs = S().attendance.filter(a => a.service === st.service && a.date.startsWith(st.ym)).sort((a, b) => a.date.localeCompare(b.date));
     const list = groupMembers();
