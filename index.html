@@ -274,7 +274,7 @@ body.auth-mode #app{display:none}
 .auth-links{display:flex;justify-content:space-between;margin-top:14px;font-size:13px}
 .auth-links a{color:var(--pri);text-decoration:none}
 #userBox{display:flex;align-items:center;gap:4px;white-space:nowrap}
-/* 부서 담당자: 읽기 전용 (구역예배 기록만 입력) */
+/* 부서 담당자·지부장: 읽기 전용 (구역예배 기록, 법인 지부 회원만 입력) */
 body.role-leader main:not(.allow-write) .page-head .actions,
 body.role-leader main:not(.allow-write) [data-act],
 body.role-leader main:not(.allow-write) .roster-add,
@@ -2648,6 +2648,10 @@ const Corp = {
   },
   // '종료'는 종료일까지는 유효(종료일이 없으면 바로 끝), '일시중지'는 납부 예정 없음
   spActive: (sp, ym) => sp.status !== '일시중지' && !(sp.status === '종료' && !sp.end) && (!sp.start || sp.start.slice(0, 7) <= ym) && (!sp.end || sp.end.slice(0, 7) >= ym),
+  /** (클라우드) 지부장이면 맡은 지부 id 목록, 아니면 null */
+  myBranches: () => (Cloud.on && Cloud.role === 'leader' && isCorp() ? (Cloud.profile.scope_branches || []) : null),
+  /** 지부 b 의 수입·지출을 볼 수 있는가: 재정 권한 또는 그 지부의 지부장 */
+  canSeeBranch: b => App.finUnlocked() || (Corp.myBranches() || []).includes(b),
   spActiveEver: (sp, y) => (!sp.start || sp.start.slice(0, 4) <= String(y)) && (!sp.end || sp.end.slice(0, 4) >= String(y)),
 };
 window.Corp = Corp;
@@ -2691,9 +2695,22 @@ Views.chome = el => {
       <div class="card"><h3>📅 다가오는 회의</h3>${meets.length ? `<ul class="list-plain">${meets.map(m => `<li><b>${fmtD(m.date)}</b><span>${esc(m.type)} · ${esc(m.title || '')}</span></li>`).join('')}</ul>` : '<p class="empty-s">예정된 회의가 없습니다.</p>'}
         <h3 style="margin-top:14px">⏰ 임기 만료 예정 (90일 이내)</h3>${exp90.length ? `<ul class="list-plain">${exp90.map(o => `<li><b>${esc(o.role)}</b><span>${esc(Members.display(o) || o.name || '')} · ${fmtD(o.end)}</span></li>`).join('')}</ul>` : '<p class="empty-s">없습니다.</p>'}</div>
     </div>
-    <div class="card"><h3>🏗 진행 중인 사업</h3>${tableHtml([C('사업명', 'name'), C('회계', r => UNITS[r.unit] || '', 'c'), C('지부', r => Corp.branchName(r.branch)), ...(un ? [CM('예산', r => Number(r.budget) || 0), CM('수입', r => r._in), CM('지출', r => r._out), C('집행률', r => (Number(r.budget) ? pct(r._out, r.budget) : 0) + '%', 'num')] : [C('담당자', 'manager'), C('기간', r => `${fmtD(r.start)} ~ ${fmtD(r.end)}`)])],
+    ${Corp.myBranches() ? myBranchCard() : ''}<div class="card"><h3>🏗 진행 중인 사업</h3>${tableHtml([C('사업명', 'name'), C('회계', r => UNITS[r.unit] || '', 'c'), C('지부', r => Corp.branchName(r.branch)), ...(un ? [CM('예산', r => Number(r.budget) || 0), CM('수입', r => r._in), CM('지출', r => r._out), C('집행률', r => (Number(r.budget) ? pct(r._out, r.budget) : 0) + '%', 'num')] : [C('담당자', 'manager'), C('기간', r => `${fmtD(r.start)} ~ ${fmtD(r.end)}`)])],
       projs.map(p => { if (!un) return p; const pp = Corp.postings(`${y}-01-01`, `${y}-12-31`).filter(x => x.proj === p.id); const sum = t2 => pp.filter(x => Corp.acct(x.acct)?.type === t2).reduce((a, x) => a + (t2 === 'R' ? x.cr - x.dr : x.dr - x.cr), 0); return Object.assign({ _in: sum('R'), _out: sum('E') }, p); }), { empty: '진행 중인 사업이 없습니다. [사업 관리]에서 등록하세요.' })}</div>`;
 };
+
+/** 지부장(클라우드 leader)의 메인 화면 카드: 맡은 지부의 회원·정기후원·올해 수지 (서버가 이 지부 기록만 내려줌) */
+function myBranchCard() {
+  const s = S(), y = curYear(), ym = today().slice(0, 7), ids = Corp.myBranches();
+  if (!ids.length) return '<div class="banner">ℹ️ <span class="grow">아직 맡은 지부가 지정되지 않았습니다. 관리자에게 [사용자 관리]에서 담당 지부를 지정해 달라고 요청하세요.</span></div>';
+  const rows = s.branches.filter(b => ids.includes(b.id)).map(b => {
+    const r = Corp.results(`${y}-01-01`, `${y}-12-31`, { branch: b.id }), sum = t => Object.entries(r).filter(([id]) => Corp.acct(id)?.type === t).reduce((a, [, v]) => a + v.g + v.s, 0);
+    const sp = s.sponsorships.filter(x => x.branch === b.id && Corp.spActive(x, ym));
+    return { id: b.id, name: b.name, mem: s.members.filter(m => m.branch === b.id && m.status !== '탈퇴').length, sp: sp.length, spAmt: sp.reduce((a, x) => a + (Number(x.amount) || 0), 0), inc: sum('R'), out: sum('E') };
+  });
+  return `<div class="card"><h3>🌏 내 지부 현황 <span class="sub">${y}년 · 지부장 권한(조회 전용)</span></h3>${tableHtml([C('지부', 'name'), C('회원', r => r.mem + '명', 'c'), C('정기후원', r => `${r.sp}건 · 월 ${won(r.spAmt)}원`, 'num'), CM('수입', r => r.inc), CM('지출', r => r.out), CM('차액', r => r.inc - r.out)], rows, { empty: '맡은 지부가 없습니다.' })}
+    <p class="hint" style="margin:6px 0 0">회원 등록·수정은 [회원·후원자]에서 할 수 있습니다(맡은 지부 회원만). 후원금·지출 입력은 본부 회계 담당이 합니다.</p></div>`;
+}
 
 /* ================= 회원·후원자 ================= */
 const CMEMBER_FIELDS = () => [
@@ -2703,7 +2720,7 @@ const CMEMBER_FIELDS = () => [
   { k: 'mobile', label: '휴대폰' }, { k: 'phone', label: '전화' }, { k: 'email', label: '이메일', type: 'email' },
   { k: 'zip', label: '우편번호' }, { k: 'addr', label: '주소', span: 2 },
   { section: '소속' },
-  { k: 'org', label: '소속 교회·단체' }, { k: 'branch', label: '소속 지부', type: 'select', options: () => S().branches.map(b => [b.id, b.name]), blank: true }, { k: 'joinDate', label: '가입일', type: 'date', def: today },
+  { k: 'org', label: '소속 교회·단체' }, { k: 'branch', label: '소속 지부', type: 'select', options: () => S().branches.filter(b => !Corp.myBranches() || Corp.myBranches().includes(b.id)).map(b => [b.id, b.name]), blank: !Corp.myBranches() }, { k: 'joinDate', label: '가입일', type: 'date', def: today },
   { section: '개인정보 동의 (민감정보 포함)' },
   { k: 'consent', label: '개인정보 수집·이용 동의일', type: 'date' }, { k: 'consentS', label: '민감정보(종교) 처리 동의일', type: 'date' }, { k: 'consentCms', label: 'CMS 제3자 제공 동의일', type: 'date' },
   { k: 'consentOpt', label: '선택 항목 동의', type: 'select', options: ['전체 동의', '일부 동의', '동의 안 함'] }, { k: 'leaveDate', label: '탈퇴일', type: 'date' },
@@ -2711,7 +2728,7 @@ const CMEMBER_FIELDS = () => [
 ];
 Views.cmembers = crudView({
   coll: 'members', title: '회원·후원자 관리', desc: '회원과 후원자를 등록합니다. 이름은 후원금 입력·영수증에 그대로 연결됩니다. 행을 누르면 후원 내역이 보입니다.',
-  fields: CMEMBER_FIELDS, defaults: () => ({ kind: '후원회원', status: '정상', joinDate: today() }), init: () => ({ no: Members.nextNo() }),
+  fields: CMEMBER_FIELDS, defaults: () => ({ kind: '후원회원', status: '정상', joinDate: today(), branch: (Corp.myBranches() || [])[0] || '' }), init: () => ({ no: Members.nextNo() }),
   cols: [C('회원번호', 'no'), C('이름', 'name'), C('구분', 'kind', 'c'), C('상태', 'status', 'c', r => `<span class="badge ${r.status === '정상' ? 'b-green' : r.status === '탈퇴' ? 'b-red' : 'b-amber'}">${esc(r.status || '')}</span>`),
     C('휴대폰', 'mobile'), C('소속', r => [r.org, r.branch && Corp.branchName(r.branch)].filter(Boolean).join(' / ')), C('가입일', r => fmtD(r.joinDate)), C('동의', r => (r.consent ? '○' : '✕'), 'c')],
   sort: (a, b) => sortKo(a.name, b.name),
@@ -2724,7 +2741,7 @@ Views.cmembers = crudView({
   onDelete: m => S().sponsorships.forEach(sp => { if (sp.memberId === m.id) { sp.memberId = null; sp.name = m.name; } }),
   detail: m => {
     const s = S(), y = curYear();
-    if (!App.finUnlocked()) return `<h3>${esc(m.name)} <span class="sub">${esc(m.kind || '')} · 회원번호 ${esc(m.no || '')}</span></h3>${finLock('후원 약정과 후원 내역')}`;
+    if (!Corp.canSeeBranch(m.branch || '-')) return `<h3>${esc(m.name)} <span class="sub">${esc(m.kind || '')} · 회원번호 ${esc(m.no || '')}</span></h3>${finLock('후원 약정과 후원 내역')}`;
     const sps = s.sponsorships.filter(sp => sp.memberId === m.id);
     const ins = s.incomes.filter(r => r.memberId === m.id).sort((a, b) => b.date.localeCompare(a.date));
     const yt = Fin.sum(ins.filter(r => r.date.startsWith(String(y))));
@@ -2856,7 +2873,7 @@ Views.branches = crudView({
   sort: (a, b) => (a.type === b.type ? sortKo(a.name, b.name) : a.type === '국내' ? -1 : 1),
   onDelete: b => { for (const c of ['members', 'incomes', 'expenses', 'vouchers', 'projects', 'sponsorships', 'officers']) S()[c].forEach(r => { if (r.branch === b.id) r.branch = ''; }); },
   detail: b => {
-    if (!App.finUnlocked()) return `<h3>${esc(b.name)} <span class="sub">회원 ${S().members.filter(m => m.branch === b.id && m.status !== '탈퇴').length}명</span></h3>${finLock('지부별 수입·지출')}`;
+    if (!Corp.canSeeBranch(b.id)) return `<h3>${esc(b.name)} <span class="sub">회원 ${S().members.filter(m => m.branch === b.id && m.status !== '탈퇴').length}명</span></h3>${finLock('지부별 수입·지출')}`;
     const y = curYear(), r = Corp.results(`${y}-01-01`, `${y}-12-31`, { branch: b.id });
     const ti = Object.entries(r).filter(([id]) => Corp.acct(id)?.type === 'R').reduce((a, [, v]) => a + v.g + v.s, 0), to = Object.entries(r).filter(([id]) => Corp.acct(id)?.type === 'E').reduce((a, [, v]) => a + v.g + v.s, 0);
     const sp = S().sponsorships.filter(x => x.branch === b.id && Corp.spActive(x, today().slice(0, 7)));
@@ -3708,6 +3725,7 @@ const FIN_COLLS = ['incomeItems', 'expenseItems', 'incomes', 'expenses', 'pledge
 const SHR_COLLS = ['branches', 'projects']; // 모든 직원이 보고, 관리자만 수정
 const ORDERED_COLLS = ['incomeItems', 'expenseItems'];
 const KV_KEYS = ['church', 'terms', 'budgets', 'carry', 'openings', 'approval', 'rcpt', 'bctl'];
+const roleLabels = () => (isCorp() ? Object.assign({}, ROLE_LABEL, { admin: '대표 (전체 권한)', staff: '사무국 (행정 담당)', leader: '지부장 (맡은 지부)' }) : ROLE_LABEL);
 const ROLE_LABEL = { admin: '담임목사 (전체 권한)', staff: '행정 담당', finance: '재정 담당', leader: '부서 담당자', pending: '승인 대기' };
 
 const Cloud = {
@@ -3755,7 +3773,7 @@ const Cloud = {
     if (SHR_COLLS.includes(c)) return false;
     if (r === 'staff') return ADM_COLLS.includes(c);
     if (r === 'finance') return FIN_COLLS.includes(c);
-    if (r === 'leader') return c === 'cellWorship';
+    if (r === 'leader') return c === 'cellWorship' || (c === 'members' && isCorp() && (this.profile.scope_branches || []).length > 0); // 지부장: 자기 지부 회원 (서버가 지부를 다시 확인)
     return false;
   },
   canWriteKV(k) { const r = this.role; return (k === 'church' || k === 'terms') ? r === 'admin' : (r === 'admin' || r === 'finance'); },
@@ -3779,6 +3797,7 @@ const Cloud = {
   async loadProfile() {
     const { data } = await this.sb.from('profiles').select('*').eq('id', this.user.id).maybeSingle();
     this.profile = data || { role: 'pending', email: this.user.email };
+    for (const k of ['scope_cells', 'scope_depts', 'scope_branches']) this.profile[k] = this.profile[k] || []; // 예전 서버(지부 칸 없음)도 동작
   },
   async loadState() {
     setSaveInd('서버에서 불러오는 중…');
@@ -4021,7 +4040,7 @@ Views.users = async el => {
   if (!Cloud.on) { // 이 기기 전용 모드: 계정이 없으므로 안내와 권한 체험만
     el.innerHTML = `<div class="page-head"><div><h2>사용자 관리</h2><p class="muted">담당자별 계정과 권한(담임목사·행정·재정·부서 담당)을 관리하는 화면입니다.</p></div></div>
       <div class="banner">ℹ️ <span class="grow">지금은 <b>이 기기 전용 모드</b>라 로그인 계정이 없습니다. 클라우드 서버를 연결하면 직원들이 가입 신청을 하고, 여기서 승인과 권한 지정을 합니다.</span><button class="btn sm" onclick="location.hash='#/settings'">클라우드 연결 설정</button></div>
-      <div class="card"><h3>권한 안내</h3><ul class="list-plain">${Object.entries({ admin: '모든 메뉴 + 사용자 관리', staff: '교적·행정 메뉴 (헌금 내역 볼 수 없음)', finance: '재정 메뉴 전체 + 교인 이름·주소 조회 (상세 정보 볼 수 없음)', leader: '맡은 구역·부서 교인 조회, 구역예배 기록 입력', pending: '접근 불가 (가입 승인 전 / 접근 차단)' }).map(([k, v]) => `<li><b>${ROLE_LABEL[k]}</b><span class="muted">${v}</span></li>`).join('')}</ul></div>
+      <div class="card"><h3>권한 안내</h3><ul class="list-plain">${Object.entries({ admin: '모든 메뉴 + 사용자 관리', staff: '교적·행정 메뉴 (헌금 내역 볼 수 없음)', finance: '재정 메뉴 전체 + 교인 이름·주소 조회 (상세 정보 볼 수 없음)', leader: isCorp() ? '맡은 지부 회원 조회·등록·수정, 그 지부의 정기후원·수입·지출 조회 (입력은 불가)' : '맡은 구역·부서 교인 조회, 구역예배 기록 입력', pending: '접근 불가 (가입 승인 전 / 접근 차단)' }).map(([k, v]) => `<li><b>${roleLabels()[k]}</b><span class="muted">${v}</span></li>`).join('')}</ul></div>
       ${Demo.card()}`;
     Demo.bindCard(el);
     return;
@@ -4029,26 +4048,28 @@ Views.users = async el => {
   el.innerHTML = `<div class="page-head"><div><h2>사용자 관리</h2><p class="muted">가입 신청한 사람에게 권한을 주거나 바꿉니다. 부서 담당자는 맡은 ${esc(S().terms.cell)}·교회학교 부서의 교인만 볼 수 있습니다.</p></div></div><div class="card"><p class="empty-s">불러오는 중…</p></div>`;
   const { data, error } = Cloud.demo ? { data: Demo.users() } : await Cloud.sb.from('profiles').select('*').order('created_at');
   if (error) { el.innerHTML = `<div class="card">사용자 목록을 불러오지 못했습니다: ${esc(error.message)}</div>`; return; }
-  const cells = Members.distinct('cell'), depts = S().depts;
-  const roleSel = p => `<select data-f="role" ${p.id === Cloud.user.id ? 'disabled' : ''}>${Object.entries(ROLE_LABEL).map(([k, l]) => opt(k, l, p.role)).join('')}</select>`;
-  const scope = p => `<div data-scope style="${p.role === 'leader' ? '' : 'display:none'}">
+  const cells = Members.distinct('cell'), depts = S().depts, corp = isCorp();
+  const roleSel = p => `<select data-f="role" ${p.id === Cloud.user.id ? 'disabled' : ''}>${Object.entries(roleLabels()).map(([k, l]) => opt(k, l, p.role)).join('')}</select>`;
+  const scope = p => corp ? `<div data-scope style="${p.role === 'leader' ? '' : 'display:none'}"><div class="muted" style="font-size:12px">맡은 지부</div>${S().branches.map(b => `<label style="margin-right:8px;white-space:nowrap"><input type="checkbox" data-br value="${esc(b.id)}" ${(p.scope_branches || []).includes(b.id) ? 'checked' : ''}> ${esc(b.name)}</label>`).join('') || '<span class="muted">먼저 [지부 관리]에서 지부를 등록하세요.</span>'}</div>` : `<div data-scope style="${p.role === 'leader' ? '' : 'display:none'}">
       <div class="muted" style="font-size:12px">${esc(S().terms.cell)}</div>${cells.map(c => `<label style="margin-right:8px;white-space:nowrap"><input type="checkbox" data-cell value="${esc(c)}" ${p.scope_cells.includes(c) ? 'checked' : ''}> ${esc(c)}</label>`).join('') || '<span class="muted">-</span>'}
       <div class="muted" style="font-size:12px;margin-top:4px">교회학교 부서</div>${depts.map(d => `<label style="margin-right:8px;white-space:nowrap"><input type="checkbox" data-dept value="${esc(d.id)}" ${p.scope_depts.includes(d.id) ? 'checked' : ''}> ${esc(d.name)}</label>`).join('') || '<span class="muted">-</span>'}</div>`;
   const pend = data.filter(p => p.role === 'pending').length;
   $('.card', el).outerHTML = `${pend ? `<div class="banner">🙋 <span class="grow">승인을 기다리는 사용자가 <b>${pend}명</b> 있습니다. 권한을 고르고 [저장]을 누르세요.</span></div>` : ''}
-    <div class="card tbl-wrap"><table class="tbl"><thead><tr><th>이름</th><th>이메일</th><th>권한</th><th>담당 범위 (부서 담당자)</th><th>가입일</th><th class="c">관리</th></tr></thead><tbody>
+    <div class="card tbl-wrap"><table class="tbl"><thead><tr><th>이름</th><th>이메일</th><th>권한</th><th>${corp ? '담당 범위 (지부장)' : '담당 범위 (부서 담당자)'}</th><th>가입일</th><th class="c">관리</th></tr></thead><tbody>
     ${data.map(p => `<tr data-u="${p.id}"><td>${esc(p.name || '')}${p.id === Cloud.user.id ? ' <span class="badge b-blue">나</span>' : ''}</td><td>${esc(p.email || '')}</td><td>${roleSel(p)}</td><td class="wrap" style="min-width:260px">${scope(p)}</td><td>${fmtD((p.created_at || '').slice(0, 10))}</td>
       <td class="c">${p.id === Cloud.user.id ? '' : '<button class="btn sm primary" data-save>저장</button>'}</td></tr>`).join('')}</tbody></table></div>
-    <div class="card"><h3>권한 안내</h3><ul class="list-plain">${Object.entries({ admin: '모든 메뉴 + 사용자 관리', staff: '교적·새신자·심방·구역·교육·교회학교·찬양대·행사·출석 (헌금 내역 볼 수 없음)', finance: '재정 메뉴 전체 + 교인 이름·주소 조회 (기도제목 등 상세 정보 볼 수 없음)', leader: '맡은 구역·부서 교인 조회, 구역예배 기록 입력', pending: '접근 불가 (가입 승인 전 / 접근 차단)' }).map(([k, v]) => `<li><b>${ROLE_LABEL[k]}</b><span class="muted">${v}</span></li>`).join('')}</ul>
+    <div class="card"><h3>권한 안내</h3><ul class="list-plain">${Object.entries({ admin: '모든 메뉴 + 사용자 관리', staff: '교적·새신자·심방·구역·교육·교회학교·찬양대·행사·출석 (헌금 내역 볼 수 없음)', finance: '재정 메뉴 전체 + 교인 이름·주소 조회 (기도제목 등 상세 정보 볼 수 없음)', leader: isCorp() ? '맡은 지부 회원 조회·등록·수정, 그 지부의 정기후원·수입·지출 조회 (입력은 불가)' : '맡은 구역·부서 교인 조회, 구역예배 기록 입력', pending: '접근 불가 (가입 승인 전 / 접근 차단)' }).map(([k, v]) => `<li><b>${roleLabels()[k]}</b><span class="muted">${v}</span></li>`).join('')}</ul>
     <p class="hint">새 사용자는 이 프로그램 주소에서 직접 <b>가입 신청</b>을 하면 이 목록에 나타납니다. 사용을 멈출 사람은 권한을 '승인 대기'로 바꾸면 즉시 접근이 차단됩니다.</p></div>`;
   el.addEventListener('change', e => { if (e.target.dataset.f === 'role') { const s = $('[data-scope]', e.target.closest('tr')); s.style.display = e.target.value === 'leader' ? '' : 'none'; } });
   el.addEventListener('click', async e => {
     if (!e.target.hasAttribute('data-save')) return;
     const tr = e.target.closest('tr');
     if (Cloud.demo) return toast('체험 모드에서는 권한이 저장되지 않습니다. 실제 서버에서는 이 버튼으로 승인합니다.');
-    const upd = { role: $('[data-f=role]', tr).value, scope_cells: $$('[data-cell]:checked', tr).map(i => i.value), scope_depts: $$('[data-dept]:checked', tr).map(i => i.value) };
+    const upd = corp ? { role: $('[data-f=role]', tr).value, scope_branches: $$('[data-br]:checked', tr).map(i => i.value) }
+      : { role: $('[data-f=role]', tr).value, scope_cells: $$('[data-cell]:checked', tr).map(i => i.value), scope_depts: $$('[data-dept]:checked', tr).map(i => i.value) };
+    if (corp && upd.role === 'leader' && !upd.scope_branches.length) return toast('지부장에게 맡길 지부를 하나 이상 골라 주세요.', 'err');
     const { error } = await Cloud.sb.from('profiles').update(upd).eq('id', tr.dataset.u);
-    if (error) return toast('저장 실패: ' + error.message, 'err');
+    if (error) return toast(/scope_branches/.test(error.message) ? '서버 설정이 예전 것입니다. Supabase SQL Editor에서 schema.sql을 한 번 더 실행한 뒤 다시 저장하세요.' : '저장 실패: ' + error.message, 'err');
     toast('권한이 저장되었습니다. 해당 사용자가 다시 로그인(새로고침)하면 적용됩니다.');
   });
 };
@@ -4064,8 +4085,8 @@ Views.users = async el => {
 const DEMO_DIR_FIELDS = ['id', 'no', 'name', 'title', 'status', 'headId', 'relation', 'zip', 'addr', 'gender']; // member_directory()와 같은 항목
 const Demo = {
   get cfg() { try { return JSON.parse(sessionStorage.getItem('cs-demo') || 'null'); } catch (_) { return null; } },
-  enter(role, cell, dept) {
-    sessionStorage.setItem('cs-demo', JSON.stringify({ role, cells: cell ? [cell] : [], depts: dept ? [dept] : [] }));
+  enter(role, cell, dept, branch) {
+    sessionStorage.setItem('cs-demo', JSON.stringify({ role, cells: cell ? [cell] : [], depts: dept ? [dept] : [], branches: branch ? [branch] : [] }));
     App.reboot('#/home');
   },
   exit() {
@@ -4075,7 +4096,7 @@ const Demo = {
   },
 
   /** 서버의 can_read 규칙과 같은 방식으로 자료를 거릅니다. */
-  filter(full, role, cells, depts) {
+  filter(full, role, cells, depts, branches = []) {
     const s = JSON.parse(JSON.stringify(full));
     const empty = list => list.forEach(c => { s[c] = []; });
     if (role === 'staff') { empty(FIN_COLLS); s.budgets = {}; s.carry = {}; s.openings = {}; }
@@ -4086,11 +4107,15 @@ const Demo = {
     if (role === 'leader') {
       const myDepts = s.depts.filter(d => depts.includes(d.id));
       const deptIds = new Set(myDepts.flatMap(d => [...(d.students || []), ...(d.teachers || [])].map(x => x.memberId)));
-      s.members = s.members.filter(m => cells.includes(m.cell) || deptIds.has(m.id));
+      const inBr = r => branches.includes(r.branch || ''); // (법인) 지부장: 맡은 지부
+      s.members = s.members.filter(m => cells.includes(m.cell) || deptIds.has(m.id) || inBr(m));
       s.cellWorship = s.cellWorship.filter(r => cells.includes(r.cell));
       s.depts = myDepts;
       empty(ADM_COLLS.filter(c => !['members', 'cellWorship', 'depts', 'events', 'attendance'].includes(c)));
-      empty(FIN_COLLS); s.budgets = {}; s.carry = {}; s.openings = {};
+      const keep = { sponsorships: s.sponsorships.filter(inBr), incomes: s.incomes.filter(inBr), expenses: s.expenses.filter(inBr), vouchers: s.vouchers.filter(inBr), officers: s.officers.filter(inBr) };
+      const lists = branches.length ? { incomeItems: s.incomeItems, expenseItems: s.expenseItems, accounts: s.accounts } : {};
+      empty(FIN_COLLS); s.officers = []; s.budgets = {}; s.carry = {}; s.openings = {};
+      if (branches.length) Object.assign(s, keep, lists); // 서버 규칙(can_read)과 같음
     }
     return s;
   },
@@ -4098,29 +4123,29 @@ const Demo = {
   apply() {
     const c = this.cfg;
     if (!c || !ROLE_LABEL[c.role] || c.role === 'pending') return false;
-    this._full = { cell: Members.distinct('cell')[0] || '', dept: (S().depts[0] || {}).id || '' };
-    Store.state = migrate(this.filter(Store.state, c.role, c.cells || [], c.depts || []));
+    this._full = { cell: Members.distinct('cell')[0] || '', dept: (S().depts[0] || {}).id || '', branch: (S().branches[0] || {}).id || '' };
+    Store.state = migrate(this.filter(Store.state, c.role, c.cells || [], c.depts || [], c.branches || []));
     Store.mode = 'demo';
-    Object.assign(Cloud, { on: true, demo: true, user: { id: 'demo-' + c.role, email: '체험 모드' }, profile: { role: c.role, name: '체험', scope_cells: c.cells || [], scope_depts: c.depts || [] } });
+    Object.assign(Cloud, { on: true, demo: true, user: { id: 'demo-' + c.role, email: '체험 모드' }, profile: { role: c.role, name: '체험', scope_cells: c.cells || [], scope_depts: c.depts || [], scope_branches: c.branches || [] } });
     document.body.classList.add('cloud', 'role-' + c.role, 'demo');
     return true;
   },
   scopeText() {
     const p = Cloud.profile; if (Cloud.role !== 'leader') return '';
-    const d = S().depts.filter(x => p.scope_depts.includes(x.id)).map(x => x.name);
-    return [...p.scope_cells, ...d].join('·') || '담당 없음';
+    const d = S().depts.filter(x => p.scope_depts.includes(x.id)).map(x => x.name), b = S().branches.filter(x => (p.scope_branches || []).includes(x.id)).map(x => x.name);
+    return [...p.scope_cells, ...d, ...b].join('·') || '담당 없음';
   },
   /** 상단 표시줄: 권한 바꾸기 / 체험 끝내기 */
   bar() {
     const roles = ['admin', 'staff', 'finance', 'leader'];
     return `<span class="badge b-amber">체험 모드 · 저장 안 됨</span>
-      <select id="demoRole" title="권한 바꾸기">${roles.map(r => opt(r, ROLE_LABEL[r], Cloud.role)).join('')}</select>
+      <select id="demoRole" title="권한 바꾸기">${roles.map(r => opt(r, roleLabels()[r], Cloud.role)).join('')}</select>
       ${Cloud.role === 'leader' ? `<span class="muted" style="font-size:12px">${esc(this.scopeText())}</span>` : ''}
       <button class="btn sm" onclick="Demo.exit()">체험 끝내기</button>`;
   },
   bindBar() {
     const sel = $('#demoRole'); if (!sel) return;
-    sel.onchange = () => { const c = this.cfg; this.enter(sel.value, (c.cells || [])[0] || this.defCell(), (c.depts || [])[0] || this.defDept()); };
+    sel.onchange = () => { const c = this.cfg; this.enter(sel.value, (c.cells || [])[0] || this.defCell(), (c.depts || [])[0] || this.defDept(), (c.branches || [])[0] || (this._full ? this._full.branch : '')); };
   },
   defCell() { return this._full ? this._full.cell : ''; },
   defDept() { return this._full ? this._full.dept : ''; },
@@ -4129,7 +4154,15 @@ const Demo = {
   card() {
     const cells = Members.distinct('cell'), depts = S().depts;
     if (!S().members.length) return `<div class="card"><h3>🧪 권한별 화면 체험</h3><p class="hint" style="margin:0">교인 자료가 있어야 체험할 수 있습니다. 먼저 <b>샘플 데이터 넣기</b>를 눌러 주세요.</p></div>`;
-    const t = S().terms;
+    const t = S().terms, corp = isCorp(), brs = S().branches;
+    if (corp) return `<div class="card"><h3>🧪 권한별 화면 체험 <span class="sub">서버 없이 미리 보기</span></h3>
+      <p class="hint" style="margin:0 0 12px">클라우드 버전에서 담당자마다 보게 될 화면을 이 PC의 자료로 미리 봅니다. 서버와 같은 권한 규칙을 적용하며, <b>체험 중에 바꾼 내용은 저장되지 않습니다.</b></p>
+      <div class="form-grid" style="margin-bottom:12px">
+        ${brs.length ? fieldHtml({ k: 'dmBr', label: '지부장이 맡은 지부', type: 'select', blank: false, options: brs.map(b => [b.id, b.name]) }, brs[0].id) : '<p class="hint" style="margin:0">지부장 체험은 [지부 관리]에 지부를 등록한 뒤 할 수 있습니다.</p>'}
+      </div>
+      <div class="actions">
+        <button class="btn" data-demo="admin">👑 대표로 보기</button><button class="btn" data-demo="staff">🗂 사무국(행정)으로 보기</button>
+        <button class="btn fin" data-demo="finance">💰 재정 담당으로 보기</button>${brs.length ? '<button class="btn" data-demo="leader">🌏 지부장으로 보기</button>' : ''}</div></div>`;
     return `<div class="card"><h3>🧪 권한별 화면 체험 <span class="sub">서버 없이 미리 보기</span></h3>
       <p class="hint" style="margin:0 0 12px">클라우드 버전에서 담당자마다 보게 될 화면을 이 PC의 자료로 미리 봅니다. 서버와 같은 권한 규칙을 적용하며, <b>체험 중에 바꾼 내용은 저장되지 않습니다.</b></p>
       <div class="form-grid" style="margin-bottom:12px">
@@ -4141,17 +4174,17 @@ const Demo = {
         <button class="btn fin" data-demo="finance">💰 재정 담당으로 보기</button><button class="btn" data-demo="leader">👥 부서 담당자로 보기</button></div></div>`;
   },
   bindCard(el) {
-    $$('[data-demo]', el).forEach(b => b.onclick = () => this.enter(b.dataset.demo, $('[name=dmCell]', el)?.value, $('[name=dmDept]', el)?.value));
+    $$('[data-demo]', el).forEach(b => b.onclick = () => this.enter(b.dataset.demo, $('[name=dmCell]', el)?.value, $('[name=dmDept]', el)?.value, $('[name=dmBr]', el)?.value));
   },
 
   /** 사용자 관리 화면에 쓸 가상 사용자 */
   users() {
     const now = new Date().toISOString(), c = this.cfg || {};
     return [
-      { id: Cloud.user.id, name: '김목사', email: 'pastor@example.com', role: Cloud.role, scope_cells: [], scope_depts: [], created_at: now },
+      { id: Cloud.user.id, name: isCorp() ? '홍대표' : '김목사', email: 'pastor@example.com', role: Cloud.role, scope_cells: [], scope_depts: [], created_at: now },
       { id: 'u2', name: '이간사', email: 'office@example.com', role: 'staff', scope_cells: [], scope_depts: [], created_at: now },
       { id: 'u3', name: '박재정', email: 'finance@example.com', role: 'finance', scope_cells: [], scope_depts: [], created_at: now },
-      { id: 'u4', name: '최구역장', email: 'leader@example.com', role: 'leader', scope_cells: c.cells || [], scope_depts: c.depts || [], created_at: now },
+      { id: 'u4', name: isCorp() ? '최지부장' : '최구역장', email: 'leader@example.com', role: 'leader', scope_cells: c.cells || [], scope_depts: c.depts || [], scope_branches: c.branches || [], created_at: now },
       { id: 'u5', name: '새가입', email: 'new@example.com', role: 'pending', scope_cells: [], scope_depts: [], created_at: now },
     ];
   },
@@ -4386,10 +4419,10 @@ function bindOrgCard(el) {
 
 function cloudCard() {
   if (IN_APP && !Cloud.on) return ''; // 앱 미리보기에서는 외부 서버 연결이 막혀 있음
-  if (Cloud.demo) return `<div class="card"><h3>🧪 체험 모드</h3><p style="margin:0 0 10px;line-height:1.8">지금 <b>${esc(ROLE_LABEL[Cloud.role])}</b> 권한으로 보고 있습니다. ${Cloud.role === 'leader' ? '담당: ' + esc(Demo.scopeText()) + '. ' : ''}바꾼 내용은 저장되지 않습니다.</p><div class="actions"><button class="btn primary" onclick="Demo.exit()">체험 끝내기</button></div></div>`;
+  if (Cloud.demo) return `<div class="card"><h3>🧪 체험 모드</h3><p style="margin:0 0 10px;line-height:1.8">지금 <b>${esc(roleLabels()[Cloud.role])}</b> 권한으로 보고 있습니다. ${Cloud.role === 'leader' ? '담당: ' + esc(Demo.scopeText()) + '. ' : ''}바꾼 내용은 저장되지 않습니다.</p><div class="actions"><button class="btn primary" onclick="Demo.exit()">체험 끝내기</button></div></div>`;
   if (Cloud.localTrial()) return `<div class="card"><h3>☁️ 클라우드 연결</h3><p style="margin:0 0 10px;line-height:1.8">지금은 <b>로그인 없이 둘러보는 점검 모드</b>입니다. 자료는 이 기기에만 저장되고 서버와 공유되지 않습니다.</p><div class="actions"><button class="btn primary" onclick="Cloud.setLocalTrial(false)">서버 로그인 화면으로 돌아가기</button></div></div>`;
   const c = Cloud.cfg();
-  if (Cloud.on) return `<div class="card"><h3>☁️ 클라우드 연결</h3><p style="margin:0;line-height:1.8">${c.name ? `기관: <b>${c.type === 'corp' ? '🏛' : '⛪'} ${esc(c.name)}</b><br>` : ''}연결된 서버: <code>${esc(c.url)}</code><br>로그인: <b>${esc(Cloud.profile.name || '')}</b> ${esc(Cloud.user.email)} · 권한: <b>${esc(ROLE_LABEL[Cloud.role])}</b></p>
+  if (Cloud.on) return `<div class="card"><h3>☁️ 클라우드 연결</h3><p style="margin:0;line-height:1.8">${c.name ? `기관: <b>${c.type === 'corp' ? '🏛' : '⛪'} ${esc(c.name)}</b><br>` : ''}연결된 서버: <code>${esc(c.url)}</code><br>로그인: <b>${esc(Cloud.profile.name || '')}</b> ${esc(Cloud.user.email)} · 권한: <b>${esc(roleLabels()[Cloud.role])}</b></p>
     <div class="actions" style="margin-top:10px"><button class="btn" id="cPw">비밀번호 변경</button><button class="btn" id="cOut">로그아웃</button>${c.baked ? '' : '<button class="btn ghost" id="cOff">이 기기에서 클라우드 연결 해제</button>'}</div>
     ${Cloud.orgs().length > 1 ? `<p class="hint" style="margin:10px 0 0">교회와 법인은 서로 다른 서버에 따로 저장됩니다. 화면 위 기관 선택 상자에서 바꾸면 그 기관의 계정으로 로그인합니다(한 번 로그인하면 기억됩니다).</p>` : ''}</div>`;
   return `<div class="card"><h3>☁️ 클라우드 연결 (여러 PC·휴대폰 함께 쓰기)</h3>
@@ -4540,7 +4573,7 @@ const NAV = [
   { p: 'settings', l: '환경설정', ic: '🛠' },
   { p: 'users', l: '사용자 관리', ic: '👤' }, // 클라우드 전에는 안내·권한 체험 화면
 ];
-const NAV_ROLES = { chome: 'admin staff finance leader', cmembers: 'admin staff', branches: 'admin staff finance leader', projects: 'admin staff finance', meetings: 'admin staff', officers: 'admin staff', sponsor: 'admin finance', home: 'admin staff leader', members: 'admin staff leader', cells: 'admin staff leader', depts: 'admin staff leader', attendance: 'admin staff leader', events: 'admin staff leader', settings: 'admin staff finance leader', users: 'admin', approve: 'admin finance' };
+const NAV_ROLES = { chome: 'admin staff finance leader', cmembers: 'admin staff leader', branches: 'admin staff finance leader', projects: 'admin staff finance', meetings: 'admin staff', officers: 'admin staff', sponsor: 'admin finance', home: 'admin staff leader', members: 'admin staff leader', cells: 'admin staff leader', depts: 'admin staff leader', attendance: 'admin staff leader', events: 'admin staff leader', settings: 'admin staff finance leader', users: 'admin', approve: 'admin finance' };
 const App = {
   finUnlocked: () => (Cloud.on ? Cloud.canFin() : (!S().settings.finPwOn || sessionStorage.getItem('cs-fin') === '1')),
   allowed: n => (n.cloud ? Cloud.on : true) && (n.p !== 'approve' || Appr.on()) && (!n.org || n.org === (isCorp() ? 'corp' : 'church')) && (!Cloud.on || (NAV_ROLES[n.p] || (n.fin ? 'admin finance' : 'admin staff')).split(' ').includes(Cloud.role)),
@@ -4593,7 +4626,7 @@ const App = {
     $('#lockBtn').textContent = un ? '🔓 재정 잠그기' : '🔒 재정 열기';
     $('#lockBtn').style.display = s.settings.finPwOn && !Cloud.on ? '' : 'none';
     const orgs = Cloud.on ? [] : Orgs.list;
-    $('#userBox').innerHTML = orgs.length > 1 && !Cloud.demo ? `<select id="orgSel" title="기관 전환">${orgs.map(o => opt(o.id, (o.type === 'corp' ? '🏛 ' : '⛪ ') + (o.name || '(이름 없음)'), Orgs.active)).join('')}</select>` : Cloud.demo ? Demo.bar() : Cloud.on ? `${Cloud.orgPicker()}<span class="badge b-blue" title="${esc(Cloud.user.email)}">👤 ${esc(Cloud.profile.name || Cloud.user.email)} · ${esc(ROLE_LABEL[Cloud.role])}</span> <button class="btn sm ghost" onclick="Cloud.logout()">로그아웃</button>` : '';
+    $('#userBox').innerHTML = orgs.length > 1 && !Cloud.demo ? `<select id="orgSel" title="기관 전환">${orgs.map(o => opt(o.id, (o.type === 'corp' ? '🏛 ' : '⛪ ') + (o.name || '(이름 없음)'), Orgs.active)).join('')}</select>` : Cloud.demo ? Demo.bar() : Cloud.on ? `${Cloud.orgPicker()}<span class="badge b-blue" title="${esc(Cloud.user.email)}">👤 ${esc(Cloud.profile.name || Cloud.user.email)} · ${esc(roleLabels()[Cloud.role])}</span> <button class="btn sm ghost" onclick="Cloud.logout()">로그아웃</button>` : '';
     if (!Cloud.on && Cloud.orgs().length && location.protocol !== 'file:' && !IN_APP) $('#userBox').insertAdjacentHTML('beforeend', ' <button class="btn sm primary" id="srvLogin" title="서버 계정으로 로그인">🔐 로그인</button>');
     const sl = $('#srvLogin'); if (sl) sl.onclick = () => Cloud.setLocalTrial(false);
     if (Cloud.demo) Demo.bindBar();
@@ -4618,7 +4651,7 @@ const App = {
     const old = $('#main');
     const el = old.cloneNode(false); // 새 요소로 교체 — 이전 화면의 이벤트가 남지 않도록
     old.replaceWith(el);
-    el.className = (nav.fin ? 'fin-page' : '') + (nav.p === 'cells' ? ' allow-write' : '');
+    el.className = (nav.fin ? 'fin-page' : '') + (nav.p === 'cells' || nav.p === 'cmembers' ? ' allow-write' : '');
     document.body.classList.remove('nav-open');
     App.markNav();
     if (nav.fin && !App.finUnlocked()) {
