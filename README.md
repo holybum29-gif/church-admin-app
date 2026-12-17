@@ -2,9 +2,9 @@
 
 이 저장소에는 **완성된 웹 앱 파일만** 들어 있습니다. 원본 코드는 비공개 저장소에서 관리하고, 새 버전이 나오면 이곳에 올려 배포합니다.
 
-- 통합판(교회+법인): https://holybum29-gif.github.io/church-admin-app/
-- 교회용(교회 기능만): https://holybum29-gif.github.io/church-admin-app/church/
-- 법인용(법인 기능만): https://holybum29-gif.github.io/church-admin-app/corp/
+- 통합판(교회+법인): https://app.jwm153.org/
+- 교회용(교회 기능만): https://app.jwm153.org/church/
+- 법인용(법인 기능만): https://app.jwm153.org/corp/
   교회용·법인용에는 서버 주소가 들어 있지 않습니다. 받은 기관은 서버 없이 쓰거나 자기 서버를 연결해 씁니다.
 - PC(크롬·엣지)·안드로이드에서는 화면 위 **📲 앱 설치** 버튼, 아이폰에서는 사파리 **공유 → 홈 화면에 추가**로 설치합니다.
 - 클라우드 서버를 연결하기 전에는 자료가 **각 기기에만** 저장됩니다. 점검할 때는 샘플 자료를 쓰고, 실제 개인정보는 입력하지 마세요.
