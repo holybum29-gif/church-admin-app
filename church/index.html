@@ -298,6 +298,7 @@ body.demo #saveInd{display:none}
 .auth-trial{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line2);text-align:center;font-size:13px}.auth-trial small{display:block;color:var(--muted);margin-top:4px}
 .pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 10px;max-height:340px;overflow:auto;padding:6px;border:1px solid #d8dee8;border-radius:8px}
 .pick-grid label{display:flex;gap:6px;align-items:center;font-size:13px;padding:2px 0}
+.fin-strip{margin-top:12px;padding:6px 10px}.fs-t td,.fs-t th{padding:6px 10px}.fs-t .k{font-weight:600;color:var(--muted,#667)}.fs-t tr.tot td{border-top:2px solid #d8dee8}
 
 </style>
 </head>
@@ -1467,7 +1468,7 @@ window.APP_EDITION = 'church';
 "연 예산을 달마다 나눈 계획과 실제 {0}을 비교합니다. 행을 누르면 항목별 월별 그래프가 열립니다.":"Compares the monthly split of the annual budget with actual {0}. Click a row to open that item's monthly chart.",
 "전체 관":"All categories",
 "{0}월까지":"Through month {0}",
-"기준":"Basis",
+"기준":"Period",
 "금액으로 보기":"View amounts",
 "월 계획 대비 %로 보기":"View % of monthly plan",
 "{0}년 {1} 예산이 편성되지 않았습니다. [예산] 화면에서 먼저 예산을 입력하세요.":"No {1} budget for {0}. Enter the budget on the [Budget] screen first.",
@@ -2360,6 +2361,26 @@ window.APP_EDITION = 'church';
 "결재를 사용하고 있습니다. 새로 입력하거나 고친 기록은 결재({0})를 거쳐 확정됩니다. 작성자:":"Approval is in use. New or edited records are confirmed after approval ({0}). Author:",
 "(차) {0}":"(Dr) {0}",
 "(대) {0}":"(Cr) {0}",
+"회계연도 시작 때 넘어온 잔액(이월금)을 입력합니다":"Enter the balance carried over at the start of the fiscal year",
+"💼 이월금":"💼 Carryover",
+"이월금 입력":"Enter carryover",
+"전년도에서 넘어온 금액":"Amount carried over from last year",
+"예산 화면의 '전년도 이월금'과 같은 값입니다. 결산·현금출납장의 기초잔액에 반영됩니다.":"This is the same value as 'Carryover from last year' on the budget screen. It is used as the opening balance in the settlement and cash book.",
+"현재 잔액 (이월금 포함)":"Current balance (incl. carryover)",
+"이월 {0}":"Carryover {0}",
+"기간 결산":"Period settlement",
+"월 결산 (당월·누계)":"Monthly settlement (month & YTD)",
+"항":"Category",
+"누계":"Year to date",
+"누계 달성률":"YTD achievement",
+"누계 집행률":"YTD spending rate",
+"완납 예정일":"Expected completion",
+"지남":"Overdue",
+"월별 헌금 내역":"Monthly offering details",
+"수입 항목을 누르면 그 항목을 낸 사람별 합계가 열립니다.":"Click an income item to see totals by giver for that item.",
+"이름별 합계":"Totals by name",
+"횟수":"Count",
+"🧾 기부금 영수증":"🧾 Donation receipt",
 "후원 영수증":"Donation receipts",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Prints a general donation receipt per donor for the year's gifts. Choose which income items count in [Items].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Check the organization details for receipts (name, address, representative) in Settings.",
@@ -4876,6 +4897,26 @@ window.APP_EDITION = 'church';
 "결재를 사용하고 있습니다. 새로 입력하거나 고친 기록은 결재({0})를 거쳐 확정됩니다. 작성자:":"正在使用审批。新录入或修改的记录须经审批({0})后确定。作成者:",
 "(차) {0}":"(借) {0}",
 "(대) {0}":"(贷) {0}",
+"회계연도 시작 때 넘어온 잔액(이월금)을 입력합니다":"输入会计年度开始时结转的余额(结转金)",
+"💼 이월금":"💼 结转金",
+"이월금 입력":"输入结转金",
+"전년도에서 넘어온 금액":"上年度结转金额",
+"예산 화면의 '전년도 이월금'과 같은 값입니다. 결산·현금출납장의 기초잔액에 반영됩니다.":"与预算画面的“上年度结转金”相同。将反映在决算和现金出纳账的期初余额中。",
+"현재 잔액 (이월금 포함)":"当前余额(含结转金)",
+"이월 {0}":"结转 {0}",
+"기간 결산":"期间决算",
+"월 결산 (당월·누계)":"月决算(当月·累计)",
+"항":"项",
+"누계":"累计",
+"누계 달성률":"累计达成率",
+"누계 집행률":"累计执行率",
+"완납 예정일":"预计缴清日",
+"지남":"已过期",
+"월별 헌금 내역":"按月奉献明细",
+"수입 항목을 누르면 그 항목을 낸 사람별 합계가 열립니다.":"点击收入项目,可查看该项目按奉献者的合计。",
+"이름별 합계":"按姓名合计",
+"횟수":"次数",
+"🧾 기부금 영수증":"🧾 捐款收据",
 "후원 영수증":"捐款收据",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"按捐款人汇总全年捐款并打印一般捐款收据。收据对象项目在[基础项目]中指定。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"请在设置中确认收据所需的机构信息(名称、地址、负责人)。",
@@ -7392,6 +7433,26 @@ window.APP_EDITION = 'church';
 "결재를 사용하고 있습니다. 새로 입력하거나 고친 기록은 결재({0})를 거쳐 확정됩니다. 작성자:":"決裁を使っています。新たに入力・修正した記録は決裁({0})を経て確定します。作成者:",
 "(차) {0}":"(借) {0}",
 "(대) {0}":"(貸) {0}",
+"회계연도 시작 때 넘어온 잔액(이월금)을 입력합니다":"会計年度の始めに繰り越された残高(繰越金)を入力します",
+"💼 이월금":"💼 繰越金",
+"이월금 입력":"繰越金の入力",
+"전년도에서 넘어온 금액":"前年度からの繰越額",
+"예산 화면의 '전년도 이월금'과 같은 값입니다. 결산·현금출납장의 기초잔액에 반영됩니다.":"予算画面の「前年度繰越金」と同じ値です。決算・現金出納帳の期首残高に反映されます。",
+"현재 잔액 (이월금 포함)":"現在残高(繰越金含む)",
+"이월 {0}":"繰越 {0}",
+"기간 결산":"期間決算",
+"월 결산 (당월·누계)":"月次決算(当月・累計)",
+"항":"項",
+"누계":"累計",
+"누계 달성률":"累計達成率",
+"누계 집행률":"累計執行率",
+"완납 예정일":"完納予定日",
+"지남":"期限超過",
+"월별 헌금 내역":"月別献金明細",
+"수입 항목을 누르면 그 항목을 낸 사람별 합계가 열립니다.":"収入項目をクリックすると、その項目を献げた人別の合計が開きます。",
+"이름별 합계":"名前別合計",
+"횟수":"回数",
+"🧾 기부금 영수증":"🧾 寄付金領収書",
 "후원 영수증":"寄付受領書",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"1年間の寄付を寄付者ごとにまとめ、一般の寄付受領書を印刷します。対象項目は[基礎項目]で指定します。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"受領書に載る団体情報(名称・住所・代表者)を環境設定で確認してください。",
@@ -9015,7 +9076,7 @@ window.APP_EDITION = 'church';
 "연 예산을 달마다 나눈 계획과 실제 {0}을 비교합니다. 행을 누르면 항목별 월별 그래프가 열립니다.":"Compara el reparto mensual del presupuesto con lo {0} real. Haga clic en una fila para ver el gráfico mensual.",
 "전체 관":"Todas las categorías",
 "{0}월까지":"Hasta el mes {0}",
-"기준":"Base",
+"기준":"Periodo",
 "금액으로 보기":"Ver importes",
 "월 계획 대비 %로 보기":"Ver % del plan mensual",
 "{0}년 {1} 예산이 편성되지 않았습니다. [예산] 화면에서 먼저 예산을 입력하세요.":"No hay presupuesto de {1} para {0}. Ingréselo primero en [Presupuesto].",
@@ -9908,6 +9969,26 @@ window.APP_EDITION = 'church';
 "결재를 사용하고 있습니다. 새로 입력하거나 고친 기록은 결재({0})를 거쳐 확정됩니다. 작성자:":"La aprobación está activa. Los registros nuevos o editados se confirman tras aprobarse ({0}). Autor:",
 "(차) {0}":"(D) {0}",
 "(대) {0}":"(H) {0}",
+"회계연도 시작 때 넘어온 잔액(이월금)을 입력합니다":"Introduzca el saldo arrastrado al inicio del año fiscal",
+"💼 이월금":"💼 Saldo anterior",
+"이월금 입력":"Saldo anterior",
+"전년도에서 넘어온 금액":"Monto del año anterior",
+"예산 화면의 '전년도 이월금'과 같은 값입니다. 결산·현금출납장의 기초잔액에 반영됩니다.":"Es el mismo valor que 'Saldo del año anterior' en el presupuesto. Se usa como saldo inicial en el cierre y el libro de caja.",
+"현재 잔액 (이월금 포함)":"Saldo actual (incl. saldo anterior)",
+"이월 {0}":"Saldo anterior {0}",
+"기간 결산":"Cierre por periodo",
+"월 결산 (당월·누계)":"Cierre mensual (mes y acumulado)",
+"항":"Categoría",
+"누계":"Acumulado",
+"누계 달성률":"Logro acumulado",
+"누계 집행률":"Ejecución acumulada",
+"완납 예정일":"Fecha prevista de pago total",
+"지남":"Vencido",
+"월별 헌금 내역":"Ofrendas por mes",
+"수입 항목을 누르면 그 항목을 낸 사람별 합계가 열립니다.":"Pulse una partida de ingreso para ver los totales por donante.",
+"이름별 합계":"Totales por nombre",
+"횟수":"Veces",
+"🧾 기부금 영수증":"🧾 Recibo de donación",
 "후원 영수증":"Recibos de donación",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Imprime un recibo general por donante con las donaciones del año. Los conceptos incluidos se eligen en [Conceptos].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Revise en Configuración los datos de la organización para los recibos (nombre, dirección, representante).",
@@ -10885,6 +10966,7 @@ const Members = {
     if (!text) return { memberId: null, name: '' };
     const m1 = text.match(/\((\d{4,})\)\s*$/);
     if (m1) { const m = S().members.find(x => x.no === m1[1]); if (m) return { memberId: m.id, name: m.name }; }
+    if (/^\d{1,10}$/.test(text)) { const m = S().members.find(x => Number(x.no) === Number(text)); if (m) return { memberId: m.id, name: m.name }; } // 교적번호만 입력
     const same = S().members.filter(x => x.name === text);
     if (same.length === 1) return { memberId: same[0].id, name: same[0].name };
     if (same.length > 1) return { error: `'${text}' 동명이인이 ${same.length}명 있습니다. 목록에서 교적번호가 붙은 항목을 선택해 주세요.` };
@@ -12402,6 +12484,7 @@ function ledgerView(kind) {
       : [C('날짜', r => fmtDate(r.date)), C('관', r => Fin.outCat(r.itemId)), C('항목', r => Fin.outName(r.itemId)), C('지급처', 'payee'), C('적요', 'memo', '', r => `${esc(r.memo || '')} ${BCtl.badge(r)}`), CM('금액', r => r.amount), C('방법', 'method', 'c')];
     if (corp) cols.splice(cols.length - 1, 1, C('계좌', r => Corp.acctName(r.fund || Corp.defFund())), C('회계', r => (Corp.unitOf(r, isIn ? Fin.inItem(r.itemId) : Fin.outItem(r.itemId)) === 's' ? '수익' : '고유'), 'c'), C('사업', r => Corp.projName(r.proj)), C('지부', r => (r.branch ? Corp.branchName(r.branch) : '')), ...(isIn ? [] : [C('외화', r => (r.famt ? `${r.fcur || ''} ${won(r.famt)}` : ''))]));
     if (!corp) cols.splice(isIn ? 2 : 3, 0, C(tLabel, tk));
+    if (!corp) cols.splice(1, 0, C('코드', r => { const it = isIn ? Fin.inItem(r.itemId) : Fin.outItem(r.itemId); return it ? Fin.code(kind, it) : ''; }, 'c nv'));
     const apK = isIn ? 'inc' : 'exp';
     if (Appr.applies(apK) || coll().some(r => r.ap)) cols.push(C('결재', r => (r.ap ? r.ap.st : ''), 'c', r => Appr.badge(r)));
     const payees = [...new Set(S().expenses.map(r => r.payee).filter(Boolean))].slice(-200);
@@ -12424,10 +12507,11 @@ function ledgerView(kind) {
         <select id="lfItem">${isIn ? Fin.inOptions(st.fitem, true) : Fin.outOptions(st.fitem, true)}</select>
         ${corp ? '' : `<select id="lfTag">${opt('', isIn ? '전체 예배' : '전체 부서', st.ftag)}${tagList().map(n => opt(n, n, st.ftag)).join('')}</select>`}
         <input type="search" id="lQ" placeholder="${isIn ? '헌금자·비고 검색' : '지급처·적요 검색'}" value="${esc(st.q)}">
-        <span class="grow"></span>${isIn ? '<button class="btn" id="lNames">📄 헌금자 명단(주보용)</button><button class="btn" id="lImp" title="다른 프로그램·엑셀의 헌금 내역 가져오기">⤒ 가져오기</button>' : ''}
+        <span class="grow"></span>${isIn && !corp ? '<button class="btn" id="lCarry" title="회계연도 시작 때 넘어온 잔액(이월금)을 입력합니다">💼 이월금</button>' : ''}${isIn ? '<button class="btn" id="lNames">📄 헌금자 명단(주보용)</button><button class="btn" id="lImp" title="다른 프로그램·엑셀의 헌금 내역 가져오기">⤒ 가져오기</button>' : ''}
         <button class="btn" id="lPrint">🖨 인쇄</button><button class="btn" id="lCsv">⤓ 엑셀(CSV)</button></div>
       <div class="chips" id="lSum"></div>
-      <div class="card tbl-wrap tbl-scroll" id="lTbl"></div>`;
+      <div class="card tbl-wrap tbl-scroll" id="lTbl"></div>
+      <div class="card fin-strip" id="lStat"></div>`;
     const form = $('#lf', el);
     bindMoney(form);
     // 법인: 항목을 바꾸면 사업·지부·회계구분은 비움 (앞 기록의 사업이 다른 항목에 잘못 붙는 것을 막음)
@@ -12439,6 +12523,7 @@ function ledgerView(kind) {
       $('#lSum').innerHTML = Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="chip">${esc(isIn ? Fin.inName(k) : Fin.outName(k))}<b>${won(v)}</b></span>`).join('') + `<span class="chip total">합계 ${rows.length}건<b>${won(total)}원</b></span>`;
       $('#lTbl').innerHTML = tableHtml(cols, rows, { actions: true, rowNo: true, foot: cols.map((c, i) => (c.label === '금액' ? total : i === 0 ? '합계' : '')), empty: '해당 기간에 입력된 내역이 없습니다.' });
       $$('[data-p]', el).forEach(i => { i.value = st[i.dataset.p]; });
+      $('#lStat').innerHTML = finStrip(st.date);
     };
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -12504,6 +12589,7 @@ function ledgerView(kind) {
     const title = () => `${isIn ? '수입' : '지출'} 내역 (${fmtD(st.from)} ~ ${fmtD(st.to)})`;
     $('#lPrint').onclick = () => { const rows = rowsNow(); printTables(title(), [{ cols, rows, foot: cols.map((c, i) => (c.label === '금액' ? Fin.sum(rows) : i === 0 ? '합계' : '')) }], { landscape: !isIn }); };
     $('#lCsv').onclick = () => downloadCSV(isIn ? '수입내역' : '지출내역', [{ cols, rows: rowsNow() }]);
+    if ($('#lCarry')) $('#lCarry').onclick = () => carryModal(() => redraw());
     if (isIn) $('#lImp').onclick = () => IncImport.open((f, t) => { if (f) { st.from = f; st.to = t; if (st.per) st.per = 'custom'; } Views.income(el); });
     if (isIn) $('#lNames').onclick = () => {
       const rows = rowsNow();
@@ -12518,6 +12604,31 @@ function ledgerView(kind) {
     redraw();
     (isIn ? form.donor : form.payee).focus();
   };
+}
+/** 수입·지출 화면 아래 통계: 그날 / 그달 / 회계연도 / 현재 잔액(이월 포함) */
+function finStrip(d) {
+  d = d || today();
+  const s = S(), [mf, mt] = monthRange(Number(d.slice(0, 4)), Number(d.slice(5, 7))), y = FY.of(d), [yf, yt] = FY.range(y);
+  const sum = (f, t) => [Fin.sum(Fin.incomes(f, t)), Fin.sum(Fin.expenses(f, t))];
+  const cols = [[fmtD(d), sum(d, d)], [`${Number(d.slice(5, 7))}월`, sum(mf, mt)], [FY.label(y), sum(yf, yt)]];
+  const carry = Number(s.carry[y]) || 0, [yi, yo] = cols[2][1];
+  const cell = ([lab, [i, o]]) => `<td><div class="k nv">${esc(lab)}</div></td><td class="num">${won(i)}</td><td class="num">${won(o)}</td><td class="num"><b>${won(i - o)}</b></td>`;
+  return `<table class="tbl fs-t"><thead><tr><th>기준</th><th class="num">수입</th><th class="num">지출</th><th class="num">차액</th></tr></thead><tbody>
+    ${cols.map(c => `<tr>${cell(c)}</tr>`).join('')}
+    <tr class="tot"><td><div class="k">현재 잔액 (이월금 포함)</div></td><td class="num muted">이월 ${won(carry)}</td><td></td><td class="num"><b>${won(carry + yi - yo)}</b></td></tr></tbody></table>`;
+}
+/** 회계연도 이월금 입력 */
+function carryModal(after) {
+  const s = S(), y = FY.cur();
+  editModal({
+    title: '이월금 입력', wide: false,
+    fields: [{ k: 'y', label: '회계연도', type: 'select', options: yearList().map(v => [String(v), FY.label(v)]), blank: false }, { k: 'amt', label: '전년도에서 넘어온 금액', type: 'money' },
+      { k: 'h', label: ' ', type: 'html', html: () => '<p class="hint">예산 화면의 \'전년도 이월금\'과 같은 값입니다. 결산·현금출납장의 기초잔액에 반영됩니다.</p>' }],
+    data: { y: String(y), amt: s.carry[y] || '' },
+    onSave: v => { s.carry[Number(v.y)] = Number(v.amt) || 0; Store.save(); toast('저장되었습니다.'); after && after(); },
+  });
+  const ov = $$('.overlay').pop(), sel = $('[name=y]', ov), amt = $('[name=amt]', ov);
+  sel.onchange = () => { const v = s.carry[Number(sel.value)]; amt.value = v ? won(v) : ''; };
 }
 Views.income = ledgerView('in');
 Views.expense = ledgerView('out');
@@ -12610,26 +12721,32 @@ Views.budget = main => {
 
 /* ---------------- 결산 ---------------- */
 Views.settle = el => {
-  const st = Views.settle.st ||= { y: FY.cur(), m1: 1, m2: 12, hz: true };
+  const st = Views.settle.st ||= { y: FY.cur(), m1: 1, m2: 12, hz: true, mode: 'range' };
   const s = S();
+  const MM = st.mode === 'month';
+  if (MM) st.m1 = 1;
   const from = FY.mRange(st.y, st.m1 - 1)[0], to = FY.mRange(st.y, st.m2 - 1)[1];
+  const [mf, mt] = FY.mRange(st.y, st.m2 - 1);
+  const mon = (list, id) => Fin.sum(list(mf, mt).filter(r => r.itemId === id));
   const b = s.budgets[st.y] || {};
-  const iRows = s.incomeItems.map(it => { const a = Fin.sum(Fin.incomes(from, to).filter(r => r.itemId === it.id)); const bg = b['i:' + it.id] || 0; return { id: it.id, cat: '', name: it.name, bg, a, d: a - bg, p: bg ? pct(a, bg) + '%' : '' }; });
-  const eRows = s.expenseItems.map(it => { const a = Fin.sum(Fin.expenses(from, to).filter(r => r.itemId === it.id)); const bg = b['e:' + it.id] || 0; return { id: it.id, cat: it.cat, name: it.name, bg, a, d: bg - a, p: bg ? pct(a, bg) + '%' : '' }; });
+  const iRows = s.incomeItems.map(it => { const a = Fin.sum(Fin.incomes(from, to).filter(r => r.itemId === it.id)); const bg = b['i:' + it.id] || 0; return { id: it.id, cat: it.cat || '', name: it.name, m: mon(Fin.incomes, it.id), bg, a, d: a - bg, p: bg ? pct(a, bg) + '%' : '' }; });
+  const eRows = s.expenseItems.map(it => { const a = Fin.sum(Fin.expenses(from, to).filter(r => r.itemId === it.id)); const bg = b['e:' + it.id] || 0; return { id: it.id, cat: it.cat, name: it.name, m: mon(Fin.expenses, it.id), bg, a, d: bg - a, p: bg ? pct(a, bg) + '%' : '' }; });
   const tot = rows => ['bg', 'a', 'd'].map(k => rows.reduce((x, r) => x + r[k], 0));
   const [ib, ia, id] = tot(iRows), [eb, ea, ed] = tot(eRows);
   const nz = r => !st.hz || r.bg || r.a, iShow = iRows.filter(nz), eShow = eRows.filter(nz);
   const carry = Number(s.carry[st.y]) || 0;
   const open = st.m1 === 1 ? carry : Fin.opening(from);
-  const iCols = [C('항목', 'name'), CM('예산', r => r.bg), CM('결산', r => r.a), CM('증감', r => r.d), C('달성률', 'p', 'num')];
-  const eCols = [C('관', 'cat'), C('항목', 'name'), CM('예산', r => r.bg), CM('집행', r => r.a), CM('잔액', r => r.d), C('집행률', 'p', 'num', r => (r.a > r.bg && (r.bg || r.a) ? `<b style="color:#b42318">${r.p || '예산 없음'} ▲</b>` : r.bg && r.a / r.bg * 100 >= BCtl.cfg().pct ? `<b style="color:#b45309">${r.p}</b>` : esc(r.p)))];
+  const ic = !isCorp() && s.incomeItems.some(i => i.cat);
+  const iCols = [...(ic ? [C('항', 'cat')] : []), C('항목', 'name'), CM('예산', r => r.bg), ...(MM ? [CM(`${FY.mn(st.m2 - 1)}월`, r => r.m)] : []), CM(MM ? '누계' : '결산', r => r.a), CM('증감', r => r.d), C(MM ? '누계 달성률' : '달성률', 'p', 'num')];
+  const eCols = [C('관', 'cat'), C('항목', 'name'), CM('예산', r => r.bg), ...(MM ? [CM(`${FY.mn(st.m2 - 1)}월`, r => r.m)] : []), CM(MM ? '누계' : '집행', r => r.a), CM('잔액', r => r.d), C(MM ? '누계 집행률' : '집행률', 'p', 'num', r => (r.a > r.bg && (r.bg || r.a) ? `<b style="color:#b42318">${r.p || '예산 없음'} ▲</b>` : r.bg && r.a / r.bg * 100 >= BCtl.cfg().pct ? `<b style="color:#b45309">${r.p}</b>` : esc(r.p)))];
   const tables = [
-    { title: '수입', cols: iCols, rows: iShow, foot: ['합계', ib, ia, id, ib ? pct(ia, ib) + '%' : ''] },
-    { title: '지출', cols: eCols, rows: eShow, foot: ['합계', '', eb, ea, ed, eb ? pct(ea, eb) + '%' : ''] },
+    { title: '수입', cols: iCols, rows: iShow, foot: ['합계', ...(ic ? [''] : []), ib, ...(MM ? [iRows.reduce((x, r) => x + r.m, 0)] : []), ia, id, ib ? pct(ia, ib) + '%' : ''] },
+    { title: '지출', cols: eCols, rows: eShow, foot: ['합계', '', eb, ...(MM ? [eRows.reduce((x, r) => x + r.m, 0)] : []), ea, ed, eb ? pct(ea, eb) + '%' : ''] },
   ];
   el.innerHTML = finHead('결산', '예산 대비 실적(수입 달성률·지출 집행률)과 잔액을 확인합니다.') + `
     <div class="toolbar"><label>회계연도 <select id="sY">${FY.opts(st.y)}</select></label>
-      <select id="sM1">${Array.from({ length: 12 }, (_, i) => opt(i + 1, FY.mn(i) + '월', st.m1)).join('')}</select>~<select id="sM2">${Array.from({ length: 12 }, (_, i) => opt(i + 1, FY.mn(i) + '월', st.m2)).join('')}</select>
+      <select id="sMode">${opt('range', '기간 결산', st.mode)}${opt('month', '월 결산 (당월·누계)', st.mode)}</select>
+      ${MM ? '' : `<select id="sM1">${Array.from({ length: 12 }, (_, i) => opt(i + 1, FY.mn(i) + '월', st.m1)).join('')}</select>~`}<select id="sM2">${Array.from({ length: 12 }, (_, i) => opt(i + 1, FY.mn(i) + '월', st.m2)).join('')}</select>
       <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sHz" ${st.hz ? 'checked' : ''}> 예산·실적 없는 항목 숨기기</label>
       <span class="grow"></span><button class="btn" id="sP">🖨 결산서 인쇄</button><button class="btn" id="sC">⤓ 엑셀(CSV)</button></div>
     <div class="grid4" style="margin-bottom:14px">
@@ -12640,9 +12757,10 @@ Views.settle = el => {
     <div class="grid2">${tables.map(t => `<div class="card tbl-wrap"><h3 style="padding:12px 12px 0">${t.title}</h3>${tableHtml(t.cols, t.rows, { foot: t.foot })}</div>`).join('')}</div>`;
   $('#sY').onchange = e => { st.y = Number(e.target.value); Views.settle(el); };
   $('#sHz').onchange = e => { st.hz = e.target.checked; Views.settle(el); };
-  $('#sM1').onchange = e => { st.m1 = Number(e.target.value); if (st.m2 < st.m1) st.m2 = st.m1; Views.settle(el); };
+  $('#sMode').onchange = e => { st.mode = e.target.value; Views.settle(el); };
+  if ($('#sM1')) $('#sM1').onchange = e => { st.m1 = Number(e.target.value); if (st.m2 < st.m1) st.m2 = st.m1; Views.settle(el); };
   $('#sM2').onchange = e => { st.m2 = Number(e.target.value); if (st.m2 < st.m1) st.m1 = st.m2; Views.settle(el); };
-  const sub = `${FY.label(st.y)} ${FY.mn(st.m1 - 1)}월 ~ ${FY.mn(st.m2 - 1)}월 · ${st.m1 === 1 ? '전년도 이월금' : '기초 잔액'} ${won(open)}원 / 수입 ${won(ia)}원 / 지출 ${won(ea)}원 / 잔액 ${won(open + ia - ea)}원`;
+  const sub = `${FY.label(st.y)} ${MM ? FY.mn(st.m2 - 1) + '월 결산 (누계 ' + FY.mn(0) + '월~)' : FY.mn(st.m1 - 1) + '월 ~ ' + FY.mn(st.m2 - 1) + '월'} · ${st.m1 === 1 ? '전년도 이월금' : '기초 잔액'} ${won(open)}원 / 수입 ${won(ia)}원 / 지출 ${won(ea)}원 / 잔액 ${won(open + ia - ea)}원`;
   $('#sP').onclick = () => printTables(`${FY.label(st.y, '도')} 결산서`, tables, { sub });
   $('#sC').onclick = () => downloadCSV(`결산_${st.y}`, tables);
 };
@@ -12674,6 +12792,7 @@ Views.stats = el => {
         const rows = incs().filter(x => ids.includes(x.memberId));
         title = st.tab === 'family' ? `${Members.name(Members.hh(m))} 가정 헌금 집계 (${ids.length}명)` : `${m.name} 헌금 집계`;
         tables = personTables(rows, st.tab === 'family');
+        if (st.tab === 'person' && isKR()) controls += `<button class="btn sm fin" id="stRc" data-n="${esc(m.name)}">🧾 기부금 영수증</button>`;
       }
       break;
     }
@@ -12711,10 +12830,11 @@ Views.stats = el => {
       const er = s.expenseItems.map(it => { const l = Fin.expenses(st.from, st.to).filter(r => r.itemId === it.id); return { id: it.id, cat: it.cat, name: it.name, n: l.length, a: Fin.sum(l) }; }).filter(r => r.n);
       const ti = Fin.sum(ir.map(r => ({ amount: r.a }))), te = Fin.sum(er.map(r => ({ amount: r.a })));
       tables = [
-        { title: '수입', cols: [C('항목', 'name'), C('건수', 'n', 'c'), CM('금액', r => r.a), C('비율', r => pct(r.a, ti) + '%', 'num')], rows: ir, foot: ['합계', ir.reduce((a, r) => a + r.n, 0), ti, '100%'] },
+        { title: '수입', drill: 1, cols: [C('항목', 'name'), C('건수', 'n', 'c'), CM('금액', r => r.a), C('비율', r => pct(r.a, ti) + '%', 'num')], rows: ir, foot: ['합계', ir.reduce((a, r) => a + r.n, 0), ti, '100%'] },
         { title: '지출', cols: [C('관', 'cat'), C('항목', 'name'), C('건수', 'n', 'c'), CM('금액', r => r.a), C('비율', r => pct(r.a, te) + '%', 'num')], rows: er, foot: ['합계', '', er.reduce((a, r) => a + r.n, 0), te, '100%'] },
       ];
       title = '항목별 집계';
+      note = '수입 항목을 누르면 그 항목을 낸 사람별 합계가 열립니다.';
       break;
     }
     case 'weekly': {
@@ -12766,6 +12886,14 @@ Views.stats = el => {
   on('stGo', 'onclick', () => { st.who = $('#stWho').value; Views.stats(el); });
   on('stWho', 'onkeydown', e => { if (e.key === 'Enter') { st.who = e.target.value; Views.stats(el); } });
   on('stItem', 'onchange', e => { st.fitem = e.target.value; Views.stats(el); });
+  on('stRc', 'onclick', e => { const y = Number(st.from.slice(0, 4)); Views.receipt.st = Object.assign(Views.receipt.st || { sel: new Set(), rrn: {}, f: '' }, { y, q: e.target.dataset.n }); location.hash = '#/receipt'; });
+  if (st.tab === 'item') { const card = $$('.card.tbl-wrap', el)[0]; if (card) bindTable(card, { select: id => {
+    const l = incs().filter(r => r.itemId === id), map = new Map();
+    l.forEach(r => { const k = Fin.donorKey(r); if (!map.has(k)) map.set(k, { id: k, name: Fin.donor(r), n: 0, a: 0 }); const g = map.get(k); g.n++; g.a += r.amount; });
+    const rows = [...map.values()].sort((a, b) => b.a - a.a), cols = [C('이름', 'name'), C('횟수', 'n', 'c'), CM('합계', r => r.a)], foot = ['합계', l.length, Fin.sum(l)];
+    modal({ title: '이름별 합계', wide: true, body: `<p style="margin:0 0 6px"><b class="nt">${esc(Fin.inName(id))}</b> <span class="hint nv">${esc(fmtD(st.from))} ~ ${esc(fmtD(st.to))}</span></p><div class="tbl-scroll" style="max-height:420px">${tableHtml(cols, rows, { rowNo: true, foot })}</div>`,
+      buttons: [{ label: '⤓ 엑셀(CSV)', onClick: () => downloadCSV(`${Fin.inName(id)}_이름별`, [{ cols, rows, foot }]) }, { label: '🖨 인쇄', onClick: () => printTables(`${Fin.inName(id)} 이름별 합계`, [{ cols, rows, foot }], { sub: `${fmtD(st.from)} ~ ${fmtD(st.to)}` }) }, { label: '닫기', cls: 'primary' }] });
+  } }); }
   on('stUnit', 'onchange', e => { st.unit = e.target.value; Views.stats(el); });
   on('stY', 'onchange', e => { st.y = Number(e.target.value); Views.stats(el); });
   on('stM', 'onchange', e => { st.m = Number(e.target.value); Views.stats(el); });
@@ -12781,6 +12909,12 @@ function personTables(rows, family) {
   if (family) {
     const pm = {}; rows.forEach(r => { pm[r.memberId] = (pm[r.memberId] || 0) + r.amount; });
     t.push({ title: '가족 구성원별 합계', cols: [C('이름', r => Members.name(r.id)), CM('금액', r => r.a)], rows: Object.entries(pm).map(([id, a]) => ({ id, a })), foot: ['합계', Fin.sum(rows)] });
+  }
+  const ms = [...new Set(rows.map(r => r.date.slice(0, 7)))].sort();
+  if (ms.length > 1) {
+    const its = [...new Set(rows.map(r => r.itemId))];
+    const mrows = ms.map(m => { const l = rows.filter(r => r.date.startsWith(m)); const v = {}; l.forEach(r => { v[r.itemId] = (v[r.itemId] || 0) + r.amount; }); return { id: m, m, v, t: Fin.sum(l) }; });
+    t.push({ title: '월별 헌금 내역', cols: [C('월', r => r.m.replace('-', '.')), ...its.map(id => CM(Fin.inName(id), r => r.v[id] || 0)), CM('합계', r => r.t)], rows: mrows, foot: ['합계', ...its.map(id => mrows.reduce((a, r) => a + (r.v[id] || 0), 0)), Fin.sum(rows)] });
   }
   t.push({ title: '상세 내역', cols: [C('날짜', r => fmtDate(r.date)), ...(family ? [C('이름', r => Fin.donor(r))] : []), C('항목', r => Fin.inName(r.itemId)), CM('금액', r => r.amount), C('방법', 'method', 'c'), C('비고', 'memo')], rows, foot: ['합계', ...(family ? [''] : []), '', Fin.sum(rows), '', ''] });
   return t;
@@ -12802,12 +12936,12 @@ Views.pledges = el => {
     .map(p => { const r = pledgePaid(p); return Object.assign(Object.create(p), { id: p.id, _p: p, paid: r.paid, rest: Math.max(0, (p.amount || 0) - r.paid), rate: p.amount ? pct(r.paid, p.amount) : 0, doneAuto: p.doneDate || r.done }); })
     .sort((a, b) => sortKo(Members.display(a._p), Members.display(b._p)));
   const cols = [C('이름', r => Members.display(r._p)), C('헌금항목', r => Fin.inName(r._p.itemId)), CM('작정금액', r => r._p.amount || 0), CM('헌금', r => r.paid), CM('잔액', r => r.rest),
-    C('집행률', r => r.rate + '%', 'num', r => `<span class="badge ${r.rate >= 100 ? 'b-green' : r.rate >= 50 ? 'b-teal' : 'b-amber'}">${r.rate}%</span>`), C('작정일자', r => fmtD(r._p.date)), C('완료일자', r => fmtD(r.doneAuto))];
+    C('집행률', r => r.rate + '%', 'num', r => `<span class="badge ${r.rate >= 100 ? 'b-green' : r.rate >= 50 ? 'b-teal' : 'b-amber'}">${r.rate}%</span>`), C('작정일자', r => fmtD(r._p.date)), C('완납 예정일', r => fmtD(r._p.due), 'c', r => (r._p.due ? `${esc(fmtD(r._p.due))}${!r.doneAuto && r._p.due < today() ? ' <span class="badge b-red">지남</span>' : ''}` : '')), C('완료일자', r => fmtD(r.doneAuto))];
   const fields = [
     { k: 'year', label: '연도', type: 'select', options: yearList().map(String), blank: false }, { k: 'memberId', label: '작정자', type: 'member', nameKey: 'name', req: true },
     { k: 'itemId', label: '헌금항목', type: 'select', options: () => s.incomeItems.map(i => [i.id, i.name]), blank: false },
-    { k: 'amount', label: '작정금액', type: 'money', req: true }, { k: 'date', label: '작정일자', type: 'date' }, { k: 'doneDate', label: '완료일자(비우면 자동)', type: 'date' },
-    { k: 'memo', label: '메모', span: 3 },
+    { k: 'amount', label: '작정금액', type: 'money', req: true }, { k: 'date', label: '작정일자', type: 'date' }, { k: 'due', label: '완납 예정일', type: 'date' },
+    { k: 'doneDate', label: '완료일자(비우면 자동)', type: 'date' }, { k: 'memo', label: '메모', span: 2 },
   ];
   el.innerHTML = finHead('작정헌금', '작정 내역을 등록하면 수입 기록(같은 연도·항목·작정자)에서 납부액을 자동으로 계산합니다.', `<button class="btn fin" id="pAdd">＋ 작정 등록</button>`) + `
     <div class="toolbar"><label>연도 <select id="pY">${yearList().map(y => opt(y, y + '년', st.y)).join('')}</select></label><select id="pI">${Fin.inOptions(st.fitem, true)}</select>
@@ -12817,7 +12951,7 @@ Views.pledges = el => {
     const rows = rowsNow();
     const ta = rows.reduce((a, r) => a + (r._p.amount || 0), 0), tp = rows.reduce((a, r) => a + r.paid, 0);
     $('#pSum').innerHTML = `<span class="chip">작정 ${rows.length}건<b>${won(ta)}</b></span><span class="chip">헌금<b>${won(tp)}</b></span><span class="chip">잔액<b>${won(rows.reduce((a, r) => a + r.rest, 0))}</b></span><span class="chip total">집행률<b>${pct(tp, ta)}%</b></span><span class="chip">완료<b>${rows.filter(r => r.rate >= 100).length}명</b></span>`;
-    $('#pT').innerHTML = tableHtml(cols, rows, { rowNo: true, actions: true, foot: ['합계', '', ta, tp, rows.reduce((a, r) => a + r.rest, 0), pct(tp, ta) + '%', '', ''], empty: '등록된 작정헌금이 없습니다.' });
+    $('#pT').innerHTML = tableHtml(cols, rows, { rowNo: true, actions: true, foot: ['합계', '', ta, tp, rows.reduce((a, r) => a + r.rest, 0), pct(tp, ta) + '%', '', '', ''], empty: '등록된 작정헌금이 없습니다.' });
   };
   const edit = p => editModal({
     title: p ? '작정헌금 수정' : '작정헌금 등록', fields, wide: false,
