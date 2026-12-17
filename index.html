@@ -349,6 +349,13 @@ window.CLOUD_CONFIG = {
  * ========================================================= */
 /** claude.ai 앱(아티팩트)으로 열렸는지: 인쇄·내려받기·새로고침이 제한된 환경 */
 const IN_APP = (() => { try { return (typeof window.claude === 'object' && typeof window.claude.use === 'function') || window.self !== window.top; } catch (_) { return true; } })();
+/** 판(에디션): 'all' 통합판(교회·법인), 'church' 교회용, 'corp' 법인용 — build.sh 가 APP_EDITION 을 넣어 만듭니다.
+ *  교회용·법인용은 다른 기관 유형을 만들거나 복원할 수 없고, 저장 공간도 통합판과 따로 씁니다(같은 주소에서 함께 써도 섞이지 않음). */
+const EDITION = ['church', 'corp'].includes(window.APP_EDITION) ? window.APP_EDITION : 'all';
+const ED_TYPE = EDITION === 'all' ? null : EDITION;
+const ED_NAME = { all: '교회·법인 통합 관리', church: '교회 행정·재정 관리 (교회용)', corp: '법인 행정·회계 관리 (법인용)' }[EDITION];
+/** 브라우저 저장 키: 판마다 따로 */
+const LSK = k => (ED_TYPE ? k + '@' + ED_TYPE : k);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -426,7 +433,7 @@ const CORP_ACCOUNTS = [ // [코드, 이름, 유형(A 자산·L 부채·N 순자�
 const CHURCH_TERMS = { parish: '교구', area: '지역', cell: '구역' };
 const CORP_TERMS = { parish: '지역', area: '권역', cell: '소그룹' };
 const isCorp = () => !!(Store.state && Store.state.church.orgType === 'corp');
-function defaultState(type = 'church') {
+function defaultState(type = ED_TYPE || 'church') {
   const corp = type === 'corp';
   const s = {
     version: 1,
@@ -465,12 +472,12 @@ function migrate(s) {
 /* ---------------- 기관(교회·법인) 목록: 한 프로그램에서 여러 기관을 따로 관리 ---------------- */
 const Orgs = {
   read() {
-    let r = null; try { r = JSON.parse(localStorage.getItem('cs-orgs') || 'null'); } catch (_) { /* 없음 */ }
-    if (!r || !Array.isArray(r.list) || !r.list.length) r = { active: 'default', list: [{ id: 'default', name: '', type: 'church' }] };
+    let r = null; try { r = JSON.parse(localStorage.getItem(LSK('cs-orgs')) || 'null'); } catch (_) { /* 없음 */ }
+    if (!r || !Array.isArray(r.list) || !r.list.length) r = { active: 'default', list: [{ id: 'default', name: '', type: ED_TYPE || 'church' }] };
     if (!r.list.some(o => o.id === r.active)) r.active = r.list[0].id;
     return r;
   },
-  write(r) { try { localStorage.setItem('cs-orgs', JSON.stringify(r)); } catch (_) { /* 저장 불가 */ } },
+  write(r) { try { localStorage.setItem(LSK('cs-orgs'), JSON.stringify(r)); } catch (_) { /* 저장 불가 */ } },
   get list() { return this.read().list; },
   get active() { return this.read().active; },
   current() { const r = this.read(); return r.list.find(o => o.id === r.active); },
@@ -480,10 +487,11 @@ const Orgs = {
   async switchTo(id) { Store.flush(); await new Promise(res => setTimeout(res, 300)); const r = this.read(); r.active = id; this.write(r); await App.reboot('#/'); },
   /** 새 기관을 만들고 그 기관으로 전환 */
   async create(name, type) {
+    if (ED_TYPE && type !== ED_TYPE) return toast(`이 프로그램은 ${ED_TYPE === 'corp' ? '법인용' : '교회용'}이라 ${type === 'corp' ? '사단법인' : '교회'}을(를) 추가할 수 없습니다.`, 'err');
     this.sync(); Store.flush(); await new Promise(res => setTimeout(res, 300));
     const id = this.add(name, type), st = defaultState(type); st.church.name = name;
     if (Store.db) await new Promise(res => { const tx = Store.db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(st, 'state' + orgKey(id)); tx.oncomplete = tx.onerror = res; });
-    else try { localStorage.setItem('church-suite' + orgKey(id), JSON.stringify(st)); } catch (_) { /* 메모리 */ }
+    else try { localStorage.setItem(LSK('church-suite') + orgKey(id), JSON.stringify(st)); } catch (_) { /* 메모리 */ }
     Store._mem = Store.mode === 'memory' ? st : null;
     await App.reboot('#/');
   },
@@ -500,7 +508,7 @@ const Store = {
   async open() {
     try {
       this.db = await new Promise((res, rej) => {
-        const r = indexedDB.open('church-suite', 1);
+        const r = indexedDB.open(LSK('church-suite'), 1);
         r.onupgradeneeded = () => r.result.createObjectStore('kv');
         r.onsuccess = () => res(r.result);
         r.onerror = () => rej(r.error);
@@ -520,14 +528,14 @@ const Store = {
         catch (_) { res(null); }
       });
     } else if (this.mode === 'localstorage') {
-      try { s = JSON.parse(localStorage.getItem('church-suite' + orgKey()) || 'null'); } catch (_) { s = null; }
+      try { s = JSON.parse(localStorage.getItem(LSK('church-suite') + orgKey()) || 'null'); } catch (_) { s = null; }
     }
     if (!s && this._mem) { s = this._mem; this._mem = null; }
     this.state = migrate(s || defaultState((Orgs.current() || {}).type || 'church'));
   },
   async removeKey(id) {
     if (this.db) await new Promise(res => { const tx = this.db.transaction('kv', 'readwrite'); tx.objectStore('kv').delete('state' + orgKey(id)); tx.oncomplete = tx.onerror = res; });
-    try { localStorage.removeItem('church-suite' + orgKey(id)); } catch (_) { /* 없음 */ }
+    try { localStorage.removeItem(LSK('church-suite') + orgKey(id)); } catch (_) { /* 없음 */ }
   },
   save() { this.dirty = true; clearTimeout(this._t); this._t = setTimeout(() => this.flush(), this.mode === 'cloud' ? 500 : 200); setSaveInd('저장 중…'); },
   flush() {
@@ -543,7 +551,7 @@ const Store = {
         tx.oncomplete = () => setSaveInd('저장됨 ' + new Date().toTimeString().slice(0, 5));
         tx.onerror = () => { setSaveInd('저장 실패'); toast('저장에 실패했습니다. 백업 파일을 내려받아 주세요.', 'err'); };
       } else if (this.mode === 'localstorage') {
-        localStorage.setItem('church-suite' + orgKey(), JSON.stringify(s));
+        localStorage.setItem(LSK('church-suite') + orgKey(), JSON.stringify(s));
         setSaveInd('저장됨 ' + new Date().toTimeString().slice(0, 5));
       } else setSaveInd('임시 저장(메모리) — 백업 필요');
     } catch (e) { setSaveInd('저장 실패'); toast('저장 공간이 부족합니다. 백업 후 사진 등을 정리해 주세요.', 'err'); }
@@ -3737,13 +3745,13 @@ const Cloud = {
     const c = window.CLOUD_CONFIG || {};
     const list = (Array.isArray(c.orgs) ? c.orgs : []).filter(o => o && o.url && o.anonKey).map((o, i) => Object.assign({ id: o.id || 'org' + i, type: 'church' }, o));
     if (!list.length && c.url && c.anonKey) list.push({ id: 'main', name: c.name || '', type: c.type || 'church', url: c.url, anonKey: c.anonKey });
-    return list;
+    return ED_TYPE ? list.filter(o => o.type === ED_TYPE) : list; // 교회용·법인용은 그 유형의 서버만
   },
-  orgId() { let v = null; try { v = localStorage.getItem('cs-cloud-org'); } catch (_) { /* 없음 */ } return v; },
+  orgId() { let v = null; try { v = localStorage.getItem(LSK('cs-cloud-org')); } catch (_) { /* 없음 */ } return v; },
   /** 다른 클라우드 기관으로 전환 (기관마다 로그인이 따로 유지됩니다) */
   async switchOrg(id) {
     if (this.on && (Store.dirty || this.pushing)) await this.push();
-    try { localStorage.setItem('cs-cloud-org', id); } catch (_) { /* 없음 */ }
+    try { localStorage.setItem(LSK('cs-cloud-org'), id); } catch (_) { /* 없음 */ }
     location.href = location.href.split('#')[0];
   },
   orgPicker(cls = '') {
@@ -3753,14 +3761,14 @@ const Cloud = {
   },
   bindOrgPicker(root = document) { const s = $('#cOrgSel', root); if (s) s.onchange = () => this.switchOrg(s.value); },
   /** 로그인 없이 이 기기에서만 샘플로 둘러보는 체험 모드 */
-  localTrial() { try { return localStorage.getItem('cs-local') === '1'; } catch (_) { return false; } },
-  setLocalTrial(on) { try { if (on) localStorage.setItem('cs-local', '1'); else localStorage.removeItem('cs-local'); } catch (_) { /* 없음 */ } location.href = location.href.split('#')[0]; },
+  localTrial() { try { return localStorage.getItem(LSK('cs-local')) === '1'; } catch (_) { return false; } },
+  setLocalTrial(on) { try { if (on) localStorage.setItem(LSK('cs-local'), '1'); else localStorage.removeItem(LSK('cs-local')); } catch (_) { /* 없음 */ } location.href = location.href.split('#')[0]; },
   cfg() {
     if (this.localTrial() || IN_APP) return null; // Claude 앱 미리보기는 외부 서버에 연결할 수 없음
     const list = this.orgs();
     // PC 전용 파일(교회행정재정.html)로 열면 배포 서버에 자동 연결하지 않음 (환경설정에서 직접 연결은 가능)
     if (list.length && location.protocol !== 'file:') { const id = this.orgId(); return Object.assign({ baked: true }, list.find(o => o.id === id) || list[0]); }
-    try { const l = JSON.parse(localStorage.getItem('cs-cloud') || 'null'); if (l && l.url && l.anonKey) return l; } catch (_) { /* 없음 */ }
+    try { const l = JSON.parse(localStorage.getItem(LSK('cs-cloud')) || 'null'); if (l && l.url && l.anonKey) return l; } catch (_) { /* 없음 */ }
     return null;
   },
   get role() { return (this.profile && this.profile.role) || 'pending'; },
@@ -3817,7 +3825,7 @@ const Cloud = {
     for (const c of ORDERED_COLLS) s[c].sort((a, b) => (a._o ?? 0) - (b._o ?? 0));
     const { data: kv } = await this.sb.from('kv').select('key,data');
     for (const r of kv || []) { s[r.key] = r.data; this.snap.set('kv|' + r.key, JSON.stringify(r.data)); }
-    const oc = this.cfg() || {}, d = defaultState(oc.type === 'corp' ? 'corp' : 'church');
+    const oc = this.cfg() || {}, d = defaultState(oc.type === 'corp' || (!oc.type && ED_TYPE === 'corp') ? 'corp' : 'church');
     if (!s.church) { s.church = d.church; if (oc.name) s.church.name = oc.name; }
     if (!s.terms) s.terms = d.terms;
     if (!s.incomeItems.length && this.canWrite('incomeItems')) s.incomeItems = d.incomeItems;
@@ -4311,7 +4319,7 @@ Views.settings = el => {
         <button class="btn primary" id="dBackup">⤓ 백업 저장하기</button><button class="btn" id="dRestore">⤒ 백업 복원하기</button>
         <button class="btn" id="dTpl">교적 엑셀(CSV) 양식 받기</button><button class="btn" id="dImport">교적 엑셀(CSV) 가져오기</button>
         <button class="btn" id="dSample">샘플 데이터 넣기</button><button class="btn danger" id="dReset">전체 초기화</button></div></div>
-    <div class="card"><h3>ℹ️ 프로그램 정보</h3><p class="muted" style="margin:0;line-height:1.7">${corp ? '<span class="nv">교회·법인 통합 관리 v1.9 · 법인 모드: 회원·후원자, 정기후원, 지부·사업, 이사회·총회, 임원 명부와 법인 회계(복식 대체전표, 운영성과표·재무상태표, 공익법인 기부금 영수증)가 하나의 회원 데이터로 연동됩니다.</span>' : '교회·법인 통합 관리 v1.9 · 행정(교적·새신자·태신자·심방·구역·교육·교회학교·찬양대·행사·출석)과 재정(헌금·지출·출납장·예결산·집계·작정헌금·기부금영수증)이 하나의 교적 데이터로 연동됩니다.'}<br>인터넷 연결 없이 동작하며, 크롬·엣지 브라우저 사용을 권장합니다.</p></div>`;
+    <div class="card"><h3>ℹ️ 프로그램 정보</h3><p class="muted" style="margin:0;line-height:1.7">${corp ? '<span class="nv">' + ED_NAME + ' v1.9 · 법인 모드: 회원·후원자, 정기후원, 지부·사업, 이사회·총회, 임원 명부와 법인 회계(복식 대체전표, 운영성과표·재무상태표, 공익법인 기부금 영수증)가 하나의 회원 데이터로 연동됩니다.</span>' : ED_NAME + ' v1.9 · 행정(교적·새신자·태신자·심방·구역·교육·교회학교·찬양대·행사·출석)과 재정(헌금·지출·출납장·예결산·집계·작정헌금·기부금영수증)이 하나의 교적 데이터로 연동됩니다.'}<br>인터넷 연결 없이 동작하며, 크롬·엣지 브라우저 사용을 권장합니다.</p></div>`;
   if (corp) { const pd = $('[name=pboDate]', el); if (pd) pd.addEventListener('change', () => {
     const v = pd.value; if (!v) return; const y = Number(v.slice(0, 4)), f = $('[name=pboFrom]', el), t = $('[name=pboTo]', el);
     if (!f.value) f.value = `${y}-01-01`; if (!t.value) t.value = `${y + 5}-12-31`;
@@ -4337,6 +4345,8 @@ Views.settings = el => {
     try {
       const data = JSON.parse(await readFileText(f));
       if (!data || !Array.isArray(data.members) || !Array.isArray(data.incomes)) throw new Error('형식 오류');
+      const bt = (data.church && data.church.orgType) || 'church';
+      if (ED_TYPE && bt !== ED_TYPE) return toast(`${bt === 'corp' ? '사단법인' : '교회'} 백업 파일입니다. 이 프로그램은 ${ED_TYPE === 'corp' ? '법인용' : '교회용'}이라 복원할 수 없습니다. 통합판이나 ${bt === 'corp' ? '법인용' : '교회용'} 프로그램에서 복원하세요.`, 'err');
       if (!(await confirmBox(`백업 파일을 복원하면 현재 자료가 모두 백업 시점의 자료로 바뀝니다.\n(교인 ${data.members.length}명, 수입 ${data.incomes.length}건)\n계속할까요?`, '복원'))) return;
       await App.replaceState(migrate(data)); refreshDatalist(); App.renderShell(); toast('복원되었습니다.'); App.go('home');
     } catch (e) { toast('올바른 백업 파일이 아닙니다.', 'err'); }
@@ -4375,7 +4385,7 @@ Views.settings = el => {
   $('#dReset').onclick = async () => {
     if (!(await confirmBox('모든 교적·헌금·재정 자료를 삭제하고 처음 상태로 되돌립니다.\n먼저 백업을 받아 두셨나요?', '전체 초기화'))) return;
     if (!(await confirmBox('정말로 초기화할까요? 되돌릴 수 없습니다.', '초기화'))) return;
-    await App.replaceState(defaultState()); refreshDatalist(); App.renderShell(); App.go('home'); toast('초기화되었습니다.');
+    await App.replaceState(defaultState(S().church.orgType)); refreshDatalist(); App.renderShell(); App.go('home'); toast('초기화되었습니다.');
   };
   bindCloudCard(el);
   if (!Cloud.on) bindOrgCard(el);
@@ -4391,12 +4401,13 @@ Views.settings = el => {
 /* ---------------- 기관 관리 (교회·법인을 한 프로그램에서) ---------------- */
 function orgCard() {
   const r = Orgs.read(), TY = { church: '⛪ 교회', corp: '🏛 사단법인' };
-  return `<div class="card"><h3>🏢 기관 관리 <span class="sub">교회와 사단법인을 한 프로그램에서 따로 관리</span></h3>
+  const one = ED_TYPE ? TY[ED_TYPE].slice(2) : '';
+  return `<div class="card"><h3>🏢 기관 관리 <span class="sub">${ED_TYPE ? `여러 ${one}을(를) 이 프로그램에서 따로 관리 (${one}용)` : '교회와 사단법인을 한 프로그램에서 따로 관리'}</span></h3>
     <p class="hint" style="margin:0 0 10px">기관마다 자료(교인·회원, 재정)가 완전히 따로 저장됩니다. 화면 위쪽의 기관 선택 상자로 언제든 바꿀 수 있습니다. 백업도 기관별로 따로 받으세요.</p>
     <table class="tbl"><thead><tr><th>기관명</th><th class="c">유형</th><th class="c">관리</th></tr></thead><tbody>
     ${r.list.map(o => `<tr data-org="${o.id}"><td class="nv">${esc(o.name || '(이름 없음)')}${o.id === r.active ? ' <span class="badge b-blue">사용 중</span>' : ''}</td><td class="c">${TY[o.type] || ''}</td>
       <td class="c">${o.id === r.active ? '' : '<button class="mini" data-go>전환</button><button class="mini danger" data-rm>삭제</button>'}</td></tr>`).join('')}</tbody></table>
-    <div class="roster-add"><input id="orgName" placeholder="새 기관 이름 (예: 사단법인 ○○○)"><select id="orgType"><option value="corp">사단법인</option><option value="church">교회</option></select><button class="btn sm primary" id="orgAdd">추가하고 전환</button></div></div>`;
+    <div class="roster-add"><input id="orgName" placeholder="새 기관 이름 (예: ${ED_TYPE === 'church' ? '○○교회' : '사단법인 ○○○'})"><select id="orgType" ${ED_TYPE ? 'style="display:none"' : ''}>${ED_TYPE !== 'church' ? '<option value="corp">사단법인</option>' : ''}${ED_TYPE !== 'corp' ? '<option value="church">교회</option>' : ''}</select><button class="btn sm primary" id="orgAdd">추가하고 전환</button></div></div>`;
 }
 function bindOrgCard(el) {
   const tb = $('[data-org]', el)?.closest('tbody'); if (!tb) return;
@@ -4436,12 +4447,12 @@ function bindCloudCard(el) {
     const url = $('[name=cUrl]', el).value.trim().replace(/\/+$/, ''), anonKey = $('[name=cKey]', el).value.trim();
     if (!/^https:\/\/.+/.test(url) || anonKey.length < 20) return toast('URL과 키를 정확히 입력해 주세요.', 'err');
     if (/service_role/.test(atob((anonKey.split('.')[1] || '').replace(/-/g, '+').replace(/_/g, '/')) || '')) return toast('service_role 키는 사용할 수 없습니다. anon public 키를 넣어 주세요.', 'err');
-    localStorage.setItem('cs-cloud', JSON.stringify({ url, anonKey }));
+    localStorage.setItem(LSK('cs-cloud'), JSON.stringify({ url, anonKey }));
     location.reload();
   });
   on('cOut', () => Cloud.logout());
   on('cPw', () => Cloud.newPasswordModal());
-  on('cOff', async () => { if (await confirmBox('이 기기에서 클라우드 연결을 해제하고 이 PC 전용 모드로 돌아갈까요? (서버 자료는 그대로 남습니다)', '연결 해제', false)) { await Cloud.sb.auth.signOut(); localStorage.removeItem('cs-cloud'); location.reload(); } });
+  on('cOff', async () => { if (await confirmBox('이 기기에서 클라우드 연결을 해제하고 이 PC 전용 모드로 돌아갈까요? (서버 자료는 그대로 남습니다)', '연결 해제', false)) { await Cloud.sb.auth.signOut(); localStorage.removeItem(LSK('cs-cloud')); location.reload(); } });
 }
 
 /* ---------------- 샘플 데이터 (가상) ---------------- */
@@ -4614,7 +4625,7 @@ const App = {
     const corp = isCorp();
     $('#brandName').textContent = s.church.name || (corp ? '사단법인 관리' : '교회 통합 관리');
     $('#brandSub').textContent = s.church.name ? (corp ? '법인 행정 · 회계 관리' : '행정 · 재정 통합 관리') : `환경설정에서 ${corp ? '법인' : '교회'} 정보를 입력하세요`;
-    document.title = (s.church.name ? s.church.name + ' · ' : '') + (corp ? '법인 행정·회계 관리' : '교회 통합 행정·재정 관리');
+    document.title = (s.church.name ? s.church.name + ' · ' : '') + (corp ? '법인 행정·회계 관리' : ED_TYPE ? '교회 행정·재정 관리' : '교회 통합 행정·재정 관리');
     $('.brand .logo').textContent = corp ? '🏛' : '✝';
     $('#gq').placeholder = corp ? '🔍 회원 통합검색 (이름·전화) + Enter' : '🔍 교인 통합검색 (이름·전화) + Enter';
     if (!Cloud.on) Orgs.sync();
@@ -4688,16 +4699,16 @@ const App = {
       b.querySelector('button').onclick = () => { b.style.display = 'none'; document.documentElement.classList.remove('rb-on'); try { sessionStorage.setItem('cs-rb', '0'); } catch (_) { /* 없음 */ } };
       document.body.appendChild(b); document.documentElement.classList.add('rb-on');
     }
-    let seen = false; try { seen = localStorage.getItem('cs-welcomed') === '1'; } catch (_) { /* 없음 */ }
+    let seen = false; try { seen = localStorage.getItem(LSK('cs-welcomed')) === '1'; } catch (_) { /* 없음 */ }
     if (seen || S().members.length || Orgs.list.length > 1) return;
-    try { localStorage.setItem('cs-welcomed', '1'); } catch (_) { /* 없음 */ }
+    try { localStorage.setItem(LSK('cs-welcomed'), '1'); } catch (_) { /* 없음 */ }
     modal({
-      title: '교회·법인 통합 관리 — 검토용',
-      body: `<p style="line-height:1.8;margin:0 0 6px">가상의 샘플 자료로 기능을 둘러볼 수 있습니다. 나중에 <b>환경설정 → 기관 관리</b>에서 교회와 법인을 오갈 수 있습니다.</p>
+      title: ED_NAME + ' — 검토용',
+      body: `<p style="line-height:1.8;margin:0 0 6px">가상의 샘플 자료로 기능을 둘러볼 수 있습니다.${ED_TYPE ? '' : ' 나중에 <b>환경설정 → 기관 관리</b>에서 교회와 법인을 오갈 수 있습니다.'}</p>
         <p class="hint" style="margin:0">자료는 지금 보고 계신 브라우저에만 저장됩니다. ${IN_APP ? '인쇄는 화면 미리보기로 보여 드리고, 백업·엑셀 파일은 저장 확인 후 내려받습니다.' : '화면 위쪽 <b>📲 앱 설치</b>로 PC·휴대폰에 앱처럼 설치할 수 있습니다.'}</p>`,
       buttons: [{ label: '빈 상태로 시작' },
-        { label: '⛪ 교회 샘플로 보기', onClick: async c => { c(); await App.bulk(loadSample); App.renderShell(); App.go('home'); toast('교회 샘플을 넣었습니다. 재정 비밀번호는 1111 입니다.'); } },
-        { label: '🏛 사단법인 샘플로 보기', cls: 'primary', onClick: async c => { c(); await Orgs.create('사단법인 샘플선교회', 'corp'); loadCorpSample(); sessionStorage.setItem('cs-fin', '1'); App.renderShell(); App.go('chome'); toast('사단법인 샘플을 넣었습니다.'); } }],
+        ...(ED_TYPE === 'corp' ? [{ label: '🏛 사단법인 샘플로 보기', cls: 'primary', onClick: async c => { c(); await App.bulk(loadCorpSample); sessionStorage.setItem('cs-fin', '1'); App.renderShell(); App.go('chome'); toast('사단법인 샘플을 넣었습니다.'); } }] : [{ label: '⛪ 교회 샘플로 보기', cls: ED_TYPE ? 'primary' : '', onClick: async c => { c(); await App.bulk(loadSample); App.renderShell(); App.go('home'); toast('교회 샘플을 넣었습니다. 재정 비밀번호는 1111 입니다.'); } }]),
+        ...(ED_TYPE ? [] : [{ label: '🏛 사단법인 샘플로 보기', cls: 'primary', onClick: async c => { c(); await Orgs.create('사단법인 샘플선교회', 'corp'); loadCorpSample(); sessionStorage.setItem('cs-fin', '1'); App.renderShell(); App.go('chome'); toast('사단법인 샘플을 넣었습니다.'); } }])],
     });
   },
   async start() {
@@ -4713,6 +4724,7 @@ const App = {
       }
     } else { await Store.load(); if (Demo.apply()) toast('체험 모드입니다. 바꾼 내용은 저장되지 않습니다.'); }
     refreshDatalist();
+    if (ED_TYPE && S().church.orgType !== ED_TYPE) toast(`이 프로그램은 ${ED_TYPE === 'corp' ? '법인용' : '교회용'}인데 ${isCorp() ? '사단법인' : '교회'} 자료가 열렸습니다. 연결한 서버를 확인하세요.`, 'err');
     if (isCorp()) Vocab.start();
     App.renderShell();
     window.addEventListener('hashchange', App.route);
