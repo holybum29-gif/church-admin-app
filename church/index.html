@@ -2381,7 +2381,62 @@ window.APP_EDITION = 'church';
 "{0}({1}) 전결":"{0} ({1}) approves",
 ": 금액이 그 결재자의 한도 이하이면 그 결재자의 승인으로 결재가 끝나고(위임전결), 한도를 넘으면 다음 결재자에게 올라갑니다. 마지막 결재자는 금액과 관계없이 최종 결재합니다.":": if the amount is within an approver's limit, that approver's approval completes it (delegated approval); above the limit it moves to the next approver. The last approver gives final approval regardless of amount.",
 "수입(헌금)":"Income (offerings)",
-"수입(후원금)":"Income (donations)"};
+"수입(후원금)":"Income (donations)",
+"국가별 양식":"Country forms",
+"이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"Set the registration number name, date format, receipt wording, and annual checklist to fit this country's system. Blank fields use the grey default. Text you enter is printed exactly as written (not translated), so write legally required wording in the local language.",
+"단체 등록번호 이름":"Registration number label",
+"후원자 번호 칸 (빈칸이면 없음)":"Donor ID field (blank = none)",
+"예: TIN":"e.g. TIN",
+"날짜 표기":"Date format",
+"자동":"Automatic",
+"영수증 제목":"Receipt title",
+"영수증 확인 문구":"Receipt statement",
+"영수증 아래 안내":"Receipt footer note",
+"연간 점검 항목 (한 줄에 하나: 시기 | 할 일)":"Annual checklist (one per line: when | task)",
+"예: 1월 | 후원 영수증 발급":"e.g. January | Issue donation receipts",
+"후원자 번호는 저장하지 않고, 영수증을 인쇄할 때만 화면에 적어 씁니다.":"Donor ID numbers are not saved; enter them on screen only when printing receipts.",
+"⤓ 양식 내보내기":"⤓ Export forms",
+"⤒ 양식 가져오기":"⤒ Import forms",
+"기본값으로":"Reset to defaults",
+"양식 저장":"Save forms",
+"국가별 양식을 저장했습니다.":"Country forms saved.",
+"국가별 양식을 모두 기본값으로 되돌릴까요?":"Reset all country forms to defaults?",
+"되돌리기":"Reset",
+"기본값으로 되돌렸습니다.":"Reset to defaults.",
+"국가별 양식을 내려받았습니다. 같은 나라의 다른 기관(지부)에서 [양식 가져오기]로 쓸 수 있습니다.":"Country forms downloaded. Other organizations (branches) in the same country can use them via [Import forms].",
+"국가별 양식 파일이 아닙니다.":"This is not a country forms file.",
+"이 양식은 {0}용입니다. 그래도 가져올까요?":"These forms are for {0}. Import anyway?",
+"가져오기":"Import",
+"국가별 양식을 가져왔습니다.":"Country forms imported.",
+"번역 관리":"Translations",
+"새 언어(예: 타갈로그어, 크메르어, 베트남어)를 추가하거나, 기존 번역의 낱말을 현지에서 쓰는 말로 고칠 수 있습니다. ① [번역 원본 내려받기]로 엑셀 파일을 받아 ② 마지막 열에 번역을 적고 ③ [번역 파일 올리기]로 올리면 이 기관의 모든 사용자에게 적용됩니다.":"Add a new language (e.g. Tagalog, Khmer, Vietnamese) or change words in an existing translation to local usage. ① Download the spreadsheet with [Download translation source], ② write translations in the last column, ③ upload it with [Upload translation file]; it applies to every user in this organization.",
+"언어":"Language",
+"기본 제공":"Built-in",
+"추가한 언어":"Added language",
+"올린 번역 {0}개":"{0} uploaded translations",
+"올린 번역 지우기":"Remove uploaded translations",
+"기준 언어":"Base language",
+"(빈칸으로)":"(blank)",
+"⤓ 번역 원본 내려받기":"⤓ Download translation source",
+"⤒ 번역 파일 올리기":"⤒ Upload translation file",
+"번역 원본을 내려받았습니다({0}개 문구). 마지막 열에 번역을 적어 주세요. 중괄호로 된 자리표시는 그대로 두어야 합니다.":"Translation source downloaded ({0} phrases). Write translations in the last column. Keep the placeholders in curly braces unchanged.",
+"언어 코드":"Language code",
+"예: tl, km, vi, mn, ru":"e.g. tl, km, vi, mn, ru",
+"언어 이름 (그 나라 말로)":"Language name (in that language)",
+"예: Tagalog, ខ្មែរ, Tiếng Việt":"e.g. Tagalog, ខ្មែរ, Tiếng Việt",
+"코드는 국제 표준 언어 코드(ISO 639)를 씁니다. 기본 제공 언어(en, zh, ja, es) 코드를 적으면 그 언어의 번역을 고칩니다. 첫 열(한국어 원문)과 마지막 열(번역)만 읽습니다.":"Use the international standard language code (ISO 639). Entering a built-in code (en, zh, ja, es) corrects that language's translation. Only the first column (Korean source) and last column (translation) are read.",
+"파일 고르기":"Choose file",
+"언어 코드를 확인해 주세요. (예: tl, km, vi)":"Check the language code. (e.g. tl, km, vi)",
+"언어 이름을 적어 주세요.":"Enter the language name.",
+"올릴 번역이 없습니다. 마지막 열에 번역을 적었는지 확인해 주세요.":"No translations to upload. Check that the last column has translations.",
+"자리표시가 원문과 달라 뺀 문구 {0}개":"{0} phrases skipped: placeholders differ from the source",
+"원문을 찾지 못해 뺀 문구 {0}개":"{0} phrases skipped: source text not found",
+"번역 {0}개를 올렸습니다. 지금 이 기기의 언어를 바꿀까요?":"Uploaded {0} translations. Switch this device's language now?",
+"바꾸기":"Switch",
+"올린 번역을 지울까요? 이 기관의 모든 사용자에게서 지워집니다.":"Remove the uploaded translations? They will be removed for every user in this organization.",
+"{0} (선택)":"{0} (optional)",
+"[환경설정 → 국가별 양식]에서 고칠 수 있습니다.":"You can change these in [Settings → Country forms].",
+"※ 비영리 단체의 신고 의무와 기한은 나라마다 다릅니다. 현지 회계 전문가와 확인하세요. 항목은 [환경설정 → 국가별 양식]에서 이 나라에 맞게 바꿀 수 있습니다.":"※ Nonprofit filing duties and deadlines differ by country. Check with a local accountant. You can adapt these items to this country in [Settings → Country forms]."};
 
 </script>
 <script>
@@ -4438,7 +4493,62 @@ window.APP_EDITION = 'church';
 "{0}({1}) 전결":"{0}({1})授权审批",
 ": 금액이 그 결재자의 한도 이하이면 그 결재자의 승인으로 결재가 끝나고(위임전결), 한도를 넘으면 다음 결재자에게 올라갑니다. 마지막 결재자는 금액과 관계없이 최종 결재합니다.":": 金额在该审批人限额以内时,由该审批人批准即完成(授权审批);超过限额则转给下一位审批人。最后一位审批人不论金额都作最终审批。",
 "수입(헌금)":"收入(奉献)",
-"수입(후원금)":"收入(捐款)"};
+"수입(후원금)":"收入(捐款)",
+"국가별 양식":"国家/地区表单",
+"이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"按本国制度设置登记号名称、日期格式、捐款收据文字和年度检查项目。空白处使用灰色默认值。自行填写的文字不翻译、按原样打印,因此当地法律规定的文字请用当地语言填写。",
+"단체 등록번호 이름":"登记号名称",
+"후원자 번호 칸 (빈칸이면 없음)":"捐款人编号栏(空白则不显示)",
+"예: TIN":"例:TIN",
+"날짜 표기":"日期格式",
+"자동":"自动",
+"영수증 제목":"收据标题",
+"영수증 확인 문구":"收据确认文字",
+"영수증 아래 안내":"收据底部说明",
+"연간 점검 항목 (한 줄에 하나: 시기 | 할 일)":"年度检查项目(每行一项:时间 | 事项)",
+"예: 1월 | 후원 영수증 발급":"例:1月 | 开具捐款收据",
+"후원자 번호는 저장하지 않고, 영수증을 인쇄할 때만 화면에 적어 씁니다.":"捐款人编号不保存,仅在打印收据时在屏幕上填写。",
+"⤓ 양식 내보내기":"⤓ 导出表单",
+"⤒ 양식 가져오기":"⤒ 导入表单",
+"기본값으로":"恢复默认",
+"양식 저장":"保存表单",
+"국가별 양식을 저장했습니다.":"已保存国家/地区表单。",
+"국가별 양식을 모두 기본값으로 되돌릴까요?":"要将国家/地区表单全部恢复默认吗?",
+"되돌리기":"恢复",
+"기본값으로 되돌렸습니다.":"已恢复默认。",
+"국가별 양식을 내려받았습니다. 같은 나라의 다른 기관(지부)에서 [양식 가져오기]로 쓸 수 있습니다.":"已下载国家/地区表单。同一国家的其他机构(分部)可通过[导入表单]使用。",
+"국가별 양식 파일이 아닙니다.":"这不是国家/地区表单文件。",
+"이 양식은 {0}용입니다. 그래도 가져올까요?":"此表单适用于{0}。仍要导入吗?",
+"가져오기":"导入",
+"국가별 양식을 가져왔습니다.":"已导入国家/地区表单。",
+"번역 관리":"翻译管理",
+"새 언어(예: 타갈로그어, 크메르어, 베트남어)를 추가하거나, 기존 번역의 낱말을 현지에서 쓰는 말로 고칠 수 있습니다. ① [번역 원본 내려받기]로 엑셀 파일을 받아 ② 마지막 열에 번역을 적고 ③ [번역 파일 올리기]로 올리면 이 기관의 모든 사용자에게 적용됩니다.":"可添加新语言(如他加禄语、高棉语、越南语),或将现有译文改为当地用语。① 用[下载翻译原文]获取表格文件,② 在最后一列填写译文,③ 用[上传翻译文件]上传后,将适用于本机构的所有用户。",
+"언어":"语言",
+"기본 제공":"内置",
+"추가한 언어":"已添加语言",
+"올린 번역 {0}개":"已上传译文{0}条",
+"올린 번역 지우기":"删除已上传译文",
+"기준 언어":"参考语言",
+"(빈칸으로)":"(留空)",
+"⤓ 번역 원본 내려받기":"⤓ 下载翻译原文",
+"⤒ 번역 파일 올리기":"⤒ 上传翻译文件",
+"번역 원본을 내려받았습니다({0}개 문구). 마지막 열에 번역을 적어 주세요. 중괄호로 된 자리표시는 그대로 두어야 합니다.":"已下载翻译原文({0}条)。请在最后一列填写译文。花括号中的占位符必须保持不变。",
+"언어 코드":"语言代码",
+"예: tl, km, vi, mn, ru":"例:tl、km、vi、mn、ru",
+"언어 이름 (그 나라 말로)":"语言名称(用该语言书写)",
+"예: Tagalog, ខ្មែរ, Tiếng Việt":"例:Tagalog、ខ្មែរ、Tiếng Việt",
+"코드는 국제 표준 언어 코드(ISO 639)를 씁니다. 기본 제공 언어(en, zh, ja, es) 코드를 적으면 그 언어의 번역을 고칩니다. 첫 열(한국어 원문)과 마지막 열(번역)만 읽습니다.":"代码使用国际标准语言代码(ISO 639)。填写内置语言代码(en、zh、ja、es)则修改该语言的译文。只读取第一列(韩语原文)和最后一列(译文)。",
+"파일 고르기":"选择文件",
+"언어 코드를 확인해 주세요. (예: tl, km, vi)":"请检查语言代码。(例:tl、km、vi)",
+"언어 이름을 적어 주세요.":"请填写语言名称。",
+"올릴 번역이 없습니다. 마지막 열에 번역을 적었는지 확인해 주세요.":"没有可上传的译文。请确认最后一列已填写译文。",
+"자리표시가 원문과 달라 뺀 문구 {0}개":"{0}条因占位符与原文不同而被跳过",
+"원문을 찾지 못해 뺀 문구 {0}개":"{0}条因找不到原文而被跳过",
+"번역 {0}개를 올렸습니다. 지금 이 기기의 언어를 바꿀까요?":"已上传{0}条译文。现在切换此设备的语言吗?",
+"바꾸기":"切换",
+"올린 번역을 지울까요? 이 기관의 모든 사용자에게서 지워집니다.":"要删除已上传的译文吗?本机构所有用户的都将被删除。",
+"{0} (선택)":"{0}(可选)",
+"[환경설정 → 국가별 양식]에서 고칠 수 있습니다.":"可在[设置 → 国家/地区表单]中修改。",
+"※ 비영리 단체의 신고 의무와 기한은 나라마다 다릅니다. 현지 회계 전문가와 확인하세요. 항목은 [환경설정 → 국가별 양식]에서 이 나라에 맞게 바꿀 수 있습니다.":"※ 非营利组织的申报义务与期限因国家而异,请与当地会计专业人士确认。可在[设置 → 国家/地区表单]中按本国情况修改这些项目。"};
 
 </script>
 <script>
@@ -6495,7 +6605,62 @@ window.APP_EDITION = 'church';
 "{0}({1}) 전결":"{0}({1})専決",
 ": 금액이 그 결재자의 한도 이하이면 그 결재자의 승인으로 결재가 끝나고(위임전결), 한도를 넘으면 다음 결재자에게 올라갑니다. 마지막 결재자는 금액과 관계없이 최종 결재합니다.":": 金額がその決裁者の限度以下であれば、その決裁者の承認で決裁が完了します(専決)。限度を超えると次の決裁者に回ります。最後の決裁者は金額にかかわらず最終決裁します。",
 "수입(헌금)":"収入(献金)",
-"수입(후원금)":"収入(寄付金)"};
+"수입(후원금)":"収入(寄付金)",
+"국가별 양식":"国別様式",
+"이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"この国の制度に合わせて、登録番号の名称、日付の表記、寄付受領書の文言、年間チェック項目を決めます。空欄は薄い文字の既定値を使います。直接入力した文言は翻訳されずそのまま印刷されるため、現地の法令が定める文言は現地の言語で入力してください。",
+"단체 등록번호 이름":"登録番号の名称",
+"후원자 번호 칸 (빈칸이면 없음)":"寄付者番号欄(空欄なら表示しない)",
+"예: TIN":"例:TIN",
+"날짜 표기":"日付の表記",
+"자동":"自動",
+"영수증 제목":"受領書のタイトル",
+"영수증 확인 문구":"受領書の確認文言",
+"영수증 아래 안내":"受領書下部の案内",
+"연간 점검 항목 (한 줄에 하나: 시기 | 할 일)":"年間チェック項目(1行に1つ:時期 | やること)",
+"예: 1월 | 후원 영수증 발급":"例:1月 | 寄付受領書の発行",
+"후원자 번호는 저장하지 않고, 영수증을 인쇄할 때만 화면에 적어 씁니다.":"寄付者番号は保存せず、受領書を印刷するときだけ画面に入力します。",
+"⤓ 양식 내보내기":"⤓ 様式を書き出す",
+"⤒ 양식 가져오기":"⤒ 様式を読み込む",
+"기본값으로":"既定値に戻す",
+"양식 저장":"様式を保存",
+"국가별 양식을 저장했습니다.":"国別様式を保存しました。",
+"국가별 양식을 모두 기본값으로 되돌릴까요?":"国別様式をすべて既定値に戻しますか?",
+"되돌리기":"戻す",
+"기본값으로 되돌렸습니다.":"既定値に戻しました。",
+"국가별 양식을 내려받았습니다. 같은 나라의 다른 기관(지부)에서 [양식 가져오기]로 쓸 수 있습니다.":"国別様式をダウンロードしました。同じ国の他の団体(支部)で[様式を読み込む]から使えます。",
+"국가별 양식 파일이 아닙니다.":"国別様式のファイルではありません。",
+"이 양식은 {0}용입니다. 그래도 가져올까요?":"この様式は{0}用です。読み込みますか?",
+"가져오기":"読み込む",
+"국가별 양식을 가져왔습니다.":"国別様式を読み込みました。",
+"번역 관리":"翻訳の管理",
+"새 언어(예: 타갈로그어, 크메르어, 베트남어)를 추가하거나, 기존 번역의 낱말을 현지에서 쓰는 말로 고칠 수 있습니다. ① [번역 원본 내려받기]로 엑셀 파일을 받아 ② 마지막 열에 번역을 적고 ③ [번역 파일 올리기]로 올리면 이 기관의 모든 사용자에게 적용됩니다.":"新しい言語(例:タガログ語、クメール語、ベトナム語)を追加したり、既存の翻訳の言葉を現地で使う言葉に直したりできます。① [翻訳原本をダウンロード]で表ファイルを受け取り、② 最後の列に翻訳を入力し、③ [翻訳ファイルをアップロード]すると、この団体のすべての利用者に適用されます。",
+"언어":"言語",
+"기본 제공":"標準搭載",
+"추가한 언어":"追加した言語",
+"올린 번역 {0}개":"アップロードした翻訳 {0}件",
+"올린 번역 지우기":"アップロードした翻訳を消す",
+"기준 언어":"基準言語",
+"(빈칸으로)":"(空欄)",
+"⤓ 번역 원본 내려받기":"⤓ 翻訳原本をダウンロード",
+"⤒ 번역 파일 올리기":"⤒ 翻訳ファイルをアップロード",
+"번역 원본을 내려받았습니다({0}개 문구). 마지막 열에 번역을 적어 주세요. 중괄호로 된 자리표시는 그대로 두어야 합니다.":"翻訳原本をダウンロードしました({0}件)。最後の列に翻訳を入力してください。波かっこの差し込み記号はそのまま残してください。",
+"언어 코드":"言語コード",
+"예: tl, km, vi, mn, ru":"例:tl, km, vi, mn, ru",
+"언어 이름 (그 나라 말로)":"言語名(その言語で)",
+"예: Tagalog, ខ្មែរ, Tiếng Việt":"例:Tagalog, ខ្មែរ, Tiếng Việt",
+"코드는 국제 표준 언어 코드(ISO 639)를 씁니다. 기본 제공 언어(en, zh, ja, es) 코드를 적으면 그 언어의 번역을 고칩니다. 첫 열(한국어 원문)과 마지막 열(번역)만 읽습니다.":"コードは国際標準の言語コード(ISO 639)を使います。標準搭載の言語コード(en, zh, ja, es)を入力すると、その言語の翻訳を修正します。最初の列(韓国語原文)と最後の列(翻訳)だけを読み込みます。",
+"파일 고르기":"ファイルを選ぶ",
+"언어 코드를 확인해 주세요. (예: tl, km, vi)":"言語コードを確認してください。(例:tl, km, vi)",
+"언어 이름을 적어 주세요.":"言語名を入力してください。",
+"올릴 번역이 없습니다. 마지막 열에 번역을 적었는지 확인해 주세요.":"アップロードする翻訳がありません。最後の列に翻訳を入力したか確認してください。",
+"자리표시가 원문과 달라 뺀 문구 {0}개":"差し込み記号が原文と異なるため除いた文言 {0}件",
+"원문을 찾지 못해 뺀 문구 {0}개":"原文が見つからず除いた文言 {0}件",
+"번역 {0}개를 올렸습니다. 지금 이 기기의 언어를 바꿀까요?":"翻訳を{0}件アップロードしました。この端末の言語を今切り替えますか?",
+"바꾸기":"切り替える",
+"올린 번역을 지울까요? 이 기관의 모든 사용자에게서 지워집니다.":"アップロードした翻訳を消しますか?この団体のすべての利用者から消えます。",
+"{0} (선택)":"{0}(任意)",
+"[환경설정 → 국가별 양식]에서 고칠 수 있습니다.":"[環境設定 → 国別様式]で変更できます。",
+"※ 비영리 단체의 신고 의무와 기한은 나라마다 다릅니다. 현지 회계 전문가와 확인하세요. 항목은 [환경설정 → 국가별 양식]에서 이 나라에 맞게 바꿀 수 있습니다.":"※ 非営利団体の届出義務と期限は国によって異なります。現地の会計専門家に確認してください。項目は[環境設定 → 国別様式]でこの国に合わせて変更できます。"};
 
 </script>
 <script>
@@ -8552,7 +8717,62 @@ window.APP_EDITION = 'church';
 "{0}({1}) 전결":"{0} ({1}) aprueba",
 ": 금액이 그 결재자의 한도 이하이면 그 결재자의 승인으로 결재가 끝나고(위임전결), 한도를 넘으면 다음 결재자에게 올라갑니다. 마지막 결재자는 금액과 관계없이 최종 결재합니다.":": si el importe está dentro del límite de un aprobador, su aprobación lo completa (aprobación delegada); si lo supera, pasa al siguiente aprobador. El último aprobador da la aprobación final sin importar el importe.",
 "수입(헌금)":"Ingresos (ofrendas)",
-"수입(후원금)":"Ingresos (donaciones)"};
+"수입(후원금)":"Ingresos (donaciones)",
+"국가별 양식":"Formularios del país",
+"이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"Defina el nombre del número de registro, el formato de fecha, el texto del recibo y la lista anual según el sistema de este país. Los campos vacíos usan el valor gris por defecto. Lo que escriba se imprime tal cual (sin traducir), así que escriba en el idioma local el texto exigido por la ley.",
+"단체 등록번호 이름":"Nombre del número de registro",
+"후원자 번호 칸 (빈칸이면 없음)":"Campo de ID del donante (vacío = ninguno)",
+"예: TIN":"p. ej., TIN",
+"날짜 표기":"Formato de fecha",
+"자동":"Automático",
+"영수증 제목":"Título del recibo",
+"영수증 확인 문구":"Texto de confirmación del recibo",
+"영수증 아래 안내":"Nota al pie del recibo",
+"연간 점검 항목 (한 줄에 하나: 시기 | 할 일)":"Lista anual (una por línea: cuándo | tarea)",
+"예: 1월 | 후원 영수증 발급":"p. ej., Enero | Emitir recibos de donación",
+"후원자 번호는 저장하지 않고, 영수증을 인쇄할 때만 화면에 적어 씁니다.":"Los ID de donantes no se guardan; se escriben en pantalla solo al imprimir los recibos.",
+"⤓ 양식 내보내기":"⤓ Exportar formularios",
+"⤒ 양식 가져오기":"⤒ Importar formularios",
+"기본값으로":"Restablecer",
+"양식 저장":"Guardar formularios",
+"국가별 양식을 저장했습니다.":"Formularios del país guardados.",
+"국가별 양식을 모두 기본값으로 되돌릴까요?":"¿Restablecer todos los formularios del país?",
+"되돌리기":"Restablecer",
+"기본값으로 되돌렸습니다.":"Restablecido.",
+"국가별 양식을 내려받았습니다. 같은 나라의 다른 기관(지부)에서 [양식 가져오기]로 쓸 수 있습니다.":"Formularios descargados. Otras organizaciones (sedes) del mismo país pueden usarlos con [Importar formularios].",
+"국가별 양식 파일이 아닙니다.":"No es un archivo de formularios del país.",
+"이 양식은 {0}용입니다. 그래도 가져올까요?":"Estos formularios son para {0}. ¿Importar de todos modos?",
+"가져오기":"Importar",
+"국가별 양식을 가져왔습니다.":"Formularios importados.",
+"번역 관리":"Traducciones",
+"새 언어(예: 타갈로그어, 크메르어, 베트남어)를 추가하거나, 기존 번역의 낱말을 현지에서 쓰는 말로 고칠 수 있습니다. ① [번역 원본 내려받기]로 엑셀 파일을 받아 ② 마지막 열에 번역을 적고 ③ [번역 파일 올리기]로 올리면 이 기관의 모든 사용자에게 적용됩니다.":"Añada un idioma nuevo (p. ej., tagalo, jemer, vietnamita) o adapte palabras de una traducción existente al uso local. ① Descargue la hoja con [Descargar texto fuente], ② escriba las traducciones en la última columna, ③ súbala con [Subir archivo de traducción]; se aplica a todos los usuarios de esta organización.",
+"언어":"Idioma",
+"기본 제공":"Incluido",
+"추가한 언어":"Idioma añadido",
+"올린 번역 {0}개":"{0} traducciones subidas",
+"올린 번역 지우기":"Quitar traducciones subidas",
+"기준 언어":"Idioma base",
+"(빈칸으로)":"(en blanco)",
+"⤓ 번역 원본 내려받기":"⤓ Descargar texto fuente",
+"⤒ 번역 파일 올리기":"⤒ Subir archivo de traducción",
+"번역 원본을 내려받았습니다({0}개 문구). 마지막 열에 번역을 적어 주세요. 중괄호로 된 자리표시는 그대로 두어야 합니다.":"Texto fuente descargado ({0} frases). Escriba las traducciones en la última columna. No cambie los marcadores entre llaves.",
+"언어 코드":"Código de idioma",
+"예: tl, km, vi, mn, ru":"p. ej., tl, km, vi, mn, ru",
+"언어 이름 (그 나라 말로)":"Nombre del idioma (en ese idioma)",
+"예: Tagalog, ខ្មែរ, Tiếng Việt":"p. ej., Tagalog, ខ្មែរ, Tiếng Việt",
+"코드는 국제 표준 언어 코드(ISO 639)를 씁니다. 기본 제공 언어(en, zh, ja, es) 코드를 적으면 그 언어의 번역을 고칩니다. 첫 열(한국어 원문)과 마지막 열(번역)만 읽습니다.":"Use el código de idioma estándar (ISO 639). Si escribe un código incluido (en, zh, ja, es), se corrige la traducción de ese idioma. Solo se leen la primera columna (texto coreano) y la última (traducción).",
+"파일 고르기":"Elegir archivo",
+"언어 코드를 확인해 주세요. (예: tl, km, vi)":"Revise el código de idioma. (p. ej., tl, km, vi)",
+"언어 이름을 적어 주세요.":"Escriba el nombre del idioma.",
+"올릴 번역이 없습니다. 마지막 열에 번역을 적었는지 확인해 주세요.":"No hay traducciones para subir. Compruebe que la última columna tenga traducciones.",
+"자리표시가 원문과 달라 뺀 문구 {0}개":"{0} frases omitidas: los marcadores no coinciden con el original",
+"원문을 찾지 못해 뺀 문구 {0}개":"{0} frases omitidas: no se encontró el texto original",
+"번역 {0}개를 올렸습니다. 지금 이 기기의 언어를 바꿀까요?":"Se subieron {0} traducciones. ¿Cambiar ahora el idioma de este dispositivo?",
+"바꾸기":"Cambiar",
+"올린 번역을 지울까요? 이 기관의 모든 사용자에게서 지워집니다.":"¿Quitar las traducciones subidas? Se quitarán para todos los usuarios de esta organización.",
+"{0} (선택)":"{0} (opcional)",
+"[환경설정 → 국가별 양식]에서 고칠 수 있습니다.":"Puede cambiarlos en [Configuración → Formularios del país].",
+"※ 비영리 단체의 신고 의무와 기한은 나라마다 다릅니다. 현지 회계 전문가와 확인하세요. 항목은 [환경설정 → 국가별 양식]에서 이 나라에 맞게 바꿀 수 있습니다.":"※ Las obligaciones y plazos de las entidades sin fines de lucro varían según el país. Consulte con un contador local. Puede adaptar estos puntos en [Configuración → Formularios del país]."};
 
 </script>
 <script>
@@ -8568,9 +8788,22 @@ const I18N = (() => {
   const LOCALE = { ko: 'ko-KR', en: 'en-US', zh: 'zh-CN', ja: 'ja-JP', es: 'es-ES' };
   const DOWS = { ko: '일월화수목금토', en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], zh: '日一二三四五六', ja: '日月火水木金土', es: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'] };
   const HAN = /[\uac00-\ud7a3]/;
+  /* 추가 언어 팩: 관리자가 [환경설정 → 번역 관리]에서 올린 번역 파일 (새 언어 추가 또는 기존 번역 고치기)
+   * 기관 자료(church.langPacks)에 저장되어 클라우드로 공유되고, 이 기기에는 localStorage 'cs-langpacks'로 복사해 둠 */
+  const LD = (window.LANG_DATA = window.LANG_DATA || {});
+  const CODE_RE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;
+  let PACKS = {};
+  try { PACKS = JSON.parse(localStorage.getItem('cs-langpacks') || '{}') || {}; } catch (e) { PACKS = {}; }
+  const okLoc = l => { try { return Intl.DateTimeFormat.supportedLocalesOf([l]).length ? l : null; } catch (e) { return null; } };
+  for (const [c, p] of Object.entries(PACKS)) {
+    if (!CODE_RE.test(c) || c === 'ko' || !p || typeof p.data !== 'object') continue;
+    if (!LANGS[c]) { LANGS[c] = String(p.name || c).slice(0, 40); LOCALE[c] = okLoc(p.locale || c) || 'en-US'; }
+    // 새로 추가한 언어는 번역이 빠진 문구를 영어로 보여 줌 (한국어보다 현지에서 읽기 쉬움)
+    LD[c] = Object.assign({}, LD[c] || (c.split('-')[0] !== 'en' && LD.en) || {}, p.data);
+  }
   let saved = null;
   try { saved = localStorage.getItem('cs-lang'); } catch (e) { /* 저장소 사용 불가 */ }
-  const auto = () => { for (const l of (navigator.languages || [navigator.language || 'ko'])) { const c = String(l).slice(0, 2).toLowerCase(); if (LANGS[c]) return c; } return 'ko'; };
+  const auto = () => { for (const l of (navigator.languages || [navigator.language || 'ko'])) { const f = String(l).toLowerCase(), c = f.split('-')[0]; if (LANGS[f]) return f; if (LANGS[c]) return c; } return 'ko'; };
   const lang = LANGS[saved] ? saved : auto();
   const exact = new Map();
   let pats = [];
@@ -8593,7 +8826,7 @@ const I18N = (() => {
     built = true; builtCorp = corp;
     exact.clear(); pats = [];
     const D = (window.LANG_DATA || {})[lang] || {};
-    const post = corp ? (CORP_POST[lang] || []) : [];
+    const post = corp ? (CORP_POST[lang] || CORP_POST.en) : [];
     const pv = v => { for (const [re, to] of post) v = v.replace(re, to); return v; };
     const conv = k => (corp && typeof Vocab !== 'undefined' ? Vocab.conv(k) : k);
     const addOne = (k, v) => {
@@ -8606,13 +8839,10 @@ const I18N = (() => {
       const lit = pieces.reduce((a, b) => (b.length > a.length ? b : a), '');
       pats.push({ re, v, order, lit, w: pieces.join('').length });
     };
-    for (const [k0, v0] of Object.entries(D)) {
-      if (!v0) continue;
-      const v = pv(v0);
-      addOne(k0, v);
-      const ck = conv(k0);
-      if (ck !== k0) addOne(ck, v);
-    }
+    // 원문 그대로의 항목을 먼저 넣어, 번역 파일에 법인 용어 원문이 따로 있으면 그것이 우선하도록 함
+    const ent = Object.entries(D).filter(([, v0]) => v0);
+    for (const [k0, v0] of ent) addOne(k0, pv(v0));
+    for (const [k0, v0] of ent) { const ck = conv(k0); if (ck !== k0) addOne(ck, pv(v0)); }
     pats.sort((a, b) => b.w - a.w);
   }
 
@@ -8702,10 +8932,12 @@ const I18N = (() => {
     }
   }
   function refresh() { built = false; if (obs || lang !== 'ko') fixTree(document.body); }
-  function set(l) { if (!LANGS[l]) return; try { localStorage.setItem('cs-lang', l); } catch (e) { /* 무시 */ } location.reload(); }
-  const dow = DOWS[lang] || DOWS.ko;
+  function set(l) { let ok = !!LANGS[l]; if (!ok) { try { ok = !!(JSON.parse(localStorage.getItem('cs-langpacks') || '{}') || {})[l]; } catch (e) { ok = false; } } if (!ok) return; try { localStorage.setItem('cs-lang', l); } catch (e) { /* 무시 */ } location.reload(); }
   const locale = LOCALE[lang] || 'ko-KR';
-  return { lang, LANGS, locale, dow, t, start, refresh, set, fixTree, has: () => lang !== 'ko' };
+  const intlDow = () => { try { const f = new Intl.DateTimeFormat(locale, { weekday: 'short' }); return Array.from({ length: 7 }, (_, i) => f.format(new Date(2024, 0, 7 + i))); } catch (e) { return null; } };
+  const dow = DOWS[lang] || intlDow() || DOWS.en;
+  const builtIn = l => ['ko', 'en', 'zh', 'ja', 'es'].includes(l);
+  return { lang, LANGS, locale, dow, t, start, refresh, set, fixTree, has: () => lang !== 'ko', CODE_RE, builtIn, packs: () => PACKS };
 })();
 const tr = s => I18N.t(s);
 
@@ -8763,8 +8995,8 @@ const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())
 const today = () => ymd(new Date());
 const parseDate = s => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
 const DOW = I18N.dow;
-const fmtDate = s => (s ? `${s.replace(/-/g, '.')}(${DOW[parseDate(s).getDay()]})` : '');
-const fmtD = s => (s ? s.replace(/-/g, '.') : '');
+const fmtD = s => (s ? (typeof Region !== 'undefined' && !isKR() ? Region.fmt(s) : s.replace(/-/g, '.')) : '');
+const fmtDate = s => (s ? `${fmtD(s)}(${DOW[parseDate(s).getDay()]})` : '');
 const curYear = () => new Date().getFullYear();
 const curMonth = () => new Date().getMonth() + 1;
 const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : 0);
@@ -9430,6 +9662,117 @@ const Vocab = {
     const _t = Object.getOwnPropertyDescriptor(Document.prototype, 'title');
     if (_t) document.title = this.conv(document.title);
   },
+};
+
+</script>
+<script>
+'use strict';
+/* =========================================================
+ * 국가별 양식 (해외 기관용)
+ * - 나라마다 다른 것을 한곳에 모음: 단체 등록번호 이름, 후원자 번호 칸, 날짜 표기,
+ *   후원 영수증 제목·확인 문구·안내문, 연간 점검 항목
+ * - 값을 고르는 순서: 기관이 직접 고친 값(church.region) → 나라별 기본값(REGION_PRESETS) → 일반 기본값(REGION_BASE)
+ * - 대한민국(KR)은 국세청 서식 화면이 따로 있어 이 설정을 쓰지 않음 (isKR() 분기)
+ * - 새 나라 기본값을 넣으려면 REGION_PRESETS 에 한 줄 추가 (docs/다국어_국가설정_안내.md)
+ * ========================================================= */
+const REGION_BASE = {
+  idLabel: '단체 등록번호(비영리)',
+  donorId: '', // 후원자 번호 칸 이름 (빈칸이면 칸 없음). 번호는 저장하지 않고 인쇄할 때만 적음
+  dateFmt: '', // '' = 나라 관례를 따름(자동), 'YMD' | 'MDY' | 'DMY'
+  rcTitle: '후원 영수증',
+  rcStatement: '위 금액을 후원금으로 받았음을 확인합니다. 이 후원에 대하여 물품이나 용역을 제공하지 않았습니다.',
+  rcNote: '※ 세금 공제 가능 여부는 후원자가 사는 나라의 법령에 따릅니다. 이 영수증은 기관의 재정 기록을 바탕으로 작성되었습니다.',
+  checklist: '', // 줄마다 "시기 | 할 일". 비어 있으면 기본 점검 항목을 보여 줌
+};
+/** 나라별 기본값: 그 나라에서 실제로 쓰는 등록번호 이름(현지 표기). 법정 문구는 나라마다 확인이 필요하여 넣지 않음 */
+const REGION_PRESETS = {
+  US: { idLabel: 'EIN' }, CA: { idLabel: 'Charity Registration No. (BN)' }, GB: { idLabel: 'Charity No.' }, AU: { idLabel: 'ABN' }, NZ: { idLabel: 'Charities Registration No.' },
+  PH: { idLabel: 'TIN', donorId: 'TIN' }, KH: { idLabel: 'TIN' }, VN: { idLabel: 'Mã số thuế' }, TH: { idLabel: 'เลขประจำตัวผู้เสียภาษี' }, ID: { idLabel: 'NPWP' }, MY: { idLabel: 'No. Pendaftaran' },
+  MN: { idLabel: 'Регистрийн дугаар' }, JP: { idLabel: '法人番号' }, CN: { idLabel: '统一社会信用代码' }, TW: { idLabel: '統一編號' }, HK: { idLabel: 'Charity File No.' }, SG: { idLabel: 'UEN' },
+  IN: { idLabel: 'PAN', donorId: 'PAN' }, NP: { idLabel: 'PAN' }, MX: { idLabel: 'RFC' }, ES: { idLabel: 'NIF' }, AR: { idLabel: 'CUIT' }, CL: { idLabel: 'RUT' }, CO: { idLabel: 'NIT' }, PE: { idLabel: 'RUC' },
+  BR: { idLabel: 'CNPJ' }, DE: { idLabel: 'Steuernummer' }, FR: { idLabel: 'SIREN' }, RU: { idLabel: 'ИНН' }, KZ: { idLabel: 'БИН' }, UZ: { idLabel: 'STIR' },
+};
+const Region = {
+  country() { return (Store.state && Store.state.church && Store.state.church.country) || 'KR'; },
+  own() { return (Store.state && Store.state.church && Store.state.church.region) || {}; },
+  /** 기관이 직접 정한 값인가 (직접 적은 문구는 번역하지 않고 적은 그대로 씀) */
+  isOwn(k) { const v = Region.own()[k]; return v != null && v !== ''; },
+  /** 기관 값이 없을 때 쓰는 기본값 */
+  dflt(k, c = Region.country()) { const p = REGION_PRESETS[c] || {}; return p[k] != null ? p[k] : REGION_BASE[k]; },
+  get(k) { return Region.isOwn(k) ? Region.own()[k] : Region.dflt(k); },
+  /** 화면에 넣을 HTML: 기관이 적은 문구는 번역에서 제외(.nt) */
+  html(k) { const v = esc(Region.get(k)); return Region.isOwn(k) ? `<span class="nt">${v}</span>` : v; },
+  _auto: {},
+  /** 나라의 날짜 순서(연월일/월일연/일월연)를 브라우저의 지역 정보로 알아냄 */
+  autoDate(c = Region.country()) {
+    if (Region._auto[c]) return Region._auto[c];
+    let r = 'YMD';
+    try {
+      const loc = new Intl.Locale('und-' + c).maximize();
+      const parts = new Intl.DateTimeFormat(`${loc.language}-${c}`, { year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(2026, 10, 25));
+      r = parts.filter(p => ['year', 'month', 'day'].includes(p.type)).map(p => p.type[0].toUpperCase()).join('');
+      if (!['YMD', 'MDY', 'DMY'].includes(r)) r = 'YMD';
+    } catch (e) { r = 'YMD'; }
+    return (Region._auto[c] = r);
+  },
+  dateFmt() { return isKR() ? 'YMD' : (Region.get('dateFmt') || Region.autoDate()); },
+  /** 'YYYY-MM-DD' → 나라 표기 */
+  fmt(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})(.*)$/.exec(s || '');
+    if (!m) return (s || '').replace(/-/g, '.');
+    const f = Region.dateFmt();
+    return (f === 'MDY' ? `${m[2]}/${m[3]}/${m[1]}` : f === 'DMY' ? `${m[3]}/${m[2]}/${m[1]}` : `${m[1]}.${m[2]}.${m[3]}`) + m[4];
+  },
+  /** 엑셀에서 읽은 날짜 'dd/mm/yyyy' 등을 'YYYY-MM-DD'로 (나라 표기 순서를 따름). 모르면 '' */
+  parse(v) {
+    const m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/.exec(String(v || '').trim());
+    if (!m) return '';
+    const [a, b] = Region.dateFmt() === 'DMY' ? [m[2], m[1]] : [m[1], m[2]];
+    return Number(a) >= 1 && Number(a) <= 12 && Number(b) >= 1 && Number(b) <= 31 ? `${m[3]}-${pad(a)}-${pad(b)}` : '';
+  },
+  /** 연간 점검 항목: [[시기, 할 일], ...] — 기관이 적은 것이 없으면 null */
+  checklist() {
+    if (!Region.isOwn('checklist')) return null;
+    return String(Region.own().checklist).split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.indexOf('|'); return i < 0 ? ['', l] : [l.slice(0, i).trim(), l.slice(i + 1).trim()]; });
+  },
+  KEYS: ['idLabel', 'donorId', 'dateFmt', 'rcTitle', 'rcStatement', 'rcNote', 'checklist'],
+};
+
+/* ---------- 언어 팩: 번역 파일을 기관 자료에 저장하고 이 기기에 복사 ---------- */
+const LangPacks = {
+  all() { return (Store.state && Store.state.church && Store.state.church.langPacks) || {}; },
+  /** 기관 자료의 언어 팩을 이 기기(localStorage)에 합쳐 둠. 지금 쓰는 언어가 바뀌었으면 한 번 새로 고침 */
+  sync() {
+    const org = LangPacks.all(); if (!Object.keys(org).length) return;
+    let cur = {}; try { cur = JSON.parse(localStorage.getItem('cs-langpacks') || '{}') || {}; } catch (e) { cur = {}; }
+    let changed = false, mine = false;
+    for (const [c, p] of Object.entries(org)) {
+      if (!p || !p.at || (cur[c] && cur[c].at === p.at)) continue;
+      if (p.del) { if (!cur[c]) continue; delete cur[c]; } else cur[c] = p;
+      changed = true;
+      let want = null; try { want = localStorage.getItem('cs-lang'); } catch (e) { want = null; }
+      if (c === I18N.lang || c === want) mine = true;
+    }
+    if (!changed) return;
+    try { localStorage.setItem('cs-langpacks', JSON.stringify(cur)); } catch (e) { return; }
+    if (!mine) return;
+    let again = false; try { again = sessionStorage.getItem('cs-lp-rl') === '1'; sessionStorage.setItem('cs-lp-rl', '1'); } catch (e) { again = true; }
+    if (!again) location.reload();
+  },
+  /** 이 기기에서 지움 (기관 자료에서 지운 뒤 호출) */
+  forget(c) {
+    let cur = {}; try { cur = JSON.parse(localStorage.getItem('cs-langpacks') || '{}') || {}; } catch (e) { cur = {}; }
+    delete cur[c]; try { localStorage.setItem('cs-langpacks', JSON.stringify(cur)); } catch (e) { /* 무시 */ }
+  },
+  /** 번역 원본 목록: 프로그램의 모든 한국어 문구 (법인이면 법인 용어로 바뀐 문구도) */
+  keys() {
+    const base = Object.keys((window.LANG_DATA || {}).en || {});
+    if (!isCorp() || typeof Vocab === 'undefined' || !Vocab.map) return base;
+    const extra = base.map(k => Vocab.conv(k)).filter(k => !(k in ((window.LANG_DATA || {}).en || {})));
+    return [...base, ...new Set(extra)];
+  },
+  /** {0} 같은 자리표시가 원문과 같은지 */
+  phOk(k, v) { const f = x => (x.match(/\{\d+\}/g) || []).sort().join(); return f(k) === f(v); },
 };
 
 </script>
@@ -10796,6 +11139,8 @@ Views.receiptIntl = el => {
     <div class="card tbl-wrap tbl-scroll" id="rT"></div>`;
   const stat = d => { const x = L[d.id]; if (!x) return '<span class="muted">미발급</span>'; return `<span class="badge b-green">📄 ${esc(x.no || '')} · ${fmtD(x.date)}</span>` + (x.t !== d.t ? ` <span class="badge b-amber">금액 변경</span>` : ''); };
   const cols = [C('', r => '', 'c', r => `<input type="checkbox" class="rc" ${st.sel.has(r.id) ? 'checked' : ''}>`), C('성명', 'name'), C('주소', r => r.m?.addr || ''), C('건수', r => r.list.length, 'c'), CM('후원금액', r => r.t), C('발급 상태', r => (L[r.id] ? L[r.id].no : '미발급'), '', stat)];
+  const dId = Region.get('donorId');
+  if (dId) cols.push(C(dId + ' (선택)', r => '', '', r => `<input class="rrn nt" value="${esc(st.rrn[r.id] || '')}" style="width:150px;padding:3px 6px;border:1px solid var(--line2);border-radius:5px">`));
   const redraw = () => {
     const rows = shown();
     $('#rCount').textContent = `${rows.length}명 · ${won(rows.reduce((x, r) => x + r.t, 0))}원`;
@@ -10803,7 +11148,11 @@ Views.receiptIntl = el => {
   };
   const chosen = () => all().filter(d => st.sel.has(d.id));
   const need = () => { const c = chosen(); if (!c.length) toast('후원자를 골라 주세요.', 'err'); return c; };
-  $('#rT').addEventListener('change', e => { const tr = e.target.closest('tr[data-id]'); if (tr && e.target.classList.contains('rc')) { if (e.target.checked) st.sel.add(tr.dataset.id); else st.sel.delete(tr.dataset.id); } });
+  $('#rT').addEventListener('change', e => {
+    const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+    if (e.target.classList.contains('rc')) { if (e.target.checked) st.sel.add(tr.dataset.id); else st.sel.delete(tr.dataset.id); }
+    if (e.target.classList.contains('rrn')) st.rrn[tr.dataset.id] = e.target.value.trim();
+  });
   $('#rY').onchange = e => { st.y = Number(e.target.value); st.sel.clear(); Views.receipt(el); };
   $('#rQ').oninput = e => { st.q = e.target.value; redraw(); };
   $('#rF').onchange = e => { st.f = e.target.value; redraw(); };
@@ -10812,7 +11161,7 @@ Views.receiptIntl = el => {
     const list = need(); if (!list.length) return;
     list.forEach(d => { const x = L[d.id]; if (!x || x.how !== 'p') L[d.id] = { how: 'p', no: Rcpt.nextNo(st.y), date: today(), t: d.t }; else { if (x.t !== d.t) x.re = today(); x.t = d.t; } });
     Store.save();
-    printHtml('', list.map(d => receiptIntlHtml(d, L[d.id].no, st.y, L[d.id].date)).join('<div class="pb"></div>'), { noHead: true });
+    printHtml('', list.map(d => receiptIntlHtml(d, L[d.id].no, st.y, L[d.id].date, st.rrn[d.id])).join('<div class="pb"></div>'), { noHead: true });
     redraw();
   };
   $('#rUndo').onclick = async () => {
@@ -10831,26 +11180,26 @@ Views.receiptIntl = el => {
   };
   redraw();
 };
-function receiptIntlHtml(d, no, y, issued) {
+function receiptIntlHtml(d, no, y, issued, donorNo) {
   const ch = S().church;
   const months = Array(12).fill(0); d.list.forEach(r => { months[Number(r.date.slice(5, 7)) - 1] += r.amount; });
   const rows = months.map((a, i) => a ? `<tr><td class="c">${y}.${pad(i + 1)}</td><td class="num">${won(a)}</td></tr>` : '').join('');
   return `<div class="rcpt">
     <div style="display:flex;justify-content:space-between;font-size:9pt"><span>일련번호: ${esc(no)}</span><span>발급일: ${fmtD(issued || today())}</span></div>
-    <h1>후원 영수증</h1>
+    <h1>${Region.html('rcTitle')}</h1>
     <div class="sec">후원자</div>
-    <table><tr><th>성명</th><td colspan="3">${esc(d.name)}</td></tr>
+    <table><tr><th>성명</th><td${Region.get('donorId') ? '' : ' colspan="3"'}>${esc(d.name)}</td>${Region.get('donorId') ? `<th class="nt">${esc(Region.get('donorId'))}</th><td>${esc(donorNo || '')}</td>` : ''}</tr>
       <tr><th>주소</th><td colspan="3">${esc(d.m ? [d.m.addr, d.m.zip].filter(Boolean).join(' ') : '')}</td></tr></table>
     <div class="sec">후원받은 기관</div>
-    <table><tr><th>기관명</th><td>${esc(ch.name)}</td><th>등록번호</th><td>${esc(ch.bizNo || '')}</td></tr>
+    <table><tr><th>기관명</th><td>${esc(ch.name)}</td><th>${esc(Region.get('idLabel'))}</th><td>${esc(ch.bizNo || '')}</td></tr>
       <tr><th>주소</th><td colspan="3">${esc([ch.addr, ch.zip].filter(Boolean).join(' '))}</td></tr>
       <tr><th>대표자</th><td>${esc(ch.pastor || '')}</td><th>연락처</th><td>${esc([ch.phone, ch.email].filter(Boolean).join(' · '))}</td></tr></table>
     <div class="sec">후원 내역 (${y}년)</div>
     <table><tr><th class="c">연월</th><th class="c">금액 (${esc(ch.currency || 'KRW')})</th></tr>${rows}
       <tr><th class="c">합계</th><td class="num"><b>${won(d.t)}</b></td></tr></table>
-    <p>위 금액을 후원금으로 받았음을 확인합니다. 이 후원에 대하여 물품이나 용역을 제공하지 않았습니다.</p>
+    <p>${Region.html('rcStatement').replace(/\n/g, '<br>')}</p>
     <div class="sign">${esc(ch.name)} &nbsp; 대표 ${esc(ch.pastor || '')} &nbsp; <span>(서명)</span></div>
-    <p class="note">※ 세금 공제 가능 여부는 후원자가 사는 나라의 법령에 따릅니다. 이 영수증은 기관의 재정 기록을 바탕으로 작성되었습니다.</p></div>`;
+    <p class="note">${Region.html('rcNote').replace(/\n/g, '<br>')}</p></div>`;
 }
 
 /* ---------------- 기초항목 ---------------- */
@@ -11178,10 +11527,10 @@ Views.chome = el => {
       <div class="stat"><div class="k">지부 · 진행 사업</div><div class="v">${s.branches.filter(b => b.status !== '폐쇄').length}<small>곳</small> · ${projs.length}<small>개</small></div><div class="d">국내 ${s.branches.filter(b => b.type === '국내').length} · 해외 ${s.branches.filter(b => b.type === '해외').length}</div></div>
     </div>
     <div class="grid2">
-      ${!isKR() ? `<div class="card"><h3>📋 연간 운영 점검</h3><ul class="list-plain">
+      ${!isKR() ? `<div class="card"><h3>📋 연간 운영 점검</h3><ul class="list-plain">${Region.checklist() ? Region.checklist().map(([w, t2]) => `<li class="nt"><b>${esc(w)}</b><span class="muted">${esc(t2)}</span></li>`).join('') + '</ul><p class="hint">[환경설정 → 국가별 양식]에서 고칠 수 있습니다.</p></div>' : `
           <li><b>${ny}.1월</b><span class="muted">${y}년 후원 영수증 발급 — [후원 영수증] 화면</span></li>
           <li><b>매년</b><span class="muted">정기총회(예결산 승인) · 현지 법령에 따른 신고·보고</span></li>
-        </ul><p class="hint">※ 비영리 단체의 신고 의무와 기한은 나라마다 다릅니다. 현지 회계 전문가와 확인하세요.</p></div>` : `<div class="card"><h3>📋 공익법인 운영 점검</h3><p style="margin:0 0 10px">${pbo}</p>
+        </ul><p class="hint">※ 비영리 단체의 신고 의무와 기한은 나라마다 다릅니다. 현지 회계 전문가와 확인하세요. 항목은 [환경설정 → 국가별 양식]에서 이 나라에 맞게 바꿀 수 있습니다.</p></div>`}` : `<div class="card"><h3>📋 공익법인 운영 점검</h3><p style="margin:0 0 10px">${pbo}</p>
         <ul class="list-plain">
           <li><b>기부금 전용계좌</b><span class="muted">${ch.donAcct ? esc(ch.donAcct) : '미등록 — 공익법인 해당일부터 3개월 이내 개설·신고 대상인지 확인'}</span></li>
           <li><b>${ny}.1월</b><span class="muted">${y}년 기부금 영수증 발급 — 전자발급 대상은 <b>1월 10일까지</b> 홈택스, 아니면 종이 영수증 ([기부금 영수증] 화면에서 방식 확인)</span></li>
@@ -12797,6 +13146,103 @@ function bindRegionCard(el) {
     toast(was !== isKR() ? (isKR() ? '국가를 대한민국으로 바꿨습니다. 국세청 기부금영수증 기능을 씁니다.' : '해외 기관으로 바꿨습니다. 영수증은 일반 후원 영수증 양식을 씁니다.') : '국가·통화를 저장했습니다.');
   };
 }
+/* 국가별 양식 카드 (해외 기관만) */
+function regionFormCard() {
+  if (isKR()) return '';
+  const o = Region.own(), D = k => Region.dflt(k);
+  const smp = f => ({ YMD: '2026.11.25', MDY: '11/25/2026', DMY: '25/11/2026' }[f]);
+  const inp = (k, label, ph) => `<label class="fld"><span>${label}</span><input id="rf_${k}" value="${esc(o[k] || '')}" placeholder="${esc(ph != null ? ph : D(k))}"></label>`;
+  const ta = (k, label, rows, ph) => `<label class="fld" style="grid-column:1/-1"><span>${label}</span><textarea id="rf_${k}" rows="${rows}" placeholder="${esc(ph != null ? ph : D(k))}">${esc(o[k] || '')}</textarea></label>`;
+  return `<div class="card" id="rfCard"><h3>📐 국가별 양식 <span class="sub nt">${esc(regionName(Region.country()))}</span></h3>
+    <p class="hint" style="margin:0 0 10px">이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.</p>
+    <div class="form-grid">
+      ${inp('idLabel', '단체 등록번호 이름')}
+      ${inp('donorId', '후원자 번호 칸 (빈칸이면 없음)', D('donorId') || '예: TIN')}
+      <label class="fld"><span>날짜 표기</span><select id="rf_dateFmt">${[['', '자동 · ' + smp(Region.autoDate())], ['YMD', smp('YMD')], ['MDY', smp('MDY')], ['DMY', smp('DMY')]].map(([k, v]) => opt(k, v, o.dateFmt || '')).join('')}</select></label>
+      ${inp('rcTitle', '영수증 제목')}
+      ${ta('rcStatement', '영수증 확인 문구', 2)}
+      ${ta('rcNote', '영수증 아래 안내', 2)}
+      ${ta('checklist', '연간 점검 항목 (한 줄에 하나: 시기 | 할 일)', 4, '예: 1월 | 후원 영수증 발급')}
+    </div>
+    <p class="hint">후원자 번호는 저장하지 않고, 영수증을 인쇄할 때만 화면에 적어 씁니다.</p>
+    <div class="actions" style="justify-content:flex-end;margin-top:8px"><button class="btn" id="rfExp">⤓ 양식 내보내기</button><button class="btn" id="rfImp">⤒ 양식 가져오기</button><button class="btn" id="rfReset">기본값으로</button><button class="btn primary" id="rfSave">양식 저장</button></div></div>`;
+}
+function bindRegionFormCard(el) {
+  if (!$('#rfCard', el)) return;
+  const reload = msg => { Store.save(); Views.settings($('#main')); toast(msg); };
+  $('#rfSave', el).onclick = () => {
+    const r = {};
+    Region.KEYS.forEach(k => { const v = $('#rf_' + k, el).value.trim(); if (v) r[k] = v.slice(0, 2000); });
+    S().church.region = r; reload('국가별 양식을 저장했습니다.');
+  };
+  $('#rfReset', el).onclick = async () => { if (await confirmBox('국가별 양식을 모두 기본값으로 되돌릴까요?', '되돌리기')) { S().church.region = {}; reload('기본값으로 되돌렸습니다.'); } };
+  $('#rfExp', el).onclick = () => downloadFile(`국가별양식_${Region.country()}.json`, JSON.stringify({ type: 'cs-region', v: 1, country: Region.country(), region: Region.own() }, null, 2), 'application/json', '국가별 양식을 내려받았습니다. 같은 나라의 다른 기관(지부)에서 [양식 가져오기]로 쓸 수 있습니다.');
+  $('#rfImp', el).onclick = async () => {
+    const f = await pickFile('.json,application/json'); if (!f) return;
+    let j = null; try { j = JSON.parse(await readFileText(f)); } catch (e) { j = null; }
+    if (!j || j.type !== 'cs-region' || typeof j.region !== 'object') return toast('국가별 양식 파일이 아닙니다.', 'err');
+    if (j.country && j.country !== Region.country() && !(await confirmBox(`이 양식은 ${regionName(j.country)}용입니다. 그래도 가져올까요?`, '가져오기', false))) return;
+    const r = {}; Region.KEYS.forEach(k => { if (typeof j.region[k] === 'string' && j.region[k].trim()) r[k] = j.region[k].trim().slice(0, 2000); });
+    S().church.region = r; reload('국가별 양식을 가져왔습니다.');
+  };
+}
+/* 번역 관리 카드: 새 언어 추가, 기존 번역 고치기 */
+function langPackCard() {
+  const packs = LangPacks.all();
+  const codes = [...new Set([...Object.keys(I18N.LANGS), ...Object.keys(packs).filter(c => !packs[c].del)])].filter(c => c !== 'ko');
+  const name = c => I18N.LANGS[c] || (packs[c] && packs[c].name) || c;
+  const rows = codes.map(c => { const p = packs[c] && !packs[c].del ? packs[c] : null; return `<tr><td class="nt">${esc(name(c))}</td><td class="c nt">${esc(c)}</td><td>${I18N.builtIn(c) ? '기본 제공' : '추가한 언어'}${p ? ` · 올린 번역 ${p.n}개 · ${fmtD(String(p.at).slice(0, 10))}` : ''}</td><td class="c">${p ? `<button class="mini danger" data-lpdel="${esc(c)}">${I18N.builtIn(c) ? '올린 번역 지우기' : '삭제'}</button>` : ''}</td></tr>`; }).join('');
+  return `<div class="card" id="lpCard"><h3>🔤 번역 관리</h3>
+    <p class="hint" style="margin:0 0 10px">새 언어(예: 타갈로그어, 크메르어, 베트남어)를 추가하거나, 기존 번역의 낱말을 현지에서 쓰는 말로 고칠 수 있습니다. ① [번역 원본 내려받기]로 엑셀 파일을 받아 ② 마지막 열에 번역을 적고 ③ [번역 파일 올리기]로 올리면 이 기관의 모든 사용자에게 적용됩니다.</p>
+    <table class="tbl"><thead><tr><th>언어</th><th class="c">코드</th><th>상태</th><th class="c">관리</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="actions" style="justify-content:flex-end;margin-top:10px;flex-wrap:wrap"><label>기준 언어 <select id="lpBase" class="nt">${[['', '(빈칸으로)'], ...codes.map(c => [c, name(c)])].map(([k, v]) => opt(k, v, I18N.lang === 'ko' ? '' : I18N.lang)).join('')}</select></label>
+      <button class="btn" id="lpDown">⤓ 번역 원본 내려받기</button><button class="btn primary" id="lpUp">⤒ 번역 파일 올리기</button></div></div>`;
+}
+function bindLangPackCard(el) {
+  if (!$('#lpCard', el)) return;
+  const q = c => '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"';
+  $('#lpDown', el).onclick = () => {
+    const base = $('#lpBase', el).value, LD = window.LANG_DATA || {}, en = LD.en || {}, tg = (base && LD[base]) || {};
+    const lines = [['Korean source (do not edit)', 'English (reference)', 'Translation (write here)'].map(q).join(',')];
+    LangPacks.keys().forEach(k => lines.push([k, en[k] || '', base ? (tg[k] || '') : ''].map(q).join(',')));
+    downloadFile(`번역원본_${base || 'new'}_${today()}.csv`, '\ufeff' + lines.join('\r\n'), 'text/csv;charset=utf-8', `번역 원본을 내려받았습니다(${lines.length - 1}개 문구). 마지막 열에 번역을 적어 주세요. 중괄호로 된 자리표시는 그대로 두어야 합니다.`);
+  };
+  $('#lpUp', el).onclick = () => modal({
+    title: '⤒ 번역 파일 올리기',
+    body: `<div class="form-grid"><label class="fld"><span>언어 코드</span><input id="lpCode" class="nt" placeholder="예: tl, km, vi, mn, ru"></label><label class="fld"><span>언어 이름 (그 나라 말로)</span><input id="lpName" class="nt" placeholder="예: Tagalog, ខ្មែរ, Tiếng Việt"></label></div>
+      <p class="hint" style="margin:10px 0 0">코드는 국제 표준 언어 코드(ISO 639)를 씁니다. 기본 제공 언어(en, zh, ja, es) 코드를 적으면 그 언어의 번역을 고칩니다. 첫 열(한국어 원문)과 마지막 열(번역)만 읽습니다.</p>`,
+    buttons: [{ label: '취소' }, { label: '파일 고르기', cls: 'primary', onClick: async c => {
+      const code = ($('#lpCode').value || '').trim().toLowerCase(), nm = ($('#lpName').value || '').trim();
+      if (!I18N.CODE_RE.test(code) || code === 'ko') return toast('언어 코드를 확인해 주세요. (예: tl, km, vi)', 'err');
+      if (!I18N.builtIn(code) && !nm) return toast('언어 이름을 적어 주세요.', 'err');
+      const f = await pickFile('.csv,text/csv'); if (!f) return;
+      const rows = parseCSV(await readFileText(f));
+      const valid = new Set(LangPacks.keys()), data = {}; let n = 0, bad = 0, unk = 0;
+      for (const r of rows.slice(1)) {
+        const k = r[0] || '', v = String(r[r.length - 1] || '').trim();
+        if (!k || !v || r.length < 2) continue;
+        if (!valid.has(k)) { unk++; continue; }
+        if (!LangPacks.phOk(k, v)) { bad++; continue; }
+        data[k] = v.slice(0, 4000); n++;
+      }
+      if (!n) return toast('올릴 번역이 없습니다. 마지막 열에 번역을 적었는지 확인해 주세요.', 'err');
+      c();
+      const p = { name: (nm || I18N.LANGS[code] || code).slice(0, 40), locale: code, at: new Date().toISOString(), n, data };
+      (S().church.langPacks ||= {})[code] = p; Store.save();
+      try { const cur = JSON.parse(localStorage.getItem('cs-langpacks') || '{}') || {}; cur[code] = p; localStorage.setItem('cs-langpacks', JSON.stringify(cur)); } catch (e) { /* 무시 */ }
+      if (bad) toast(`자리표시가 원문과 달라 뺀 문구 ${bad}개`, 'err');
+      if (unk) toast(`원문을 찾지 못해 뺀 문구 ${unk}개`, 'err');
+      if (await confirmBox(`번역 ${n}개를 올렸습니다. 지금 이 기기의 언어를 바꿀까요?`, '바꾸기', false)) I18N.set(code);
+      else Views.settings($('#main'));
+    } }],
+  });
+  $$('[data-lpdel]', el).forEach(b => (b.onclick = async () => {
+    const c = b.dataset.lpdel;
+    if (!(await confirmBox('올린 번역을 지울까요? 이 기관의 모든 사용자에게서 지워집니다.'))) return;
+    (S().church.langPacks ||= {})[c] = { del: true, at: new Date().toISOString() }; Store.save(); LangPacks.forget(c);
+    if (c === I18N.lang) I18N.set(I18N.builtIn(c) ? c : 'ko'); else Views.settings($('#main'));
+  }));
+}
 var App_langPick = () => modal({
   title: '🌐 Language · 언어',
   body: `<div class="nt" style="display:grid;gap:8px">${Object.entries(I18N.LANGS).map(([k, v]) => `<button class="btn ${k === I18N.lang ? 'primary' : ''}" data-lang="${k}" style="justify-content:flex-start;font-size:15px;padding:10px 14px">${v}</button>`).join('')}</div><p class="hint" style="margin:12px 0 0">언어는 이 기기에만 적용됩니다.</p>`,
@@ -12823,7 +13269,7 @@ Views.settings = el => {
   if (!isKR()) for (let i = chFields.length - 1; i >= 0; i--) {
     const f = chFields[i];
     if (f.k === 'denom') { delete f.type; delete f.options; }
-    if (f.k === 'bizNo') { f.label = '단체 등록번호(비영리)'; f.ph = ''; }
+    if (f.k === 'bizNo') { f.label = Region.get('idLabel'); f.ph = ''; }
     if (['pboDate', 'pboFrom', 'pboTo', 'donAcct', 'cmsAgent'].includes(f.k) || f.section === '공익법인(기부금단체) 지정') chFields.splice(i, 1);
   }
   const lb = s.settings.lastBackup;
@@ -12840,7 +13286,7 @@ Views.settings = el => {
           <div class="form-grid">${fieldHtml({ k: 'pwCur', label: '현재 비밀번호', type: 'password' }, '')}${fieldHtml({ k: 'pw1', label: '새 비밀번호', type: 'password' }, '')}${fieldHtml({ k: 'pw2', label: '새 비밀번호 확인', type: 'password' }, '')}</div>
           <div class="actions" style="justify-content:flex-end;margin-top:12px"><button class="btn fin" id="pwSave">비밀번호 저장</button></div></div>
       </div></div>
-    ${regionCard()}${Appr.card()}${Cloud.on ? '' : orgCard()}${cloudCard()}${Pwa.card()}${Cloud.on ? '' : Demo.card()}
+    ${regionCard()}${regionFormCard()}${langPackCard()}${Appr.card()}${Cloud.on ? '' : orgCard()}${cloudCard()}${Pwa.card()}${Cloud.on ? '' : Demo.card()}
     <div class="card"><h3>💾 데이터 관리 <span class="sub">마지막 백업: ${lb ? lb.replace('T', ' ').slice(0, 16) : '없음'} · 저장 방식: ${{ indexeddb: '브라우저 저장소(IndexedDB)', localstorage: '브라우저 저장소(localStorage)', memory: '임시 메모리 — 꼭 백업하세요', cloud: '클라우드 서버', demo: '체험 모드 (저장 안 됨)' }[Store.mode]}</span></h3>
       <p class="hint" style="margin:0 0 12px">모든 자료는 <b>이 컴퓨터의 이 브라우저</b>에만 저장되며 인터넷으로 전송되지 않습니다. 컴퓨터 고장·브라우저 초기화에 대비해 <b>매주 백업 파일을 USB나 클라우드에 보관</b>하세요. 다른 컴퓨터로 옮길 때도 백업 파일을 복원하면 됩니다.</p>
       <div class="actions">
@@ -12853,7 +13299,7 @@ Views.settings = el => {
     if (!f.value) f.value = `${y}-01-01`; if (!t.value) t.value = `${y + 5}-12-31`;
     toast(`발급기간을 ${y}.01.01 ~ ${y + 5}.12.31(6년)로 채웠습니다. 지정 고시 내용과 같은지 확인하세요.`);
   }); }
-  Appr.bindCard(el); Pwa.bindCard(el); bindRegionCard(el);
+  Appr.bindCard(el); Pwa.bindCard(el); bindRegionCard(el); bindRegionFormCard(el); bindLangPackCard(el);
   $('#chSave').onclick = () => { const v = readForm($('#chForm'), chFields); if (!v) return; Object.assign(s.church, v); Store.save(); App.renderShell(); toast(corp ? '법인 정보가 저장되었습니다.' : '교회 정보가 저장되었습니다.'); };
   $('#tSave').onclick = () => { ['parish', 'area', 'cell'].forEach(k => { s.terms[k] = $(`#tForm [name=${k}]`).value.trim() || s.terms[k]; }); Store.save(); toast('용어가 저장되었습니다.'); };
   $('#pwSave').onclick = () => {
@@ -12888,7 +13334,7 @@ Views.settings = el => {
     const fmap = memberFields().filter(x => !x.section);
     const idx = l => head.indexOf(l);
     if (idx('이름') < 0) return toast("첫 줄에 '이름' 열이 있어야 합니다. 양식을 내려받아 사용하세요.", 'err');
-    const normDate = v => { v = (v || '').trim().replace(/[./년월]/g, '-').replace(/일/g, '').replace(/\s/g, ''); const m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); return m ? `${m[1]}-${pad(m[2])}-${pad(m[3])}` : (/^\d{8}$/.test(v) ? `${v.slice(0, 4)}-${v.slice(4, 6)}-${v.slice(6)}` : ''); };
+    const normDate = v => { v = (v || '').trim().replace(/[./년월]/g, '-').replace(/일/g, '').replace(/\s/g, ''); const m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); return m ? `${m[1]}-${pad(m[2])}-${pad(m[3])}` : (/^\d{8}$/.test(v) ? `${v.slice(0, 4)}-${v.slice(4, 6)}-${v.slice(6)}` : Region.parse(v.replace(/-/g, '/'))); };
     const created = [], heads = [];
     for (const r of rows.slice(1)) {
       const name = (r[idx('이름')] || '').trim(); if (!name) continue;
@@ -12921,7 +13367,7 @@ Views.settings = el => {
   if (!Cloud.on) Demo.bindCard(el);
   if (Cloud.on) { // 클라우드: 역할별로 설정 항목 제한
     $('#pwSave', el).closest('.card').remove();
-    if (Cloud.role !== 'admin') { ['chSave', 'tSave', 'rgSave', 'dRestore', 'dSample', 'dReset'].forEach(id => $('#' + id, el)?.remove()); }
+    if (Cloud.role !== 'admin') { ['rfCard', 'lpCard'].forEach(id => $('#' + id, el)?.remove()); ['chSave', 'tSave', 'rgSave', 'dRestore', 'dSample', 'dReset'].forEach(id => $('#' + id, el)?.remove()); }
     if (!Cloud.canAdm()) ['dImport', 'dTpl'].forEach(id => $('#' + id, el)?.remove());
   }
 };
@@ -13215,7 +13661,7 @@ const App = {
     if (Demo.apply()) toast('체험 모드입니다. 바꾼 내용은 저장되지 않습니다.');
     refreshDatalist();
     if (isCorp()) Vocab.start(); else Vocab.stop();
-    I18N.start(); I18N.refresh();
+    I18N.start(); I18N.refresh(); LangPacks.sync();
     App.renderShell();
     if (hash != null && location.hash !== hash) { location.hash = hash; } else App.route();
     setSaveInd(Store.mode === 'demo' ? '체험 모드 · 저장 안 됨' : Store.mode === 'memory' ? '자동저장 불가' : '자동 저장됨');
@@ -13256,7 +13702,7 @@ const App = {
     refreshDatalist();
     if (ED_TYPE && S().church.orgType !== ED_TYPE) toast(`이 프로그램은 ${ED_TYPE === 'corp' ? '법인용' : '교회용'}인데 ${isCorp() ? '사단법인' : '교회'} 자료가 열렸습니다. 연결한 서버를 확인하세요.`, 'err');
     if (isCorp()) Vocab.start();
-    I18N.start(); I18N.refresh();
+    I18N.start(); I18N.refresh(); LangPacks.sync();
     App.renderShell();
     window.addEventListener('hashchange', App.route);
     $('#langBtn').onclick = App_langPick; $('#langBtn').textContent = '🌐 ' + I18N.lang.toUpperCase();
