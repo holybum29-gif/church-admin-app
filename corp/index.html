@@ -205,7 +205,7 @@ input.money{text-align:right;font-variant-numeric:tabular-nums}
 .lock input{width:100%;padding:10px;font-size:18px;text-align:center;letter-spacing:.3em;border:1px solid var(--line2);border-radius:8px;margin:14px 0}
 
 .roster{margin-top:14px}
-.roster h4{margin:0 0 8px;font-size:14px}
+.roster h4{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:6px}.roster h4 .grow{flex:1}
 .roster-add{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .roster-add input,.roster-add select{padding:6px 9px;border:1px solid var(--line2);border-radius:7px}
 .banner{background:#fff8e6;border:1px solid #f3d999;color:#7a5200;padding:10px 14px;border-radius:8px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
@@ -397,7 +397,7 @@ window.APP_EDITION = 'corp';
 "미등록":"Unregistered",
 "전출":"Transferred out",
 "소천":"Deceased",
-"등록일자":"Registration date",
+"등록일자":"Registered on",
 "가족 관계":"Family relations",
 "세대주관계":"Relation to head",
 "본인이 세대주면 \"세대주\"":"If this person is the head, enter \"Head of household\"",
@@ -2337,7 +2337,7 @@ window.APP_EDITION = 'corp';
 "예배비":"Worship",
 "인건비":"Personnel",
 "선교비":"Missions",
-"교육비":"Education",
+"교육비":"Course fee",
 "관리비":"Administration",
 "사무비":"Office",
 "차량비":"Vehicles",
@@ -2625,7 +2625,18 @@ window.APP_EDITION = 'corp';
 "계정 간 대체전표를 작성합니다.":"Create transfer vouchers between accounts.",
 "운영성과표·재무상태표 등 결산보고서를 만듭니다.":"Create year-end reports such as the statement of operations and the balance sheet.",
 "회계 계정과 기초잔액을 관리합니다.":"Manage accounts and opening balances.",
-"중복 의심 회원":"Possible duplicate members"};
+"중복 의심 회원":"Possible duplicate members",
+"강사 연락처":"Instructor phone",
+"교육상태":"Status",
+"행을 클릭하면 내용을 고치거나 명단에서 제외할 수 있습니다.":"Click a row to edit it or remove it from the list.",
+"명단에서 제외":"Remove from list",
+"정원(명)":"Capacity (people)",
+"1회 교육시간":"Hours per session",
+"예) 2시간":"e.g. 2 hours",
+"월 교육횟수":"Sessions per month",
+"내용·메모":"Content · Memo",
+"교육 관리 — 추가":"Course management — Add",
+"교육 관리 — 수정":"Course management — Edit"};
 
 </script>
 <script>
@@ -4916,7 +4927,18 @@ window.APP_EDITION = 'corp';
 "계정 간 대체전표를 작성합니다.":"编制账户间转账凭证。",
 "운영성과표·재무상태표 등 결산보고서를 만듭니다.":"编制运营成果表·财务状况表等决算报告。",
 "회계 계정과 기초잔액을 관리합니다.":"管理会计科目和期初余额。",
-"중복 의심 회원":"疑似重复会员"};
+"중복 의심 회원":"疑似重复会员",
+"강사 연락처":"讲师联系方式",
+"교육상태":"教育状态",
+"행을 클릭하면 내용을 고치거나 명단에서 제외할 수 있습니다.":"点击行可修改内容或从名单中移除。",
+"명단에서 제외":"从名单中移除",
+"정원(명)":"名额（人）",
+"1회 교육시간":"每次教育时间",
+"예) 2시간":"例：2小时",
+"월 교육횟수":"每月教育次数",
+"내용·메모":"内容·备注",
+"교육 관리 — 추가":"教育管理 — 添加",
+"교육 관리 — 수정":"教育管理 — 修改"};
 
 </script>
 <script>
@@ -7207,7 +7229,18 @@ window.APP_EDITION = 'corp';
 "계정 간 대체전표를 작성합니다.":"勘定間の振替伝票を作成します。",
 "운영성과표·재무상태표 등 결산보고서를 만듭니다.":"運営成果表・財務状態表などの決算報告書を作成します。",
 "회계 계정과 기초잔액을 관리합니다.":"会計勘定と期首残高を管理します。",
-"중복 의심 회원":"重複の疑いがある会員"};
+"중복 의심 회원":"重複の疑いがある会員",
+"강사 연락처":"講師の連絡先",
+"교육상태":"受講状態",
+"행을 클릭하면 내용을 고치거나 명단에서 제외할 수 있습니다.":"行をクリックすると内容を修正したり名簿から外したりできます。",
+"명단에서 제외":"名簿から外す",
+"정원(명)":"定員（名）",
+"1회 교육시간":"1回の教育時間",
+"예) 2시간":"例）2時間",
+"월 교육횟수":"月の教育回数",
+"내용·메모":"内容・メモ",
+"교육 관리 — 추가":"教育管理 — 追加",
+"교육 관리 — 수정":"教育管理 — 修正"};
 
 </script>
 <script>
@@ -9210,7 +9243,7 @@ window.APP_EDITION = 'corp';
 "예배비":"Culto",
 "인건비":"Personal",
 "선교비":"Misiones",
-"교육비":"Formación",
+"교육비":"Cuota del curso",
 "관리비":"Administración",
 "사무비":"Oficina",
 "차량비":"Vehículos",
@@ -9498,7 +9531,18 @@ window.APP_EDITION = 'corp';
 "계정 간 대체전표를 작성합니다.":"Elabore comprobantes de traspaso entre cuentas.",
 "운영성과표·재무상태표 등 결산보고서를 만듭니다.":"Elabore los informes de cierre, como el estado de resultados y el balance.",
 "회계 계정과 기초잔액을 관리합니다.":"Gestione las cuentas y los saldos iniciales.",
-"중복 의심 회원":"Posibles socios duplicados"};
+"중복 의심 회원":"Posibles socios duplicados",
+"강사 연락처":"Teléfono del instructor",
+"교육상태":"Estado",
+"행을 클릭하면 내용을 고치거나 명단에서 제외할 수 있습니다.":"Pulse una fila para editarla o quitarla de la lista.",
+"명단에서 제외":"Quitar de la lista",
+"정원(명)":"Cupo (personas)",
+"1회 교육시간":"Horas por sesión",
+"예) 2시간":"p. ej. 2 horas",
+"월 교육횟수":"Sesiones al mes",
+"내용·메모":"Contenido · Nota",
+"교육 관리 — 추가":"Gestión de cursos — Añadir",
+"교육 관리 — 수정":"Gestión de cursos — Editar"};
 
 </script>
 <script>
@@ -10359,23 +10403,29 @@ function crudView(cfg) {
 
 /* ---------------- 명단(Roster) 부속 표: 찬양대원, 학생, 교사, 수강생 ---------------- */
 // spec: {key,title,extras:[{k,label,options}]}
-function rosterHtml(spec, rec) {
-  const list = rec[spec.key] || [];
-  const cols = [
+function rosterCols(spec) {
+  return [
+    C('교적번호', r => Members.byId(r.memberId)?.no || '', 'c'),
     C('이름', r => Members.name(r.memberId) || r.name || ''),
     C('직분', r => Members.byId(r.memberId)?.title || ''),
     C('휴대폰', r => Members.byId(r.memberId)?.mobile || ''),
-    ...spec.extras.map(x => C(x.label, x.k)),
+    ...spec.extras.map(x => (x.type === 'date' ? C(x.label, r => fmtD(r[x.k]), 'c') : C(x.label, x.k))),
   ];
-  const rows = list.map((r, i) => Object.assign({ id: String(i) }, r));
+}
+const rosterRows = (spec, rec) => (rec[spec.key] || []).map((r, i) => Object.assign({ id: String(i) }, r));
+function rosterHtml(spec, rec) {
+  const list = rec[spec.key] || [];
+  const xin = x => (x.options ? `<select class="r-x" data-k="${x.k}" title="${esc(x.label)}">${x.options.map(o => opt(o, o)).join('')}</select>`
+    : x.type === 'date' ? `<input class="r-x" data-k="${x.k}" type="date" value="${today()}" title="${esc(x.label)}">`
+      : `<input class="r-x" data-k="${x.k}" placeholder="${esc(x.label)}">`);
   return `<div class="roster" data-roster="${spec.key}">
-    <h4>${esc(spec.title)} <span class="badge">${list.length}명</span></h4>
-    <div class="tbl-wrap">${tableHtml(cols, rows, { rowNo: true, empty: '등록된 명단이 없습니다.' })}</div>
+    <h4>${esc(spec.title)} <span class="badge">${list.length}명</span><span class="grow"></span>${list.length ? '<button class="btn sm r-print">🖨 인쇄</button><button class="btn sm r-csv">⤓ 엑셀(CSV)</button>' : ''}</h4>
+    <div class="tbl-wrap">${tableHtml(rosterCols(spec), rosterRows(spec, rec), { rowNo: true, empty: '등록된 명단이 없습니다.' })}</div>
     <div class="roster-add">
       <input class="r-mem" list="dl-members" placeholder="교인 이름 검색" autocomplete="off">
-      ${spec.extras.map(x => x.options ? `<select class="r-x" data-k="${x.k}">${x.options.map(o => opt(o, o)).join('')}</select>` : `<input class="r-x" data-k="${x.k}" placeholder="${esc(x.label)}">`).join('')}
+      ${spec.extras.map(xin).join('')}
       <button class="btn sm primary r-add">추가</button>
-      <span class="muted" style="font-size:12px">행을 클릭하면 명단에서 제외할 수 있습니다.</span>
+      <span class="muted" style="font-size:12px">행을 클릭하면 내용을 고치거나 명단에서 제외할 수 있습니다.</span>
     </div></div>`;
 }
 function bindRosters(root, rec, specs, redraw) {
@@ -10394,12 +10444,23 @@ function bindRosters(root, rec, specs, redraw) {
       Store.save(); redraw();
     };
     $('.r-mem', box).addEventListener('keydown', e => { if (e.key === 'Enter') $('.r-add', box).click(); });
-    box.querySelector('tbody').addEventListener('click', async e => {
+    const title = () => `${rec.name || ''} ${spec.title}`.trim();
+    const pb = $('.r-print', box); if (pb) pb.onclick = () => printTables(title(), [{ cols: rosterCols(spec), rows: rosterRows(spec, rec) }]);
+    const cb = $('.r-csv', box); if (cb) cb.onclick = () => downloadCSV(title(), [{ cols: rosterCols(spec), rows: rosterRows(spec, rec) }]);
+    box.querySelector('tbody').addEventListener('click', e => {
       const tr = e.target.closest('tr[data-id]');
       if (!tr) return;
-      const i = Number(tr.dataset.id);
-      const nm = Members.name(rec[spec.key][i].memberId);
-      if (await confirmBox(`'${nm}' 님을 ${spec.title}에서 제외할까요?`, '제외')) { rec[spec.key].splice(i, 1); Store.save(); redraw(); }
+      const i = Number(tr.dataset.id), ent = rec[spec.key][i];
+      const nm = Members.name(ent.memberId) || ent.name || '';
+      const fields = spec.extras.map(x => (x.options ? { k: x.k, label: x.label, type: 'select', options: x.options } : { k: x.k, label: x.label, type: x.type || 'text', span: x.span }));
+      modal({
+        title: spec.title, body: `<p style="margin:0 0 10px"><b class="nt">${esc(nm)}</b></p>` + formHtml(fields, ent),
+        buttons: [
+          { label: '명단에서 제외', cls: 'danger', onClick: async c => { if (await confirmBox(`'${nm}' 님을 ${spec.title}에서 제외할까요?`, '제외')) { c(); rec[spec.key].splice(i, 1); Store.save(); redraw(); } } },
+          { label: '취소' },
+          { label: '저장', cls: 'primary', onClick: (c, ov) => { const v = readForm(ov, fields); if (!v) return; Object.assign(ent, v); c(); Store.save(); toast('저장되었습니다.'); redraw(); } },
+        ],
+      });
     });
   }
 }
@@ -11061,19 +11122,23 @@ const cellLog = crudView({
 });
 
 /* ---------------- 교육 관리 ---------------- */
-const COURSE_ROSTER = [{ key: 'students', title: '수강생 명단', extras: [{ k: 'done', label: '수료', options: ['수강중', '수료', '중도포기'] }] }];
+const COURSE_ROSTER = [{ key: 'students', title: '수강생 명단', extras: [{ k: 'done', label: '교육상태', options: ['수강중', '수료', '중도포기'] }, { k: 'reg', label: '등록일자', type: 'date' }, { k: 'memo', label: '메모' }] }];
 Views.courses = crudView({
   coll: 'courses', title: '교육 관리',
   desc: '새가족반, 성경공부, 제자훈련 등 교육과정과 수강생을 관리합니다. 과정을 클릭하면 수강생 명단이 열립니다.',
   sort: (a, b) => (b.start || '').localeCompare(a.start || ''),
-  cols: [C('교육과정', 'name'), C('구분', 'kind'), C('기간', r => `${fmtD(r.start)} ~ ${fmtD(r.end)}`), C('요일·시간', 'schedule'), C('강사', 'teacher'), C('장소', 'place'), C('수강', r => (r.students || []).length, 'c'), C('수료', r => (r.students || []).filter(x => x.done === '수료').length, 'c')],
+  cols: [C('교육과정', 'name'), C('구분', 'kind'), C('기간', r => `${fmtD(r.start)} ~ ${fmtD(r.end)}`), C('요일·시간', 'schedule'), C('강사', 'teacher'), C('강사 연락처', 'teacherTel'), C('장소', 'place'), CM('교육비', r => (r.fee === '' || r.fee == null ? '' : Number(r.fee))),
+    C('수강', r => (r.students || []).length + (r.capacity ? ' / ' + r.capacity : ''), 'c'), C('수료', r => (r.students || []).filter(x => x.done === '수료').length, 'c')],
+  printLandscape: true,
   defaults: () => ({ start: today() }), init: () => ({ students: [] }),
   fields: [
     { k: 'name', label: '교육과정명', req: true }, { k: 'kind', label: '구분', type: 'list', options: ['새가족교육', '성경공부', '제자훈련', '직분자교육', '세례·학습', '교사교육', '세미나', '기타'] }, { k: 'teacher', label: '강사' },
     { k: 'start', label: '시작일', type: 'date' }, { k: 'end', label: '종료일', type: 'date' }, { k: 'schedule', label: '요일·시간', ph: '예) 매주 수 저녁 7:30' },
-    { k: 'place', label: '장소' }, { k: 'textbook', label: '교재', span: 2 }, { k: 'desc', label: '내용', type: 'textarea', span: 3 },
+    { k: 'teacherTel', label: '강사 연락처' }, { k: 'place', label: '장소' }, { k: 'capacity', label: '정원(명)', type: 'number' },
+    { k: 'hours', label: '1회 교육시간', ph: '예) 2시간' }, { k: 'times', label: '월 교육횟수', type: 'number' }, { k: 'fee', label: '교육비', type: 'money' },
+    { k: 'textbook', label: '교재', span: 3 }, { k: 'desc', label: '내용·메모', type: 'textarea', span: 3 },
   ],
-  detail: r => `<h3>📚 ${esc(r.name)} <span class="sub">${esc(r.desc || '')}</span></h3>${rosterHtml(COURSE_ROSTER[0], r)}`,
+  detail: r => `<h3>📚 <span class="nt">${esc(r.name)}</span> <span class="sub nt">${esc(r.desc || '')}</span></h3>${rosterHtml(COURSE_ROSTER[0], r)}`,
   bindDetail: (root, r, redraw) => bindRosters(root, r, COURSE_ROSTER, redraw),
 });
 
@@ -11091,7 +11156,7 @@ Views.depts = crudView({
     { k: 'name', label: '부서명', type: 'list', options: ['영아부', '유치부', '유년부', '초등부', '소년부', '중등부', '고등부', '청년부', '장년부'], req: true }, { k: 'pastor', label: '담당교역자' }, { k: 'time', label: '예배 시간·장소' },
     { k: 'goal', label: '목표', span: 3 }, { k: 'motto', label: '표어', span: 3 }, { k: 'verse', label: '주제성구', span: 3 }, { k: 'memo', label: '메모', type: 'textarea', span: 3 },
   ],
-  detail: r => `<h3>🏫 ${esc(r.name)} <span class="sub">${esc(r.motto || '')}</span></h3><div class="grid2">${DEPT_ROSTER.map(s => rosterHtml(s, r)).join('')}</div>`,
+  detail: r => `<h3>🏫 ${esc(r.name)} <span class="sub nt">${esc(r.motto || '')}</span></h3><div class="grid2">${DEPT_ROSTER.map(s => rosterHtml(s, r)).join('')}</div>`,
   bindDetail: (root, r, redraw) => bindRosters(root, r, DEPT_ROSTER, redraw),
 });
 
