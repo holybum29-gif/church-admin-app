@@ -25,7 +25,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;min-width:210px}
 .brand .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#2563c9,#0f7a6c);display:grid;place-items:center;color:#fff;font-size:16px}
 .brand small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.top .gsearch{flex:0 1 300px;margin-left:auto;position:relative}
+.top .gsearch{flex:0 1 300px;min-width:170px;margin-left:auto;position:relative}
+@media (max-width:1439px){.top .gsearch{display:none}.top .tb{margin-left:auto}}
+@media (max-width:1366px){#userBox .badge{max-width:150px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:middle}.top .tb{min-width:0;flex-wrap:nowrap}.brand{min-width:0}}
+@media (max-width:1200px){.save-ind{max-width:22px;overflow:hidden;text-overflow:clip;display:inline-block;vertical-align:middle}}
 .top .gsearch input{width:100%;padding:8px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--bg)}
 .top .tb{display:flex;gap:8px;align-items:center}
 .save-ind{font-size:12px;color:var(--muted);white-space:nowrap}
@@ -558,7 +561,7 @@ const Store = {
   },
 };
 const S = () => Store.state;
-function setSaveInd(t) { const el = $('#saveInd'); if (el) el.textContent = t; }
+function setSaveInd(t) { const el = $('#saveInd'); if (el) { el.textContent = t; el.title = t; } }
 window.addEventListener('beforeunload', e => {
   Store.flush();
   if (Store.mode === 'cloud' && (Cloud.pushing || Cloud.retryT)) { e.preventDefault(); e.returnValue = ''; }
@@ -4048,12 +4051,12 @@ Views.users = async el => {
   if (!Cloud.on) { // 이 기기 전용 모드: 계정이 없으므로 안내와 권한 체험만
     el.innerHTML = `<div class="page-head"><div><h2>사용자 관리</h2><p class="muted">담당자별 계정과 권한(담임목사·행정·재정·부서 담당)을 관리하는 화면입니다.</p></div></div>
       <div class="banner">ℹ️ <span class="grow">지금은 <b>이 기기 전용 모드</b>라 로그인 계정이 없습니다. 클라우드 서버를 연결하면 직원들이 가입 신청을 하고, 여기서 승인과 권한 지정을 합니다.</span><button class="btn sm" onclick="location.hash='#/settings'">클라우드 연결 설정</button></div>
-      <div class="card"><h3>권한 안내</h3><ul class="list-plain">${Object.entries({ admin: '모든 메뉴 + 사용자 관리', staff: '교적·행정 메뉴 (헌금 내역 볼 수 없음)', finance: '재정 메뉴 전체 + 교인 이름·주소 조회 (상세 정보 볼 수 없음)', leader: isCorp() ? '맡은 지부 회원 조회·등록·수정, 그 지부의 정기후원·수입·지출 조회 (입력은 불가)' : '맡은 구역·부서 교인 조회, 구역예배 기록 입력', pending: '접근 불가 (가입 승인 전 / 접근 차단)' }).map(([k, v]) => `<li><b>${roleLabels()[k]}</b><span class="muted">${v}</span></li>`).join('')}</ul></div>
+      <div class="card"><h3>권한 안내</h3><ul class="list-plain">${Object.entries({ admin: '모든 메뉴 + 사용자 관리', staff: isCorp() ? '회원·후원자·지부·사업·이사회·총회·임원·행사 (후원금 내역 볼 수 없음)' : '교적·행정 메뉴 (헌금 내역 볼 수 없음)', finance: isCorp() ? '재정 메뉴 전체 + 회원 이름·주소 조회 (상세 정보 볼 수 없음)' : '재정 메뉴 전체 + 교인 이름·주소 조회 (상세 정보 볼 수 없음)', leader: isCorp() ? '맡은 지부 회원 조회·등록·수정, 그 지부의 정기후원·수입·지출 조회 (입력은 불가)' : '맡은 구역·부서 교인 조회, 구역예배 기록 입력', pending: '접근 불가 (가입 승인 전 / 접근 차단)' }).map(([k, v]) => `<li><b>${roleLabels()[k]}</b><span class="muted">${v}</span></li>`).join('')}</ul></div>
       ${Demo.card()}`;
     Demo.bindCard(el);
     return;
   }
-  el.innerHTML = `<div class="page-head"><div><h2>사용자 관리</h2><p class="muted">가입 신청한 사람에게 권한을 주거나 바꿉니다. 부서 담당자는 맡은 ${esc(S().terms.cell)}·교회학교 부서의 교인만 볼 수 있습니다.</p></div></div><div class="card"><p class="empty-s">불러오는 중…</p></div>`;
+  el.innerHTML = `<div class="page-head"><div><h2>사용자 관리</h2><p class="muted">가입 신청한 사람에게 권한을 주거나 바꿉니다. ${isCorp() ? '지부장은 맡은 지부의 회원과 그 지부의 후원·수입·지출만 볼 수 있습니다.' : `부서 담당자는 맡은 ${esc(S().terms.cell)}·교회학교 부서의 교인만 볼 수 있습니다.`}</p></div></div><div class="card"><p class="empty-s">불러오는 중…</p></div>`;
   const { data, error } = Cloud.demo ? { data: Demo.users() } : await Cloud.sb.from('profiles').select('*').order('created_at');
   if (error) { el.innerHTML = `<div class="card">사용자 목록을 불러오지 못했습니다: ${esc(error.message)}</div>`; return; }
   const cells = Members.distinct('cell'), depts = S().depts, corp = isCorp();
@@ -4066,7 +4069,7 @@ Views.users = async el => {
     <div class="card tbl-wrap"><table class="tbl"><thead><tr><th>이름</th><th>이메일</th><th>권한</th><th>${corp ? '담당 범위 (지부장)' : '담당 범위 (부서 담당자)'}</th><th>가입일</th><th class="c">관리</th></tr></thead><tbody>
     ${data.map(p => `<tr data-u="${p.id}"><td>${esc(p.name || '')}${p.id === Cloud.user.id ? ' <span class="badge b-blue">나</span>' : ''}</td><td>${esc(p.email || '')}</td><td>${roleSel(p)}</td><td class="wrap" style="min-width:260px">${scope(p)}</td><td>${fmtD((p.created_at || '').slice(0, 10))}</td>
       <td class="c">${p.id === Cloud.user.id ? '' : '<button class="btn sm primary" data-save>저장</button>'}</td></tr>`).join('')}</tbody></table></div>
-    <div class="card"><h3>권한 안내</h3><ul class="list-plain">${Object.entries({ admin: '모든 메뉴 + 사용자 관리', staff: '교적·새신자·심방·구역·교육·교회학교·찬양대·행사·출석 (헌금 내역 볼 수 없음)', finance: '재정 메뉴 전체 + 교인 이름·주소 조회 (기도제목 등 상세 정보 볼 수 없음)', leader: isCorp() ? '맡은 지부 회원 조회·등록·수정, 그 지부의 정기후원·수입·지출 조회 (입력은 불가)' : '맡은 구역·부서 교인 조회, 구역예배 기록 입력', pending: '접근 불가 (가입 승인 전 / 접근 차단)' }).map(([k, v]) => `<li><b>${roleLabels()[k]}</b><span class="muted">${v}</span></li>`).join('')}</ul>
+    <div class="card"><h3>권한 안내</h3><ul class="list-plain">${Object.entries({ admin: '모든 메뉴 + 사용자 관리', staff: isCorp() ? '회원·후원자·지부·사업·이사회·총회·임원·행사 (후원금 내역 볼 수 없음)' : '교적·새신자·심방·구역·교육·교회학교·찬양대·행사·출석 (헌금 내역 볼 수 없음)', finance: isCorp() ? '재정 메뉴 전체 + 회원 이름·주소 조회 (상세 정보 볼 수 없음)' : '재정 메뉴 전체 + 교인 이름·주소 조회 (기도제목 등 상세 정보 볼 수 없음)', leader: isCorp() ? '맡은 지부 회원 조회·등록·수정, 그 지부의 정기후원·수입·지출 조회 (입력은 불가)' : '맡은 구역·부서 교인 조회, 구역예배 기록 입력', pending: '접근 불가 (가입 승인 전 / 접근 차단)' }).map(([k, v]) => `<li><b>${roleLabels()[k]}</b><span class="muted">${v}</span></li>`).join('')}</ul>
     <p class="hint">새 사용자는 이 프로그램 주소에서 직접 <b>가입 신청</b>을 하면 이 목록에 나타납니다. 사용을 멈출 사람은 권한을 '승인 대기'로 바꾸면 즉시 접근이 차단됩니다.</p></div>`;
   el.addEventListener('change', e => { if (e.target.dataset.f === 'role') { const s = $('[data-scope]', e.target.closest('tr')); s.style.display = e.target.value === 'leader' ? '' : 'none'; } });
   el.addEventListener('click', async e => {
