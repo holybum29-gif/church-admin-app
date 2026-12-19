@@ -322,6 +322,17 @@ body.demo #saveInd{display:none}
 .vask{box-shadow:0 0 0 3px #ffb020!important;background:#fffaf0!important}
 @media print{.asst-btn{display:none!important}}
 
+/* 봉투 찍기 */
+.scan-row{display:flex;gap:16px;flex-wrap:wrap}
+.scan-view{flex:1 1 360px;min-height:220px;background:#111;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.scan-view video,.scan-view canvas{max-width:100%;max-height:60vh;display:block}
+.scan-view p{color:#ddd;padding:16px;text-align:center}
+.scan-side{flex:1 1 280px}
+.scan-form{display:grid;gap:8px}
+.scan-form label{display:flex;flex-direction:column;gap:3px}
+.scan-form input[name=amount]{font-size:1.25em;font-weight:700}
+#bkTbl input,#bkTbl select{min-width:0;width:100%}
+
 </style>
 </head>
 <body>
@@ -2560,6 +2571,54 @@ window.APP_EDITION = 'church';
 "AI 모델을 내려받지 못했습니다.":"Could not download the AI model.",
 "기기 안 AI가 있으면 말을 정리하는 데 씁니다.":"On-device AI will be used to organize speech when available.",
 "정해진 규칙으로만 말을 정리합니다.":"Speech is organized by fixed rules only.",
+"읽기":"Read",
+"비우면 무명":"Leave blank for anonymous",
+"통장":"Bank",
+"교적 연결":"Linked to member",
+"이미 입력됨":"Already entered",
+"동명이인 확인":"Check same name",
+"이름 없음":"No name",
+"찾지 못하면":"If not found",
+"통장 표시":"Bank memo",
+"입금 {0}건 · 합계":"{0} deposits · Total",
+"📷 봉투 찍기":"📷 Scan envelope",
+"🏦 통장 입금":"🏦 Bank deposits",
+"헌금 봉투를 카메라로 찍으면 이름·항목·금액을 읽어 채웁니다":"Photograph an offering envelope to read and fill in the name, item and amount",
+"통장 거래내역 파일이나 입금 알림 문자로 계좌 입금 헌금을 한 번에 입력합니다":"Enter bank-transfer offerings at once from a bank statement file or deposit text alerts",
+"📷 헌금 봉투 찍어 입력":"📷 Enter by scanning envelopes",
+"🔒 사진은 이 기기 안에서만 읽습니다. 저장하거나 외부로 보내지 않습니다.":"🔒 Photos are read only on this device. They are neither stored nor sent outside.",
+"카메라를 쓸 수 없습니다. [🖼 사진 고르기]로 찍은 사진을 고르세요.":"The camera is not available. Use [🖼 Choose photo] to pick a photo you took.",
+"📸 찍기":"📸 Capture",
+"📸 다시 찍기":"📸 Retake",
+"🖼 사진 고르기":"🖼 Choose photo",
+"🎤 말로":"🎤 By voice",
+"봉투를 화면 가운데에 놓고 [📸 찍기]를 누르세요.":"Place the envelope in the center of the screen and press [📸 Capture].",
+"날짜·예배는 헌금 입력 화면에 고른 값으로 저장됩니다. 이름이 적힌 봉투는 금액만 확인하고 Enter를 누르면 됩니다.":"Date and service are saved as chosen on the offering entry screen. For envelopes with a name, just check the amount and press Enter.",
+"저장하고 다음 봉투 ↵":"Save & next envelope ↵",
+"이 기기에서는 사진 글자 인식을 쓸 수 없습니다. 사진을 보며 칸에 입력하거나 🎤로 말씀하세요.":"Text recognition from photos is not available on this device. Look at the photo and type, or speak with 🎤.",
+"봉투를 읽는 중입니다…":"Reading the envelope…",
+"글자를 읽지 못했습니다. 다시 찍거나 칸에 입력해 주세요.":"Could not read the text. Retake the photo or type it in.",
+"동명이인이 있습니다. 헌금자 목록에서 교적번호가 붙은 분을 골라 주세요.":"There are members with the same name. Pick the one with a member number from the donor list.",
+"읽은 내용을 확인하세요. 금액이 맞으면 Enter를 누르면 저장됩니다.":"Check what was read. If the amount is right, press Enter to save.",
+"금액을 읽지 못했습니다. 금액을 입력해 주세요.":"Could not read the amount. Please enter it.",
+"저장했습니다. 다음 봉투를 찍으세요.":"Saved. Capture the next envelope.",
+"카메라가 아직 준비되지 않았습니다.":"The camera is not ready yet.",
+"🏦 통장 입금 내역으로 헌금 입력":"🏦 Enter offerings from bank deposits",
+"인터넷뱅킹에서 내려받은 거래내역 파일(엑셀·CSV)을 고르거나, 거래내역 표나 입금 알림 문자를 복사해 아래에 붙여 넣으세요. 입금만 골라 교적에서 헌금자를 찾고, 통장에 적힌 말(예: 김미자십일조)로 항목도 찾습니다.":"Choose a statement file (Excel/CSV) downloaded from internet banking, or copy a statement table or deposit text alerts and paste them below. Only deposits are picked; donors are found in the member records and the item is found from the bank memo (e.g. \"Kim tithe\").",
+"🔒 통장 내역은 이 기기 안에서만 읽습니다. 은행에 접속하거나 외부로 보내지 않으며, 원본은 저장하지 않습니다.":"🔒 Bank records are read only on this device. Nothing connects to the bank or is sent outside, and the original is not stored.",
+"여기에 붙여 넣기 (Ctrl+V)":"Paste here (Ctrl+V)",
+"📂 거래내역 파일 고르기":"📂 Choose statement file",
+"📷 통장·화면 사진":"📷 Passbook/screen photo",
+"선택한 내역 입력":"Enter selected",
+"주황색 칸을 확인하세요. 이름·항목을 고치면 다음번에는 그대로 연결합니다.":"Check the orange fields. If you correct a name or item, it will be linked the same way next time.",
+"지난번처럼 연결":"Linked as last time",
+"입금 내역을 찾지 못했습니다. 거래일·입금액 열이 있는 거래내역이나 입금 알림 문자를 넣어 주세요.":"No deposits found. Provide a statement with date and deposit columns, or deposit text alerts.",
+"입력할 내역을 고르세요.":"Select the records to enter.",
+"통장 입금 {0}건을 헌금으로 입력했습니다.":"Entered {0} bank deposits as offerings.",
+"이 엑셀 파일(옛 xls 형식)은 바로 읽지 못합니다. 엑셀에서 열어 [다른 이름으로 저장] → \"Excel 통합 문서(xlsx)\"나 \"CSV\"로 저장한 뒤 골라 주세요.":"This Excel file (old xls format) cannot be read directly. Open it in Excel, choose [Save As] → \"Excel Workbook (xlsx)\" or \"CSV\", then choose it again.",
+"파일을 읽지 못했습니다. 엑셀에서 CSV로 저장해 다시 골라 주세요.":"Could not read the file. Save it as CSV in Excel and choose it again.",
+"사진을 읽는 중입니다…":"Reading the photo…",
+"사진을 읽지 못했습니다. 거래내역 파일이나 붙여 넣기를 써 주세요.":"Could not read the photo. Use a statement file or paste instead.",
 "후원 영수증":"Donation receipts",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Prints a general donation receipt per donor for the year's gifts. Choose which income items count in [Items].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Check the organization details for receipts (name, address, representative) in Settings.",
@@ -5251,6 +5310,54 @@ window.APP_EDITION = 'church';
 "AI 모델을 내려받지 못했습니다.":"未能下载 AI 模型。",
 "기기 안 AI가 있으면 말을 정리하는 데 씁니다.":"有设备内 AI 时将用于整理语音。",
 "정해진 규칙으로만 말을 정리합니다.":"仅按固定规则整理语音。",
+"읽기":"读取",
+"비우면 무명":"留空即为无名",
+"통장":"存折",
+"교적 연결":"已关联教籍",
+"이미 입력됨":"已录入",
+"동명이인 확인":"请确认同名",
+"이름 없음":"无姓名",
+"찾지 못하면":"未找到时",
+"통장 표시":"存折显示",
+"입금 {0}건 · 합계":"入账 {0} 笔 · 合计",
+"📷 봉투 찍기":"📷 拍摄信封",
+"🏦 통장 입금":"🏦 存折入账",
+"헌금 봉투를 카메라로 찍으면 이름·항목·금액을 읽어 채웁니다":"用相机拍摄奉献信封，即可读取并填写姓名、项目和金额",
+"통장 거래내역 파일이나 입금 알림 문자로 계좌 입금 헌금을 한 번에 입력합니다":"用银行交易明细文件或入账短信一次录入转账奉献",
+"📷 헌금 봉투 찍어 입력":"📷 拍摄奉献信封录入",
+"🔒 사진은 이 기기 안에서만 읽습니다. 저장하거나 외부로 보내지 않습니다.":"🔒 照片只在本设备内读取，不会保存或发送到外部。",
+"카메라를 쓸 수 없습니다. [🖼 사진 고르기]로 찍은 사진을 고르세요.":"无法使用相机。请用[🖼 选择照片]选择拍好的照片。",
+"📸 찍기":"📸 拍摄",
+"📸 다시 찍기":"📸 重拍",
+"🖼 사진 고르기":"🖼 选择照片",
+"🎤 말로":"🎤 语音",
+"봉투를 화면 가운데에 놓고 [📸 찍기]를 누르세요.":"把信封放在画面中央，然后按[📸 拍摄]。",
+"날짜·예배는 헌금 입력 화면에 고른 값으로 저장됩니다. 이름이 적힌 봉투는 금액만 확인하고 Enter를 누르면 됩니다.":"日期、礼拜按奉献录入画面所选保存。写有姓名的信封只需确认金额后按 Enter。",
+"저장하고 다음 봉투 ↵":"保存并下一个信封 ↵",
+"이 기기에서는 사진 글자 인식을 쓸 수 없습니다. 사진을 보며 칸에 입력하거나 🎤로 말씀하세요.":"本设备无法识别照片文字。请看着照片输入，或用 🎤 说出。",
+"봉투를 읽는 중입니다…":"正在读取信封…",
+"글자를 읽지 못했습니다. 다시 찍거나 칸에 입력해 주세요.":"未能读取文字。请重拍或手动输入。",
+"동명이인이 있습니다. 헌금자 목록에서 교적번호가 붙은 분을 골라 주세요.":"有同名者。请从奉献者列表中选择带教籍号的人。",
+"읽은 내용을 확인하세요. 금액이 맞으면 Enter를 누르면 저장됩니다.":"请确认读取的内容。金额正确就按 Enter 保存。",
+"금액을 읽지 못했습니다. 금액을 입력해 주세요.":"未能读取金额。请输入金额。",
+"저장했습니다. 다음 봉투를 찍으세요.":"已保存。请拍下一个信封。",
+"카메라가 아직 준비되지 않았습니다.":"相机尚未就绪。",
+"🏦 통장 입금 내역으로 헌금 입력":"🏦 用存折入账记录录入奉献",
+"인터넷뱅킹에서 내려받은 거래내역 파일(엑셀·CSV)을 고르거나, 거래내역 표나 입금 알림 문자를 복사해 아래에 붙여 넣으세요. 입금만 골라 교적에서 헌금자를 찾고, 통장에 적힌 말(예: 김미자십일조)로 항목도 찾습니다.":"请选择从网上银行下载的交易明细文件（Excel·CSV），或复制交易明细表、入账短信粘贴到下方。只挑选入账，从教籍中查找奉献者，并根据存折上的文字（如：金美子十一奉献）查找项目。",
+"🔒 통장 내역은 이 기기 안에서만 읽습니다. 은행에 접속하거나 외부로 보내지 않으며, 원본은 저장하지 않습니다.":"🔒 存折记录只在本设备内读取。不连接银行、不发送到外部，也不保存原件。",
+"여기에 붙여 넣기 (Ctrl+V)":"粘贴到这里 (Ctrl+V)",
+"📂 거래내역 파일 고르기":"📂 选择交易明细文件",
+"📷 통장·화면 사진":"📷 存折·画面照片",
+"선택한 내역 입력":"录入所选记录",
+"주황색 칸을 확인하세요. 이름·항목을 고치면 다음번에는 그대로 연결합니다.":"请确认橙色栏位。修改姓名或项目后，下次会照此关联。",
+"지난번처럼 연결":"按上次关联",
+"입금 내역을 찾지 못했습니다. 거래일·입금액 열이 있는 거래내역이나 입금 알림 문자를 넣어 주세요.":"未找到入账记录。请提供含交易日、入账金额列的明细或入账短信。",
+"입력할 내역을 고르세요.":"请选择要录入的记录。",
+"통장 입금 {0}건을 헌금으로 입력했습니다.":"已将 {0} 笔存折入账录入为奉献。",
+"이 엑셀 파일(옛 xls 형식)은 바로 읽지 못합니다. 엑셀에서 열어 [다른 이름으로 저장] → \"Excel 통합 문서(xlsx)\"나 \"CSV\"로 저장한 뒤 골라 주세요.":"无法直接读取此 Excel 文件（旧 xls 格式）。请在 Excel 中打开，[另存为] →“Excel 工作簿(xlsx)”或“CSV”后再选择。",
+"파일을 읽지 못했습니다. 엑셀에서 CSV로 저장해 다시 골라 주세요.":"无法读取文件。请在 Excel 中另存为 CSV 后重新选择。",
+"사진을 읽는 중입니다…":"正在读取照片…",
+"사진을 읽지 못했습니다. 거래내역 파일이나 붙여 넣기를 써 주세요.":"未能读取照片。请改用交易明细文件或粘贴。",
 "후원 영수증":"捐款收据",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"按捐款人汇总全年捐款并打印一般捐款收据。收据对象项目在[基础项目]中指定。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"请在设置中确认收据所需的机构信息(名称、地址、负责人)。",
@@ -7942,6 +8049,54 @@ window.APP_EDITION = 'church';
 "AI 모델을 내려받지 못했습니다.":"AI モデルをダウンロードできませんでした。",
 "기기 안 AI가 있으면 말을 정리하는 데 씁니다.":"端末内 AI があれば話の整理に使います。",
 "정해진 규칙으로만 말을 정리합니다.":"決まったルールだけで話を整理します。",
+"읽기":"読み取る",
+"비우면 무명":"空欄なら匿名",
+"통장":"通帳",
+"교적 연결":"教籍と連結",
+"이미 입력됨":"入力済み",
+"동명이인 확인":"同名者を確認",
+"이름 없음":"名前なし",
+"찾지 못하면":"見つからない場合",
+"통장 표시":"通帳表示",
+"입금 {0}건 · 합계":"入金 {0} 件・合計",
+"📷 봉투 찍기":"📷 封筒を撮影",
+"🏦 통장 입금":"🏦 通帳入金",
+"헌금 봉투를 카메라로 찍으면 이름·항목·금액을 읽어 채웁니다":"献金封筒をカメラで撮ると名前・項目・金額を読み取って入力します",
+"통장 거래내역 파일이나 입금 알림 문자로 계좌 입금 헌금을 한 번에 입력합니다":"通帳の取引明細ファイルや入金通知メッセージで口座入金の献金を一度に入力します",
+"📷 헌금 봉투 찍어 입력":"📷 献金封筒を撮って入力",
+"🔒 사진은 이 기기 안에서만 읽습니다. 저장하거나 외부로 보내지 않습니다.":"🔒 写真はこの端末内でのみ読み取ります。保存も外部送信もしません。",
+"카메라를 쓸 수 없습니다. [🖼 사진 고르기]로 찍은 사진을 고르세요.":"カメラを使えません。[🖼 写真を選ぶ]で撮った写真を選んでください。",
+"📸 찍기":"📸 撮影",
+"📸 다시 찍기":"📸 撮り直す",
+"🖼 사진 고르기":"🖼 写真を選ぶ",
+"🎤 말로":"🎤 声で",
+"봉투를 화면 가운데에 놓고 [📸 찍기]를 누르세요.":"封筒を画面の中央に置き、[📸 撮影]を押してください。",
+"날짜·예배는 헌금 입력 화면에 고른 값으로 저장됩니다. 이름이 적힌 봉투는 금액만 확인하고 Enter를 누르면 됩니다.":"日付・礼拝は献金入力画面で選んだ値で保存されます。名前が書かれた封筒は金額だけ確認して Enter を押せば完了です。",
+"저장하고 다음 봉투 ↵":"保存して次の封筒 ↵",
+"이 기기에서는 사진 글자 인식을 쓸 수 없습니다. 사진을 보며 칸에 입력하거나 🎤로 말씀하세요.":"この端末では写真の文字認識を使えません。写真を見ながら入力するか、🎤で話してください。",
+"봉투를 읽는 중입니다…":"封筒を読み取っています…",
+"글자를 읽지 못했습니다. 다시 찍거나 칸에 입력해 주세요.":"文字を読み取れませんでした。撮り直すか入力してください。",
+"동명이인이 있습니다. 헌금자 목록에서 교적번호가 붙은 분을 골라 주세요.":"同名者がいます。献金者リストから教籍番号の付いた方を選んでください。",
+"읽은 내용을 확인하세요. 금액이 맞으면 Enter를 누르면 저장됩니다.":"読み取った内容を確認してください。金額が正しければ Enter で保存されます。",
+"금액을 읽지 못했습니다. 금액을 입력해 주세요.":"金額を読み取れませんでした。金額を入力してください。",
+"저장했습니다. 다음 봉투를 찍으세요.":"保存しました。次の封筒を撮ってください。",
+"카메라가 아직 준비되지 않았습니다.":"カメラの準備がまだできていません。",
+"🏦 통장 입금 내역으로 헌금 입력":"🏦 通帳の入金明細から献金を入力",
+"인터넷뱅킹에서 내려받은 거래내역 파일(엑셀·CSV)을 고르거나, 거래내역 표나 입금 알림 문자를 복사해 아래에 붙여 넣으세요. 입금만 골라 교적에서 헌금자를 찾고, 통장에 적힌 말(예: 김미자십일조)로 항목도 찾습니다.":"インターネットバンキングでダウンロードした取引明細ファイル（Excel・CSV）を選ぶか、取引明細の表や入金通知メッセージをコピーして下に貼り付けてください。入金だけを選び、教籍から献金者を探し、通帳の記載（例：キムミジャ十一献金）から項目も探します。",
+"🔒 통장 내역은 이 기기 안에서만 읽습니다. 은행에 접속하거나 외부로 보내지 않으며, 원본은 저장하지 않습니다.":"🔒 通帳の明細はこの端末内でのみ読み取ります。銀行に接続したり外部へ送ったりせず、原本も保存しません。",
+"여기에 붙여 넣기 (Ctrl+V)":"ここに貼り付け (Ctrl+V)",
+"📂 거래내역 파일 고르기":"📂 取引明細ファイルを選ぶ",
+"📷 통장·화면 사진":"📷 通帳・画面の写真",
+"선택한 내역 입력":"選んだ明細を入力",
+"주황색 칸을 확인하세요. 이름·항목을 고치면 다음번에는 그대로 연결합니다.":"オレンジ色の欄を確認してください。名前・項目を直すと次回からその通りに連結します。",
+"지난번처럼 연결":"前回どおり連結",
+"입금 내역을 찾지 못했습니다. 거래일·입금액 열이 있는 거래내역이나 입금 알림 문자를 넣어 주세요.":"入金明細が見つかりませんでした。取引日・入金額の列がある明細か入金通知メッセージを入れてください。",
+"입력할 내역을 고르세요.":"入力する明細を選んでください。",
+"통장 입금 {0}건을 헌금으로 입력했습니다.":"通帳の入金 {0} 件を献金として入力しました。",
+"이 엑셀 파일(옛 xls 형식)은 바로 읽지 못합니다. 엑셀에서 열어 [다른 이름으로 저장] → \"Excel 통합 문서(xlsx)\"나 \"CSV\"로 저장한 뒤 골라 주세요.":"この Excel ファイル（旧 xls 形式）は直接読めません。Excel で開いて[名前を付けて保存] →「Excel ブック(xlsx)」か「CSV」で保存してから選んでください。",
+"파일을 읽지 못했습니다. 엑셀에서 CSV로 저장해 다시 골라 주세요.":"ファイルを読み取れませんでした。Excel で CSV として保存し、もう一度選んでください。",
+"사진을 읽는 중입니다…":"写真を読み取っています…",
+"사진을 읽지 못했습니다. 거래내역 파일이나 붙여 넣기를 써 주세요.":"写真を読み取れませんでした。取引明細ファイルか貼り付けを使ってください。",
 "후원 영수증":"寄付受領書",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"1年間の寄付を寄付者ごとにまとめ、一般の寄付受領書を印刷します。対象項目は[基礎項目]で指定します。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"受領書に載る団体情報(名称・住所・代表者)を環境設定で確認してください。",
@@ -10633,6 +10788,54 @@ window.APP_EDITION = 'church';
 "AI 모델을 내려받지 못했습니다.":"No se pudo descargar el modelo de IA.",
 "기기 안 AI가 있으면 말을 정리하는 데 씁니다.":"Si hay IA en el dispositivo, se usará para organizar la voz.",
 "정해진 규칙으로만 말을 정리합니다.":"La voz se organiza solo con reglas fijas.",
+"읽기":"Leer",
+"비우면 무명":"Vacío = anónimo",
+"통장":"Banco",
+"교적 연결":"Vinculado a miembro",
+"이미 입력됨":"Ya registrado",
+"동명이인 확인":"Revisar homónimo",
+"이름 없음":"Sin nombre",
+"찾지 못하면":"Si no se encuentra",
+"통장 표시":"Texto del banco",
+"입금 {0}건 · 합계":"{0} depósitos · Total",
+"📷 봉투 찍기":"📷 Escanear sobre",
+"🏦 통장 입금":"🏦 Depósitos bancarios",
+"헌금 봉투를 카메라로 찍으면 이름·항목·금액을 읽어 채웁니다":"Fotografíe un sobre de ofrenda para leer y llenar nombre, concepto e importe",
+"통장 거래내역 파일이나 입금 알림 문자로 계좌 입금 헌금을 한 번에 입력합니다":"Registre de una vez las ofrendas por transferencia desde un extracto bancario o avisos de depósito",
+"📷 헌금 봉투 찍어 입력":"📷 Registrar escaneando sobres",
+"🔒 사진은 이 기기 안에서만 읽습니다. 저장하거나 외부로 보내지 않습니다.":"🔒 Las fotos se leen solo en este dispositivo. No se guardan ni se envían fuera.",
+"카메라를 쓸 수 없습니다. [🖼 사진 고르기]로 찍은 사진을 고르세요.":"La cámara no está disponible. Use [🖼 Elegir foto] para escoger una foto tomada.",
+"📸 찍기":"📸 Capturar",
+"📸 다시 찍기":"📸 Repetir",
+"🖼 사진 고르기":"🖼 Elegir foto",
+"🎤 말로":"🎤 Por voz",
+"봉투를 화면 가운데에 놓고 [📸 찍기]를 누르세요.":"Coloque el sobre en el centro de la pantalla y pulse [📸 Capturar].",
+"날짜·예배는 헌금 입력 화면에 고른 값으로 저장됩니다. 이름이 적힌 봉투는 금액만 확인하고 Enter를 누르면 됩니다.":"La fecha y el culto se guardan según lo elegido en la pantalla de ofrendas. Para sobres con nombre, solo revise el importe y pulse Enter.",
+"저장하고 다음 봉투 ↵":"Guardar y siguiente sobre ↵",
+"이 기기에서는 사진 글자 인식을 쓸 수 없습니다. 사진을 보며 칸에 입력하거나 🎤로 말씀하세요.":"El reconocimiento de texto en fotos no está disponible aquí. Mire la foto y escriba, o hable con 🎤.",
+"봉투를 읽는 중입니다…":"Leyendo el sobre…",
+"글자를 읽지 못했습니다. 다시 찍거나 칸에 입력해 주세요.":"No se pudo leer el texto. Repita la foto o escríbalo.",
+"동명이인이 있습니다. 헌금자 목록에서 교적번호가 붙은 분을 골라 주세요.":"Hay miembros con el mismo nombre. Elija el que tiene número de miembro en la lista.",
+"읽은 내용을 확인하세요. 금액이 맞으면 Enter를 누르면 저장됩니다.":"Revise lo leído. Si el importe es correcto, pulse Enter para guardar.",
+"금액을 읽지 못했습니다. 금액을 입력해 주세요.":"No se pudo leer el importe. Escríbalo, por favor.",
+"저장했습니다. 다음 봉투를 찍으세요.":"Guardado. Capture el siguiente sobre.",
+"카메라가 아직 준비되지 않았습니다.":"La cámara aún no está lista.",
+"🏦 통장 입금 내역으로 헌금 입력":"🏦 Registrar ofrendas desde depósitos bancarios",
+"인터넷뱅킹에서 내려받은 거래내역 파일(엑셀·CSV)을 고르거나, 거래내역 표나 입금 알림 문자를 복사해 아래에 붙여 넣으세요. 입금만 골라 교적에서 헌금자를 찾고, 통장에 적힌 말(예: 김미자십일조)로 항목도 찾습니다.":"Elija un extracto (Excel/CSV) descargado de la banca en línea, o copie una tabla de movimientos o avisos de depósito y péguelos abajo. Solo se toman los depósitos; el donante se busca en los miembros y el concepto según el texto del banco (p. ej. \"Kim diezmo\").",
+"🔒 통장 내역은 이 기기 안에서만 읽습니다. 은행에 접속하거나 외부로 보내지 않으며, 원본은 저장하지 않습니다.":"🔒 Los movimientos se leen solo en este dispositivo. No se conecta al banco ni se envía nada fuera, y el original no se guarda.",
+"여기에 붙여 넣기 (Ctrl+V)":"Pegue aquí (Ctrl+V)",
+"📂 거래내역 파일 고르기":"📂 Elegir extracto",
+"📷 통장·화면 사진":"📷 Foto de libreta/pantalla",
+"선택한 내역 입력":"Registrar seleccionados",
+"주황색 칸을 확인하세요. 이름·항목을 고치면 다음번에는 그대로 연결합니다.":"Revise los campos naranjas. Si corrige un nombre o concepto, se vinculará igual la próxima vez.",
+"지난번처럼 연결":"Vinculado como la vez anterior",
+"입금 내역을 찾지 못했습니다. 거래일·입금액 열이 있는 거래내역이나 입금 알림 문자를 넣어 주세요.":"No se encontraron depósitos. Use un extracto con columnas de fecha y depósito, o avisos de depósito.",
+"입력할 내역을 고르세요.":"Seleccione los registros a registrar.",
+"통장 입금 {0}건을 헌금으로 입력했습니다.":"Se registraron {0} depósitos bancarios como ofrendas.",
+"이 엑셀 파일(옛 xls 형식)은 바로 읽지 못합니다. 엑셀에서 열어 [다른 이름으로 저장] → \"Excel 통합 문서(xlsx)\"나 \"CSV\"로 저장한 뒤 골라 주세요.":"Este archivo de Excel (formato xls antiguo) no se puede leer directamente. Ábralo en Excel, use [Guardar como] → \"Libro de Excel (xlsx)\" o \"CSV\" y elíjalo de nuevo.",
+"파일을 읽지 못했습니다. 엑셀에서 CSV로 저장해 다시 골라 주세요.":"No se pudo leer el archivo. Guárdelo como CSV en Excel y elíjalo de nuevo.",
+"사진을 읽는 중입니다…":"Leyendo la foto…",
+"사진을 읽지 못했습니다. 거래내역 파일이나 붙여 넣기를 써 주세요.":"No se pudo leer la foto. Use un extracto o pegue el texto.",
 "후원 영수증":"Recibos de donación",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Imprime un recibo general por donante con las donaciones del año. Los conceptos incluidos se eligen en [Conceptos].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Revise en Configuración los datos de la organización para los recibos (nombre, dirección, representante).",
@@ -13152,7 +13355,7 @@ function ledgerView(kind) {
         <select id="lfItem">${isIn ? Fin.inOptions(st.fitem, true) : Fin.outOptions(st.fitem, true)}</select>
         ${corp ? '' : `<select id="lfTag">${opt('', isIn ? '전체 예배' : '전체 부서', st.ftag)}${tagList().map(n => opt(n, n, st.ftag)).join('')}</select>`}
         <input type="search" id="lQ" placeholder="${isIn ? '헌금자·비고 검색' : '지급처·적요 검색'}" value="${esc(st.q)}">
-        <span class="grow"></span>${isIn && !corp ? '<button class="btn" id="lCarry" title="회계연도 시작 때 넘어온 잔액(이월금)을 입력합니다">💼 이월금</button>' : ''}${isIn ? '<button class="btn" id="lNames">📄 헌금자 명단(주보용)</button><button class="btn" id="lImp" title="다른 프로그램·엑셀의 헌금 내역 가져오기">⤒ 가져오기</button>' : ''}
+        <span class="grow"></span>${isIn && !corp ? '<button class="btn" id="lCarry" title="회계연도 시작 때 넘어온 잔액(이월금)을 입력합니다">💼 이월금</button>' : ''}${isIn ? `${corp ? '' : '<button class="btn" id="lScan" title="헌금 봉투를 카메라로 찍으면 이름·항목·금액을 읽어 채웁니다">📷 봉투 찍기</button>'}<button class="btn" id="lBank" title="통장 거래내역 파일이나 입금 알림 문자로 계좌 입금 헌금을 한 번에 입력합니다">🏦 통장 입금</button>` : ''}${isIn ? '<button class="btn" id="lNames">📄 헌금자 명단(주보용)</button><button class="btn" id="lImp" title="다른 프로그램·엑셀의 헌금 내역 가져오기">⤒ 가져오기</button>' : ''}
         <button class="btn" id="lSlip" title="날짜마다 한 장씩 결재란이 있는 전표를 인쇄합니다">🧾 ${isIn ? '입금전표' : '출금전표'}</button><button class="btn" id="lPrint">🖨 인쇄</button><button class="btn" id="lCsv">⤓ 엑셀(CSV)</button></div>
       <div class="chips" id="lSum"></div>
       <div class="card tbl-wrap tbl-scroll" id="lTbl"></div>
@@ -13240,6 +13443,8 @@ function ledgerView(kind) {
     $('#lSlip').onclick = () => slipModal(kind, st.from, st.to, r => (!st.fitem || r.itemId === st.fitem) && (!st.ftag || r[tk] === st.ftag));
     $('#lCsv').onclick = () => downloadCSV(isIn ? '수입내역' : '지출내역', [{ cols, rows: rowsNow() }]);
     if ($('#lCarry')) $('#lCarry').onclick = () => carryModal(() => redraw());
+    if ($('#lScan')) $('#lScan').onclick = () => Scan.open(form);
+    if (isIn) $('#lBank').onclick = () => BankIn.open((f, t) => { if (f && !(inRange(f, st.from, st.to) && inRange(t, st.from, st.to))) { st.from = f < st.from ? f : st.from; st.to = t > st.to ? t : st.to; if (st.per) st.per = 'custom'; } Views.income(el); });
     if (isIn) $('#lImp').onclick = () => IncImport.open((f, t) => { if (f) { st.from = f; st.to = t; if (st.per) st.per = 'custom'; } Views.income(el); });
     if (isIn) $('#lNames').onclick = () => {
       const rows = rowsNow();
@@ -16860,6 +17065,23 @@ const LocalAI = {
     + '3) 선택 칸은 주어진 선택지 가운데 하나를 그대로 쓴다. 4) "아니", "잘못 말했다"처럼 고쳐 말한 것은 나중에 말한 값을 쓴다. '
     + '5) "했어요", "응", "맞아" 같은 군말과 "등록해 줘", "저장해 줘" 같은 명령은 버린다. 6) 이름 칸에는 사람 이름만, 호칭(집사·권사 등)은 뺀다. '
     + '7) 다른 칸에 맞지 않는 중요한 내용만 메모 칸에 넣는다.',
+  /* ---- 사진 읽기 (그림 입력을 받는 기기 안 모델이 있을 때만) ---- */
+  imgOpts: () => ({ expectedInputs: [{ type: 'text', languages: ['ko', 'en'] }, { type: 'image' }], expectedOutputs: [{ type: 'text', languages: ['ko'] }] }),
+  async imgReady() {
+    if (!LocalAI.enabled()) return false;
+    const A = LocalAI.api(); if (!A || typeof A.availability !== 'function') return false;
+    if (LocalAI.ist === undefined) { try { LocalAI.ist = await A.availability(LocalAI.imgOpts()); } catch (_) { LocalAI.ist = 'unavailable'; } }
+    return LocalAI.ist === 'available';
+  },
+  /** 그림(캔버스) + 물음 → JSON. 이 기기 안에서만 */
+  async see(img, ask, schema) {
+    const A = LocalAI.api(); if (!A) throw new Error('no-ai');
+    const s = await A.create(Object.assign(LocalAI.imgOpts(), { initialPrompts: [{ role: 'system', content: '너는 사진 속 글자를 읽어 JSON으로만 답한다. 사진에 없는 내용은 지어내지 말고 빈 값으로 둔다.' }] }));
+    try {
+      const r = await Promise.race([s.prompt([{ role: 'user', content: [{ type: 'text', value: ask }, { type: 'image', value: img }] }], { responseConstraint: schema }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 40000))]);
+      return JSON.parse(String(r).replace(/^```(json)?|```$/g, '').trim());
+    } finally { s.destroy && s.destroy(); }
+  },
   /** 말한 글 → { 칸: 값 } (확인을 통과한 값만) */
   async extract(ov, fields, text) {
     const A = LocalAI.api(); if (!A) return {};
@@ -17223,6 +17445,14 @@ const Asst = {
       return Asst.say(I18N.t('이 화면에는 동의서 기능이 없습니다.'), Asst.btn);
     }
     const pg = Asst.pageOf(s);
+    // 봉투 찍기 · 통장 입금
+    if (/봉투/.test(s) || /(통장|계좌|입금\s*내역|입금\s*확인)/.test(s)) {
+      if (!App.allowed(NAV.find(n => n.p === 'income') || {})) return Asst.say(I18N.t('이 화면을 쓸 권한이 없습니다.'), Asst.btn);
+      await Asst.goPage('income');
+      const b = $(/봉투/.test(s) ? '#lScan' : '#lBank');
+      if (!App.finUnlocked() || !b) return Asst.say(I18N.t('재정 화면을 먼저 열어 주세요.'), Asst.btn);
+      b.click(); return;
+    }
     // 헌금·지출 입력 → 문장 입력으로
     if (/(헌금|수입|지출)/.test(s) && /(입력|기록|등록|넣|받)/.test(s) && !/(수정|고쳐|바꿔)/.test(s)) {
       const p = /지출/.test(s) ? 'expense' : 'income';
@@ -17332,6 +17562,367 @@ const Asst = {
   },
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => Asst.init()); else Asst.init();
+
+</script>
+<script>
+'use strict';
+/* =========================================================
+ * 헌금 봉투 찍어 입력 · 통장 입금 내역 불러오기
+ *  - 사진과 통장 내역은 이 기기 안에서만 읽음: 저장하지 않고 외부(은행·클라우드 인식 서비스)로 보내지 않음
+ *  - 사진 글자 읽기: 크롬 내장 기기 안 AI(그림 입력) → 브라우저 글자 인식(TextDetector) → 없으면 사진을 보며 말·손으로 입력
+ *  - 통장: 인터넷뱅킹 거래내역 파일(엑셀 xlsx·CSV·HTML xls) 또는 복사한 표·입금 알림 문자 → 입금만 골라 헌금자·항목 연결
+ * ========================================================= */
+const Scan = {
+  /** 사진(캔버스)에서 봉투 내용 읽기 → { who, memberId, ambiguous, itemId, amount, memo, how } | null */
+  async read(cv) {
+    if (typeof LocalAI !== 'undefined' && await LocalAI.imgReady()) {
+      try {
+        const items = S().incomeItems.map(i => i.name);
+        const o = await LocalAI.see(cv, `헌금 봉투 사진이다. 봉투에 적힌 헌금자 이름, 표시(체크·동그라미)되거나 적힌 헌금 항목, 금액을 읽어라. 항목은 다음 중 하나: ${items.join(' | ')}. 보이지 않거나 확실하지 않은 칸은 빈 문자열로 둔다.`,
+          { type: 'object', properties: { name: { type: 'string' }, item: { type: 'string' }, amount: { type: 'string' }, memo: { type: 'string' } }, required: ['name', 'item', 'amount', 'memo'], additionalProperties: false });
+        const r = { how: 'ai' };
+        const it = S().incomeItems.find(i => i.name === String(o.item || '').trim() || Voice.squash(i.name) === Voice.squash(o.item));
+        if (it) r.itemId = it.id;
+        const a = Voice.parseAmount(String(o.amount || '').replace(/[^0-9일이삼사오육칠팔구십백천만억원,]/g, ''));
+        if (a && a > 0) r.amount = a;
+        const n = String(o.name || '').replace(/\s/g, '').replace(/(집사|권사|장로|성도|목사|전도사|님)+$/, '');
+        if (/^[가-힣]{2,5}$|^[A-Za-z]{2,20}$/.test(n)) Scan.who(r, n);
+        if (o.memo) r.memo = String(o.memo).trim().slice(0, 60);
+        return r;
+      } catch (_) { /* 기기 안 AI가 못 읽음 → 다음 방법 */ }
+    }
+    if (typeof window.TextDetector === 'function') {
+      try {
+        const found = await new window.TextDetector().detect(cv);
+        const text = found.map(x => x.rawValue).join(' ');
+        if (text.trim()) return Object.assign(Voice.parseEntry(text, 'in'), { how: 'ocr' });
+      } catch (_) { /* 글자 인식 실패 */ }
+    }
+    return null;
+  },
+  who(r, n) { r.who = n; const same = S().members.filter(m => m.name === n); if (same.length === 1) r.memberId = same[0].id; else if (same.length > 1) r.ambiguous = same.length; },
+  /** 이 기기에서 사진 글자를 읽을 수 있나 */
+  async canRead() { return (typeof LocalAI !== 'undefined' && await LocalAI.imgReady()) || typeof window.TextDetector === 'function'; },
+  /** 그림 파일 → 캔버스 */
+  toCanvas(src, max = 1600) {
+    const w = src.videoWidth || src.naturalWidth || src.width, h = src.videoHeight || src.naturalHeight || src.height;
+    const k = Math.min(1, max / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    return c;
+  },
+  pickImage() {
+    return new Promise(res => {
+      const i = document.createElement('input');
+      i.type = 'file'; i.accept = 'image/*'; i.setAttribute('capture', 'environment');
+      i.onchange = () => {
+        const f = i.files[0]; if (!f) return res(null);
+        const url = URL.createObjectURL(f), img = new Image();
+        img.onload = () => { const c = Scan.toCanvas(img); URL.revokeObjectURL(url); res(c); };
+        img.onerror = () => { URL.revokeObjectURL(url); res(null); };
+        img.src = url;
+      };
+      i.click();
+    });
+  },
+
+  /** 📷 봉투 찍기: 찍으면 읽어서 칸을 채우고, 확인 후 [저장하고 다음 봉투] */
+  open(form) {
+    let stream = null;
+    const stopCam = () => { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
+    const md = form.method.value === '계좌이체' ? '현금' : form.method.value;
+    const m = modal({
+      title: '📷 헌금 봉투 찍어 입력', wide: true,
+      body: `<p class="hint" style="margin-top:0">🔒 사진은 이 기기 안에서만 읽습니다. 저장하거나 외부로 보내지 않습니다.</p>
+        <div class="scan-row"><div class="scan-view"><video id="scV" autoplay playsinline muted></video><canvas id="scC" hidden></canvas><p id="scNo" class="muted" hidden>카메라를 쓸 수 없습니다. [🖼 사진 고르기]로 찍은 사진을 고르세요.</p></div>
+        <div class="scan-side"><div class="actions"><button class="btn fin" type="button" id="scShot">📸 찍기</button><button class="btn" type="button" id="scFile">🖼 사진 고르기</button>${Voice.on() ? '<button class="btn" type="button" id="scVoice">🎤 말로</button>' : ''}</div>
+        <p id="scSt" class="hint">봉투를 화면 가운데에 놓고 [📸 찍기]를 누르세요.</p>
+        <form class="scan-form" id="scF" autocomplete="off">
+          <label>헌금자<input name="donor" list="dl-members" placeholder="비우면 무명"></label>
+          <label>항목<select name="itemId">${Fin.inOptions(form.itemId.value)}</select></label>
+          <label>금액<input name="amount" class="money" inputmode="numeric" placeholder="0"></label>
+          <label>방법<select name="method">${METHODS.map(x => opt(x, x, md)).join('')}</select></label>
+          <label>비고<input name="memo"></label>
+          <button type="submit" hidden></button></form>
+        <p class="hint">날짜·예배는 헌금 입력 화면에 고른 값으로 저장됩니다. 이름이 적힌 봉투는 금액만 확인하고 Enter를 누르면 됩니다.</p></div></div>`,
+      buttons: [{ label: '저장하고 다음 봉투 ↵', cls: 'fin', onClick: () => save() }, { label: '닫기' }],
+      onClose: stopCam,
+    });
+    const ov = m.el, f = $('#scF', ov), v = $('#scV', ov), cv = $('#scC', ov), st = $('#scSt', ov);
+    const say = (t, err) => { st.textContent = I18N.t(t); st.className = err ? 'err-s' : 'hint'; };
+    const live = on => { v.hidden = !on || !stream; cv.hidden = on; $('#scShot', ov).textContent = I18N.t(on ? '📸 찍기' : '📸 다시 찍기'); };
+    const startCam = async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('#scNo', ov).hidden = false; v.hidden = true; return; }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+        if (!ov.isConnected) return stopCam();
+        v.srcObject = stream; live(true);
+      } catch (_) { stream = null; v.hidden = true; $('#scNo', ov).hidden = false; }
+    };
+    const fill = r => {
+      f.donor.value = ''; f.amount.value = ''; f.memo.value = '';
+      if (r.itemId) f.itemId.value = r.itemId;
+      if (r.who) f.donor.value = r.memberId ? Members.inputValue(r.memberId) : r.who;
+      if (r.amount) f.amount.value = won(r.amount);
+      if (r.memo) f.memo.value = r.memo;
+      $$('.vask', f).forEach(x => x.classList.remove('vask'));
+      [!r.who && f.donor, f.amount].filter(Boolean).forEach(x => x.classList.add('vask'));
+    };
+    const show = async c => {
+      cv.width = c.width; cv.height = c.height; cv.getContext('2d').drawImage(c, 0, 0); live(false);
+      if (!(await Scan.canRead())) { say('이 기기에서는 사진 글자 인식을 쓸 수 없습니다. 사진을 보며 칸에 입력하거나 🎤로 말씀하세요.'); f.donor.focus(); return; }
+      say('봉투를 읽는 중입니다…');
+      const r = await Scan.read(cv);
+      if (!r || (!r.who && !r.amount && !r.itemId)) { say('글자를 읽지 못했습니다. 다시 찍거나 칸에 입력해 주세요.', true); f.donor.focus(); return; }
+      fill(r);
+      if (r.ambiguous) { say('동명이인이 있습니다. 헌금자 목록에서 교적번호가 붙은 분을 골라 주세요.', true); f.donor.focus(); return; }
+      say(r.amount ? '읽은 내용을 확인하세요. 금액이 맞으면 Enter를 누르면 저장됩니다.' : '금액을 읽지 못했습니다. 금액을 입력해 주세요.', !r.amount);
+      f.amount.focus(); f.amount.select();
+    };
+    const save = () => {
+      if (!num(f.amount.value)) { f.amount.focus(); return toast('금액을 입력해 주세요.', 'err'); }
+      for (const k of ['donor', 'itemId', 'amount', 'method', 'memo']) form[k].value = f[k].value;
+      form.requestSubmit();
+      if (form.amount.value) return; // 저장 안 됨 (오류 안내는 입력 화면이 띄움)
+      fill({}); f.itemId.value = form.itemId.value;
+      $$('.vask', f).forEach(x => x.classList.remove('vask'));
+      say('저장했습니다. 다음 봉투를 찍으세요.');
+      if (stream) live(true);
+      $('#scShot', ov).focus();
+    };
+    f.addEventListener('submit', e => { e.preventDefault(); save(); });
+    $$('input', f).forEach(i => i.addEventListener('input', () => i.classList.remove('vask')));
+    $('#scShot', ov).onclick = () => {
+      if (!stream) return $('#scFile', ov).click();
+      if (!cv.hidden) return live(true); // 다시 찍기
+      if (!v.videoWidth) return say('카메라가 아직 준비되지 않았습니다.', true);
+      show(Scan.toCanvas(v));
+    };
+    $('#scFile', ov).onclick = async () => { const c = await Scan.pickImage(); if (c && ov.isConnected) show(c); };
+    if ($('#scVoice', ov)) $('#scVoice', ov).onclick = e => Voice.listen({
+      anchor: e.target, prompt: I18N.t('예: 김미자, 십일조 30만 원'),
+      onState: on => e.target.classList.toggle('rec', on),
+      onFinal: alts => {
+        const r = alts.map(a => Voice.parseEntry(a, 'in')).sort((a, b) => Voice.score(b) - Voice.score(a))[0];
+        const keep = { who: f.donor.value, amount: num(f.amount.value) };
+        fill(Object.assign({}, r, { who: r.who || keep.who, memberId: r.who ? r.memberId : Members.resolve(keep.who).memberId, amount: r.amount || keep.amount, itemId: r.itemId || f.itemId.value }));
+        if (r.who && !r.memberId) f.donor.value = r.who;
+        f.amount.focus();
+      },
+    });
+    startCam();
+  },
+};
+
+/* ---------------- 🏦 통장 입금 내역 → 헌금 ---------------- */
+const BankIn = {
+  BANKS: /(농협|국민|신한|우리|하나|기업|기업은행|IBK|KB|NH|SC제일|제일|씨티|카카오뱅크|카카오|케이뱅크|토스뱅크|토스|새마을|신협|우체국|수협|부산|대구|경남|광주|전북|제주|산업|저축은행|은행|Web발신|웹발신|국외발신)/g,
+  GENERIC: /^(인터넷|인터넷뱅킹|모바일|스마트뱅킹|스마트|타행|타행이체|당행|이체|입금|대체|CMS|ATM|창구|펌뱅킹|오픈뱅킹|자동이체|FB|MB|IB|전자금융|입금이체|계좌이체|송금|간편송금|무통장|현금|일반|기타)$/i,
+  date(v) {
+    v = String(v ?? '').trim(); if (!v) return '';
+    if (/^\d{5}(\.\d+)?$/.test(v)) v = String(Math.floor(Number(v)));
+    const d = IncImport.date(v); if (d) return d;
+    const m = v.match(/(\d{1,2})[./월-]\s*(\d{1,2})/);
+    if (m) { let y = curYear(); const s = `${y}-${pad(m[1])}-${pad(m[2])}`; return s > today() ? `${y - 1}-${pad(m[1])}-${pad(m[2])}` : s; }
+    return '';
+  },
+  /** 표(2차원 배열) → 입금 줄 [{date, raw, amount}] */
+  fromTable(rows) {
+    rows = rows.map(r => r.map(c => String(c ?? '').trim()));
+    const H = r => r.map(c => Voice.squash(c));
+    let hi = -1, col = {};
+    for (let i = 0; i < Math.min(rows.length, 30) && hi < 0; i++) {
+      const h = H(rows[i]);
+      const dc = h.findIndex(c => /^(거래)?(일시|일자|날짜|년월일)|^거래일|^date|^transactiondate/i.test(c));
+      const ic = h.findIndex(c => /(입금|맡기신|받은금액|deposit|credit)/i.test(c) && !/(출금|찾으신|입금자|입금인|자명)/.test(c));
+      if (dc >= 0 && ic >= 0) {
+        hi = i; col = { d: dc, i: ic, o: h.findIndex(c => /(출금|찾으신|지급|withdraw|debit)/i.test(c)) };
+        const pri = [/입금자|입금인|보낸분|보내신분|의뢰인|송금인/, /기재내용|거래기록|통장표시|받는분/, /내용|적요|메모|비고|description|memo|detail/i];
+        col.n = []; pri.forEach(re => h.forEach((c, j) => { if (re.test(c) && j !== dc && j !== ic && j !== col.o && !col.n.includes(j) && !/(구분|종류|점|은행|잔액)/.test(c)) col.n.push(j); }));
+      }
+    }
+    if (hi < 0) return null;
+    const out = [];
+    for (const r of rows.slice(hi + 1)) {
+      const amount = num(r[col.i]); if (!amount || amount < 0) continue;
+      const date = BankIn.date(r[col.d]); if (!date) continue;
+      const raw = col.n.map(j => r[j]).filter(x => x && !BankIn.GENERIC.test(Voice.squash(x))).join(' ').trim();
+      out.push({ date, raw, amount });
+    }
+    return out;
+  },
+  /** 붙여 넣은 글 → 입금 줄 */
+  fromText(text) {
+    text = String(text || '').replace(/\r/g, '');
+    const lines = text.split('\n').filter(l => l.trim());
+    if (lines.filter(l => l.includes('\t')).length >= 2) { const t = BankIn.fromTable(lines.map(l => l.split('\t'))); if (t) return t; }
+    if (lines.filter(l => l.includes(',')).length >= 2) { const t = BankIn.fromTable(parseCSV(text)); if (t) return t; }
+    // 알림 문자: [Web발신] 또는 빈 줄로 나뉜 덩어리. 나눌 표시가 없으면 줄마다
+    let blocks = text.split(/\n\s*\n|(?=\[(?:Web|웹|국외)발신\])/).map(b => b.trim()).filter(Boolean);
+    if (blocks.length <= 1 && lines.length > 1 && lines.every(l => /입금/.test(l) || !/\d/.test(l)) && lines.filter(l => /입금/.test(l)).length > 1) blocks = lines;
+    const out = [];
+    for (const b of blocks) {
+      if (!/입금/.test(b) || /(출금|결제|승인|지급)\s*[0-9,]+/.test(b) && !/입금\s*[0-9,]+/.test(b)) continue;
+      let t = b.replace(/\[[^\]]*\]/g, ' ');
+      let amount = 0;
+      const a1 = t.match(/입금\s*:?\s*([0-9,]+)\s*원?/) || t.match(/([0-9,]{3,})\s*원\s*입금/);
+      if (a1) { amount = num(a1[1]); t = t.replace(a1[0], ' 입금 '); } else {
+        const ns = [...t.matchAll(/([0-9][0-9,]*)\s*원/g)].filter(x => !/잔액\s*$/.test(t.slice(0, x.index))); if (ns[0]) { amount = num(ns[0][1]); t = t.replace(ns[0][0], ' '); }
+      }
+      if (!amount) continue;
+      let date = '';
+      const dm = t.match(/(\d{4})[./-](\d{1,2})[./-](\d{1,2})/) || t.match(/(?:^|\s)(\d{1,2})[/.-](\d{1,2})(?=\s|$)/);
+      if (dm) { date = BankIn.date(dm[0].trim()); t = t.replace(dm[0], ' '); }
+      t = t.replace(/잔액\s*:?\s*[0-9,]+\s*원?/g, ' ').replace(/\d{1,2}:\d{2}(:\d{2})?/g, ' ').replace(/[0-9*]+-[0-9*-]+|\*{2,}[0-9]*|[0-9]+\*+[0-9*]*/g, ' ')
+        .replace(BankIn.BANKS, ' ').replace(/(입금|잔액|원|님)(?=\s|$)/g, ' ').replace(/[[\]()<>:]/g, ' ');
+      const raw = t.split(/\s+/).filter(w => w && /[가-힣A-Za-z]/.test(w) && !BankIn.GENERIC.test(w)).join(' ');
+      out.push({ date: date || today(), raw, amount });
+    }
+    return out;
+  },
+  /** HTML 표(은행 엑셀 xls가 HTML인 경우) */
+  fromHtml(html) {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const tables = [...doc.querySelectorAll('table')].map(t => [...t.rows].map(r => [...r.cells].map(c => c.textContent.replace(/\s+/g, ' ').trim())));
+    for (const t of tables.sort((a, b) => b.length - a.length)) { const r = BankIn.fromTable(t); if (r) return r; }
+    const all = tables.flat(); return all.length ? BankIn.fromTable(all) : null;
+  },
+  /** 엑셀(xlsx) 첫 시트 → 2차원 배열 (외부 도구 없이 이 기기에서 풀기) */
+  async xlsx(buf) {
+    const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength), dec = new TextDecoder();
+    let e = buf.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error('zip');
+    const files = {}; let p = dv.getUint32(e + 16, true);
+    for (let i = 0, n = dv.getUint16(e + 10, true); i < n; i++) {
+      const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+      files[dec.decode(buf.subarray(p + 46, p + 46 + nl))] = { m: dv.getUint16(p + 10, true), size: dv.getUint32(p + 20, true), off: dv.getUint32(p + 42, true) };
+      p += 46 + nl + xl + cl;
+    }
+    const get = async name => {
+      const f = files[name]; if (!f) return null;
+      const s = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true), data = buf.subarray(s, s + f.size);
+      if (f.m === 0) return dec.decode(data);
+      return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    };
+    const X = s => new DOMParser().parseFromString(s, 'application/xml');
+    const ssx = await get('xl/sharedStrings.xml');
+    const ss = ssx ? [...X(ssx).getElementsByTagName('si')].map(si => [...si.getElementsByTagName('t')].map(t => t.textContent).join('')) : [];
+    const sheet = Object.keys(files).filter(n => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a, b) => parseInt(a.match(/\d+/)) - parseInt(b.match(/\d+/)))[0];
+    if (!sheet) throw new Error('sheet');
+    const rows = [];
+    for (const r of X(await get(sheet)).getElementsByTagName('row')) {
+      const row = [];
+      for (const c of r.getElementsByTagName('c')) {
+        const ref = c.getAttribute('r') || '', L = (ref.match(/^[A-Z]+/) || [''])[0];
+        const ci = L ? [...L].reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1 : row.length;
+        const t = c.getAttribute('t'), v = c.getElementsByTagName('v')[0];
+        row[ci] = t === 's' ? ss[Number(v && v.textContent)] ?? '' : t === 'inlineStr' ? [...c.getElementsByTagName('t')].map(x => x.textContent).join('') : v ? v.textContent : '';
+      }
+      rows.push([...row].map(x => x ?? ''));
+    }
+    return rows;
+  },
+  async fromFile(f) {
+    const buf = new Uint8Array(await f.arrayBuffer());
+    if (buf[0] === 0x50 && buf[1] === 0x4b) return BankIn.fromTable(await BankIn.xlsx(buf));
+    if (buf[0] === 0xd0 && buf[1] === 0xcf) return { err: '이 엑셀 파일(옛 xls 형식)은 바로 읽지 못합니다. 엑셀에서 열어 [다른 이름으로 저장] → "Excel 통합 문서(xlsx)"나 "CSV"로 저장한 뒤 골라 주세요.' };
+    let t = new TextDecoder('utf-8').decode(buf);
+    if (t.includes('\uFFFD')) { try { t = new TextDecoder('euc-kr').decode(buf); } catch (_) { /* utf-8 그대로 */ } }
+    if (/<table/i.test(t)) return BankIn.fromHtml(t);
+    return BankIn.fromText(t);
+  },
+  /** 통장 표시 이름 → 헌금자·항목 */
+  match(raw, defItem) {
+    const s = S(), al = (s.settings.bankAlias || {})[Voice.squash(raw)];
+    if (al) { const m = al.m && s.members.find(x => x.id === al.m); return { donor: m ? Members.inputValue(m.id) : al.n || raw, memberId: m ? m.id : null, itemId: s.incomeItems.some(i => i.id === al.i) ? al.i : defItem, learned: true }; }
+    if (!raw) return { donor: '', itemId: defItem };
+    const r = Voice.parseEntry(raw, 'in');
+    let who = r.who;
+    if (!who) { const w = raw.split(/\s+/).map(x => x.replace(/[0-9]+$/, '')).find(x => /^[가-힣]{2,5}$/.test(x)); who = w || raw; }
+    const res = { itemId: r.itemId || defItem, donor: who };
+    if (r.memberId) { res.memberId = r.memberId; res.donor = Members.inputValue(r.memberId); } else if (r.ambiguous) res.ambiguous = true;
+    return res;
+  },
+  open(redraw) {
+    const s = S(), corp = isCorp(), items = s.incomeItems;
+    const defItem = (items.find(i => /주일|감사|일반/.test(i.name)) || items[0] || {}).id;
+    let rows = [];
+    const m = modal({
+      title: '🏦 통장 입금 내역으로 헌금 입력', wide: true,
+      body: `<p style="margin-top:0">인터넷뱅킹에서 내려받은 거래내역 파일(엑셀·CSV)을 고르거나, 거래내역 표나 입금 알림 문자를 복사해 아래에 붙여 넣으세요. 입금만 골라 교적에서 헌금자를 찾고, 통장에 적힌 말(예: 김미자십일조)로 항목도 찾습니다.</p>
+        <p class="hint">🔒 통장 내역은 이 기기 안에서만 읽습니다. 은행에 접속하거나 외부로 보내지 않으며, 원본은 저장하지 않습니다.</p>
+        <textarea id="bkT" rows="5" style="width:100%" placeholder="여기에 붙여 넣기 (Ctrl+V)"></textarea>
+        <div class="toolbar"><button class="btn" type="button" id="bkFile">📂 거래내역 파일 고르기</button><button class="btn" type="button" id="bkPhoto" hidden>📷 통장·화면 사진</button><button class="btn fin" type="button" id="bkRead">읽기</button>
+          <span class="grow"></span><label>찾지 못하면 <select id="bkItem">${Fin.inOptions(defItem)}</select></label></div>
+        <div id="bkRes"></div>`,
+      buttons: [{ label: '닫기' }],
+    });
+    const ov = m.el, res = $('#bkRes', ov);
+    Scan.canRead().then(ok => { if (ok && typeof LocalAI !== 'undefined' && LocalAI.ist === 'available' && ov.isConnected) $('#bkPhoto', ov).hidden = false; });
+    const key = x => [x.date, x.amount, Voice.squash(x.name)].join('|');
+    const have = new Set(s.incomes.filter(x => x.method === '계좌이체').map(x => key({ date: x.date, amount: x.amount, name: Fin.donor(x) })));
+    const haveNoName = new Set(s.incomes.filter(x => x.method === '계좌이체').map(x => x.date + '|' + x.amount));
+    const show = list => {
+      if (list && list.err) { res.innerHTML = `<p class="err-s">${esc(I18N.t(list.err))}</p>`; return; }
+      if (!list || !list.length) { res.innerHTML = `<p class="err-s">${esc(I18N.t('입금 내역을 찾지 못했습니다. 거래일·입금액 열이 있는 거래내역이나 입금 알림 문자를 넣어 주세요.'))}</p>`; return; }
+      const di = $('#bkItem', ov).value;
+      rows = list.map(x => { const mt = BankIn.match(x.raw, di), name = mt.memberId ? (s.members.find(y => y.id === mt.memberId) || {}).name : mt.donor; const dup = have.has(key({ date: x.date, amount: x.amount, name })) || (!x.raw && haveNoName.has(x.date + '|' + x.amount)); return Object.assign({}, x, mt, { dup, auto: { donor: mt.donor, itemId: mt.itemId } }); });
+      const st = r => r.dup ? `<span class="badge">${esc(I18N.t('이미 입력됨'))}</span>` : r.ambiguous ? `<span class="badge b-red">${esc(I18N.t('동명이인 확인'))}</span>` : r.memberId ? `<span class="badge b-green">${esc(I18N.t(r.learned ? '지난번처럼 연결' : '교적 연결'))}</span>` : r.donor ? `<span class="badge b-red">${esc(I18N.t(corp ? '명부외' : '교적외'))}</span>` : `<span class="badge b-red">${esc(I18N.t('이름 없음'))}</span>`;
+      res.innerHTML = `<div class="card" style="margin-top:10px"><p><span>입금 ${rows.length}건 · 합계</span> <b>${won(rows.reduce((a, r) => a + r.amount, 0))}원</b> · <span>주황색 칸을 확인하세요. 이름·항목을 고치면 다음번에는 그대로 연결합니다.</span></p>
+        <div class="tbl-wrap tbl-scroll" style="max-height:52vh"><table class="tbl" id="bkTbl"><thead><tr><th><input type="checkbox" id="bkAll" checked></th><th>날짜</th><th>통장 표시</th><th>헌금자</th><th>항목</th><th class="r">금액</th><th>확인</th></tr></thead><tbody>
+        ${rows.map((r, i) => `<tr data-i="${i}"><td class="c"><input type="checkbox" class="bkOn" ${r.dup ? '' : 'checked'}></td><td><input type="date" class="bkD" value="${r.date}"></td><td class="nt">${esc(r.raw || '')}</td>
+          <td><input class="bkN${r.memberId || r.dup ? '' : ' vask'}" list="dl-members" value="${esc(r.donor || '')}" placeholder="비우면 무명"></td><td><select class="bkI">${Fin.inOptions(r.itemId)}</select></td><td class="r nv">${won(r.amount)}</td><td>${st(r)}</td></tr>`).join('')}
+        </tbody></table></div>
+        <div class="actions" style="justify-content:flex-end;margin-top:10px"><button class="btn fin" type="button" id="bkGo">선택한 내역 입력</button></div></div>`;
+      $$('.bkN', res).forEach(i => i.addEventListener('input', () => i.classList.remove('vask')));
+      $('#bkAll', res).onchange = e => $$('.bkOn', res).forEach(c => { c.checked = e.target.checked; });
+      $('#bkGo', res).onclick = go;
+    };
+    const go = async () => {
+      const pick = $$('#bkTbl tbody tr', res).filter(tr => $('.bkOn', tr).checked);
+      if (!pick.length) return toast('입력할 내역을 고르세요.', 'err');
+      const recs = [], learn = {};
+      for (const tr of pick) {
+        const r = rows[Number(tr.dataset.i)], nEl = $('.bkN', tr), dn = nEl.value.trim(), it = $('.bkI', tr).value, date = $('.bkD', tr).value;
+        if (!date) { $('.bkD', tr).focus(); return toast('날짜를 입력해 주세요.', 'err'); }
+        const who = Members.resolve(dn);
+        if (who.error) { nEl.classList.add('vask'); nEl.focus(); return toast(who.error, 'err'); }
+        const rec = { id: uid(), date, itemId: it, memberId: who.memberId, name: who.name || '무명', amount: r.amount, method: '계좌이체', memo: r.raw && Voice.squash(r.raw) !== Voice.squash(who.name || '') ? I18N.t('통장') + ': ' + r.raw : '' };
+        if (corp) rec.fund = Corp.defFund();
+        recs.push(rec);
+        if (r.raw && (dn !== r.auto.donor || it !== r.auto.itemId)) learn[Voice.squash(r.raw)] = { m: who.memberId || '', n: who.name || '', i: it };
+      }
+      const id = 'imp' + Date.now().toString(36);
+      await App.bulk(() => {
+        for (const rec of recs) { rec.imp = id; if (typeof Appr !== 'undefined') Appr.stamp(rec, 'inc'); s.incomes.push(rec); }
+        const al = s.settings.bankAlias || (s.settings.bankAlias = {});
+        Object.assign(al, learn);
+        const ks = Object.keys(al); if (ks.length > 500) ks.slice(0, ks.length - 500).forEach(k => delete al[k]);
+        s.settings.lastImp = { id, at: new Date().toISOString(), n: recs.length };
+        Store.save();
+      });
+      m.close(); refreshDatalist();
+      toast(I18N.t('통장 입금 {0}건을 헌금으로 입력했습니다.').replace('{0}', recs.length));
+      const ds = recs.map(r => r.date).sort();
+      redraw && redraw(ds[0], ds[ds.length - 1]);
+    };
+    $('#bkRead', ov).onclick = () => show(BankIn.fromText($('#bkT', ov).value));
+    $('#bkT', ov).addEventListener('paste', () => setTimeout(() => show(BankIn.fromText($('#bkT', ov).value)), 0));
+    $('#bkFile', ov).onclick = async () => {
+      const f = await pickFile('.xlsx,.xls,.csv,.txt,.html,.htm'); if (!f) return;
+      try { show(await BankIn.fromFile(f)); } catch (_) { show({ err: '파일을 읽지 못했습니다. 엑셀에서 CSV로 저장해 다시 골라 주세요.' }); }
+    };
+    $('#bkPhoto', ov).onclick = async () => {
+      const c = await Scan.pickImage(); if (!c) return;
+      res.innerHTML = `<p class="hint">${esc(I18N.t('사진을 읽는 중입니다…'))}</p>`;
+      try {
+        const o = await LocalAI.see(c, '은행 통장 또는 거래내역 화면 사진이다. 입금된 줄만 골라 날짜(YYYY-MM-DD), 입금자·내용, 입금액(숫자)을 읽어라. 출금은 빼고, 보이지 않으면 빈 목록.',
+          { type: 'object', properties: { rows: { type: 'array', items: { type: 'object', properties: { date: { type: 'string' }, name: { type: 'string' }, amount: { type: 'string' } }, required: ['date', 'name', 'amount'] } } }, required: ['rows'] });
+        show((o.rows || []).map(x => ({ date: BankIn.date(x.date) || today(), raw: String(x.name || '').trim(), amount: num(x.amount) })).filter(x => x.amount > 0));
+      } catch (_) { show({ err: '사진을 읽지 못했습니다. 거래내역 파일이나 붙여 넣기를 써 주세요.' }); }
+    };
+  },
+};
 
 </script>
 <script>
