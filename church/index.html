@@ -311,6 +311,8 @@ body.demo #saveInd{display:none}
 .voice-entry .chk{display:flex;flex-direction:row;gap:6px;align-items:center;font-size:13px;color:#444;white-space:nowrap}
 #lVoice.rec{background:#e5484d;border-color:#e5484d;color:#fff;animation:vpulse 1s infinite}
 .voice-entry .chk input{width:auto}
+.vfill.rec,[data-a=vadd].rec{background:#e5484d;border-color:#e5484d;color:#fff;animation:vpulse 1s infinite}
+.vfilled{box-shadow:0 0 0 2px #6aa9ff;background:#f2f8ff!important;transition:box-shadow .3s}
 
 </style>
 </head>
@@ -2449,6 +2451,12 @@ window.APP_EDITION = 'church';
 "알아듣지 못한 항목":"Not understood",
 "Enter를 누르면 저장됩니다":"press Enter to save",
 "수입·지출 기록 화면에서는 [🎤 말로 입력]을 누르고 \"김미자, 십일조 30만 원\"처럼 한 번에 말하면 헌금자·항목·금액이 함께 채워집니다. [바로 저장·계속 듣기]를 켜면 저장한 뒤 다음 분을 계속 듣고, \"그만\"이라고 말하면 멈춥니다. 동명이인이거나 이름·금액을 못 알아들으면 저장하지 않고 멈춥니다.":"On the income and expense screens, press [🎤 Speak entry] and say everything at once, like \"Kim Mija, tithe 300,000\", to fill in donor, item and amount together. With [Save at once · keep listening] on, it saves and keeps listening for the next person; say \"stop\" to end. If a name is shared by several members, or the name or amount is not understood, it stops without saving.",
+"🎤 말로 새로 입력":"🎤 New by voice",
+"🎤 말로 채우기":"🎤 Fill by voice",
+"입력할 내용을 한 번에 말씀하세요":"Say everything you want to enter at once",
+"채울 내용을 찾지 못했습니다. 다시 말씀해 주세요.":"Nothing to fill was recognized. Please say it again.",
+"{0}개 칸을 채웠습니다. 확인한 뒤 저장해 주세요.":"Filled {0} fields. Please check them, then save.",
+"새신자·심방·태신자·교적·행사 같은 행정 화면에서는 [🎤 말로 새로 입력]을 누르고 \"김개똥 1965년 2월 1일생으로 초신자이고 현재 교육중에 있음\"처럼 말하면, 새 입력 창이 열리고 이름·날짜·전화·선택 칸이 채워지며 나머지 말은 메모 칸에 들어갑니다. \"주소 …\", \"인도자 …\"처럼 칸 이름을 먼저 말하면 그 칸에 들어갑니다. 저장은 확인한 뒤 직접 누릅니다.":"On administration screens such as newcomers, visits, prospects, members and events, press [🎤 New by voice] and say something like \"Kim Gaettong, born February 1, 1965, a new believer currently in training\". A new entry window opens with name, dates, phone numbers and choice fields filled in, and the rest goes into the memo field. Say a field name first, like \"address …\" or \"guide …\", to put words into that field. Check and press Save yourself.",
 "후원 영수증":"Donation receipts",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Prints a general donation receipt per donor for the year's gifts. Choose which income items count in [Items].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Check the organization details for receipts (name, address, representative) in Settings.",
@@ -5039,6 +5047,12 @@ window.APP_EDITION = 'church';
 "알아듣지 못한 항목":"未识别的项目",
 "Enter를 누르면 저장됩니다":"按 Enter 保存",
 "수입·지출 기록 화면에서는 [🎤 말로 입력]을 누르고 \"김미자, 십일조 30만 원\"처럼 한 번에 말하면 헌금자·항목·금액이 함께 채워집니다. [바로 저장·계속 듣기]를 켜면 저장한 뒤 다음 분을 계속 듣고, \"그만\"이라고 말하면 멈춥니다. 동명이인이거나 이름·금액을 못 알아들으면 저장하지 않고 멈춥니다.":"在收入·支出记录画面按[🎤 语音录入]，像\"金美子，十一奉献 30万\"这样一次说完，即可同时填入奉献者、项目和金额。开启[立即保存·继续收听]后，保存后会继续收听下一位，说\"停止\"即停止。遇到同名者或未能识别姓名、金额时，不保存并停止。",
+"🎤 말로 새로 입력":"🎤 语音新建",
+"🎤 말로 채우기":"🎤 语音填写",
+"입력할 내용을 한 번에 말씀하세요":"请一次说出要输入的内容",
+"채울 내용을 찾지 못했습니다. 다시 말씀해 주세요.":"未找到可填写的内容，请再说一次。",
+"{0}개 칸을 채웠습니다. 확인한 뒤 저장해 주세요.":"已填写 {0} 个栏目，请确认后保存。",
+"새신자·심방·태신자·교적·행사 같은 행정 화면에서는 [🎤 말로 새로 입력]을 누르고 \"김개똥 1965년 2월 1일생으로 초신자이고 현재 교육중에 있음\"처럼 말하면, 새 입력 창이 열리고 이름·날짜·전화·선택 칸이 채워지며 나머지 말은 메모 칸에 들어갑니다. \"주소 …\", \"인도자 …\"처럼 칸 이름을 먼저 말하면 그 칸에 들어갑니다. 저장은 확인한 뒤 직접 누릅니다.":"在新家人·探访·预备信徒·教籍·活动等行政画面按[🎤 语音新建]，像\"金开东 1965年2月1日生，初信者，目前正在培训中\"这样说，就会打开新输入窗口，填入姓名、日期、电话和选项栏，其余内容进入备注栏。先说栏目名称（如\"地址 …\"\"引导者 …\"）即可填入该栏。请确认后自行保存。",
 "후원 영수증":"捐款收据",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"按捐款人汇总全年捐款并打印一般捐款收据。收据对象项目在[基础项目]中指定。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"请在设置中确认收据所需的机构信息(名称、地址、负责人)。",
@@ -7629,6 +7643,12 @@ window.APP_EDITION = 'church';
 "알아듣지 못한 항목":"認識できなかった項目",
 "Enter를 누르면 저장됩니다":"Enter で保存します",
 "수입·지출 기록 화면에서는 [🎤 말로 입력]을 누르고 \"김미자, 십일조 30만 원\"처럼 한 번에 말하면 헌금자·항목·금액이 함께 채워집니다. [바로 저장·계속 듣기]를 켜면 저장한 뒤 다음 분을 계속 듣고, \"그만\"이라고 말하면 멈춥니다. 동명이인이거나 이름·금액을 못 알아들으면 저장하지 않고 멈춥니다.":"収入・支出記録画面で[🎤 音声で入力]を押し、「キム・ミジャ、十分の一献金 30万ウォン」のように一度に話すと、献金者・項目・金額がまとめて入ります。[すぐ保存・続けて聞く]をオンにすると保存後に次の方を続けて聞き、「やめて」と言うと止まります。同姓同名の方がいる場合や、名前・金額を認識できない場合は保存せずに止まります。",
+"🎤 말로 새로 입력":"🎤 音声で新規入力",
+"🎤 말로 채우기":"🎤 音声で入力",
+"입력할 내용을 한 번에 말씀하세요":"入力する内容をまとめてお話しください",
+"채울 내용을 찾지 못했습니다. 다시 말씀해 주세요.":"入力できる内容が見つかりませんでした。もう一度お話しください。",
+"{0}개 칸을 채웠습니다. 확인한 뒤 저장해 주세요.":"{0}個の欄を入力しました。確認してから保存してください。",
+"새신자·심방·태신자·교적·행사 같은 행정 화면에서는 [🎤 말로 새로 입력]을 누르고 \"김개똥 1965년 2월 1일생으로 초신자이고 현재 교육중에 있음\"처럼 말하면, 새 입력 창이 열리고 이름·날짜·전화·선택 칸이 채워지며 나머지 말은 메모 칸에 들어갑니다. \"주소 …\", \"인도자 …\"처럼 칸 이름을 먼저 말하면 그 칸에 들어갑니다. 저장은 확인한 뒤 직접 누릅니다.":"新来者・訪問・伝道対象者・教籍・行事などの行政画面で[🎤 音声で新規入力]を押し、「キム・ゲットン 1965年2月1日生まれ、初信者で現在教育中」のように話すと、新しい入力画面が開いて名前・日付・電話・選択欄が入り、残りはメモ欄に入ります。「住所 …」「導き手 …」のように欄の名前を先に言うとその欄に入ります。保存は確認してからご自身で押してください。",
 "후원 영수증":"寄付受領書",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"1年間の寄付を寄付者ごとにまとめ、一般の寄付受領書を印刷します。対象項目は[基礎項目]で指定します。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"受領書に載る団体情報(名称・住所・代表者)を環境設定で確認してください。",
@@ -10219,6 +10239,12 @@ window.APP_EDITION = 'church';
 "알아듣지 못한 항목":"No se entendió",
 "Enter를 누르면 저장됩니다":"pulse Enter para guardar",
 "수입·지출 기록 화면에서는 [🎤 말로 입력]을 누르고 \"김미자, 십일조 30만 원\"처럼 한 번에 말하면 헌금자·항목·금액이 함께 채워집니다. [바로 저장·계속 듣기]를 켜면 저장한 뒤 다음 분을 계속 듣고, \"그만\"이라고 말하면 멈춥니다. 동명이인이거나 이름·금액을 못 알아들으면 저장하지 않고 멈춥니다.":"En las pantallas de ingresos y gastos, pulse [🎤 Dictar registro] y diga todo de una vez, como \"Kim Mija, diezmo 300,000\", para rellenar donante, concepto e importe. Con [Guardar al instante · seguir escuchando] activado, guarda y sigue escuchando a la siguiente persona; diga \"basta\" para terminar. Si varios miembros comparten el nombre o no se entiende el nombre o el importe, se detiene sin guardar.",
+"🎤 말로 새로 입력":"🎤 Nuevo por voz",
+"🎤 말로 채우기":"🎤 Rellenar por voz",
+"입력할 내용을 한 번에 말씀하세요":"Diga de una vez todo lo que quiere introducir",
+"채울 내용을 찾지 못했습니다. 다시 말씀해 주세요.":"No se reconoció nada que rellenar. Dígalo de nuevo.",
+"{0}개 칸을 채웠습니다. 확인한 뒤 저장해 주세요.":"Se rellenaron {0} campos. Revíselos y guarde.",
+"새신자·심방·태신자·교적·행사 같은 행정 화면에서는 [🎤 말로 새로 입력]을 누르고 \"김개똥 1965년 2월 1일생으로 초신자이고 현재 교육중에 있음\"처럼 말하면, 새 입력 창이 열리고 이름·날짜·전화·선택 칸이 채워지며 나머지 말은 메모 칸에 들어갑니다. \"주소 …\", \"인도자 …\"처럼 칸 이름을 먼저 말하면 그 칸에 들어갑니다. 저장은 확인한 뒤 직접 누릅니다.":"En pantallas administrativas como recién llegados, visitas, interesados, miembros y eventos, pulse [🎤 Nuevo por voz] y diga algo como \"Kim Gaettong, nacido el 1 de febrero de 1965, nuevo creyente en formación\". Se abre una ventana nueva con nombre, fechas, teléfonos y opciones rellenados, y el resto va a la nota. Diga primero el nombre del campo, como \"dirección …\" o \"guía …\", para rellenarlo. Revise y pulse Guardar usted mismo.",
 "후원 영수증":"Recibos de donación",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Imprime un recibo general por donante con las donaciones del año. Los conceptos incluidos se eligen en [Conceptos].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Revise en Configuración los datos de la organización para los recibos (nombre, dirección, representante).",
@@ -11375,7 +11401,7 @@ function editModal({ title, fields, data = {}, wide = true, onSave, extraTop = '
       { label: '취소' },
       { label: '저장', cls: 'primary', onClick: (close, ov) => { const v = readForm(ov, fields); if (!v) return; if (onSave(v, ov) !== false) close(); } },
     ],
-    onOpen: ov => ov.addEventListener('keydown', e => { if (e.key === 'Enter' && e.ctrlKey) $('.modal-f .primary', ov).click(); }),
+    onOpen: ov => { ov.addEventListener('keydown', e => { if (e.key === 'Enter' && e.ctrlKey) $('.modal-f .primary', ov).click(); }); if (typeof Voice !== 'undefined') Voice.attachModal(ov, fields); },
   });
 }
 
@@ -11566,6 +11592,7 @@ function crudView(cfg) {
       },
     });
     $('[data-a=add]', el).onclick = () => edit(null);
+    if (params.new) { history.replaceState(null, '', location.hash.split('?')[0]); setTimeout(() => edit(null), 0); } // 메인 화면의 [＋ 등록]에서 바로 입력 창
     if (cfg.bindTools) cfg.bindTools(el);
     $('[data-a=print]', el).onclick = () => printTables(cfg.title, [{ cols: cfg.cols, rows: rowsNow() }], { landscape: cfg.printLandscape });
     $('[data-a=csv]', el).onclick = () => downloadCSV(cfg.title, [{ cols: cfg.cols, rows: rowsNow() }]);
@@ -13893,7 +13920,7 @@ Views.chome = el => {
     ? `<span class="badge b-green">지정 ${fmtD(ch.pboDate)}</span> 영수증 발급기간 ${fmtD(ch.pboFrom) || '?'} ~ ${fmtD(ch.pboTo) || '?'}`
     : '<span class="badge b-amber">지정일 미입력</span> 환경설정 → 법인 정보에 공익법인 지정일을 입력하세요. 지정기간은 지정일이 속한 해의 1월 1일부터 6년이므로, 지정받은 해의 기부금도 영수증 대상입니다.';
   el.innerHTML = (un ? Appr.notice() + BCtl.notice() : '') + `<div class="page-head"><div><h2>${esc(ch.name || '사단법인')}</h2><p class="muted">${esc([ch.authority && '주무관청 ' + ch.authority, ch.pastor && '대표 ' + ch.pastor].filter(Boolean).join(' · '))} · ${fmtDate(t)}</p></div>
-      <div class="actions">${App.allowed({ p: 'cmembers' }) ? `<button class="btn primary" onclick="location.hash='#/cmembers'">＋ 회원 등록</button>` : ''}${un ? `<button class="btn fin" onclick="location.hash='#/income'">＋ 후원금 입력</button>` : ''}</div></div>
+      <div class="actions">${App.allowed({ p: 'cmembers' }) ? `<button class="btn primary" onclick="location.hash='#/cmembers?new=1'">＋ 회원 등록</button>` : ''}${un ? `<button class="btn fin" onclick="location.hash='#/income'">＋ 후원금 입력</button>` : ''}</div></div>
     <div class="grid4" style="margin-bottom:14px">
       <div class="stat"><div class="k">회원·후원자</div><div class="v">${act.length}<small>명</small></div><div class="d">${MEMBER_KINDS.map(k => `${k} ${act.filter(m => m.kind === k).length}`).join(' · ')}</div></div>
       ${un ? `<div class="stat fin"><div class="k">정기후원 (이번 달 약정)</div><div class="v">${won(spAmt)}<small>원</small></div><div class="d">${sps.length}건 중 납부 ${spPaidN}건 · 미납 ${sps.length - spPaidN}건</div></div>
@@ -15842,7 +15869,10 @@ const Voice = {
       if (e.key !== 'F8' || !Voice.on()) return;
       const t = document.activeElement;
       if (Voice.rec) { e.preventDefault(); Voice.cont = false; Voice.stop(); return; }
-      if (Voice.inSentence(t) || (Voice.page && !Voice.eligible(t) && !$('.overlay'))) { e.preventDefault(); Voice.page.start(); return; }
+      if (Voice.inSentence(t) || (Voice.page && Voice.page.form.isConnected && !Voice.eligible(t) && !$('.overlay'))) { e.preventDefault(); Voice.page.start(); return; }
+      const ov = [...document.querySelectorAll('.overlay')].pop();
+      if (ov && ov._vfields && !Voice.eligible(t)) { e.preventDefault(); Voice.fillListen(ov); return; }
+      if (!ov && Voice.addBtn && Voice.addBtn.isConnected && !Voice.eligible(t)) { e.preventDefault(); Voice.addBtn.click(); return; }
       if (Voice.eligible(t)) { e.preventDefault(); Voice.target = t; Voice.start(t); }
     });
   },
@@ -16025,6 +16055,153 @@ const Voice = {
   /** 알아들은 정도 (여러 후보 중 고르기) */
   score: r => (r.memberId ? 4 : r.who ? 2 : 0) + (r.itemId ? 2 : 0) + (r.amount ? 3 : 0) - (r.ambiguous ? 1 : 0),
 
+  /* ---------- 행정 서식: 말한 문장으로 입력 창 칸 채우기 ---------- */
+  /** 화면 위쪽 [＋ 새로 추가] 옆에 [🎤 말로 새로 입력] 단추를 붙임 (App.route 뒤에 호출) */
+  decorate(el) {
+    Voice.addBtn = null;
+    if (!Voice.on() || !el) return;
+    const add = [...el.querySelectorAll('.page-head .actions .btn.primary')].find(b => /^＋/.test(b.textContent.trim()));
+    if (!add || el.querySelector('[data-a=vadd]')) return;
+    const b = document.createElement('button');
+    b.className = 'btn'; b.dataset.a = 'vadd'; b.type = 'button'; b.textContent = '🎤 말로 새로 입력'; b.title = 'F8';
+    b.onclick = () => { Voice.pendingFill = true; add.click(); setTimeout(() => { Voice.pendingFill = false; }, 1500); };
+    add.before(b); Voice.addBtn = b;
+  },
+  /** editModal 이 열릴 때: [🎤 말로 채우기] 단추를 붙이고, 말로 새로 입력이면 바로 듣기 */
+  attachModal(ov, fields) {
+    if (!Voice.on() || !fields || !fields.some(f => f.k && !f.section && f.type !== 'html')) return;
+    ov._vfields = fields;
+    const f = $('.modal-f', ov), b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn vfill'; b.textContent = '🎤 말로 채우기'; b.title = 'F8';
+    b.style.marginRight = 'auto';
+    b.onclick = () => Voice.fillListen(ov);
+    f.prepend(b);
+    if (Voice.pendingFill) { Voice.pendingFill = false; setTimeout(() => Voice.fillListen(ov), 120); }
+  },
+  fillListen(ov) {
+    if (!ov.isConnected) return;
+    if (Voice.rec) return Voice.stop();
+    const b = $('.vfill', ov);
+    Voice.listen({
+      anchor: b, prompt: I18N.t('입력할 내용을 한 번에 말씀하세요'),
+      onState: on => b && b.classList.toggle('rec', on),
+      onFinal: alts => {
+        const res = alts.map(a => Voice.fillPlan(ov, ov._vfields, a)).sort((x, y) => y.n - x.n)[0];
+        if (!res.n) { toast('채울 내용을 찾지 못했습니다. 다시 말씀해 주세요.', 'err'); return; }
+        Voice.applyPlan(ov, res);
+        toast(`🎤 ${I18N.t('{0}개 칸을 채웠습니다. 확인한 뒤 저장해 주세요.').replace('{0}', res.n)}`);
+      },
+    });
+  },
+  /** 날짜 말을 YYYY-MM-DD 로: "1965년 2월 1일", "천구백육십오년 이월 일일", "65년 2월 1일", "2월 1일", "오늘·어제" */
+  DATE_RE: /(?:([0-9일이삼사오육칠팔구십백천]+)\s*년\s*)?([0-9일이삼사오육칠팔구십]+)\s*월\s*([0-9일이삼사오육칠팔구십]+)\s*일|(\d{4})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})|(오늘|어제|그저께|내일|모레)/,
+  toDate(m) {
+    if (m[7]) { const d = new Date(); d.setDate(d.getDate() - { 오늘: 0, 어제: 1, 그저께: 2, 내일: -1, 모레: -2 }[m[7]]); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    const n = s => (/^\d+$/.test(s) ? Number(s) : Voice.parseAmount(s));
+    let y = m[4] ? Number(m[4]) : m[1] ? n(m[1]) : new Date().getFullYear(), mo = n(m[5] || m[2]), d = n(m[6] || m[3]);
+    if (y !== null && y < 100) y += y > (new Date().getFullYear() % 100) ? 1900 : 2000;
+    if (!y || !mo || !d || mo > 12 || d > 31) return null;
+    return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  },
+  /** 말한 문장 → { vals: {칸: 값}, memoKey, memo, n } (화면은 아직 안 바꿈) */
+  fillPlan(ov, fields, raw) {
+    fields = fields.filter(f => f.k && !f.section && f.type !== 'html');
+    const vals = {}, used = new Set();
+    let t = ' ' + String(raw || '').replace(/[“”"]/g, ' ') + ' ';
+    const X = '\u0001';
+    const rx = w => new RegExp(String(w).split('').filter(c => c.trim()).map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*'));
+    const take = (m, extra = 0) => { t = t.slice(0, m.index) + X + t.slice(m.index + m[0].length + extra); };
+    const lab = f => String(f.label || '').replace(/\(.*?\)/g, '').trim();
+    const set = (f, v) => { if (v === '' || v == null || used.has(f.k)) return false; vals[f.k] = v; used.add(f.k); return true; };
+    // 맨 앞의 명령 말 ("새신자", "새로 추가", "등록" …)
+    const title = ($('.modal-h h3', ov)?.textContent || '').split(/[—\-]/)[0].replace(/관리|기록/g, '').trim();
+    t = t.replace(new RegExp('^\\s*(' + [title, title.replace(/\s/g, ''), '새로', '새', '추가', '등록', '입력'].filter(Boolean).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=[\\s,]|$)(\\s*(을|를|로|하고|추가|등록|입력)(?=[\\s,]|$))*', ''), ' ');
+    // 1) 날짜
+    const dates = fields.filter(f => f.type === 'date');
+    for (let guard = 0; guard < 4; guard++) {
+      const m = t.match(Voice.DATE_RE); if (!m) break;
+      const v = Voice.toDate(m); const after = t.slice(m.index + m[0].length, m.index + m[0].length + 3), before = t.slice(Math.max(0, m.index - 8), m.index);
+      const isBirth = /^\s*(생|출생)/.test(after) || /(생일|생년월일|출생)\s*(은|는|이|:)?\s*$/.test(before);
+      let f = isBirth ? dates.find(x => /생/.test(lab(x)) && !used.has(x.k)) : dates.find(x => lab(x) && new RegExp(lab(x).replace(/일$/, '') + '\\s*(일|날짜|일자)?\\s*(은|는|:)?\\s*$').test(before) && !used.has(x.k));
+      if (!f) f = dates.find(x => !/생/.test(lab(x)) && !used.has(x.k));
+      take(m, isBirth ? (after.match(/^\s*(생|출생)/) || [''])[0].length : 0);
+      if (f && v) set(f, v);
+    }
+    // 2) 전화·이메일
+    const tels = fields.filter(f => f.type === 'tel' || /휴대폰|전화|연락처/.test(lab(f)));
+    for (const m of [...t.matchAll(/0\d{1,2}[\s\-.]?\d{3,4}[\s\-.]?\d{4}/g)].reverse()) {
+      const v = m[0].replace(/[\s.]/g, '-').replace(/-+/g, '-').replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+      const f = /^01/.test(m[0]) ? tels.find(x => /휴대|핸드폰|연락/.test(lab(x)) && !used.has(x.k)) || tels.find(x => !used.has(x.k)) : tels.find(x => !/휴대/.test(lab(x)) && !used.has(x.k)) || tels.find(x => !used.has(x.k));
+      if (f && set(f, v)) take(m);
+    }
+    const em = t.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/); const ef = fields.find(f => f.type === 'email');
+    if (em && ef && set(ef, em[0])) take(em);
+    // 4) "칸이름 값" (예: 주소 서울시 …, 인도자 홍길동) — 다른 칸 이름·쉼표·마침표에서 끊고, 칸마다 낱말 수 제한
+    const TITLE = /^(집사님|권사님|장로님|성도님|목사님|전도사님|집사|권사|장로|성도|목사|전도사|님|씨)$/;
+    const optWords = [];
+    fields.filter(f => f.type === 'select' || f.type === 'list').forEach(f => (typeof f.options === 'function' ? f.options() : f.options || []).forEach(o => { const l = String(Array.isArray(o) ? o[1] : o).replace(/\(.*?\)/g, ''); if (l.length >= 2) optWords.push(l); }));
+    const allLabs = [...fields.map(lab).filter(l => l.length >= 2), ...optWords];
+    const textF = fields.filter(f => !used.has(f.k) && !['date', 'select', 'textarea', 'money', 'number'].includes(f.type) && lab(f).length >= 2);
+    const labs = textF.map(f => ({ f, m: t.match(rx(lab(f))) })).filter(x => x.m).sort((a, b) => a.m.index - b.m.index);
+    for (const { f } of labs) {
+      const cur = t.match(rx(lab(f))); if (!cur) continue;
+      const from = cur.index + cur[0].length, rest = t.slice(from);
+      const stops = [rest.indexOf(X), rest.search(/[,.。]|이고|이며|그리고/), ...allLabs.filter(l => l !== lab(f) && !(f.k === 'name' && optWords.includes(l))).map(l => { const mm = rest.match(rx(l)); return mm && mm.index > 0 ? mm.index : -1; })].filter(i => i >= 0);
+      let end = stops.length ? Math.min(...stops) : rest.length;
+      const person = f.type === 'member' || /자$|인도자|담당|기도자|심방자|전도자|이름|성명/.test(lab(f));
+      const maxW = person ? 1 : /주소/.test(lab(f)) ? 8 : 4;
+      const words = [...rest.slice(0, end).matchAll(/\S+/g)].filter(x => !/^(은|는|이|가|:|은요|는요)$/.test(x[0]));
+      if (/말씀|본문|성경/.test(lab(f))) { let n = 1; while (words[n] && /^[0-9일이삼사오육칠팔구십백]+\s*(편|장|절)|^\d|^[~\-:]|^(장|절|편)$/.test(words[n][0])) n++; if (words[n]) end = Math.min(end, words[n - 1].index + words[n - 1][0].length); }
+      else if (person && words[1] && TITLE.test(words[1][0])) end = Math.min(end, words[1].index + words[1][0].length);
+      else if (words.length > maxW) end = Math.min(end, words[maxW - 1].index + words[maxW - 1][0].length);
+      let v = rest.slice(0, end).replace(/^\s*(은|는|이|가|:|은요|는요)\s+/, '').replace(/^\s*(은|는|:)/, '').replace(/(입니다|이에요|예요|이요|요)\s*$/, '').trim();
+      if (person) v = v.split(/\s+/)[0] || '';
+      if (f.type === 'member') { const r = Members.resolve(v); v = r.memberId ? Members.inputValue(r.memberId) : v; }
+      if (v && set(f, v)) t = t.slice(0, cur.index) + X + t.slice(from + end);
+    }
+    // 3) 선택 칸: 선택지 말이 나오면 (긴 것부터). 한 글자 선택지는 바꿔 말한 표현으로만
+    const SYN = { 남: ['남자', '남성', '형제'], 여: ['여자', '여성', '자매'], 기혼: ['결혼했', '기혼'], 미혼: ['미혼', '결혼안', '결혼 안'] };
+    const opts = [];
+    fields.filter(f => f.type === 'select' || f.type === 'list').forEach(f => (typeof f.options === 'function' ? f.options() : f.options || []).forEach(o => {
+      const [val, l] = Array.isArray(o) ? o : [o, o]; if (val === '' || val == null) return;
+      const words = [...(String(l).length >= 2 ? [String(l), String(l).replace(/\(.*?\)/g, '')] : []), ...(SYN[l] || [])].filter(w => w && w.length >= 2);
+      words.forEach(w => opts.push([w, f, val]));
+    }));
+    opts.sort((a, b) => b[0].length - a[0].length);
+    for (const [w, f, val] of opts) { if (used.has(f.k)) continue; const m = t.match(rx(w)); if (m && set(f, val)) take(m); }
+    // 5) 금액 칸: "예산 50만원" 처럼 칸 이름이 없으면 단위가 붙은 금액 하나를 첫 금액 칸에
+    for (const f of fields.filter(f => f.type === 'money' && !used.has(f.k))) {
+      const m = t.match(new RegExp(rx(lab(f)).source + '\\s*(은|는|:)?\\s*([0-9,일이삼사오육칠팔구십백천만억]+\\s*원)')) || t.match(/([0-9,일이삼사오육칠팔구십백천만억]+)\s*원/);
+      if (!m) continue; const v = Voice.parseAmount(m[m.length - 1]); if (v && set(f, v)) take(m);
+    }
+    // 6) 교인 칸: 교적 이름이 나오면 (긴 이름부터)
+    const memF = fields.filter(f => f.type === 'member' && !used.has(f.k));
+    if (memF.length) {
+      const names = [...new Set(S().members.map(m => m.name).filter(n => n && n.length >= 2))].sort((a, b) => b.length - a.length);
+      for (const f of memF) { const n = names.find(x => t.includes(x)); if (!n) break; const same = S().members.filter(m => m.name === n); set(f, same.length === 1 ? Members.inputValue(same[0].id) : n); t = t.replace(new RegExp(n + '\\s*(집사님|권사님|장로님|성도님|목사님|전도사님|집사|권사|장로|성도|목사|전도사|님)?'), X); }
+    }
+    // 7) 이름 칸: 남은 말의 맨 앞 이름
+    const nameF = fields.find(f => !used.has(f.k) && (f.k === 'name' || /^(이름|성명)$/.test(lab(f))));
+    if (nameF) { const m = t.match(/^[\s\u0001]*([가-힣]{2,4})(씨|님|성도|형제|자매)?(?=[\s,\u0001]|$)/) || t.match(/([가-힣]{2,4})(씨|님|성도)(?=[\s,\u0001]|$)/); if (m && set(nameF, m[1])) take(m); }
+    // 8) 남은 말 → 메모(여러 줄) 칸
+    const memoF = fields.find(f => f.type === 'textarea' && !used.has(f.k) && /memo|content|note|result/.test(f.k)) || fields.find(f => f.type === 'textarea' && !used.has(f.k));
+    const PART = /^((으로|로|이고요|이고|이며|이요|생으로|에|이|가|은|는|을|를|그리고|및|하고)(?=[\s,.]|$)|[,.\s])+/;
+    const labParts = new Set(); fields.map(lab).forEach(l => { if (l.length >= 2) { labParts.add(l.replace(/\s/g, '')); l.split(/[\s·]+/).forEach(w => w.length >= 2 && labParts.add(w)); } });
+    const memo = t.split(X).map(s => s.trim().replace(PART, '').replace(/^[\s,.]+/, '').replace(/(이고|이며|으로|하고|그리고)[\s,.]*$/, '').trim()).map(s => s.split(/\s+/).filter((w, i, a) => !(a.length === 1 || i === 0) || !(labParts.has(w) || /^(집사님|권사님|장로님|성도님|집사|권사|장로|성도|님)$/.test(w))).join(' ').trim()).filter(s => s.length >= 2 && !/^(이고|이며|으로|하고|그리고|입니다|이에요)$/.test(s) && !labParts.has(s.replace(/\s/g, ''))).join(' ');
+    let memoKey = null; if (memoF && memo) memoKey = memoF.k;
+    return { vals, memoKey, memo, n: Object.keys(vals).length + (memoKey ? 1 : 0) };
+  },
+  applyPlan(ov, p) {
+    const mark = el => { el.classList.add('vfilled'); setTimeout(() => el.classList.remove('vfilled'), 2500); };
+    for (const [k, v] of Object.entries(p.vals)) {
+      const el = ov.querySelector(`[name="${k}"]`); if (!el) continue;
+      el.value = el.classList.contains('money') ? String(v) : v;
+      if (el.tagName === 'SELECT' && el.value !== String(v)) continue; // 없는 선택지
+      el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); mark(el);
+    }
+    if (p.memoKey) { const el = ov.querySelector(`[name="${p.memoKey}"]`); if (el) { el.value = (el.value.trim() ? el.value.trim() + '\n' : '') + p.memo; el.dispatchEvent(new Event('input', { bubbles: true })); mark(el); } }
+  },
+
   /* ---------- 환경설정 카드 ---------- */
   card() {
     const c = Voice.cfg(), admin = !Cloud.on || Cloud.role === 'admin';
@@ -16032,6 +16209,7 @@ const Voice = {
     return `<div class="card" id="vcCard"><h3>🎤 음성 입력 ${st}</h3>
       <p class="hint" style="margin:0 0 10px">켜면 금액·적요·내용 칸을 누를 때 칸 오른쪽에 🎤 단추가 나타납니다. 단추를 누르거나 F8 키를 누르고 말하면 입력됩니다. 금액 칸은 "삼십오만 원"처럼 말하면 350,000으로 들어갑니다.</p>
       <p class="hint" style="margin:0 0 10px">수입·지출 기록 화면에서는 [🎤 말로 입력]을 누르고 "김미자, 십일조 30만 원"처럼 한 번에 말하면 헌금자·항목·금액이 함께 채워집니다. [바로 저장·계속 듣기]를 켜면 저장한 뒤 다음 분을 계속 듣고, "그만"이라고 말하면 멈춥니다. 동명이인이거나 이름·금액을 못 알아들으면 저장하지 않고 멈춥니다.</p>
+      <p class="hint" style="margin:0 0 10px">새신자·심방·태신자·교적·행사 같은 행정 화면에서는 [🎤 말로 새로 입력]을 누르고 "김개똥 1965년 2월 1일생으로 초신자이고 현재 교육중에 있음"처럼 말하면, 새 입력 창이 열리고 이름·날짜·전화·선택 칸이 채워지며 나머지 말은 메모 칸에 들어갑니다. "주소 …", "인도자 …"처럼 칸 이름을 먼저 말하면 그 칸에 들어갑니다. 저장은 확인한 뒤 직접 누릅니다.</p>
       <p class="hint" style="margin:0 0 10px">⚠ 크롬·엣지의 음성 인식은 보통 말소리를 구글·마이크로소프트 서버로 보내 글자로 바꿉니다. 교인 이름과 헌금 금액은 민감정보이므로, 외부 전송을 원하지 않으면 [기기 안에서만 처리]를 함께 켜세요. 그러면 기기 안 인식을 지원하는 브라우저에서만 동작합니다.</p>
       <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="vcOn" ${c.on ? 'checked' : ''} ${admin ? '' : 'disabled'}> 음성 입력 사용</label>
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vcLocal" ${c.local ? 'checked' : ''} ${admin ? '' : 'disabled'}> 기기 안에서만 처리 (외부 서버로 보내지 않음)</label>
@@ -16683,7 +16861,7 @@ const App = {
       $('#lockPw').focus();
       return;
     }
-    try { (Views[nav.p] || Views.home)(el, params); }
+    try { (Views[nav.p] || Views.home)(el, params); Voice.decorate(el); }
     catch (e) { console.error(e); el.innerHTML = `<div class="card"><h3>화면을 여는 중 오류가 발생했습니다.</h3><pre class="muted">${esc(e.stack || e)}</pre></div>`; }
   },
   /** 새로고침 없이 다시 시작 (기관 전환·체험 모드) */
