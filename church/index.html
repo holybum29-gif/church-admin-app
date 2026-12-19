@@ -2684,6 +2684,9 @@ window.APP_EDITION = 'church';
 "ℹ 설치하지 않은 PC는 이 칸을 그대로 두세요. 지금처럼 동작합니다.":"ℹ On PCs without the AI, leave this as is. Everything works as before.",
 "대화로 입력":"Talk to enter",
 "이 PC의 AI와 대화하며 입력합니다":"Enter data by talking with this PC's AI",
+"수입 입력":"Enter income",
+"지출 입력":"Enter expense",
+"＋ 수입 입력":"＋ Enter income",
 "국가별 양식":"Country forms",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"Set the registration number name, date format, receipt wording, and annual checklist to fit this country's system. Blank fields use the grey default. Text you enter is printed exactly as written (not translated), so write legally required wording in the local language.",
 "단체 등록번호 이름":"Registration number label",
@@ -5454,6 +5457,9 @@ window.APP_EDITION = 'church';
 "ℹ 설치하지 않은 PC는 이 칸을 그대로 두세요. 지금처럼 동작합니다.":"ℹ 未安装的电脑请保持不变，照常运行。",
 "대화로 입력":"对话录入",
 "이 PC의 AI와 대화하며 입력합니다":"与本电脑的 AI 对话录入",
+"수입 입력":"录入收入",
+"지출 입력":"录入支出",
+"＋ 수입 입력":"＋ 录入收入",
 "국가별 양식":"国家/地区表单",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"按本国制度设置登记号名称、日期格式、捐款收据文字和年度检查项目。空白处使用灰色默认值。自行填写的文字不翻译、按原样打印,因此当地法律规定的文字请用当地语言填写。",
 "단체 등록번호 이름":"登记号名称",
@@ -8224,6 +8230,9 @@ window.APP_EDITION = 'church';
 "ℹ 설치하지 않은 PC는 이 칸을 그대로 두세요. 지금처럼 동작합니다.":"ℹ インストールしていない PC ではこのままにしてください。これまでどおり動作します。",
 "대화로 입력":"会話で入力",
 "이 PC의 AI와 대화하며 입력합니다":"この PC の AI と会話しながら入力します",
+"수입 입력":"収入入力",
+"지출 입력":"支出入力",
+"＋ 수입 입력":"＋ 収入入力",
 "국가별 양식":"国別様式",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"この国の制度に合わせて、登録番号の名称、日付の表記、寄付受領書の文言、年間チェック項目を決めます。空欄は薄い文字の既定値を使います。直接入力した文言は翻訳されずそのまま印刷されるため、現地の法令が定める文言は現地の言語で入力してください。",
 "단체 등록번호 이름":"登録番号の名称",
@@ -10994,6 +11003,9 @@ window.APP_EDITION = 'church';
 "ℹ 설치하지 않은 PC는 이 칸을 그대로 두세요. 지금처럼 동작합니다.":"ℹ En equipos sin la IA, deje esto como está. Todo funciona como antes.",
 "대화로 입력":"Conversar para registrar",
 "이 PC의 AI와 대화하며 입력합니다":"Registrar conversando con la IA de este equipo",
+"수입 입력":"Registrar ingreso",
+"지출 입력":"Registrar gasto",
+"＋ 수입 입력":"＋ Registrar ingreso",
 "국가별 양식":"Formularios del país",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"Defina el nombre del número de registro, el formato de fecha, el texto del recibo y la lista anual según el sistema de este país. Los campos vacíos usan el valor gris por defecto. Lo que escriba se imprime tal cual (sin traducir), así que escriba en el idioma local el texto exigido por la ley.",
 "단체 등록번호 이름":"Nombre del número de registro",
@@ -13459,7 +13471,7 @@ function ledgerView(kind) {
     const apK = isIn ? 'inc' : 'exp';
     if (Appr.applies(apK) || coll().some(r => r.ap)) cols.push(C('결재', r => (r.ap ? r.ap.st : ''), 'c', r => Appr.badge(r)));
     const payees = [...new Set(S().expenses.map(r => r.payee).filter(Boolean))].slice(-200);
-    el.innerHTML = finHead(isIn ? '수입 기록 (헌금 입력)' : '지출 기록', isIn ? '주일 헌금을 빠르게 입력합니다. 헌금자 칸에 이름을 입력하면 교적에서 찾아 연결됩니다.' : '지출 내역을 입력합니다. 항목은 [기초항목]에서 관리합니다.') + `
+    el.innerHTML = finHead(isIn ? '수입 기록 (헌금 입력)' : '지출 기록', isIn ? '주일 헌금을 빠르게 입력합니다. 헌금자 칸에 이름을 입력하면 교적에서 찾아 연결됩니다.' : '지출 내역을 입력합니다. 항목은 [기초항목]에서 관리합니다.', `<button class="btn fin" id="lNew" type="button" hidden>＋ ${isIn ? '수입' : '지출'} 입력</button>`) + `
       ${Appr.bar(apK)}<div class="card"><form class="entry-form" id="lf" autocomplete="off">
         <label>날짜<input type="date" name="date" value="${st.date}" required></label>
         <label>항목<select name="itemId">${isIn ? Fin.inOptions(st.item) : Fin.outOptions(st.item)}</select></label>
@@ -13531,7 +13543,7 @@ function ledgerView(kind) {
     const fields = isIn
       ? [{ k: 'date', label: '날짜', type: 'date', req: true }, { k: 'itemId', label: '항목', type: 'select', options: () => S().incomeItems.map(i => [i.id, i.name]), blank: false }, { k: 'memberId', label: '헌금자', type: 'member', nameKey: 'name' },
         { k: 'amount', label: '금액', type: 'money', req: true }, { k: 'method', label: '방법', type: 'select', options: METHODS, blank: false }, { k: 'memo', label: '비고' }]
-      : [{ k: 'date', label: '날짜', type: 'date', req: true }, { k: 'itemId', label: '항목', type: 'html', html: v => `<select name="itemId">${Fin.outOptions(v)}</select>` }, { k: 'payee', label: '지급처' },
+      : [{ k: 'date', label: '날짜', type: 'date', req: true }, { k: 'itemId', label: '항목', type: 'html', vtype: 'select', options: () => S().expenseItems.map(i => [i.id, i.name]), html: v => `<select name="itemId">${Fin.outOptions(v)}</select>` }, { k: 'payee', label: '지급처' },
         { k: 'amount', label: '금액', type: 'money', req: true }, { k: 'method', label: '방법', type: 'select', options: METHODS, blank: false }, { k: 'memo', label: '적요' }];
     if (!corp) fields.push({ k: tk, label: tLabel, type: 'list', options: tagList });
     if (corp) fields.push({ k: 'fund', label: isIn ? '입금 계좌' : '출금 계좌', type: 'select', options: () => Corp.funds().map(a => [a.id, a.name]), blank: false, def: Corp.defFund },
@@ -13557,6 +13569,30 @@ function ledgerView(kind) {
         Store.save(); redraw();
       },
     });
+    // 입력 창으로 새로 입력 (음성 [말로 새로 입력]·비서·대화형 입력이 씀) — 날짜·항목·방법 등은 위 입력 줄의 값으로 시작
+    $('#lNew', el).onclick = () => {
+      const d = { date: form.date.value || st.date, itemId: form.itemId.value, method: form.method.value };
+      if (!corp && form[tk]) d[tk] = form[tk].value;
+      if (corp) Object.assign(d, { fund: form.fund.value, unit: form.unit.value, proj: form.proj.value, branch: form.branch.value });
+      editModal({
+        title: isIn ? '수입 입력' : '지출 입력', fields, data: d, wide: false,
+        onSave: (v, ov) => {
+          if (!isIn) v.itemId = $('[name=itemId]', ov).value;
+          const rec = Object.assign({ id: uid() }, v);
+          if (!rec.amount) { toast('금액을 입력해 주세요.', 'err'); return false; }
+          if (isIn && !rec.name) rec.name = '무명';
+          Object.keys(rec).forEach(k => { if (rec[k] === '' || rec[k] == null) delete rec[k]; });
+          if (isIn) rec.memberId = rec.memberId || null;
+          const done = () => {
+            Appr.stamp(rec, apK); coll().push(rec);
+            st.date = rec.date; if (!inRange(rec.date, st.from, st.to)) st.from = st.to = rec.date;
+            Store.save(); toast(`${isIn ? Fin.donor(rec) + ' · ' : ''}${won(rec.amount)}원 저장`); redraw(); ov.remove();
+          };
+          if (isIn) done(); else BCtl.guard(rec, null, done);
+          return false;
+        },
+      });
+    };
     Appr.bindBar(el);
     bindPeriod(el, st, redraw);
     $('#lfItem').onchange = e => { st.fitem = e.target.value; redraw(); };
@@ -14541,6 +14577,22 @@ const Corp = {
     return Object.entries(g).map(([t, l]) => `<optgroup label="${l}">${Corp.all().filter(a => a.type === t).map(a => opt(a.id, `${a.code} ${a.name}`, sel)).join('')}</optgroup>`).join('');
   },
   unitOf(r, item) { return r.unit || item?.unit || 'g'; },
+  /** 말한 분개: "보통예금에서 현금으로 50만 원" → 차변 현금 / 대변 보통예금. "차변 A 대변 B 금액"도 됨. 못 알아들으면 null */
+  lineFromSpeech(text) {
+    const t = String(text || ''), sq = Voice.squash(t);
+    const accts = Corp.all().map(a => [a, Voice.squash(a.name)]).filter(x => x[1].length >= 2).sort((a, b) => b[1].length - a[1].length);
+    if (!accts.length) return null;
+    const names = accts.map(x => x[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    const by = n => accts.find(x => x[1] === n)[0];
+    let dr = null, cr = null;
+    const m1 = sq.match(new RegExp('(' + names + ')(에서|으로부터|로부터)(' + names + ')(으로|로|에)'));
+    if (m1) { cr = by(m1[1]); dr = by(m1[3]); }
+    else { const a = sq.match(new RegExp('차변(?:은|는|:)?(' + names + ')')), b = sq.match(new RegExp('대변(?:은|는|:)?(' + names + ')')); if (a && b) { dr = by(a[1]); cr = by(b[1]); } }
+    if (!dr || !cr || dr.id === cr.id) return null;
+    const am = [...t.matchAll(/[0-9,일이삼사오육칠팔구십백천만억]+\s*원/g)].map(x => Voice.parseAmount(x[0])).filter(x => x > 0);
+    if (!am.length) return null;
+    return { dr: dr.id, cr: cr.id, amount: am[0] };
+  },
 
   /* ---------- 분개 ---------- */
   /** 기간 내 모든 분개 줄: { date, acct, dr, cr, unit, proj, branch, src, ref, memo } */
@@ -14922,6 +14974,19 @@ Views.voucher = el => {
         $('#vl', ov).addEventListener('click', e => { if (e.target.dataset.rm != null) { read(ov); d.lines.splice(Number(e.target.dataset.rm), 1); if (d.lines.length < 2) d.lines.push({ acct: '', dr: 0, cr: 0 }); re(); } });
         $('#vl', ov).addEventListener('input', sync); $('#vl', ov).addEventListener('change', sync);
         sync();
+        // 음성·AI 입력: 머리 칸(일자·적요·회계 구분·사업·지부) + 분개 줄 ("보통예금에서 현금으로 50만 원")
+        Voice.attachModal(ov, [{ k: 'date', label: '일자', type: 'date', req: true }, { k: 'memo', label: '적요' }, { k: 'unit', label: '회계 구분', type: 'select', options: () => Object.entries(UNITS) },
+          { k: 'proj', label: '사업', type: 'select', options: () => S().projects.map(p => [p.id, p.name]) }, { k: 'branch', label: '지부', type: 'select', options: () => S().branches.map(b => [b.id, b.name]) }]);
+        ov._vlines = text => {
+          const L = Corp.lineFromSpeech(text); if (!L) return false;
+          read(ov);
+          const free = d.lines.filter(l => !l.acct && !l.dr && !l.cr).length;
+          if (free < 2) d.lines.push({ acct: '', dr: 0, cr: 0 }, { acct: '', dr: 0, cr: 0 });
+          const idx = []; d.lines.forEach((l, i) => { if (!l.acct && !l.dr && !l.cr && idx.length < 2) idx.push(i); });
+          Object.assign(d.lines[idx[0]], { acct: L.dr, dr: L.amount, cr: 0 }); Object.assign(d.lines[idx[1]], { acct: L.cr, cr: L.amount, dr: 0 });
+          re(); $$('#vl tr', ov).filter((tr, i) => idx.includes(i)).forEach(tr => tr.querySelectorAll('select,input').forEach(x => x.classList.add('vfilled')));
+          return true;
+        };
       },
     });
     function read(ov) {
@@ -16898,7 +16963,8 @@ const Voice = {
     Voice.addBtn = null;
     if (typeof Asst !== 'undefined') Asst.refresh();
     if (!Voice.on() || !el) return;
-    const add = [...el.querySelectorAll('.page-head .actions .btn.primary')].find(b => /^＋/.test(b.textContent.trim()));
+    // 화면 위쪽의 [＋ …] 단추 (행정: 파란 단추, 재정: 초록 단추). 다른 화면으로 가는 단추는 빼고
+    const add = [...el.querySelectorAll('.page-head .actions .btn.primary, .page-head .actions .btn.fin')].find(b => /^＋/.test(b.textContent.trim()) && !/location\.hash/.test(b.getAttribute('onclick') || ''));
     if (!add || el.querySelector('[data-a=vadd]')) return;
     const b = document.createElement('button');
     b.className = 'btn'; b.dataset.a = 'vadd'; b.type = 'button'; b.textContent = '🎤 말로 새로 입력'; b.title = 'F8';
@@ -16938,6 +17004,8 @@ const Voice = {
           if (hit) break;
         }
         if (!hit) { Voice.stop(); toast(I18N.t('목록에서 말씀하신 이름을 찾지 못했습니다. 검색한 뒤 다시 해 보세요.'), 'err'); return false; }
+        // 같은 이름이 여러 줄이면 함께 말한 낱말(항목 등)로 좁힘: "김미자 십일조 금액 40만 원으로 수정"
+        if (hit.m.length > 1) for (const x of hit.rest.split(/\s+/).map(x => x.replace(/(으로|로|을|를|은|는|이|가)$/, '')).filter(x => x.length >= 2)) { const n = hit.m.filter(tr => tr.textContent.includes(x)); if (n.length && n.length < hit.m.length) hit.m = n; if (hit.m.length === 1) break; }
         if (hit.m.length > 1) { Voice.stop(); const q = $('.search', el); if (q) { q.value = hit.w; q.dispatchEvent(new Event('input', { bubbles: true })); } toast(I18N.t('{0}(으)로 찾은 자료가 {1}건입니다. 표에서 고칠 자료의 [수정]을 눌러 주세요.').replace('{0}', hit.w).replace('{1}', hit.m.length), 'err'); return false; }
         Voice.keep = false; Voice.stop();
         Voice.vedit = { rest: hit.rest.replace(Voice.END_RE, '').trim(), end: Voice.END_RE.test(hit.a.trim()) };
@@ -17026,12 +17094,13 @@ const Voice = {
       Voice.bubble('');
     }
     if (!ov.isConnected) return;
-    const lost = c.segs.map(sg => Voice.fillPlan(ov, ov._vfields, sg, { edit: true }).lost).filter(Boolean).join(' ');
+    if (ov._vlines && c.said) ov._vlines(c.said);
+    const lost = ov._vlines ? '' : c.segs.map(sg => Voice.fillPlan(ov, ov._vfields, sg, { edit: true }).lost).filter(Boolean).join(' ');
     if (lost) toast(`${I18N.t('칸에 넣지 않은 말')}: ${lost}`);
     if (c.wantSave) { const sv = $('.modal-f .primary', ov); if (sv) { sv.click(); if (!ov.isConnected) return; } }
     const n = c.els.filter((e, i) => e.value !== c.snap[i]).length;
     // 비어 있는 중요한 칸(필수 칸 + 맨 앞 기본 칸)은 주황색으로 표시하고 알려 줌 — 다시 묻지 않음
-    const fs = ov._vfields.filter(f => f.k && !f.section && f.type !== 'html');
+    const fs = Voice.vf(ov._vfields).filter(f => f.k && !f.section && f.type !== 'html');
     const empty = fs.filter((f, i) => (f.req || i < 6) && f.type !== 'textarea').map(f => [f, ov.querySelector(`[name="${f.k}"]`)]).filter(([, el]) => el && !el.disabled && el.type !== 'hidden' && el.type !== 'checkbox' && !String(el.value).trim());
     ov.querySelectorAll('.vask').forEach(e => e.classList.remove('vask'));
     empty.forEach(([, el]) => { el.classList.add('vask'); el.addEventListener('input', () => el.classList.remove('vask'), { once: true }); el.addEventListener('change', () => el.classList.remove('vask'), { once: true }); });
@@ -17051,7 +17120,7 @@ const Voice = {
   },
   /** 말한 문장 → { vals: {칸: 값}, memoKey, memo, n } (화면은 아직 안 바꿈) */
   fillPlan(ov, fields, raw, opt = {}) {
-    fields = fields.filter(f => f.k && !f.section && f.type !== 'html');
+    fields = Voice.vf(fields).filter(f => f.k && !f.section && f.type !== 'html');
     const vals = {}, used = new Set(), fz = [], heardOf = {};
     let t = ' ' + String(raw || '').replace(/[“”"]/g, ' ') + ' ';
     const X = '\u0001';
@@ -17152,6 +17221,8 @@ const Voice = {
       for (const f of memF) { let n = names.find(x => t.includes(x));
         if (!n) { const tk = (t.match(/(?<=^|[\s,\u0001])[가-힣]{2,4}(?=(집사님|권사님|장로님|성도님|목사님|전도사님|집사|권사|장로|성도|목사|전도사|님)?(?=[\s,\u0001]|$))/g) || []).map(w => [w, Voice.near(w)]).find(x => x[1]); if (tk) { const same = S().members.filter(m => m.name === tk[1]); if (same.length === 1) { set(f, Members.inputValue(same[0].id)); fz.push(f.k); heardOf[f.k] = tk[0]; t = t.replace(tk[0], X); } } break; } const same = S().members.filter(m => m.name === n); set(f, same.length === 1 ? Members.inputValue(same[0].id) : n); t = t.replace(new RegExp(n + '\\s*(집사님|권사님|장로님|성도님|목사님|전도사님|집사|권사|장로|성도|목사|전도사|님)?'), X); }
     }
+    // 헌금자처럼 교적 밖 이름도 받는 칸: 교적에 없으면 맨 앞 이름을 그대로 (교적외)
+    for (const f of fields.filter(f => f.type === 'member' && f.nameKey && !used.has(f.k) && !opt.edit)) { const m = t.match(/^[\s\u0001,]*([가-힣]{2,4})(집사님|권사님|장로님|성도님|집사|권사|장로|성도|님)?(?=[\s,\u0001]|$)/); if (m && set(f, m[1])) take(m); }
     // 남은 말 다듬기: 토씨·칸 이름·호칭·군말("했어", "이에요", "응") 지우기
     const PART = /^((으로|로|이고요|이고|이며|이요|생으로|에|이|가|은|는|을|를|그리고|및|하고)(?=[\s,.]|$)|[,.!?\s])+/;
     const FILL = /^(했어|했어요|했습니다|했음|했다|했고|했지|했네|해요|합니다|입니다|이에요|에요|예요|이야|야|요|네|응|음|어|그래|그래요|맞아|맞아요|좋아|됐어|됐어요|됐다|그렇지|맞습니다|이고요|이요)[!.?~,]*$/;
@@ -17171,6 +17242,9 @@ const Voice = {
     // 7) 이름 칸: 남은 말의 맨 앞 이름
     const nameF = !opt.edit && fields.find(f => !used.has(f.k) && (f.k === 'name' || /^(이름|성명)$/.test(lab(f))));
     if (nameF) { const m = t.match(/^[\s\u0001]*([가-힣]{2,4})(씨|님|성도|형제|자매)?(?=[\s,\u0001]|$)/) || t.match(/([가-힣]{2,4})(씨|님|성도)(?=[\s,\u0001]|$)/); if (m && set(nameF, m[1])) take(m); }
+    // 지급처 칸: 남은 말의 맨 앞 낱말 ("문구점에서 …", "한국전력에 …")
+    const payF = !opt.edit && fields.find(f => !used.has(f.k) && (f.k === 'payee' || /^(지급처|거래처)$/.test(lab(f))));
+    if (payF) { const m = t.match(/^[\s\u0001,]*([^\s\u0001,]{2,12}?)(에서|에게|한테|에)?(?=[\s,\u0001]|$)/); if (m && !/^(으로|에서|에게|그리고)$/.test(m[1]) && set(payF, m[1])) take(m); }
     // 8) 남은 말 → 메모(여러 줄) 칸
     //    비고·메모 칸에는 남은 말을 넣지 않음 (그 칸은 "메모는 …"처럼 이름을 불러 말할 때만 채움)
     //    심방 내용·회의 내용처럼 본문이 되는 여러 줄 칸에만 넣음
@@ -17181,6 +17255,8 @@ const Voice = {
     if (said) return { vals, memoKey: memoNamed.k, memo: said, lost: memoT, n: Object.keys(vals).length + 1, fz, heardOf };
     return { vals, memoKey, memo: memoT, lost: memoF ? '' : memoT, n: Object.keys(vals).length + (memoKey ? 1 : 0), fz, heardOf };
   },
+  /** 직접 그린 선택 칸(html)도 말로 채울 수 있게: vtype이 있으면 그 종류로 봄 */
+  vf: fields => (fields || []).map(f => (f.type === 'html' && f.vtype ? Object.assign({}, f, { type: f.vtype }) : f)),
   /** 비고·메모·특이사항 같은 보조 칸인가 */
   isMemo: f => /^(memo|note|notes|remark|remarks|etc|memo2)$/i.test(f.k || '') || /비고|메모|특이|참고|기타/.test(String(f.label || '')),
   applyPlan(ov, p) {
@@ -17302,7 +17378,7 @@ const LocalAI = {
   },
   async ready() { if (typeof LLM !== 'undefined' && await LLM.ready()) return true; if (!LocalAI.enabled()) return false; return (LocalAI.st || await LocalAI.state()) === 'available'; },
   /** 입력 창에서 AI가 다룰 칸 */
-  usable: (ov, fields) => fields.filter(f => f.k && !f.section && f.type !== 'html' && ov.querySelector(`[name="${f.k}"]`) && !ov.querySelector(`[name="${f.k}"]`).disabled && ov.querySelector(`[name="${f.k}"]`).type !== 'hidden'),
+  usable: (ov, fields) => Voice.vf(fields).filter(f => f.k && !f.section && f.type !== 'html' && ov.querySelector(`[name="${f.k}"]`) && !ov.querySelector(`[name="${f.k}"]`).disabled && ov.querySelector(`[name="${f.k}"]`).type !== 'hidden'),
   optsOf: f => (typeof f.options === 'function' ? f.options() : f.options || []).map(o => (Array.isArray(o) ? [String(o[0]), String(o[1])] : [String(o), String(o)])).filter(o => o[0] !== ''),
   line(f, cur) { const o = LocalAI.optsOf(f), kind = { date: '날짜', money: '금액', number: '숫자', tel: '전화', email: '이메일', member: '사람 이름', textarea: '긴 글' }[f.type] || '글';
     return `- ${f.k}: ${String(f.label).replace(/\s*\(.*?\)/g, '')} (${kind})${o.length && f.type === 'select' ? ' 선택지: ' + o.map(x => x[1]).join(' | ') : ''}${cur !== undefined ? ' = ' + (cur || '(비어 있음)') : ''}`; },
@@ -17339,7 +17415,7 @@ const LocalAI = {
   /** 말한 글 → { 칸: 값 } (확인을 통과한 값만) */
   async extract(ov, fields, text) {
     const A = LocalAI.api(), pc = typeof LLM !== 'undefined' && await LLM.ready(); if (!A && !pc) return {};
-    fields = fields.filter(f => f.k && !f.section && f.type !== 'html' && ov.querySelector(`[name="${f.k}"]`) && !ov.querySelector(`[name="${f.k}"]`).disabled);
+    fields = Voice.vf(fields).filter(f => f.k && !f.section && f.type !== 'html' && ov.querySelector(`[name="${f.k}"]`) && !ov.querySelector(`[name="${f.k}"]`).disabled);
     const optsOf = f => (typeof f.options === 'function' ? f.options() : f.options || []).map(o => (Array.isArray(o) ? [String(o[0]), String(o[1])] : [String(o), String(o)])).filter(o => o[0] !== '');
     const lines = fields.map(f => {
       const o = optsOf(f), kind = { date: '날짜', money: '금액', number: '숫자', tel: '전화', email: '이메일', member: '사람 이름', textarea: '긴 글' }[f.type] || '글';
@@ -17597,7 +17673,7 @@ const Asst = {
       }
     } finally {
       Asst.busy = false; gb && gb.classList.remove('rec');
-      if (!saved && ov.isConnected) Voice.fillDone(ov, { els, snap, said: '', segs: [], edit: false, wantSave: false });
+      if (!saved && ov.isConnected) Voice.fillDone(ov, { els, snap, said: ov._vlines ? said.join(' ') : '', segs: [], edit: false, wantSave: false });
       setTimeout(() => { if (!Voice.rec) Voice.bubble(''); }, 2500);
       Asst.sbResume();
     }
@@ -17775,6 +17851,10 @@ const Asst = {
       if (!App.allowed(NAV.find(n => n.p === p) || {})) return Asst.say(I18N.t('이 화면을 쓸 권한이 없습니다.'), Asst.btn);
       await Asst.goPage(p);
       if (!App.finUnlocked() || !Voice.page) return Asst.say(I18N.t('재정 화면을 먼저 열어 주세요.'), Asst.btn);
+      // 명령 뒤에 내용까지 말했거나("헌금 입력해 줘, 김미자 십일조 30만 원") 이 PC의 AI가 있으면: 입력 창을 열어 행정 화면처럼 채움
+      const rest = s.replace(/^.*?(헌금|수입|지출)\s*(을|를|도)?\s*(입력|기록|등록|넣어|넣|받아|받)\S*\s*(해\s*줘|해\s*주세요|해\s*주십시오|해|줘|주세요|하자|할게)?[\s,.]*/, '').trim();
+      const nb = $('#lNew');
+      if (nb && (rest || (typeof LLM !== 'undefined' && await LLM.ready()))) { Asst.pendingFree = rest; Asst.busy = false; nb.click(); return; }
       await Asst.say(p === 'income' ? I18N.t('헌금자와 항목, 금액을 말씀해 주세요. 예: 김미자 십일조 30만 원') : I18N.t('지급처와 항목, 금액을 말씀해 주세요. 예: 문구점 사무용품비 3만 원'), Asst.btn);
       Asst.busy = false; Voice.page.start(); return;
     }
