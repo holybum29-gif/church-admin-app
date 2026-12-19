@@ -1,7 +1,7 @@
 /* 오프라인 실행과 새 버전 알림을 위한 서비스 워커.
  * 화면(HTML)은 항상 서버에서 먼저 받아 새 배포가 바로 반영되고,
  * 인터넷이 끊기면 마지막으로 받은 화면으로 실행됩니다. 자료(교적·재정)는 여기서 다루지 않습니다. */
-const VERSION = 'ae9988657f';
+const VERSION = '4f306adab9';
 const PFX = 'church-suite-' + self.registration.scope + '|'; // 판(폴더)마다 캐시를 따로
 const CACHE = PFX + VERSION;
 const SUBAPPS = ['church/', 'corp/']; // 통합판 아래 폴더에 있는 교회용·법인용 — 그쪽 서비스 워커가 맡음
