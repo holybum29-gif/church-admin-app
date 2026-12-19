@@ -2691,6 +2691,23 @@ window.APP_EDITION = 'corp';
 "연결하지 못했습니다. Ollama가 켜져 있지 않습니다. 시작 메뉴에서 Ollama를 실행해 주세요. 주소창에 http://localhost:11434 를 열었을 때 \"Ollama is running\"이 보여야 합니다.":"Could not connect. Ollama is not running. Start Ollama from the Start menu. Opening http://localhost:11434 in the address bar should show \"Ollama is running\".",
 "새신자·심방·태신자·교적·행사 같은 행정 화면에서는 [🎤 말로 새로 입력]을 누르고 \"김개똥 1965년 2월 1일생으로 초신자이고 현재 교육중에 있음\"처럼 말하면, 새 입력 창이 열리고 이름·날짜·전화·선택 칸이 채워지며 칸에 넣지 못한 말은 넣지 않고 알려 드립니다. 내용·메모 같은 긴 글 칸은 요약해 넣지 않으니, 그 칸을 누르고 🎤로 말하면 말한 그대로 받아 적습니다. \"주소 …\", \"인도자 …\"처럼 칸 이름을 먼저 말하면 그 칸에 들어갑니다. 중간에 뜸을 들여도 꺼지지 않고 계속 들으며, 다 말한 뒤 \"입력 끝\"이라고 하거나 단추를 다시 누르면 마칩니다(10초 동안 말이 없어도 마칩니다). 이미 있는 자료는 목록 화면의 [🎤 말로 수정]을 누르고 \"김개똥 주소 수원시 팔달구로 수정\"처럼 말하면 그 분의 수정 창이 열려 고쳐지고, 열린 수정 창에서는 [🎤 말로 채우기]로 \"휴대폰 010 2222 3333으로 변경\"처럼 말하면 됩니다. 잘못 들어간 칸은 \"아니, 직업은 주부\"처럼 다시 말하면 나중에 한 말로 고쳐지고, \"했어요\"·\"응\"·\"맞아\" 같은 군말은 지워집니다. 칸에 커서를 두고 F8을 누르면 \"주부예요\"처럼 값만 말해도 그 칸에 들어갑니다. \"아니, 내가 잘못 입력했네\"라고만 말하면 바로 앞에 말한 내용을 지우고 다시 듣고, \"처음부터 다시\"라고 하면 모두 지웁니다. 마지막에 \"저장해 줘\"라고 하면 저장까지 합니다. 저장은 확인한 뒤 직접 누릅니다.":"On administration screens such as newcomers, visits, prospects, members and events, press [🎤 New by voice] and say something like \"Kim Gaettong, born February 1, 1965, a new believer currently in training\". A new entry window opens with name, dates, phone numbers and choice fields filled in, and anything that fits no field is not entered but shown to you. Long text fields such as content or memo are never summarized; click that field and use its 🎤 to have your words written down as spoken. Say a field name first, like \"address …\" or \"guide …\", to put words into that field. It keeps listening even if you pause; when you are done, say \"end input\" or press the button again (it also stops after 10 seconds of silence). To change an existing record, press [🎤 Edit by voice] on the list screen and say something like \"Kim Gaettong, change address to Paldal-gu, Suwon\"; that record's edit window opens and is corrected. In an open edit window, use [🎤 Fill by voice] and say something like \"change mobile to 010 2222 3333\". If a field came out wrong, say it again, like \"no, occupation is homemaker\", and the later words win; filler such as \"yes\" or \"right\" is dropped. Put the cursor in a field and press F8 to say just the value, like \"homemaker\". Saying only \"no, I entered that wrong\" removes what you just said and listens again; \"start over\" clears everything. Say \"save it\" at the end to save as well. Check and press Save yourself.",
 "내용·메모 같은 긴 글 칸은 그 칸을 누르고 🎤로 말씀하세요.":"For long text fields such as content or memo, click that field and use its 🎤.",
+"받아 적는 중…":"Transcribing…",
+"받아쓰기 AI(Whisper)에 연결하지 못해 크롬 기기 안 인식으로 듣습니다.":"Could not connect to the transcription AI (Whisper), so Chrome's on-device recognition is used.",
+"🎧 이 PC에 설치한 받아쓰기 AI (Whisper)":"🎧 Transcription AI installed on this PC (Whisper)",
+"무료 받아쓰기 AI(whisper.cpp)를 이 PC에 설치하면 크롬 기기 안 인식보다 한국어를 훨씬 정확하게 받아 적습니다. 말소리는 이 PC 안의 AI에게만 전달되고 외부로 나가지 않습니다. 이 설정은 이 PC에만 저장되며, 설치하지 않은 PC는 지금처럼 동작합니다.":"Installing the free transcription AI (whisper.cpp) on this PC transcribes speech much more accurately than Chrome's on-device recognition. Your voice goes only to the AI on this PC and never leaves it. This setting is saved only on this PC; PCs without it work as before.",
+"이 PC의 받아쓰기 AI로 듣기":"Listen with this PC's transcription AI",
+"github.com/ggml-org/whisper.cpp 의 Releases에서 whisper-bin-x64.zip을 내려받아 C:\\whisper 폴더에 압축을 풉니다. (NVIDIA 그래픽카드가 있으면 이름에 cublas가 들어간 파일)":"Download whisper-bin-x64.zip from Releases at github.com/ggml-org/whisper.cpp and unzip it to C:\\whisper. (With an NVIDIA graphics card, use the file with cublas in its name.)",
+"huggingface.co/ggerganov/whisper.cpp 에서 ggml-large-v3-turbo-q5_0.bin 모델을 내려받아 whisper-server.exe가 있는 폴더에 넣습니다.":"Download the ggml-large-v3-turbo-q5_0.bin model from huggingface.co/ggerganov/whisper.cpp and put it in the folder with whisper-server.exe.",
+"그 폴더에서 명령 창을 열고 실행합니다: whisper-server.exe -m ggml-large-v3-turbo-q5_0.bin -l ko":"Open a command window in that folder and run: whisper-server.exe -m ggml-large-v3-turbo-q5_0.bin -l ko",
+"위의 [연결 확인]을 누르고 [이 PC의 받아쓰기 AI로 듣기]를 켭니다. 크롬이 이 PC의 다른 프로그램 접근을 물으면 허용합니다.":"Click [Check connection] above and turn on [Listen with this PC's transcription AI]. If Chrome asks about access to other programs on this PC, allow it.",
+"보안을 위해 이 PC 주소(localhost 또는 127.0.0.1)만 쓸 수 있습니다.":"For security, only this PC's address (localhost or 127.0.0.1) can be used.",
+"✅ 받아쓰기 AI에 연결되었습니다.":"✅ Connected to the transcription AI.",
+"받아쓰기 AI가 모델을 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.":"The transcription AI is loading its model. Please try again shortly.",
+"ℹ 이 PC에서 받아쓰기 AI를 찾지 못했습니다. 설치하지 않아도 크롬 기기 안 인식으로 쓸 수 있습니다.":"ℹ No transcription AI was found on this PC. Without it, Chrome's on-device recognition is used.",
+"연결하지 못했습니다. whisper-server가 켜져 있는지 확인해 주세요. 주소창에 http://127.0.0.1:8080 을 열면 화면이 보여야 합니다.":"Could not connect. Check that whisper-server is running. Opening http://127.0.0.1:8080 in the address bar should show a page.",
+"이제 이 PC의 받아쓰기 AI로 듣습니다. 말소리는 이 PC 밖으로 나가지 않습니다.":"Now listening with this PC's transcription AI. Your voice never leaves this PC.",
+"받아쓰기 AI를 껐습니다. 크롬 기기 안 인식으로 듣습니다.":"Transcription AI turned off. Chrome's on-device recognition is used.",
+"음성 입력을 켰습니다. 말소리는 이 PC의 받아쓰기 AI만 받아 적습니다.":"Voice input turned on. Only this PC's transcription AI transcribes your voice.",
 "국가별 양식":"Country forms",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"Set the registration number name, date format, receipt wording, and annual checklist to fit this country's system. Blank fields use the grey default. Text you enter is printed exactly as written (not translated), so write legally required wording in the local language.",
 "단체 등록번호 이름":"Registration number label",
@@ -5468,6 +5485,23 @@ window.APP_EDITION = 'corp';
 "연결하지 못했습니다. Ollama가 켜져 있지 않습니다. 시작 메뉴에서 Ollama를 실행해 주세요. 주소창에 http://localhost:11434 를 열었을 때 \"Ollama is running\"이 보여야 합니다.":"无法连接。Ollama 未运行。请从开始菜单启动 Ollama。在地址栏打开 http://localhost:11434 时应显示 \"Ollama is running\"。",
 "새신자·심방·태신자·교적·행사 같은 행정 화면에서는 [🎤 말로 새로 입력]을 누르고 \"김개똥 1965년 2월 1일생으로 초신자이고 현재 교육중에 있음\"처럼 말하면, 새 입력 창이 열리고 이름·날짜·전화·선택 칸이 채워지며 칸에 넣지 못한 말은 넣지 않고 알려 드립니다. 내용·메모 같은 긴 글 칸은 요약해 넣지 않으니, 그 칸을 누르고 🎤로 말하면 말한 그대로 받아 적습니다. \"주소 …\", \"인도자 …\"처럼 칸 이름을 먼저 말하면 그 칸에 들어갑니다. 중간에 뜸을 들여도 꺼지지 않고 계속 들으며, 다 말한 뒤 \"입력 끝\"이라고 하거나 단추를 다시 누르면 마칩니다(10초 동안 말이 없어도 마칩니다). 이미 있는 자료는 목록 화면의 [🎤 말로 수정]을 누르고 \"김개똥 주소 수원시 팔달구로 수정\"처럼 말하면 그 분의 수정 창이 열려 고쳐지고, 열린 수정 창에서는 [🎤 말로 채우기]로 \"휴대폰 010 2222 3333으로 변경\"처럼 말하면 됩니다. 잘못 들어간 칸은 \"아니, 직업은 주부\"처럼 다시 말하면 나중에 한 말로 고쳐지고, \"했어요\"·\"응\"·\"맞아\" 같은 군말은 지워집니다. 칸에 커서를 두고 F8을 누르면 \"주부예요\"처럼 값만 말해도 그 칸에 들어갑니다. \"아니, 내가 잘못 입력했네\"라고만 말하면 바로 앞에 말한 내용을 지우고 다시 듣고, \"처음부터 다시\"라고 하면 모두 지웁니다. 마지막에 \"저장해 줘\"라고 하면 저장까지 합니다. 저장은 확인한 뒤 직접 누릅니다.":"在新家人·探访·预备信徒·教籍·活动等行政画面按[🎤 语音新建]，像\"金开东 1965年2月1日生，初信者，目前正在培训中\"这样说，就会打开新输入窗口，填入姓名、日期、电话和选项栏，无法放入栏目的话不会填入，而是提示给您。内容、备注等长文本栏不会被概括填入，请点击该栏并用 🎤 说话，会按原话记录。先说栏目名称（如\"地址 …\"\"引导者 …\"）即可填入该栏。中途停顿也不会关闭，会继续听；说完后说\"输入结束\"或再按一次按钮即可结束（10秒没有说话也会结束）。要修改已有资料，在列表画面按[🎤 语音修改]，像\"金开东 地址改为水原市八达区\"这样说，就会打开该资料的修改窗口并改好；在已打开的修改窗口中，用[🎤 语音填写]像\"手机改为010 2222 3333\"这样说即可。填错的栏目，像\"不对，职业是主妇\"这样再说一次，就会以后说的为准；\"是的\"\"对\"之类的口头语会被删除。把光标放在某栏后按F8，只说值（如\"主妇\"）也会填入该栏。只说\"不对，我输错了\"，就会删除刚才说的内容并重新听；说\"从头再来\"会全部删除。最后说\"保存\"就会一并保存。请确认后自行保存。",
 "내용·메모 같은 긴 글 칸은 그 칸을 누르고 🎤로 말씀하세요.":"内容、备注等长文本栏，请点击该栏并用 🎤 说话。",
+"받아 적는 중…":"正在转写…",
+"받아쓰기 AI(Whisper)에 연결하지 못해 크롬 기기 안 인식으로 듣습니다.":"无法连接转写 AI（Whisper），改用 Chrome 设备端识别。",
+"🎧 이 PC에 설치한 받아쓰기 AI (Whisper)":"🎧 安装在本电脑的转写 AI（Whisper）",
+"무료 받아쓰기 AI(whisper.cpp)를 이 PC에 설치하면 크롬 기기 안 인식보다 한국어를 훨씬 정확하게 받아 적습니다. 말소리는 이 PC 안의 AI에게만 전달되고 외부로 나가지 않습니다. 이 설정은 이 PC에만 저장되며, 설치하지 않은 PC는 지금처럼 동작합니다.":"在本电脑安装免费的转写 AI（whisper.cpp）后，转写比 Chrome 设备端识别准确得多。声音只传给本电脑里的 AI，不会外传。此设置只保存在本电脑，未安装的电脑照常使用。",
+"이 PC의 받아쓰기 AI로 듣기":"用本电脑的转写 AI 收听",
+"github.com/ggml-org/whisper.cpp 의 Releases에서 whisper-bin-x64.zip을 내려받아 C:\\whisper 폴더에 압축을 풉니다. (NVIDIA 그래픽카드가 있으면 이름에 cublas가 들어간 파일)":"从 github.com/ggml-org/whisper.cpp 的 Releases 下载 whisper-bin-x64.zip，解压到 C:\\whisper 文件夹。（有 NVIDIA 显卡时选择文件名含 cublas 的文件）",
+"huggingface.co/ggerganov/whisper.cpp 에서 ggml-large-v3-turbo-q5_0.bin 모델을 내려받아 whisper-server.exe가 있는 폴더에 넣습니다.":"从 huggingface.co/ggerganov/whisper.cpp 下载 ggml-large-v3-turbo-q5_0.bin 模型，放到 whisper-server.exe 所在的文件夹。",
+"그 폴더에서 명령 창을 열고 실행합니다: whisper-server.exe -m ggml-large-v3-turbo-q5_0.bin -l ko":"在该文件夹打开命令窗口并运行：whisper-server.exe -m ggml-large-v3-turbo-q5_0.bin -l ko",
+"위의 [연결 확인]을 누르고 [이 PC의 받아쓰기 AI로 듣기]를 켭니다. 크롬이 이 PC의 다른 프로그램 접근을 물으면 허용합니다.":"点击上方的[检查连接]，再打开[用本电脑的转写 AI 收听]。Chrome 询问是否访问本电脑的其他程序时请允许。",
+"보안을 위해 이 PC 주소(localhost 또는 127.0.0.1)만 쓸 수 있습니다.":"为安全起见，只能使用本电脑地址（localhost 或 127.0.0.1）。",
+"✅ 받아쓰기 AI에 연결되었습니다.":"✅ 已连接转写 AI。",
+"받아쓰기 AI가 모델을 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.":"转写 AI 正在加载模型，请稍后再点。",
+"ℹ 이 PC에서 받아쓰기 AI를 찾지 못했습니다. 설치하지 않아도 크롬 기기 안 인식으로 쓸 수 있습니다.":"ℹ 本电脑未找到转写 AI。不安装也可以使用 Chrome 设备端识别。",
+"연결하지 못했습니다. whisper-server가 켜져 있는지 확인해 주세요. 주소창에 http://127.0.0.1:8080 을 열면 화면이 보여야 합니다.":"无法连接。请确认 whisper-server 已运行。在地址栏打开 http://127.0.0.1:8080 时应显示页面。",
+"이제 이 PC의 받아쓰기 AI로 듣습니다. 말소리는 이 PC 밖으로 나가지 않습니다.":"现在用本电脑的转写 AI 收听。声音不会离开本电脑。",
+"받아쓰기 AI를 껐습니다. 크롬 기기 안 인식으로 듣습니다.":"已关闭转写 AI，改用 Chrome 设备端识别。",
+"음성 입력을 켰습니다. 말소리는 이 PC의 받아쓰기 AI만 받아 적습니다.":"已开启语音输入。声音只由本电脑的转写 AI 转写。",
 "국가별 양식":"国家/地区表单",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"按本国制度设置登记号名称、日期格式、捐款收据文字和年度检查项目。空白处使用灰色默认值。自行填写的文字不翻译、按原样打印,因此当地法律规定的文字请用当地语言填写。",
 "단체 등록번호 이름":"登记号名称",
@@ -8245,6 +8279,23 @@ window.APP_EDITION = 'corp';
 "연결하지 못했습니다. Ollama가 켜져 있지 않습니다. 시작 메뉴에서 Ollama를 실행해 주세요. 주소창에 http://localhost:11434 를 열었을 때 \"Ollama is running\"이 보여야 합니다.":"接続できませんでした。Ollama が起動していません。スタートメニューから Ollama を起動してください。アドレスバーで http://localhost:11434 を開くと \"Ollama is running\" と表示されるはずです。",
 "새신자·심방·태신자·교적·행사 같은 행정 화면에서는 [🎤 말로 새로 입력]을 누르고 \"김개똥 1965년 2월 1일생으로 초신자이고 현재 교육중에 있음\"처럼 말하면, 새 입력 창이 열리고 이름·날짜·전화·선택 칸이 채워지며 칸에 넣지 못한 말은 넣지 않고 알려 드립니다. 내용·메모 같은 긴 글 칸은 요약해 넣지 않으니, 그 칸을 누르고 🎤로 말하면 말한 그대로 받아 적습니다. \"주소 …\", \"인도자 …\"처럼 칸 이름을 먼저 말하면 그 칸에 들어갑니다. 중간에 뜸을 들여도 꺼지지 않고 계속 들으며, 다 말한 뒤 \"입력 끝\"이라고 하거나 단추를 다시 누르면 마칩니다(10초 동안 말이 없어도 마칩니다). 이미 있는 자료는 목록 화면의 [🎤 말로 수정]을 누르고 \"김개똥 주소 수원시 팔달구로 수정\"처럼 말하면 그 분의 수정 창이 열려 고쳐지고, 열린 수정 창에서는 [🎤 말로 채우기]로 \"휴대폰 010 2222 3333으로 변경\"처럼 말하면 됩니다. 잘못 들어간 칸은 \"아니, 직업은 주부\"처럼 다시 말하면 나중에 한 말로 고쳐지고, \"했어요\"·\"응\"·\"맞아\" 같은 군말은 지워집니다. 칸에 커서를 두고 F8을 누르면 \"주부예요\"처럼 값만 말해도 그 칸에 들어갑니다. \"아니, 내가 잘못 입력했네\"라고만 말하면 바로 앞에 말한 내용을 지우고 다시 듣고, \"처음부터 다시\"라고 하면 모두 지웁니다. 마지막에 \"저장해 줘\"라고 하면 저장까지 합니다. 저장은 확인한 뒤 직접 누릅니다.":"新来者・訪問・伝道対象者・教籍・行事などの行政画面で[🎤 音声で新規入力]を押し、「キム・ゲットン 1965年2月1日生まれ、初信者で現在教育中」のように話すと、新しい入力画面が開いて名前・日付・電話・選択欄が入り、欄に入らなかった言葉は入力せずにお知らせします。内容・メモなどの長い文章欄は要約して入れません。その欄を押して🎤で話すと、話した通りに書き取ります。「住所 …」「導き手 …」のように欄の名前を先に言うとその欄に入ります。途中で間があいても止まらずに聞き続けます。話し終えたら「入力終わり」と言うか、ボタンをもう一度押すと終わります（10秒間話さなくても終わります）。既存の資料は一覧画面の[🎤 音声で修正]を押し、「キム・ゲットン 住所を水原市八達区に修正」のように話すとその方の修正画面が開いて直り、開いた修正画面では[🎤 音声で入力]で「携帯 010 2222 3333に変更」のように話します。間違って入った欄は「いや、職業は主婦」のように言い直すと後の言葉で直り、「はい」「そう」などの口ぐせは消されます。欄にカーソルを置いてF8を押すと、「主婦です」のように値だけ話してもその欄に入ります。「いや、入力を間違えた」とだけ言うと直前に話した内容を消して聞き直し、「最初からやり直し」と言うとすべて消します。最後に「保存して」と言うと保存までします。保存は確認してからご自身で押してください。",
 "내용·메모 같은 긴 글 칸은 그 칸을 누르고 🎤로 말씀하세요.":"内容・メモなどの長い文章欄は、その欄を押して🎤で話してください。",
+"받아 적는 중…":"書き取り中…",
+"받아쓰기 AI(Whisper)에 연결하지 못해 크롬 기기 안 인식으로 듣습니다.":"書き取りAI（Whisper）に接続できないため、Chrome の端末内認識で聞き取ります。",
+"🎧 이 PC에 설치한 받아쓰기 AI (Whisper)":"🎧 この PC にインストールした書き取りAI（Whisper）",
+"무료 받아쓰기 AI(whisper.cpp)를 이 PC에 설치하면 크롬 기기 안 인식보다 한국어를 훨씬 정확하게 받아 적습니다. 말소리는 이 PC 안의 AI에게만 전달되고 외부로 나가지 않습니다. 이 설정은 이 PC에만 저장되며, 설치하지 않은 PC는 지금처럼 동작합니다.":"無料の書き取りAI（whisper.cpp）をこの PC にインストールすると、Chrome の端末内認識よりずっと正確に書き取ります。音声はこの PC 内の AI にだけ渡され、外部には出ません。この設定はこの PC にのみ保存され、インストールしていない PC はこれまで通り動作します。",
+"이 PC의 받아쓰기 AI로 듣기":"この PC の書き取りAIで聞き取る",
+"github.com/ggml-org/whisper.cpp 의 Releases에서 whisper-bin-x64.zip을 내려받아 C:\\whisper 폴더에 압축을 풉니다. (NVIDIA 그래픽카드가 있으면 이름에 cublas가 들어간 파일)":"github.com/ggml-org/whisper.cpp の Releases から whisper-bin-x64.zip をダウンロードし、C:\\whisper フォルダーに展開します。（NVIDIA のグラフィックカードがあれば名前に cublas が入ったファイル）",
+"huggingface.co/ggerganov/whisper.cpp 에서 ggml-large-v3-turbo-q5_0.bin 모델을 내려받아 whisper-server.exe가 있는 폴더에 넣습니다.":"huggingface.co/ggerganov/whisper.cpp から ggml-large-v3-turbo-q5_0.bin モデルをダウンロードし、whisper-server.exe があるフォルダーに入れます。",
+"그 폴더에서 명령 창을 열고 실행합니다: whisper-server.exe -m ggml-large-v3-turbo-q5_0.bin -l ko":"そのフォルダーでコマンド画面を開いて実行します: whisper-server.exe -m ggml-large-v3-turbo-q5_0.bin -l ko",
+"위의 [연결 확인]을 누르고 [이 PC의 받아쓰기 AI로 듣기]를 켭니다. 크롬이 이 PC의 다른 프로그램 접근을 물으면 허용합니다.":"上の[接続確認]を押し、[この PC の書き取りAIで聞き取る]をオンにします。Chrome がこの PC の他のプログラムへのアクセスを尋ねたら許可します。",
+"보안을 위해 이 PC 주소(localhost 또는 127.0.0.1)만 쓸 수 있습니다.":"セキュリティのため、この PC のアドレス（localhost または 127.0.0.1）のみ使えます。",
+"✅ 받아쓰기 AI에 연결되었습니다.":"✅ 書き取りAIに接続しました。",
+"받아쓰기 AI가 모델을 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.":"書き取りAIがモデルを読み込み中です。少ししてからもう一度押してください。",
+"ℹ 이 PC에서 받아쓰기 AI를 찾지 못했습니다. 설치하지 않아도 크롬 기기 안 인식으로 쓸 수 있습니다.":"ℹ この PC で書き取りAIが見つかりませんでした。インストールしなくても Chrome の端末内認識で使えます。",
+"연결하지 못했습니다. whisper-server가 켜져 있는지 확인해 주세요. 주소창에 http://127.0.0.1:8080 을 열면 화면이 보여야 합니다.":"接続できませんでした。whisper-server が起動しているか確認してください。アドレスバーで http://127.0.0.1:8080 を開くと画面が表示されるはずです。",
+"이제 이 PC의 받아쓰기 AI로 듣습니다. 말소리는 이 PC 밖으로 나가지 않습니다.":"これからこの PC の書き取りAIで聞き取ります。音声はこの PC の外に出ません。",
+"받아쓰기 AI를 껐습니다. 크롬 기기 안 인식으로 듣습니다.":"書き取りAIをオフにしました。Chrome の端末内認識で聞き取ります。",
+"음성 입력을 켰습니다. 말소리는 이 PC의 받아쓰기 AI만 받아 적습니다.":"音声入力をオンにしました。音声はこの PC の書き取りAIだけが書き取ります。",
 "국가별 양식":"国別様式",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"この国の制度に合わせて、登録番号の名称、日付の表記、寄付受領書の文言、年間チェック項目を決めます。空欄は薄い文字の既定値を使います。直接入力した文言は翻訳されずそのまま印刷されるため、現地の法令が定める文言は現地の言語で入力してください。",
 "단체 등록번호 이름":"登録番号の名称",
@@ -11022,6 +11073,23 @@ window.APP_EDITION = 'corp';
 "연결하지 못했습니다. Ollama가 켜져 있지 않습니다. 시작 메뉴에서 Ollama를 실행해 주세요. 주소창에 http://localhost:11434 를 열었을 때 \"Ollama is running\"이 보여야 합니다.":"No se pudo conectar. Ollama no está en ejecución. Inícielo desde el menú Inicio. Al abrir http://localhost:11434 en la barra de direcciones debería ver \"Ollama is running\".",
 "새신자·심방·태신자·교적·행사 같은 행정 화면에서는 [🎤 말로 새로 입력]을 누르고 \"김개똥 1965년 2월 1일생으로 초신자이고 현재 교육중에 있음\"처럼 말하면, 새 입력 창이 열리고 이름·날짜·전화·선택 칸이 채워지며 칸에 넣지 못한 말은 넣지 않고 알려 드립니다. 내용·메모 같은 긴 글 칸은 요약해 넣지 않으니, 그 칸을 누르고 🎤로 말하면 말한 그대로 받아 적습니다. \"주소 …\", \"인도자 …\"처럼 칸 이름을 먼저 말하면 그 칸에 들어갑니다. 중간에 뜸을 들여도 꺼지지 않고 계속 들으며, 다 말한 뒤 \"입력 끝\"이라고 하거나 단추를 다시 누르면 마칩니다(10초 동안 말이 없어도 마칩니다). 이미 있는 자료는 목록 화면의 [🎤 말로 수정]을 누르고 \"김개똥 주소 수원시 팔달구로 수정\"처럼 말하면 그 분의 수정 창이 열려 고쳐지고, 열린 수정 창에서는 [🎤 말로 채우기]로 \"휴대폰 010 2222 3333으로 변경\"처럼 말하면 됩니다. 잘못 들어간 칸은 \"아니, 직업은 주부\"처럼 다시 말하면 나중에 한 말로 고쳐지고, \"했어요\"·\"응\"·\"맞아\" 같은 군말은 지워집니다. 칸에 커서를 두고 F8을 누르면 \"주부예요\"처럼 값만 말해도 그 칸에 들어갑니다. \"아니, 내가 잘못 입력했네\"라고만 말하면 바로 앞에 말한 내용을 지우고 다시 듣고, \"처음부터 다시\"라고 하면 모두 지웁니다. 마지막에 \"저장해 줘\"라고 하면 저장까지 합니다. 저장은 확인한 뒤 직접 누릅니다.":"En pantallas administrativas como recién llegados, visitas, interesados, miembros y eventos, pulse [🎤 Nuevo por voz] y diga algo como \"Kim Gaettong, nacido el 1 de febrero de 1965, nuevo creyente en formación\". Se abre una ventana nueva con nombre, fechas, teléfonos y opciones rellenados, y lo que no corresponde a ningún campo no se introduce, sino que se le muestra. Los campos de texto largo como contenido o nota nunca se resumen; haga clic en ese campo y use su 🎤 para que se escriban sus palabras tal como las dice. Diga primero el nombre del campo, como \"dirección …\" o \"guía …\", para rellenarlo. Sigue escuchando aunque haga pausas; al terminar diga \"fin de entrada\" o pulse el botón otra vez (también se detiene tras 10 segundos de silencio). Para cambiar un registro existente, pulse [🎤 Editar por voz] en la lista y diga algo como \"Kim Gaettong, dirección cambiar a Paldal-gu, Suwon\"; se abre su ventana de edición corregida. En una ventana de edición abierta, use [🎤 Rellenar por voz] y diga algo como \"móvil cambiar a 010 2222 3333\". Si un campo quedó mal, dígalo otra vez, como \"no, ocupación ama de casa\", y gana lo último; las muletillas como \"sí\" o \"vale\" se eliminan. Ponga el cursor en un campo y pulse F8 para decir solo el valor, como \"ama de casa\". Decir solo \"no, lo puse mal\" borra lo que acaba de decir y vuelve a escuchar; \"empezar de nuevo\" lo borra todo. Diga \"guárdalo\" al final para guardar también. Revise y pulse Guardar usted mismo.",
 "내용·메모 같은 긴 글 칸은 그 칸을 누르고 🎤로 말씀하세요.":"Para campos de texto largo como contenido o nota, haga clic en ese campo y use su 🎤.",
+"받아 적는 중…":"Transcribiendo…",
+"받아쓰기 AI(Whisper)에 연결하지 못해 크롬 기기 안 인식으로 듣습니다.":"No se pudo conectar con la IA de transcripción (Whisper); se usa el reconocimiento en el dispositivo de Chrome.",
+"🎧 이 PC에 설치한 받아쓰기 AI (Whisper)":"🎧 IA de transcripción instalada en este equipo (Whisper)",
+"무료 받아쓰기 AI(whisper.cpp)를 이 PC에 설치하면 크롬 기기 안 인식보다 한국어를 훨씬 정확하게 받아 적습니다. 말소리는 이 PC 안의 AI에게만 전달되고 외부로 나가지 않습니다. 이 설정은 이 PC에만 저장되며, 설치하지 않은 PC는 지금처럼 동작합니다.":"Si instala la IA de transcripción gratuita (whisper.cpp) en este equipo, transcribirá con mucha más precisión que el reconocimiento en el dispositivo de Chrome. Su voz solo llega a la IA de este equipo y nunca sale de él. Este ajuste se guarda solo en este equipo; los equipos sin ella funcionan como antes.",
+"이 PC의 받아쓰기 AI로 듣기":"Escuchar con la IA de transcripción de este equipo",
+"github.com/ggml-org/whisper.cpp 의 Releases에서 whisper-bin-x64.zip을 내려받아 C:\\whisper 폴더에 압축을 풉니다. (NVIDIA 그래픽카드가 있으면 이름에 cublas가 들어간 파일)":"Descargue whisper-bin-x64.zip de Releases en github.com/ggml-org/whisper.cpp y descomprímalo en C:\\whisper. (Con tarjeta gráfica NVIDIA, use el archivo que lleva cublas en el nombre.)",
+"huggingface.co/ggerganov/whisper.cpp 에서 ggml-large-v3-turbo-q5_0.bin 모델을 내려받아 whisper-server.exe가 있는 폴더에 넣습니다.":"Descargue el modelo ggml-large-v3-turbo-q5_0.bin de huggingface.co/ggerganov/whisper.cpp y colóquelo en la carpeta de whisper-server.exe.",
+"그 폴더에서 명령 창을 열고 실행합니다: whisper-server.exe -m ggml-large-v3-turbo-q5_0.bin -l ko":"Abra una ventana de comandos en esa carpeta y ejecute: whisper-server.exe -m ggml-large-v3-turbo-q5_0.bin -l ko",
+"위의 [연결 확인]을 누르고 [이 PC의 받아쓰기 AI로 듣기]를 켭니다. 크롬이 이 PC의 다른 프로그램 접근을 물으면 허용합니다.":"Pulse [Comprobar conexión] arriba y active [Escuchar con la IA de transcripción de este equipo]. Si Chrome pregunta por el acceso a otros programas de este equipo, permítalo.",
+"보안을 위해 이 PC 주소(localhost 또는 127.0.0.1)만 쓸 수 있습니다.":"Por seguridad, solo se puede usar la dirección de este equipo (localhost o 127.0.0.1).",
+"✅ 받아쓰기 AI에 연결되었습니다.":"✅ Conectado a la IA de transcripción.",
+"받아쓰기 AI가 모델을 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.":"La IA de transcripción está cargando el modelo. Vuelva a intentarlo en un momento.",
+"ℹ 이 PC에서 받아쓰기 AI를 찾지 못했습니다. 설치하지 않아도 크롬 기기 안 인식으로 쓸 수 있습니다.":"ℹ No se encontró la IA de transcripción en este equipo. Sin ella se usa el reconocimiento en el dispositivo de Chrome.",
+"연결하지 못했습니다. whisper-server가 켜져 있는지 확인해 주세요. 주소창에 http://127.0.0.1:8080 을 열면 화면이 보여야 합니다.":"No se pudo conectar. Compruebe que whisper-server esté en ejecución. Al abrir http://127.0.0.1:8080 en la barra de direcciones debería verse una página.",
+"이제 이 PC의 받아쓰기 AI로 듣습니다. 말소리는 이 PC 밖으로 나가지 않습니다.":"Ahora se escucha con la IA de transcripción de este equipo. Su voz nunca sale de este equipo.",
+"받아쓰기 AI를 껐습니다. 크롬 기기 안 인식으로 듣습니다.":"IA de transcripción desactivada. Se usa el reconocimiento en el dispositivo de Chrome.",
+"음성 입력을 켰습니다. 말소리는 이 PC의 받아쓰기 AI만 받아 적습니다.":"Entrada por voz activada. Solo la IA de transcripción de este equipo transcribe su voz.",
 "국가별 양식":"Formularios del país",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"Defina el nombre del número de registro, el formato de fecha, el texto del recibo y la lista anual según el sistema de este país. Los campos vacíos usan el valor gris por defecto. Lo que escriba se imprime tal cual (sin traducir), así que escriba en el idioma local el texto exigido por la ley.",
 "단체 등록번호 이름":"Nombre del número de registro",
@@ -16616,7 +16684,7 @@ const Voice = {
   // 민감정보 보호: 기기 안 처리는 끌 수 없음 (local 은 항상 true)
   cfg: () => Object.assign({}, (S().church && S().church.voice) || {}, { local: true }),
   /** 기기 안 음성 인식 기능이 있는 브라우저만 (없으면 말소리가 외부 서버로 가므로 쓰지 않음) */
-  supported: () => { const SR = Voice.SR(); return !!(SR && typeof SR.available === 'function'); },
+  supported: () => { const SR = Voice.SR(); return !!(SR && typeof SR.available === 'function') || (typeof Whisper !== 'undefined' && Whisper.cfg().on); },
   /** 이 기기에서 기기 안 인식 상태: available · downloadable · downloading · unavailable */
   async localState() {
     const SR = Voice.SR(); if (!SR || typeof SR.available !== 'function') return 'unavailable';
@@ -16711,12 +16779,16 @@ const Voice = {
   async listen(o) {
     if (!Voice.on()) return;
     if (Voice.rec || Voice.keep) return Voice.stop();
-    const SR = Voice.SR(), lang = I18N.locale || 'ko-KR';
+    let SR = Voice.SR(); const lang = I18N.locale || 'ko-KR';
     if (typeof Asst !== 'undefined') await Asst.sbPause(); // 비서 이름 기다리기(대기 듣기)를 잠시 멈춤
-    // 기기 안 인식만 씀: 이 기기에서 쓸 수 있는지 확인 (내려받기가 필요하면 내려받기)
+    // 이 PC에 받아쓰기 AI(Whisper)가 있으면 그것으로 (더 정확, 이 PC 안에서만). 없거나 꺼져 있으면 크롬 기기 안 인식
     let local = false;
+    if (typeof Whisper !== 'undefined' && Whisper.cfg().on) {
+      if (await Whisper.ready()) { SR = Whisper.Rec; local = true; }
+      else if (!Voice.whWarned) { Voice.whWarned = true; toast(I18N.t('받아쓰기 AI(Whisper)에 연결하지 못해 크롬 기기 안 인식으로 듣습니다.'), 'err'); }
+    }
     try {
-      if (typeof SR.available === 'function') {
+      if (!local && SR && typeof SR.available === 'function') {
         const a = Voice.localSt = await SR.available({ langs: [lang], processLocally: true });
         if (a === 'available') local = true;
         else if (a === 'downloadable' && typeof SR.install === 'function') { toast('기기 안 음성 인식 파일을 내려받고 있습니다. 잠시 뒤 다시 눌러 주세요.'); SR.install({ langs: [lang], processLocally: true }).catch(() => {}); return; }
@@ -16830,6 +16902,14 @@ const Voice = {
   /** 기기 안 인식에 낱말 힌트 넣기 (지원하는 크롬에서만, 아니면 조용히 넘어감) */
   bias(rec) {
     try {
+      // Whisper: 헌금·지출 항목·예배·부서 이름과 교인 이름 일부를 힌트로 (너무 길면 오히려 지어내므로 짧게)
+      if (rec.isWhisper) {
+        const s = S(), out = [];
+        [...s.incomeItems, ...s.expenseItems].forEach(i => i.name && out.push(i.name));
+        Members.active().forEach(m => m.name && m.name.length >= 2 && out.push(m.name));
+        let p = ''; for (const w of [...new Set(out)]) { if ((p + w).length > 200) break; p += (p ? ', ' : '') + w; }
+        rec.prompt = p; return true;
+      }
       if (typeof window.SpeechRecognitionPhrase !== 'function' || !('phrases' in rec)) return false;
       rec.phrases = Voice.hints().map(p => new window.SpeechRecognitionPhrase(p, 3));
       return true;
@@ -17313,10 +17393,48 @@ const Voice = {
       <p class="hint" style="margin:0 0 10px">🔒 교인 정보·헌금·상담 내용은 민감정보이므로, 말소리와 대화 내용은 이 기기 안에서만 처리하고 외부 서버(음성 인식 회사·AI)로 보내지 않습니다. 기기 안 음성 인식을 지원하지 않는 브라우저에서는 음성 기능이 켜지지 않습니다. 비서가 읽어 주는 소리도 기기 안 음성만 씁니다.</p>
       <p class="hint" style="margin:0 0 10px" id="vcLocalSt"></p>
       <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="vcOn" ${c.on ? 'checked' : ''} ${admin ? '' : 'disabled'}> 음성 입력 사용</label>
+      ${Voice.whHtml()}
       ${typeof Asst !== 'undefined' ? Asst.cardHtml(admin) : ''}
       ${admin ? '' : '<p class="hint" style="margin:8px 0 0">🔒 음성 입력 설정은 관리자만 바꿀 수 있습니다.</p>'}</div>`;
   },
+  /** 이 PC에 설치한 받아쓰기 AI (Whisper) — 이 PC에만 저장 */
+  whHtml() {
+    if (typeof Whisper === 'undefined') return '';
+    const c = Whisper.cfg();
+    return `<div style="border-top:1px dashed var(--line);margin-top:12px;padding-top:12px" id="whBox">
+      <h4 style="margin:0 0 6px">🎧 이 PC에 설치한 받아쓰기 AI (Whisper)</h4>
+      <p class="hint" style="margin:0 0 8px">무료 받아쓰기 AI(whisper.cpp)를 이 PC에 설치하면 크롬 기기 안 인식보다 한국어를 훨씬 정확하게 받아 적습니다. 말소리는 이 PC 안의 AI에게만 전달되고 외부로 나가지 않습니다. 이 설정은 이 PC에만 저장되며, 설치하지 않은 PC는 지금처럼 동작합니다.</p>
+      <div class="toolbar" style="flex-wrap:wrap;gap:8px"><label>주소 <input id="whUrl" value="${esc(c.url)}" style="width:200px"></label><button class="btn sm" type="button" id="whTest">연결 확인</button>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="whOn" ${c.on ? 'checked' : ''}> 이 PC의 받아쓰기 AI로 듣기</label></div>
+      <p class="hint" id="whSt" style="margin:6px 0"></p>
+      <details><summary>설치 방법 (처음 한 번)</summary><ol class="hint" style="margin:6px 0 0 18px;padding:0">
+        <li>github.com/ggml-org/whisper.cpp 의 Releases에서 whisper-bin-x64.zip을 내려받아 C:\whisper 폴더에 압축을 풉니다. (NVIDIA 그래픽카드가 있으면 이름에 cublas가 들어간 파일)</li>
+        <li>huggingface.co/ggerganov/whisper.cpp 에서 ggml-large-v3-turbo-q5_0.bin 모델을 내려받아 whisper-server.exe가 있는 폴더에 넣습니다.</li>
+        <li>그 폴더에서 명령 창을 열고 실행합니다: whisper-server.exe -m ggml-large-v3-turbo-q5_0.bin -l ko</li>
+        <li>위의 [연결 확인]을 누르고 [이 PC의 받아쓰기 AI로 듣기]를 켭니다. 크롬이 이 PC의 다른 프로그램 접근을 물으면 허용합니다.</li></ol></details>
+    </div>`;
+  },
+  bindWh(el) {
+    const u = $('#whUrl', el), on = $('#whOn', el), st = $('#whSt', el), tb = $('#whTest', el); if (!u) return;
+    const show = (t, err) => { st.textContent = I18N.t(t); st.className = err ? 'err-s' : 'hint'; };
+    const test = async quiet => {
+      if (!Whisper.safe(u.value.trim())) return show('보안을 위해 이 PC 주소(localhost 또는 127.0.0.1)만 쓸 수 있습니다.', true);
+      Whisper.setCfg({ url: u.value.trim() });
+      const h = await Whisper.health();
+      if (h === 'ok') { show('✅ 받아쓰기 AI에 연결되었습니다.'); return true; }
+      if (h === 'loading') return show('받아쓰기 AI가 모델을 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.', !quiet);
+      return show(quiet ? 'ℹ 이 PC에서 받아쓰기 AI를 찾지 못했습니다. 설치하지 않아도 크롬 기기 안 인식으로 쓸 수 있습니다.' : '연결하지 못했습니다. whisper-server가 켜져 있는지 확인해 주세요. 주소창에 http://127.0.0.1:8080 을 열면 화면이 보여야 합니다.', !quiet);
+    };
+    tb.onclick = () => test(false);
+    on.onchange = async () => {
+      if (on.checked && !(await test(false))) { on.checked = false; return; }
+      Whisper.setCfg({ on: on.checked });
+      toast(on.checked ? '이제 이 PC의 받아쓰기 AI로 듣습니다. 말소리는 이 PC 밖으로 나가지 않습니다.' : '받아쓰기 AI를 껐습니다. 크롬 기기 안 인식으로 듣습니다.');
+    };
+    if (Whisper.cfg().on) test(true);
+  },
   bindCard(el) {
+    Voice.bindWh(el);
     // 이 기기의 기기 안 인식 상태 표시
     const stEl = $('#vcLocalSt', el), SR = Voice.SR();
     const show = st => { if (stEl) stEl.textContent = I18N.t({ available: '✅ 이 기기에서 기기 안 음성 인식을 쓸 수 있습니다.', downloadable: '⬇ 이 기기에 음성 인식 파일을 내려받으면 쓸 수 있습니다. [음성 입력 사용]을 켜면 내려받습니다.', downloading: '⏳ 음성 인식 파일을 내려받는 중입니다. 잠시 뒤 다시 열어 보세요.' }[st] || '⛔ 이 브라우저(기기)는 기기 안 음성 인식을 지원하지 않아 음성 기능을 쓸 수 없습니다.'); };
@@ -17326,6 +17444,7 @@ const Voice = {
     const save = msg => { S().church.voice = Object.assign({}, S().church.voice, { on: on.checked, local: true }); Store.save(); toast(msg); Voice.place(); if (typeof Asst !== 'undefined') Asst.refresh(); };
     if (typeof Asst !== 'undefined') Asst.bindCard(el);
     on.onchange = async () => {
+      if (on.checked && typeof Whisper !== 'undefined' && Whisper.cfg().on && await Whisper.ready()) { save('음성 입력을 켰습니다. 말소리는 이 PC의 받아쓰기 AI만 받아 적습니다.'); return; }
       if (on.checked) {
         const st = Voice.supported() ? await Voice.localState() : 'unavailable';
         if (st === 'downloadable' || st === 'downloading') { try { await SR.install({ langs: [I18N.locale || 'ko-KR'], processLocally: true }); } catch (_) { /* 아래에서 다시 확인 */ } }
@@ -17386,6 +17505,133 @@ const LLM = {
     const t = String((j.message && j.message.content) || '').replace(/^```(json)?|```$/g, '').trim();
     return JSON.parse(t);
   },
+};
+
+</script>
+<script>
+'use strict';
+/* =========================================================
+ * 이 PC에 설치한 받아쓰기 AI (Whisper · whisper.cpp 의 whisper-server) — 선택 기능
+ *  - 크롬 기기 안 음성 인식보다 한국어를 정확하게 받아 적음
+ *  - 말소리는 이 PC 자신(localhost)에게만 보냄: 외부 서버로 나가지 않음
+ *  - 설정은 이 PC(브라우저)에만 저장. 설치하지 않은 PC는 지금처럼 크롬 기기 안 인식을 씀
+ *  - Voice 가 쓰는 SpeechRecognition 과 같은 모양(Whisper.Rec)이라 "입력 끝"·10초 멈춤·말로 수정 등은 그대로 동작
+ * ========================================================= */
+const Whisper = {
+  DEF: { on: false, url: 'http://127.0.0.1:8080' },
+  cfg() { try { return Object.assign({}, Whisper.DEF, JSON.parse(localStorage.getItem('cs-stt') || '{}')); } catch (_) { return Object.assign({}, Whisper.DEF); } },
+  setCfg(c) { try { localStorage.setItem('cs-stt', JSON.stringify(Object.assign(Whisper.cfg(), c))); } catch (_) { /* 저장 못함 */ } Whisper.st = undefined; },
+  safe: url => LLM.safe(url),
+  base() { return Whisper.cfg().url.replace(/\/+$/, ''); },
+  /** 상태: 'ok' · 'loading'(모델 불러오는 중) · 'off'(꺼짐·연결 안 됨) */
+  async health(ms = 2500) {
+    if (!Whisper.safe(Whisper.cfg().url)) return 'off';
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms);
+    try { const r = await fetch(Whisper.base() + '/health', { signal: ac.signal }); return r.ok ? 'ok' : r.status === 503 ? 'loading' : 'off'; } catch (_) { return 'off'; } finally { clearTimeout(tm); }
+  },
+  /** 쓸 수 있나 (켜져 있고 연결됨). 30초마다 다시 확인 */
+  async ready() {
+    const c = Whisper.cfg(); if (!c.on || !Whisper.safe(c.url)) return false;
+    if (Whisper.st === undefined || (Whisper.st !== 'ok' && Date.now() - (Whisper.at || 0) > 30000)) { Whisper.at = Date.now(); Whisper.st = await Whisper.health(); }
+    return Whisper.st === 'ok';
+  },
+  /** 소리가 없을 때 Whisper가 지어내는 흔한 말 (방송 자막 말투) */
+  HALLU: /^(시청해\s*주셔서\s*감사합니다|구독(과|과\s*좋아요|\s*좋아요)?.*부탁|MBC\s*뉴스|KBS\s*뉴스|SBS\s*뉴스|자막\s*(제공|by)|다음\s*영상에서\s*만나요|감사합니다|고맙습니다|네|음|어|아)[\s.!?。]*$/i,
+  clean(t) {
+    t = String(t || '').replace(/\[[^\]]*\]|\([^)]*(음악|박수|웃음|music|applause|laugh)[^)]*\)|♪+/gi, ' ').replace(/\s+/g, ' ').trim();
+    return Whisper.HALLU.test(t) ? '' : t;
+  },
+  /** WAV(16kHz 모노) → 글자. 이 PC 안에서만 */
+  async transcribe(wav, prompt, lang) {
+    if (!Whisper.safe(Whisper.cfg().url)) throw new Error('unsafe');
+    const fd = new FormData();
+    fd.append('file', wav, 'voice.wav');
+    fd.append('language', String(lang || I18N.locale || 'ko').split('-')[0]);
+    fd.append('response_format', 'json'); fd.append('temperature', '0'); fd.append('no_timestamps', 'true'); fd.append('suppress_nst', 'true');
+    if (prompt) fd.append('prompt', prompt);
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 60000);
+    try {
+      const r = await fetch(Whisper.base() + '/inference', { method: 'POST', body: fd, signal: ac.signal });
+      if (!r.ok) throw new Error('http ' + r.status);
+      const j = await r.json(); return Whisper.clean(j.text);
+    } finally { clearTimeout(tm); }
+  },
+  /** Float32 조각들 → 16kHz 16비트 모노 WAV */
+  wav(chunks, rate) {
+    const n = chunks.reduce((a, c) => a + c.length, 0), all = new Float32Array(n); let o = 0; chunks.forEach(c => { all.set(c, o); o += c.length; });
+    const ratio = rate / 16000, m = Math.floor(n / ratio), pcm = new Int16Array(m);
+    for (let i = 0; i < m; i++) { const a = Math.floor(i * ratio), b = Math.min(n, Math.floor((i + 1) * ratio)); let s = 0; for (let j = a; j < b; j++) s += all[j]; const v = b > a ? s / (b - a) : all[a] || 0; pcm[i] = Math.max(-1, Math.min(1, v)) * 0x7fff; }
+    const buf = new ArrayBuffer(44 + pcm.length * 2), d = new DataView(buf), w = (p, s) => [...s].forEach((ch, i) => d.setUint8(p + i, ch.charCodeAt(0)));
+    w(0, 'RIFF'); d.setUint32(4, 36 + pcm.length * 2, true); w(8, 'WAVE'); w(12, 'fmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+    d.setUint32(24, 16000, true); d.setUint32(28, 32000, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, 'data'); d.setUint32(40, pcm.length * 2, true);
+    new Int16Array(buf, 44).set(pcm);
+    return new Blob([buf], { type: 'audio/wav' });
+  },
+};
+
+/** SpeechRecognition 과 같은 모양의 받아쓰기: 말소리가 끊기면(0.8초) 그 마디를 Whisper에 보내 결과를 차례로 돌려줌 */
+Whisper.Rec = class {
+  constructor() { this.lang = 'ko-KR'; this.continuous = false; this.interimResults = false; this.maxAlternatives = 1; this.processLocally = true; this.prompt = ''; this.isWhisper = true; }
+  async start() {
+    this.live = true; this.cur = null; this.pre = []; this.q = Promise.resolve(); this.pending = 0; this.heardAny = false; this.t0 = Date.now(); this.noise = 0.004;
+    try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    catch (e) { this.live = false; this.onerror && this.onerror({ error: e && e.name === 'NotAllowedError' ? 'not-allowed' : 'audio-capture' }); this.end(); return; }
+    if (!this.live) { this.release(); this.end(); return; }
+    const ac = this.ac = new AudioContext(), src = ac.createMediaStreamSource(this.stream), node = this.node = ac.createScriptProcessor(4096, 1, 1);
+    this.rate = ac.sampleRate; src.connect(node); node.connect(ac.destination);
+    node.onaudioprocess = e => this.feed(e.inputBuffer.getChannelData(0));
+  }
+  feed(x) {
+    if (!this.live) return;
+    const b = new Float32Array(x); let s = 0; for (let i = 0; i < b.length; i++) s += b[i] * b[i];
+    const rms = Math.sqrt(s / b.length), now = Date.now();
+    if (!this.cur) this.noise = this.noise * 0.95 + Math.min(rms, 0.05) * 0.05;
+    const loud = rms > Math.max(0.012, this.noise * 3);
+    if (loud) { this.last = now; if (typeof Voice !== 'undefined') Voice.heardAt = now; if (!this.cur) { this.cur = [...this.pre]; this.voiced = 0; } this.voiced += b.length; }
+    if (this.cur) {
+      this.cur.push(b);
+      const len = this.cur.reduce((a, c) => a + c.length, 0) / this.rate;
+      if (now - this.last > 800 || len > 25) this.cut();
+    } else {
+      this.pre.push(b); if (this.pre.length > 3) this.pre.shift();
+      // 한 번 듣기(칸 하나): 8초 동안 말이 없으면 크롬처럼 no-speech
+      if (!this.continuous && !this.heardAny && now - this.t0 > 8000) { this.onerror && this.onerror({ error: 'no-speech' }); this.stop(); }
+    }
+  }
+  cut() {
+    const ch = this.cur; this.cur = null;
+    if (!ch || this.voiced / this.rate < 0.3) return; // 너무 짧은 소리(기침·잡음)는 버림
+    this.heardAny = true;
+    this.send(Whisper.wav(ch, this.rate));
+    if (!this.continuous) this.stop();
+  }
+  send(wav) {
+    this.pending++;
+    const mid = [{ transcript: I18N.t('받아 적는 중…') }]; mid.isFinal = false;
+    this.onresult && this.onresult({ resultIndex: 0, results: [mid] });
+    this.q = this.q.then(async () => {
+      let t = '', err = null;
+      try { t = await Whisper.transcribe(wav, this.prompt, this.lang); } catch (e) { err = e; }
+      this.pending--;
+      if (t) { const a = [{ transcript: t, confidence: 0.9 }]; a.isFinal = true; this.onresult && this.onresult({ resultIndex: 0, results: [a] }); }
+      else if (err) { Whisper.st = undefined; this.onerror && this.onerror({ error: 'network' }); this.abort(); }
+    });
+  }
+  release() {
+    try { this.node && (this.node.onaudioprocess = null, this.node.disconnect()); } catch (_) { /* 이미 끊김 */ }
+    try { this.stream && this.stream.getTracks().forEach(t => t.stop()); } catch (_) { /* 이미 멈춤 */ }
+    try { this.ac && this.ac.close(); } catch (_) { /* 이미 닫힘 */ }
+    this.node = this.stream = this.ac = null;
+  }
+  /** 멈춤: 하던 말까지 받아 적고 끝냄 */
+  stop() {
+    if (this.stopping) return; this.stopping = true;
+    if (this.live && this.cur) { const c = this.continuous; this.continuous = true; this.cut(); this.continuous = c; }
+    this.live = false; this.release();
+    this.q.then(() => this.end());
+  }
+  abort() { this.live = false; this.stopping = true; this.cur = null; this.release(); this.end(); }
+  end() { if (this.ended) return; this.ended = true; setTimeout(() => this.onend && this.onend(), 0); }
 };
 
 </script>
@@ -17935,7 +18181,7 @@ const Asst = {
   sbOn() { try { return !!(Asst.cfg().wake && Voice.on() && Voice.supported() && !document.hidden); } catch (_) { return false; } },
   sbStart() {
     if (!Asst.sbOn() || Asst.sbRec || Asst.busy || Voice.rec || Voice.keep || Asst.sbPaused) return;
-    const SR = Voice.SR(), rec = new SR();
+    const SR = Voice.SR(); if (!SR) return; const rec = new SR();
     rec.lang = I18N.locale || 'ko-KR'; rec.continuous = true; rec.interimResults = false; rec.maxAlternatives = 3;
     if (Voice.localSt !== 'available' || !Voice.lockLocal(rec)) { if (Voice.localSt === undefined) Voice.localState().then(st => { if (st === 'available') Asst.sbStart(); }); return; } // 기기 안 인식이 확인된 때만 대기 듣기
     Asst.sbRec = rec;
