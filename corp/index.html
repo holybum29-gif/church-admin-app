@@ -314,6 +314,14 @@ body.demo #saveInd{display:none}
 .vfill.rec,[data-a=vadd].rec{background:#e5484d;border-color:#e5484d;color:#fff;animation:vpulse 1s infinite}
 .vfilled{box-shadow:0 0 0 2px #6aa9ff;background:#f2f8ff!important;transition:box-shadow .3s}
 
+/* 음성 비서 */
+.asst-btn{position:fixed;right:18px;bottom:18px;z-index:10040;border:1px solid #b9c7dc;background:#fff;color:#1d3b66;border-radius:22px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.asst-btn:hover{background:#eef4ff}
+.asst-btn.wake{border-color:#3d8b5a;box-shadow:0 0 0 3px rgba(61,139,90,.18),0 2px 8px rgba(0,0,0,.15)}
+.asst-btn.rec,.vguide.rec{background:#e5484d;border-color:#e5484d;color:#fff;animation:vpulse 1s infinite}
+.vask{box-shadow:0 0 0 3px #ffb020!important;background:#fffaf0!important}
+@media print{.asst-btn{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -2470,6 +2478,58 @@ window.APP_EDITION = 'corp';
 "말한 내용을 모두 지웠습니다. 처음부터 다시 말씀하세요.":"Cleared everything you said. Please start over.",
 "방금 말한 내용을 지웠습니다. 다시 말씀하세요.":"Removed what you just said. Please say it again.",
 "들어갈 칸이 없어 넣지 못한 말":"Words with no field to go into",
+"\"{0}야\"라고 부르면 도와드립니다 (F9)":"Say \"{0}\" to call me (F9)",
+"\"{0}야\"라고 부르면 비서가 깨어납니다.":"The assistant wakes up when you say \"{0}\".",
+"\"네\" 또는 \"아니요\"로 말씀해 주세요.":"Please answer \"yes\" or \"no\".",
+"{0} — 날짜를 말씀해 주세요.":"{0} — please say the date.",
+"{0} — 다음 중에서 말씀해 주세요: {1}":"{0} — please choose one: {1}",
+"{0} — 말씀해 주세요.":"{0} — please say it.",
+"{0} — 얼마인가요?":"{0} — how much?",
+"{0} 화면을 열었습니다.":"Opened the {0} screen.",
+"{0}에 동의하셨나요?":"Did they agree to {0}?",
+"{0}입니다. {1} 입력을 도와드릴게요. 건너뛰려면 \"패스\", 그만하려면 \"그만\"이라고 하세요.":"This is {0}. I will help you fill in {1}. Say \"pass\" to skip or \"stop\" to finish.",
+"{0}입니다. 비어 있는 칸을 차례로 여쭤볼게요. 고칠 칸이 있으면 칸 이름을 말씀하세요. 건너뛰려면 \"패스\", 그만하려면 \"그만\"이라고 하세요.":"This is {0}. I will ask about the empty fields in order. To change a field, say its name. Say \"pass\" to skip or \"stop\" to finish.",
+"개인정보 수집·이용 동의서를 작성해야 합니다. 지금 작성하시겠습니까?":"A personal information consent form is required. Would you like to do it now?",
+"네, {0}입니다. 무엇을 도와드릴까요?":"Yes, this is {0}. How can I help?",
+"네, 다시 여쭤볼게요.":"OK, I will ask again.",
+"네, 필요하시면 다시 불러 주세요.":"OK, call me again if you need me.",
+"누르거나 F9를 누르면 비서가 도와드립니다":"Click or press F9 for the assistant",
+"다음은 {0} 항목입니다. 입력하시겠어요?":"Next is the {0} section. Fill it in?",
+"동의서 화면을 열었습니다. 빈 서식이나 미제출자 동의서를 인쇄할 수 있어요.":"Opened the consent form screen. You can print a blank form or forms for those not yet submitted.",
+"동의서는 나중에 받아 주세요. 동의일 칸은 비워 둡니다.":"Please collect the consent form later. The consent date fields stay empty.",
+"동의서를 인쇄했습니다. 본인이 서명하면 동의 내용을 여쭤볼게요.":"Printed the consent form. After the person signs, I will ask what they agreed to.",
+"말씀이 없어 안내를 멈춥니다. 필요하시면 다시 불러 주세요.":"No answer, so I am stopping. Call me again if you need me.",
+"모두 여쭤봤습니다. 저장할까요?":"I have asked everything. Save now?",
+"무엇을 도와드릴까요? 예: 새신자 등록해 줘":"How can I help? For example: register a newcomer",
+"묻는 말을 소리로 읽습니다.":"Questions will be read aloud.",
+"묻는 말을 화면에만 표시합니다.":"Questions will be shown on screen only.",
+"비서 이름을 {0}(으)로 정했습니다.":"Assistant name set to {0}.",
+"새신자 등록, 심방 기록, 교인 정보 수정, 헌금 입력, 화면 열기를 도와드려요. 예: \"새신자 등록해 줘\", \"김개똥 주소 수원시로 수정\", \"헌금 입력\", \"심방 화면 열어 줘\"":"I can help register newcomers, record visits, edit member details, enter offerings and open screens. For example: \"register a newcomer\", \"change Kim Gaettong's address to Suwon\", \"enter offerings\", \"open the visits screen\".",
+"안내를 마칩니다. 확인한 뒤 저장해 주세요.":"Guidance finished. Please check and save.",
+"오른쪽 아래 [🙋 {0}] 단추나 F9를 누르면 비서가 \"무엇을 도와드릴까요?\"라고 묻습니다. \"새신자 등록해 줘\"라고 하면 입력 창을 열고 칸마다 \"이름은 무엇인가요?\"처럼 물어보며 채웁니다. \"패스\"는 건너뛰기, \"이전\"은 앞 칸, \"그만\"은 마침, \"저장해 줘\"는 저장입니다. 개인정보 동의 항목에 이르면 동의서 작성을 안내합니다. 묻는 말에는 칸 이름만 담고 교인 정보는 소리 내어 읽지 않습니다. 모든 처리는 이 기기 안에서 합니다.":"Press the [🙋 {0}] button at the bottom right or F9 and the assistant asks \"How can I help?\". Say \"register a newcomer\" and it opens the entry window and asks field by field, like \"What is the name?\". \"Pass\" skips, \"back\" returns to the previous field, \"stop\" finishes and \"save it\" saves. At the consent section it guides you through the consent form. Questions contain only field names; member details are never read aloud. Everything is processed on this device.",
+"이 화면에는 동의서 기능이 없습니다.":"This screen has no consent form feature.",
+"이 화면에서는 새로 입력할 수 없습니다.":"You cannot add new entries on this screen.",
+"이 화면을 쓸 권한이 없습니다.":"You do not have permission for this screen.",
+"이름 부르기를 껐습니다.":"Wake by name turned off.",
+"이름 부르기를 켜면 이 화면을 띄워 둔 동안 마이크가 계속 켜져 주변 말소리를 듣습니다. [기기 안에서만 처리]가 꺼져 있으면 그 말소리가 브라우저 회사 서버로 전송됩니다. 상담·심방 대화가 오가는 곳에서는 켜지 마세요. 그래도 켤까요?":"With wake by name on, the microphone stays on and listens to nearby speech while this screen is open. If [On-device only] is off, that speech is sent to the browser company's servers. Do not turn it on where counseling or visit conversations take place. Turn it on anyway?",
+"이름을 부르면 깨어나기 (\"{0}야\") — 화면을 띄워 둔 동안 마이크가 계속 켜져 있습니다":"Wake by name (\"{0}\") — the microphone stays on while this screen is open",
+"입력한 이름·생일·연락처를 채운 동의서를 인쇄할까요? 동의 여부는 본인이 직접 표시하고 서명해야 합니다.":"Print the consent form with the entered name, birthday and contact? The person must mark consent and sign it personally.",
+"잘 듣지 못했어요.":"I did not catch that.",
+"잘 듣지 못했어요. 다시 말씀해 주세요.":"I did not catch that. Please say it again.",
+"잘 알아듣지 못했어요. 다시 말씀해 주시거나 \"패스\"라고 해 주세요.":"I did not understand. Say it again or say \"pass\".",
+"재정 화면을 먼저 열어 주세요.":"Please open the finance screen first.",
+"저장했습니다.":"Saved.",
+"죄송해요, 잘 알아듣지 못했어요. \"새신자 등록해 줘\"처럼 말씀해 주세요.":"Sorry, I did not understand. Try something like \"register a newcomer\".",
+"지급처와 항목, 금액을 말씀해 주세요. 예: 문구점 사무용품비 3만 원":"Say the payee, item and amount. Example: stationery store, office supplies, 30,000 won",
+"필요하시면 다시 불러 주세요.":"Call me again if you need me.",
+"헌금자와 항목, 금액을 말씀해 주세요. 예: 김미자 십일조 30만 원":"Say the donor, item and amount. Example: Kim Mija, tithe, 300,000 won",
+"확인한 뒤 직접 저장해 주세요.":"Please check and save it yourself.",
+"환경설정에서 음성 입력을 먼저 켜 주세요.":"Turn on voice input in Settings first.",
+"{0}와(과) 입력":"Fill in with {0}",
+"비서가 칸마다 물어보며 입력을 안내합니다":"The assistant asks field by field to guide entry",
+"🙋 음성 비서":"🙋 Voice assistant",
+"비서 이름":"Assistant name",
+"묻는 말을 소리로 읽기":"Read questions aloud",
 "후원 영수증":"Donation receipts",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Prints a general donation receipt per donor for the year's gifts. Choose which income items count in [Items].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Check the organization details for receipts (name, address, representative) in Settings.",
@@ -5079,6 +5139,58 @@ window.APP_EDITION = 'corp';
 "말한 내용을 모두 지웠습니다. 처음부터 다시 말씀하세요.":"已删除所说的全部内容。请从头再说。",
 "방금 말한 내용을 지웠습니다. 다시 말씀하세요.":"已删除刚才说的内容。请再说一次。",
 "들어갈 칸이 없어 넣지 못한 말":"没有可填入栏目的内容",
+"\"{0}야\"라고 부르면 도와드립니다 (F9)":"叫\"{0}\"即可呼叫我（F9）",
+"\"{0}야\"라고 부르면 비서가 깨어납니다.":"叫\"{0}\"时助手会启动。",
+"\"네\" 또는 \"아니요\"로 말씀해 주세요.":"请回答\"是\"或\"不是\"。",
+"{0} — 날짜를 말씀해 주세요.":"{0} — 请说日期。",
+"{0} — 다음 중에서 말씀해 주세요: {1}":"{0} — 请从以下选择：{1}",
+"{0} — 말씀해 주세요.":"{0} — 请说。",
+"{0} — 얼마인가요?":"{0} — 金额是多少？",
+"{0} 화면을 열었습니다.":"已打开{0}画面。",
+"{0}에 동의하셨나요?":"是否同意{0}？",
+"{0}입니다. {1} 입력을 도와드릴게요. 건너뛰려면 \"패스\", 그만하려면 \"그만\"이라고 하세요.":"我是{0}。我来帮您填写{1}。跳过请说\"跳过\"，结束请说\"停止\"。",
+"{0}입니다. 비어 있는 칸을 차례로 여쭤볼게요. 고칠 칸이 있으면 칸 이름을 말씀하세요. 건너뛰려면 \"패스\", 그만하려면 \"그만\"이라고 하세요.":"我是{0}。我会依次询问空白栏目。要修改某栏，请说栏目名称。跳过请说\"跳过\"，结束请说\"停止\"。",
+"개인정보 수집·이용 동의서를 작성해야 합니다. 지금 작성하시겠습니까?":"需要填写个人信息收集与使用同意书。现在填写吗？",
+"네, {0}입니다. 무엇을 도와드릴까요?":"您好，我是{0}。需要什么帮助？",
+"네, 다시 여쭤볼게요.":"好的，我再问一次。",
+"네, 필요하시면 다시 불러 주세요.":"好的，需要时请再叫我。",
+"누르거나 F9를 누르면 비서가 도와드립니다":"点击或按F9由助手帮忙",
+"다음은 {0} 항목입니다. 입력하시겠어요?":"接下来是{0}部分。要填写吗？",
+"동의서 화면을 열었습니다. 빈 서식이나 미제출자 동의서를 인쇄할 수 있어요.":"已打开同意书画面。可打印空白表格或未提交者的同意书。",
+"동의서는 나중에 받아 주세요. 동의일 칸은 비워 둡니다.":"请稍后收取同意书。同意日期栏保持空白。",
+"동의서를 인쇄했습니다. 본인이 서명하면 동의 내용을 여쭤볼게요.":"已打印同意书。本人签名后，我会询问同意内容。",
+"말씀이 없어 안내를 멈춥니다. 필요하시면 다시 불러 주세요.":"没有回应，暂停引导。需要时请再叫我。",
+"모두 여쭤봤습니다. 저장할까요?":"全部问完了。要保存吗？",
+"무엇을 도와드릴까요? 예: 새신자 등록해 줘":"需要什么帮助？例：登记新家人",
+"묻는 말을 소리로 읽습니다.":"问题将朗读出来。",
+"묻는 말을 화면에만 표시합니다.":"问题只显示在画面上。",
+"비서 이름을 {0}(으)로 정했습니다.":"助手名称已设为{0}。",
+"새신자 등록, 심방 기록, 교인 정보 수정, 헌금 입력, 화면 열기를 도와드려요. 예: \"새신자 등록해 줘\", \"김개똥 주소 수원시로 수정\", \"헌금 입력\", \"심방 화면 열어 줘\"":"我可以帮您登记新家人、记录探访、修改信徒资料、输入奉献、打开画面。例：\"登记新家人\"\"把金开东的地址改为水原\"\"输入奉献\"\"打开探访画面\"",
+"안내를 마칩니다. 확인한 뒤 저장해 주세요.":"引导结束。请确认后保存。",
+"오른쪽 아래 [🙋 {0}] 단추나 F9를 누르면 비서가 \"무엇을 도와드릴까요?\"라고 묻습니다. \"새신자 등록해 줘\"라고 하면 입력 창을 열고 칸마다 \"이름은 무엇인가요?\"처럼 물어보며 채웁니다. \"패스\"는 건너뛰기, \"이전\"은 앞 칸, \"그만\"은 마침, \"저장해 줘\"는 저장입니다. 개인정보 동의 항목에 이르면 동의서 작성을 안내합니다. 묻는 말에는 칸 이름만 담고 교인 정보는 소리 내어 읽지 않습니다. 모든 처리는 이 기기 안에서 합니다.":"按右下角[🙋 {0}]按钮或F9，助手会问\"需要什么帮助？\"。说\"登记新家人\"会打开输入窗口，并逐栏询问\"姓名是什么？\"。\"跳过\"为跳过，\"上一个\"回到前一栏，\"停止\"结束，\"保存\"保存。到个人信息同意部分时会引导填写同意书。问题只包含栏目名称，不会朗读信徒资料。所有处理都在本设备内完成。",
+"이 화면에는 동의서 기능이 없습니다.":"此画面没有同意书功能。",
+"이 화면에서는 새로 입력할 수 없습니다.":"此画面无法新建。",
+"이 화면을 쓸 권한이 없습니다.":"您没有使用此画面的权限。",
+"이름 부르기를 껐습니다.":"已关闭呼叫名称唤醒。",
+"이름 부르기를 켜면 이 화면을 띄워 둔 동안 마이크가 계속 켜져 주변 말소리를 듣습니다. [기기 안에서만 처리]가 꺼져 있으면 그 말소리가 브라우저 회사 서버로 전송됩니다. 상담·심방 대화가 오가는 곳에서는 켜지 마세요. 그래도 켤까요?":"开启呼叫名称唤醒后，此画面打开期间麦克风会一直开启并收听周围的声音。若[仅在设备内处理]关闭，这些声音会被传送到浏览器公司的服务器。在进行辅导、探访谈话的地方请勿开启。仍要开启吗？",
+"이름을 부르면 깨어나기 (\"{0}야\") — 화면을 띄워 둔 동안 마이크가 계속 켜져 있습니다":"呼叫名称唤醒（\"{0}\"）— 画面打开期间麦克风一直开启",
+"입력한 이름·생일·연락처를 채운 동의서를 인쇄할까요? 동의 여부는 본인이 직접 표시하고 서명해야 합니다.":"要打印已填入姓名、生日、联系方式的同意书吗？是否同意须由本人亲自勾选并签名。",
+"잘 듣지 못했어요.":"没听清楚。",
+"잘 듣지 못했어요. 다시 말씀해 주세요.":"没听清楚。请再说一次。",
+"잘 알아듣지 못했어요. 다시 말씀해 주시거나 \"패스\"라고 해 주세요.":"没听懂。请再说一次或说\"跳过\"。",
+"재정 화면을 먼저 열어 주세요.":"请先打开财务画面。",
+"저장했습니다.":"已保存。",
+"죄송해요, 잘 알아듣지 못했어요. \"새신자 등록해 줘\"처럼 말씀해 주세요.":"抱歉，没听懂。请像\"登记新家人\"这样说。",
+"지급처와 항목, 금액을 말씀해 주세요. 예: 문구점 사무용품비 3만 원":"请说收款方、项目和金额。例：文具店 办公用品费 3万韩元",
+"필요하시면 다시 불러 주세요.":"需要时请再叫我。",
+"헌금자와 항목, 금액을 말씀해 주세요. 예: 김미자 십일조 30만 원":"请说奉献者、项目和金额。例：金美子 十一奉献 30万韩元",
+"확인한 뒤 직접 저장해 주세요.":"请确认后自行保存。",
+"환경설정에서 음성 입력을 먼저 켜 주세요.":"请先在设置中开启语音输入。",
+"{0}와(과) 입력":"与{0}一起填写",
+"비서가 칸마다 물어보며 입력을 안내합니다":"助手逐栏询问并引导填写",
+"🙋 음성 비서":"🙋 语音助手",
+"비서 이름":"助手名称",
+"묻는 말을 소리로 읽기":"朗读问题",
 "후원 영수증":"捐款收据",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"按捐款人汇总全年捐款并打印一般捐款收据。收据对象项目在[基础项目]中指定。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"请在设置中确认收据所需的机构信息(名称、地址、负责人)。",
@@ -7688,6 +7800,58 @@ window.APP_EDITION = 'corp';
 "말한 내용을 모두 지웠습니다. 처음부터 다시 말씀하세요.":"話した内容をすべて消しました。最初からお話しください。",
 "방금 말한 내용을 지웠습니다. 다시 말씀하세요.":"直前に話した内容を消しました。もう一度お話しください。",
 "들어갈 칸이 없어 넣지 못한 말":"入る欄がなく入れられなかった言葉",
+"\"{0}야\"라고 부르면 도와드립니다 (F9)":"「{0}」と呼ぶとお手伝いします（F9）",
+"\"{0}야\"라고 부르면 비서가 깨어납니다.":"「{0}」と呼ぶとアシスタントが起動します。",
+"\"네\" 또는 \"아니요\"로 말씀해 주세요.":"「はい」か「いいえ」でお答えください。",
+"{0} — 날짜를 말씀해 주세요.":"{0} — 日付をお話しください。",
+"{0} — 다음 중에서 말씀해 주세요: {1}":"{0} — 次から選んでお話しください：{1}",
+"{0} — 말씀해 주세요.":"{0} — お話しください。",
+"{0} — 얼마인가요?":"{0} — いくらですか？",
+"{0} 화면을 열었습니다.":"{0}画面を開きました。",
+"{0}에 동의하셨나요?":"{0}に同意されましたか？",
+"{0}입니다. {1} 입력을 도와드릴게요. 건너뛰려면 \"패스\", 그만하려면 \"그만\"이라고 하세요.":"{0}です。{1}の入力をお手伝いします。飛ばすときは「パス」、やめるときは「ストップ」と言ってください。",
+"{0}입니다. 비어 있는 칸을 차례로 여쭤볼게요. 고칠 칸이 있으면 칸 이름을 말씀하세요. 건너뛰려면 \"패스\", 그만하려면 \"그만\"이라고 하세요.":"{0}です。空いている欄を順にお尋ねします。直したい欄があれば欄の名前をお話しください。飛ばすときは「パス」、やめるときは「ストップ」と言ってください。",
+"개인정보 수집·이용 동의서를 작성해야 합니다. 지금 작성하시겠습니까?":"個人情報の収集・利用同意書の作成が必要です。今作成しますか？",
+"네, {0}입니다. 무엇을 도와드릴까요?":"はい、{0}です。何をお手伝いしましょうか？",
+"네, 다시 여쭤볼게요.":"はい、もう一度お尋ねします。",
+"네, 필요하시면 다시 불러 주세요.":"はい、必要なときはまた呼んでください。",
+"누르거나 F9를 누르면 비서가 도와드립니다":"押すかF9でアシスタントがお手伝いします",
+"다음은 {0} 항목입니다. 입력하시겠어요?":"次は{0}の項目です。入力しますか？",
+"동의서 화면을 열었습니다. 빈 서식이나 미제출자 동의서를 인쇄할 수 있어요.":"同意書の画面を開きました。空の書式や未提出者の同意書を印刷できます。",
+"동의서는 나중에 받아 주세요. 동의일 칸은 비워 둡니다.":"同意書は後で受け取ってください。同意日の欄は空けておきます。",
+"동의서를 인쇄했습니다. 본인이 서명하면 동의 내용을 여쭤볼게요.":"同意書を印刷しました。ご本人が署名したら同意内容をお尋ねします。",
+"말씀이 없어 안내를 멈춥니다. 필요하시면 다시 불러 주세요.":"お返事がないので案内を止めます。必要なときはまた呼んでください。",
+"모두 여쭤봤습니다. 저장할까요?":"すべてお尋ねしました。保存しますか？",
+"무엇을 도와드릴까요? 예: 새신자 등록해 줘":"何をお手伝いしましょうか？例：新来者を登録して",
+"묻는 말을 소리로 읽습니다.":"質問を音声で読み上げます。",
+"묻는 말을 화면에만 표시합니다.":"質問は画面にだけ表示します。",
+"비서 이름을 {0}(으)로 정했습니다.":"アシスタントの名前を{0}にしました。",
+"새신자 등록, 심방 기록, 교인 정보 수정, 헌금 입력, 화면 열기를 도와드려요. 예: \"새신자 등록해 줘\", \"김개똥 주소 수원시로 수정\", \"헌금 입력\", \"심방 화면 열어 줘\"":"新来者の登録、訪問の記録、教会員情報の修正、献金の入力、画面を開くことをお手伝いします。例：「新来者を登録して」「キム・ゲットンの住所を水原に修正」「献金入力」「訪問の画面を開いて」",
+"안내를 마칩니다. 확인한 뒤 저장해 주세요.":"案内を終えます。確認してから保存してください。",
+"오른쪽 아래 [🙋 {0}] 단추나 F9를 누르면 비서가 \"무엇을 도와드릴까요?\"라고 묻습니다. \"새신자 등록해 줘\"라고 하면 입력 창을 열고 칸마다 \"이름은 무엇인가요?\"처럼 물어보며 채웁니다. \"패스\"는 건너뛰기, \"이전\"은 앞 칸, \"그만\"은 마침, \"저장해 줘\"는 저장입니다. 개인정보 동의 항목에 이르면 동의서 작성을 안내합니다. 묻는 말에는 칸 이름만 담고 교인 정보는 소리 내어 읽지 않습니다. 모든 처리는 이 기기 안에서 합니다.":"右下の[🙋 {0}]ボタンかF9を押すと、アシスタントが「何をお手伝いしましょうか？」と尋ねます。「新来者を登録して」と言うと入力画面を開き、「名前は何ですか？」のように欄ごとに尋ねながら入力します。「パス」は飛ばす、「前へ」は前の欄、「ストップ」は終了、「保存して」は保存です。個人情報同意の項目では同意書の作成を案内します。質問には欄の名前だけを含め、教会員の情報は読み上げません。処理はすべてこの端末内で行います。",
+"이 화면에는 동의서 기능이 없습니다.":"この画面には同意書機能がありません。",
+"이 화면에서는 새로 입력할 수 없습니다.":"この画面では新規入力できません。",
+"이 화면을 쓸 권한이 없습니다.":"この画面を使う権限がありません。",
+"이름 부르기를 껐습니다.":"名前呼びかけをオフにしました。",
+"이름 부르기를 켜면 이 화면을 띄워 둔 동안 마이크가 계속 켜져 주변 말소리를 듣습니다. [기기 안에서만 처리]가 꺼져 있으면 그 말소리가 브라우저 회사 서버로 전송됩니다. 상담·심방 대화가 오가는 곳에서는 켜지 마세요. 그래도 켤까요?":"名前呼びかけをオンにすると、この画面を開いている間マイクがずっとオンになり周りの話し声を聞きます。[端末内でのみ処理]がオフなら、その話し声はブラウザ会社のサーバーに送られます。相談・訪問の会話がある場所ではオンにしないでください。それでもオンにしますか？",
+"이름을 부르면 깨어나기 (\"{0}야\") — 화면을 띄워 둔 동안 마이크가 계속 켜져 있습니다":"名前で起動（「{0}」）— 画面を開いている間マイクがずっとオンになります",
+"입력한 이름·생일·연락처를 채운 동의서를 인쇄할까요? 동의 여부는 본인이 직접 표시하고 서명해야 합니다.":"入力した名前・誕生日・連絡先を入れた同意書を印刷しますか？同意の有無はご本人が記入し署名する必要があります。",
+"잘 듣지 못했어요.":"よく聞き取れませんでした。",
+"잘 듣지 못했어요. 다시 말씀해 주세요.":"よく聞き取れませんでした。もう一度お話しください。",
+"잘 알아듣지 못했어요. 다시 말씀해 주시거나 \"패스\"라고 해 주세요.":"よく分かりませんでした。もう一度お話しいただくか「パス」と言ってください。",
+"재정 화면을 먼저 열어 주세요.":"先に財務画面を開いてください。",
+"저장했습니다.":"保存しました。",
+"죄송해요, 잘 알아듣지 못했어요. \"새신자 등록해 줘\"처럼 말씀해 주세요.":"すみません、よく分かりませんでした。「新来者を登録して」のようにお話しください。",
+"지급처와 항목, 금액을 말씀해 주세요. 예: 문구점 사무용품비 3만 원":"支払先・項目・金額をお話しください。例：文房具店 事務用品費 3万ウォン",
+"필요하시면 다시 불러 주세요.":"必要なときはまた呼んでください。",
+"헌금자와 항목, 금액을 말씀해 주세요. 예: 김미자 십일조 30만 원":"献金者・項目・金額をお話しください。例：キム・ミジャ 十一献金 30万ウォン",
+"확인한 뒤 직접 저장해 주세요.":"確認してからご自身で保存してください。",
+"환경설정에서 음성 입력을 먼저 켜 주세요.":"先に環境設定で音声入力をオンにしてください。",
+"{0}와(과) 입력":"{0}と入力",
+"비서가 칸마다 물어보며 입력을 안내합니다":"アシスタントが欄ごとに尋ねて入力を案内します",
+"🙋 음성 비서":"🙋 音声アシスタント",
+"비서 이름":"アシスタントの名前",
+"묻는 말을 소리로 읽기":"質問を読み上げる",
 "후원 영수증":"寄付受領書",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"1年間の寄付を寄付者ごとにまとめ、一般の寄付受領書を印刷します。対象項目は[基礎項目]で指定します。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"受領書に載る団体情報(名称・住所・代表者)を環境設定で確認してください。",
@@ -10297,6 +10461,58 @@ window.APP_EDITION = 'corp';
 "말한 내용을 모두 지웠습니다. 처음부터 다시 말씀하세요.":"Se borró todo lo dicho. Empiece de nuevo.",
 "방금 말한 내용을 지웠습니다. 다시 말씀하세요.":"Se borró lo que acaba de decir. Dígalo de nuevo.",
 "들어갈 칸이 없어 넣지 못한 말":"Palabras sin campo donde ponerlas",
+"\"{0}야\"라고 부르면 도와드립니다 (F9)":"Diga \"{0}\" para llamarme (F9)",
+"\"{0}야\"라고 부르면 비서가 깨어납니다.":"El asistente se activa cuando dice \"{0}\".",
+"\"네\" 또는 \"아니요\"로 말씀해 주세요.":"Responda \"sí\" o \"no\".",
+"{0} — 날짜를 말씀해 주세요.":"{0}: diga la fecha.",
+"{0} — 다음 중에서 말씀해 주세요: {1}":"{0}: elija una opción: {1}",
+"{0} — 말씀해 주세요.":"{0}: dígalo, por favor.",
+"{0} — 얼마인가요?":"{0}: ¿cuánto?",
+"{0} 화면을 열었습니다.":"Se abrió la pantalla {0}.",
+"{0}에 동의하셨나요?":"¿Aceptó {0}?",
+"{0}입니다. {1} 입력을 도와드릴게요. 건너뛰려면 \"패스\", 그만하려면 \"그만\"이라고 하세요.":"Soy {0}. Le ayudo a rellenar {1}. Diga \"pasar\" para saltar o \"parar\" para terminar.",
+"{0}입니다. 비어 있는 칸을 차례로 여쭤볼게요. 고칠 칸이 있으면 칸 이름을 말씀하세요. 건너뛰려면 \"패스\", 그만하려면 \"그만\"이라고 하세요.":"Soy {0}. Le preguntaré por los campos vacíos en orden. Para cambiar un campo, diga su nombre. Diga \"pasar\" para saltar o \"parar\" para terminar.",
+"개인정보 수집·이용 동의서를 작성해야 합니다. 지금 작성하시겠습니까?":"Se requiere el formulario de consentimiento de datos personales. ¿Desea hacerlo ahora?",
+"네, {0}입니다. 무엇을 도와드릴까요?":"Sí, soy {0}. ¿En qué puedo ayudar?",
+"네, 다시 여쭤볼게요.":"De acuerdo, se lo vuelvo a preguntar.",
+"네, 필요하시면 다시 불러 주세요.":"De acuerdo, llámeme de nuevo si me necesita.",
+"누르거나 F9를 누르면 비서가 도와드립니다":"Haga clic o pulse F9 para el asistente",
+"다음은 {0} 항목입니다. 입력하시겠어요?":"Sigue la sección {0}. ¿Desea rellenarla?",
+"동의서 화면을 열었습니다. 빈 서식이나 미제출자 동의서를 인쇄할 수 있어요.":"Se abrió la pantalla de consentimientos. Puede imprimir un formulario en blanco o los pendientes.",
+"동의서는 나중에 받아 주세요. 동의일 칸은 비워 둡니다.":"Recoja el consentimiento más tarde. Las fechas de consentimiento quedan vacías.",
+"동의서를 인쇄했습니다. 본인이 서명하면 동의 내용을 여쭤볼게요.":"Se imprimió el consentimiento. Cuando la persona firme, le preguntaré qué aceptó.",
+"말씀이 없어 안내를 멈춥니다. 필요하시면 다시 불러 주세요.":"Sin respuesta, me detengo. Llámeme de nuevo si me necesita.",
+"모두 여쭤봤습니다. 저장할까요?":"Ya pregunté todo. ¿Guardo ahora?",
+"무엇을 도와드릴까요? 예: 새신자 등록해 줘":"¿En qué puedo ayudar? Por ejemplo: registrar a un recién llegado",
+"묻는 말을 소리로 읽습니다.":"Las preguntas se leerán en voz alta.",
+"묻는 말을 화면에만 표시합니다.":"Las preguntas solo se mostrarán en pantalla.",
+"비서 이름을 {0}(으)로 정했습니다.":"Nombre del asistente: {0}.",
+"새신자 등록, 심방 기록, 교인 정보 수정, 헌금 입력, 화면 열기를 도와드려요. 예: \"새신자 등록해 줘\", \"김개똥 주소 수원시로 수정\", \"헌금 입력\", \"심방 화면 열어 줘\"":"Puedo registrar recién llegados, anotar visitas, editar datos de miembros, introducir ofrendas y abrir pantallas. Por ejemplo: \"registrar recién llegado\", \"cambiar la dirección de Kim Gaettong a Suwon\", \"introducir ofrendas\", \"abrir visitas\".",
+"안내를 마칩니다. 확인한 뒤 저장해 주세요.":"Guía terminada. Revise y guarde.",
+"오른쪽 아래 [🙋 {0}] 단추나 F9를 누르면 비서가 \"무엇을 도와드릴까요?\"라고 묻습니다. \"새신자 등록해 줘\"라고 하면 입력 창을 열고 칸마다 \"이름은 무엇인가요?\"처럼 물어보며 채웁니다. \"패스\"는 건너뛰기, \"이전\"은 앞 칸, \"그만\"은 마침, \"저장해 줘\"는 저장입니다. 개인정보 동의 항목에 이르면 동의서 작성을 안내합니다. 묻는 말에는 칸 이름만 담고 교인 정보는 소리 내어 읽지 않습니다. 모든 처리는 이 기기 안에서 합니다.":"Pulse el botón [🙋 {0}] abajo a la derecha o F9 y el asistente pregunta \"¿En qué puedo ayudar?\". Diga \"registrar recién llegado\" y abre la ventana y pregunta campo por campo, como \"¿Cuál es el nombre?\". \"Pasar\" salta, \"atrás\" vuelve al campo anterior, \"parar\" termina y \"guárdalo\" guarda. En la sección de consentimiento le guía con el formulario. Las preguntas solo contienen nombres de campos; los datos de los miembros nunca se leen en voz alta. Todo se procesa en este dispositivo.",
+"이 화면에는 동의서 기능이 없습니다.":"Esta pantalla no tiene formularios de consentimiento.",
+"이 화면에서는 새로 입력할 수 없습니다.":"No se pueden añadir registros en esta pantalla.",
+"이 화면을 쓸 권한이 없습니다.":"No tiene permiso para esta pantalla.",
+"이름 부르기를 껐습니다.":"Activación por nombre desactivada.",
+"이름 부르기를 켜면 이 화면을 띄워 둔 동안 마이크가 계속 켜져 주변 말소리를 듣습니다. [기기 안에서만 처리]가 꺼져 있으면 그 말소리가 브라우저 회사 서버로 전송됩니다. 상담·심방 대화가 오가는 곳에서는 켜지 마세요. 그래도 켤까요?":"Con la activación por nombre, el micrófono queda encendido y escucha lo que se dice mientras esta pantalla esté abierta. Si [Solo en el dispositivo] está desactivado, esa voz se envía a los servidores de la empresa del navegador. No lo active donde haya conversaciones de consejería o visitas. ¿Activarlo de todos modos?",
+"이름을 부르면 깨어나기 (\"{0}야\") — 화면을 띄워 둔 동안 마이크가 계속 켜져 있습니다":"Activar por nombre (\"{0}\"): el micrófono queda encendido mientras la pantalla esté abierta",
+"입력한 이름·생일·연락처를 채운 동의서를 인쇄할까요? 동의 여부는 본인이 직접 표시하고 서명해야 합니다.":"¿Imprimir el consentimiento con el nombre, cumpleaños y contacto introducidos? La persona debe marcar y firmar personalmente.",
+"잘 듣지 못했어요.":"No le entendí.",
+"잘 듣지 못했어요. 다시 말씀해 주세요.":"No le entendí. Dígalo de nuevo.",
+"잘 알아듣지 못했어요. 다시 말씀해 주시거나 \"패스\"라고 해 주세요.":"No entendí. Dígalo otra vez o diga \"pasar\".",
+"재정 화면을 먼저 열어 주세요.":"Abra primero la pantalla de finanzas.",
+"저장했습니다.":"Guardado.",
+"죄송해요, 잘 알아듣지 못했어요. \"새신자 등록해 줘\"처럼 말씀해 주세요.":"Lo siento, no entendí. Pruebe algo como \"registrar recién llegado\".",
+"지급처와 항목, 금액을 말씀해 주세요. 예: 문구점 사무용품비 3만 원":"Diga beneficiario, partida e importe. Ejemplo: papelería, material de oficina, 30.000 wones",
+"필요하시면 다시 불러 주세요.":"Llámeme de nuevo si me necesita.",
+"헌금자와 항목, 금액을 말씀해 주세요. 예: 김미자 십일조 30만 원":"Diga donante, partida e importe. Ejemplo: Kim Mija, diezmo, 300.000 wones",
+"확인한 뒤 직접 저장해 주세요.":"Revise y guárdelo usted mismo.",
+"환경설정에서 음성 입력을 먼저 켜 주세요.":"Active primero la entrada por voz en Configuración.",
+"{0}와(과) 입력":"Rellenar con {0}",
+"비서가 칸마다 물어보며 입력을 안내합니다":"El asistente pregunta campo por campo para guiar la entrada",
+"🙋 음성 비서":"🙋 Asistente de voz",
+"비서 이름":"Nombre del asistente",
+"묻는 말을 소리로 읽기":"Leer las preguntas en voz alta",
 "후원 영수증":"Recibos de donación",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Imprime un recibo general por donante con las donaciones del año. Los conceptos incluidos se eligen en [Conceptos].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Revise en Configuración los datos de la organización para los recibos (nombre, dirección, representante).",
@@ -15956,6 +16172,7 @@ const Voice = {
     if (!Voice.on()) return;
     if (Voice.rec || Voice.keep) return Voice.stop();
     const SR = Voice.SR(), lang = I18N.locale || 'ko-KR';
+    if (typeof Asst !== 'undefined') await Asst.sbPause(); // 비서 이름 기다리기(대기 듣기)를 잠시 멈춤
     // 기기 안 인식: 관리자가 [기기 안에서만 처리]를 켠 경우에만 확인 (지원하는 브라우저만)
     let local = false;
     if (Voice.cfg().local) try {
@@ -15975,7 +16192,7 @@ const Voice = {
       if (o.alive && !o.alive()) return Voice.stop();
       if ((Voice.keep || Voice.cont) && Date.now() - Voice.heardAt > Voice.QUIET) { Voice.cont = false; Voice.stop(); toast(I18N.t('{0}초 동안 말씀이 없어 음성 입력을 마쳤습니다.').replace('{0}', Voice.QUIET / 1000)); }
     }, 400);
-    const finish = () => { clearInterval(watch); Voice.keep = false; Voice.rec = null; o.onState && o.onState(false); Voice.bubble(''); o.onEnd && o.onEnd(heard); };
+    const finish = () => { clearInterval(watch); if (typeof Asst !== 'undefined') Asst.sbResume(); Voice.keep = false; Voice.rec = null; o.onState && o.onState(false); Voice.bubble(''); o.onEnd && o.onEnd(heard); };
     const go = () => {
     const rec = new SR();
     rec.lang = lang; rec.interimResults = true; rec.continuous = !!o.keep; rec.maxAlternatives = 3;
@@ -16001,6 +16218,7 @@ const Voice = {
     rec.onerror = e => {
       if (e.error === 'no-speech' && (Voice.keep || Voice.cont)) return; // 계속 듣기: 조용해도 끄지 않음
       Voice.keep = false; Voice.cont = false;
+      if (o.quiet && ['no-speech', 'aborted'].includes(e.error)) return; // 비서의 질문: 대답이 없으면 비서가 다시 물음
       const m = { 'not-allowed': '마이크 사용이 허락되지 않았습니다. 브라우저 주소창의 자물쇠 → 마이크 허용을 눌러 주세요.', 'service-not-allowed': '이 화면에서는 음성 인식을 쓸 수 없습니다.', 'no-speech': '말소리가 들리지 않았습니다.', 'audio-capture': '마이크를 찾을 수 없습니다.', network: '음성 인식 서버에 연결하지 못했습니다.', 'language-not-supported': '이 언어는 음성 인식을 지원하지 않습니다.' };
       if (e.error !== 'aborted') toast(m[e.error] || '음성 인식 중 문제가 생겼습니다.', 'err');
     };
@@ -16153,6 +16371,7 @@ const Voice = {
   /** 화면 위쪽 [＋ 새로 추가] 옆에 [🎤 말로 새로 입력] 단추를 붙임 (App.route 뒤에 호출) */
   decorate(el) {
     Voice.addBtn = null;
+    if (typeof Asst !== 'undefined') Asst.refresh();
     if (!Voice.on() || !el) return;
     const add = [...el.querySelectorAll('.page-head .actions .btn.primary')].find(b => /^＋/.test(b.textContent.trim()));
     if (!add || el.querySelector('[data-a=vadd]')) return;
@@ -16175,7 +16394,11 @@ const Voice = {
       anchor: btn, keep: true, alive: () => el.isConnected && !$('.overlay'),
       prompt: I18N.t('고칠 분(자료) 이름과 고칠 내용을 말씀하세요 · 예: 김개똥 주소 수원시로 수정'),
       onState: on => btn.classList.toggle('rec', on),
-      onFinal: alts => {
+      onFinal: alts => Voice.editBy(el, alts),
+    });
+  },
+  /** 말에서 이름을 찾아 그 자료의 수정 창을 열고 나머지 말로 고침. 찾으면 true */
+  editBy(el, alts) {
         const rows = [...el.querySelectorAll('tr[data-id]')];
         let hit = null;
         for (const a of alts) {
@@ -16189,14 +16412,13 @@ const Voice = {
           }
           if (hit) break;
         }
-        if (!hit) { Voice.stop(); toast(I18N.t('목록에서 말씀하신 이름을 찾지 못했습니다. 검색한 뒤 다시 해 보세요.'), 'err'); return; }
-        if (hit.m.length > 1) { Voice.stop(); const q = $('.search', el); if (q) { q.value = hit.w; q.dispatchEvent(new Event('input', { bubbles: true })); } toast(I18N.t('{0}(으)로 찾은 자료가 {1}건입니다. 표에서 고칠 자료의 [수정]을 눌러 주세요.').replace('{0}', hit.w).replace('{1}', hit.m.length), 'err'); return; }
+        if (!hit) { Voice.stop(); toast(I18N.t('목록에서 말씀하신 이름을 찾지 못했습니다. 검색한 뒤 다시 해 보세요.'), 'err'); return false; }
+        if (hit.m.length > 1) { Voice.stop(); const q = $('.search', el); if (q) { q.value = hit.w; q.dispatchEvent(new Event('input', { bubbles: true })); } toast(I18N.t('{0}(으)로 찾은 자료가 {1}건입니다. 표에서 고칠 자료의 [수정]을 눌러 주세요.').replace('{0}', hit.w).replace('{1}', hit.m.length), 'err'); return false; }
         Voice.keep = false; Voice.stop();
         Voice.vedit = { rest: hit.rest.replace(Voice.END_RE, '').trim(), end: Voice.END_RE.test(hit.a.trim()) };
         const pend = Voice.vedit;
         setTimeout(() => { Voice.vedit = pend; const tr = hit.m[0], eb = tr.querySelector('[data-act=edit]'); if (eb) eb.click(); else (tr.cells[1] || tr.cells[0]).dispatchEvent(new MouseEvent('dblclick', { bubbles: true })); setTimeout(() => { if (Voice.vedit === pend) Voice.vedit = null; }, 1500); }, 200);
-      },
-    });
+        return true;
   },
   /** editModal 이 열릴 때: [🎤 말로 채우기] 단추를 붙이고, 말로 새로 입력이면 바로 듣기 */
   attachModal(ov, fields) {
@@ -16207,6 +16429,13 @@ const Voice = {
     b.style.marginRight = 'auto';
     b.onclick = () => Voice.fillListen(ov);
     f.prepend(b);
+    if (typeof Asst !== 'undefined') {
+      const g = document.createElement('button');
+      g.type = 'button'; g.className = 'btn vguide'; g.textContent = '🙋 ' + ((I18N.locale || 'ko').startsWith('ko') ? Asst.josa(Asst.name(), '과/와') + ' 입력' : I18N.t('{0}와(과) 입력').replace('{0}', Asst.name())); g.title = I18N.t('비서가 칸마다 물어보며 입력을 안내합니다') + ' (F9)';
+      g.onclick = () => Asst.guide(ov);
+      b.after(g);
+      if (Asst.pendingGuide) { Asst.pendingGuide = false; Voice.pendingFill = false; setTimeout(() => Asst.guide(ov), 150); return; }
+    }
     if (Voice.pendingFill) { Voice.pendingFill = false; setTimeout(() => Voice.fillListen(ov), 120); }
     else if (Voice.vedit) { const v = Voice.vedit; Voice.vedit = null; setTimeout(() => Voice.fillListen(ov, { edit: true, said: v.rest, once: v.end }), 120); }
   },
@@ -16425,11 +16654,13 @@ const Voice = {
       <p class="hint" style="margin:0 0 10px">⚠ 크롬·엣지의 음성 인식은 보통 말소리를 구글·마이크로소프트 서버로 보내 글자로 바꿉니다. 교인 이름과 헌금 금액은 민감정보이므로, 외부 전송을 원하지 않으면 [기기 안에서만 처리]를 함께 켜세요. 그러면 기기 안 인식을 지원하는 브라우저에서만 동작합니다.</p>
       <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="vcOn" ${c.on ? 'checked' : ''} ${admin ? '' : 'disabled'}> 음성 입력 사용</label>
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vcLocal" ${c.local ? 'checked' : ''} ${admin ? '' : 'disabled'}> 기기 안에서만 처리 (외부 서버로 보내지 않음)</label>
+      ${typeof Asst !== 'undefined' ? Asst.cardHtml(admin) : ''}
       ${admin ? '' : '<p class="hint" style="margin:8px 0 0">🔒 음성 입력 설정은 관리자만 바꿀 수 있습니다.</p>'}</div>`;
   },
   bindCard(el) {
     const on = $('#vcOn', el), lo = $('#vcLocal', el); if (!on || on.disabled) return;
-    const save = msg => { S().church.voice = { on: on.checked, local: lo.checked }; Store.save(); toast(msg); Voice.place(); };
+    const save = msg => { S().church.voice = Object.assign({}, S().church.voice, { on: on.checked, local: lo.checked }); Store.save(); toast(msg); Voice.place(); if (typeof Asst !== 'undefined') Asst.refresh(); };
+    if (typeof Asst !== 'undefined') Asst.bindCard(el);
     on.onchange = async () => {
       if (on.checked && !lo.checked && !(await confirmBox('음성 입력을 켜면 크롬·엣지에서는 말소리가 브라우저 회사 서버로 전송되어 글자로 바뀝니다. 교인 이름·헌금 금액 같은 민감정보가 포함될 수 있습니다. 그래도 켤까요?', '켜기', false))) { on.checked = false; return; }
       save(on.checked ? '음성 입력을 켰습니다.' : '음성 입력을 껐습니다.');
@@ -16438,6 +16669,407 @@ const Voice = {
   },
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => Voice.init()); else Voice.init();
+
+</script>
+<script>
+/* =========================================================
+ * 음성 비서 (기본 이름 "온유" — 갈 5:23 성령의 열매에서)
+ *  - 대화형 안내 입력: 입력 창의 칸마다 "이름은 무엇인가요?"처럼 묻고, 대답을 그 칸에 넣음
+ *    "패스" 건너뛰기 · "이전" 앞 칸 · "그만" 마침 · "저장해 줘" 저장 · 칸 이름을 말하면 그 칸으로
+ *  - 항목(묶음)마다 입력할지 묻고, 개인정보 동의 항목에서는 동의서 작성을 안내
+ *  - 화면 밖에서 부르면: "새신자 등록해 줘", "김개똥 주소 수원시로 수정", "헌금 입력", "심방 화면 열어 줘"
+ *  - 부르는 방법: 오른쪽 아래 [🙋 온유] 단추, F9 키, (관리자가 켠 경우) "온유야"라고 부르기
+ *  - 묻는 말에는 칸 이름만 담고, 교인 정보는 소리 내어 읽지 않음 (화면에만 표시)
+ *  - 모든 처리는 이 기기 안의 규칙으로 함 (외부 AI로 보내지 않음)
+ * ========================================================= */
+const Asst = {
+  cfg() { return Object.assign({ name: '온유', speak: true, wake: false }, S().church.voice || {}); },
+  name() {
+    let n = '온유'; try { n = (Asst.cfg().name || '온유').trim() || '온유'; } catch (_) { /* 아직 자료 없음 */ }
+    // 기본 이름은 다른 언어 화면에서 그 나라 말로 (부를 때도 그 이름으로)
+    if (n === '온유' && typeof I18N !== 'undefined' && !(I18N.locale || 'ko').startsWith('ko')) n = { zh: '温柔', ja: 'オンユ' }[(I18N.locale || '').slice(0, 2)] || 'Onyu';
+    return n;
+  },
+  log: [], // 비서가 한 말 (시험·확인용)
+  busy: false,
+  cancelled: false,
+
+  /* ---------- 말하기 (소리 읽기) ---------- */
+  voiceFor() {
+    if (!('speechSynthesis' in window)) return null;
+    const lang = (I18N.locale || 'ko-KR').slice(0, 2);
+    const vs = speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith(lang));
+    return vs.find(v => v.localService) || vs[0] || null;
+  },
+  /** 화면 말풍선 + (켜져 있으면) 소리로 읽기. 다 읽으면 끝남 */
+  say(text, anchor) {
+    Asst.log.push(text);
+    if (anchor) Voice.anchor = anchor;
+    Voice.bubble(`🙋 ${text}`);
+    const v = Asst.cfg().speak !== false && Asst.voiceFor();
+    if (!v) return new Promise(r => setTimeout(r, 250));
+    return new Promise(res => {
+      let done = false; const end = () => { if (!done) { done = true; res(); } };
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.voice = v; u.lang = v.lang; u.rate = 1.05;
+        u.onend = end; u.onerror = end;
+        speechSynthesis.speak(u);
+        setTimeout(end, 1500 + text.length * 160); // 읽기가 멈춰도 다음으로
+      } catch (_) { end(); }
+    });
+  },
+  /** 묻고 대답 듣기 → 알아들은 말 후보들(없으면 null) */
+  async ask(text, anchor) {
+    await Asst.say(text, anchor);
+    if (Asst.cancelled) return null;
+    return new Promise(res => {
+      let got = null;
+      Voice.listen({
+        anchor: anchor || Asst.btn, prompt: `🙋 ${text}`, quiet: true,
+        onState: on => Asst.btn && Asst.btn.classList.toggle('rec', on),
+        onFinal: alts => { got = alts.map(a => a.trim()).filter(Boolean); },
+        onEnd: () => res(got && got.length ? got : null),
+      }).then(() => { if (!Voice.rec && got === null && !Voice.keep) setTimeout(() => res(null), 50); });
+    });
+  },
+  stop() { Asst.cancelled = true; try { speechSynthesis.cancel(); } catch (_) { /* 없음 */ } Voice.stop(); },
+
+  /* ---------- 대답 알아듣기 ---------- */
+  YES: /^(네|예|응|어|그래|좋아|맞아|받았|했어|했습니다|동의|작성|할게|해\s*줘|해\s*주세요|인쇄|그렇게|오케이|ok|okay|yes|sure|yeah|sí|si|是|好|はい)/i,
+  NO: /^(아니|아뇨|아냐|안\s*해|안\s*할|싫|나중|됐어|괜찮|아직|패스|없어|no|nope|not|不|いいえ)/i,
+  PASS: /^(패스|넘어가|넘겨|건너뛰|건너|다음|스킵|skip|pass|next|없어|없음|없습니다|없어요|몰라|모르겠|모름|해당\s*없|비워|빈칸|공란)/i,
+  BACK: /^(이전|뒤로|앞\s*칸|앞으로|아까\s*칸|다시\s*물어|back|previous)/i,
+  STOP: /^(그만|종료|멈춰|중지|끝|안내\s*끝|입력\s*끝|stop|quit|cancel|停止|やめて|basta|parar)/i,
+  REST: /나머지.*(패스|다음에|건너|생략|안\s*해|됐어|넘어|없어)|나머지는/,
+  SECT: /(이|그)\s*(항목|부분|묶음).*(패스|넘어|건너|생략)/,
+  josa(w, pair) { const c = String(w).trim().slice(-1).charCodeAt(0); const has = c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 > 0 : false; const [a, b] = pair.split('/'); return w + (has ? a : b); },
+  lab: f => String(f.label || '').replace(/\(.*?\)/g, '').trim(),
+  /** 칸마다 묻는 말 */
+  question(f, el) {
+    const L = Asst.lab(f), ko = (I18N.locale || 'ko').startsWith('ko'), t = f.type;
+    const person = t === 'member' || /자$|인도자|담당|기도자|심방자|전도자|세대주|대표|강사/.test(L);
+    const opts = Asst.options(f, el).slice(0, 6);
+    if (!ko) {
+      const T = I18N.t(L);
+      if (t === 'date') return I18N.t('{0} — 날짜를 말씀해 주세요.').replace('{0}', T);
+      if (t === 'money' || t === 'number') return I18N.t('{0} — 얼마인가요?').replace('{0}', T);
+      if (opts.length && t === 'select') return I18N.t('{0} — 다음 중에서 말씀해 주세요: {1}').replace('{0}', T).replace('{1}', opts.map(o => I18N.t(o)).join(', '));
+      return I18N.t('{0} — 말씀해 주세요.').replace('{0}', T);
+    }
+    if (t === 'date') return /생년월일|생일/.test(L) ? `${Asst.josa(L, '은/는')} 언제인가요? 예: 1965년 2월 1일` : `${Asst.josa(L, '은/는')} 언제인가요?`;
+    if (t === 'money') return `${Asst.josa(L, '은/는')} 얼마인가요?`;
+    if (t === 'number') return `${Asst.josa(L, '은/는')} 몇인가요?`;
+    if (t === 'tel' || /전화|휴대폰|연락처/.test(L)) return `${/(번호|연락처)$/.test(L) ? L : /전화$/.test(L) ? L + '번호' : L + ' 번호'}를 말씀해 주세요.`;
+    if (t === 'email') return `${L} 주소를 말씀해 주세요.`;
+    if (t === 'textarea') return `${Asst.josa(L, '을/를')} 말씀해 주세요.`;
+    if (opts.length && t === 'select') return `${Asst.josa(L, '은/는')} 어떻게 되나요? ${opts.join(', ')} 중에서 말씀해 주세요.`;
+    if (person) return `${Asst.josa(L, '은/는')} 누구인가요?`;
+    return `${Asst.josa(L, '은/는')} 무엇인가요?`;
+  },
+  options(f, el) {
+    const o = typeof f.options === 'function' ? f.options() : f.options || [];
+    let list = o.map(x => String(Array.isArray(x) ? x[1] : x)).filter(x => x !== '');
+    if (!list.length && el && el.tagName === 'SELECT') list = [...el.options].map(x => x.textContent.trim()).filter(Boolean);
+    return list;
+  },
+  /** 한 칸의 대답 → 넣을 값 (못 알아들으면 null) */
+  value(f, el, a) {
+    const L = Asst.lab(f), rx = w => new RegExp(String(w).split('').filter(c => c.trim()).map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*'));
+    let s = String(a || '').trim().replace(/[.!?~。]+$/, '');
+    s = s.replace(Voice.CORR_HEAD, '').trim();
+    s = s.replace(new RegExp('^' + rx(L).source + '\\s*(은|는|이|가|:)?\\s*'), '').trim();
+    for (let i = 0; i < 3; i++) s = s.replace(/\s*(이라고\s*해요|라고\s*해요|이라고요|라고요|이라고|라고|으로\s*해\s*(줘|주세요)|로\s*해\s*(줘|주세요)|으로요|로요|입니다|이에요|에요|예요|이요|이야|이고요|이고|이다|이래요|요|임)$/, '').trim();
+    if (!s) return null;
+    const t = f.type;
+    if (t === 'date') { const m = s.match(Voice.DATE_RE); return m ? Voice.toDate(m) : null; }
+    if (t === 'money' || t === 'number') { const v = Voice.parseAmount(s); return v === null ? null : String(v); }
+    if (t === 'tel' || /전화|휴대폰|연락처/.test(L)) { const d = s.replace(/[^\d]/g, ''); return d.length >= 8 && d.length <= 12 ? d.replace(/^(02)(\d{3,4})(\d{4})$/, '$1-$2-$3').replace(/^(0\d{2})(\d{3,4})(\d{4})$/, '$1-$2-$3') : null; }
+    if (t === 'email') { const e = s.replace(/\s*(골뱅이|앳|at)\s*/gi, '@').replace(/\s*(점|닷|dot)\s*/gi, '.').replace(/\s/g, '').toLowerCase(); return /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(e) ? e : null; }
+    if (t === 'select' || t === 'list') {
+      const raw = typeof f.options === 'function' ? f.options() : f.options || [];
+      const pairs = raw.map(x => (Array.isArray(x) ? [String(x[0]), String(x[1])] : [String(x), String(x)])).filter(x => x[0] !== '');
+      if (!pairs.length && el && el.tagName === 'SELECT') [...el.options].forEach(o => o.value && pairs.push([o.value, o.textContent.trim()]));
+      const SYN = { 남: /남자|남성|형제|^남$/, 여: /여자|여성|자매|^여$/, 미혼: /결혼\s*(은|을|도)?\s*(안|않|아직|못)|미혼|싱글|독신/, 결혼: /결혼\s*(은|을|도|는)?\s*(했|하였|함)|기혼|유부|^결혼$/, 기혼: /결혼\s*(은|을|도|는)?\s*(했|하였|함)|기혼|유부/ };
+      for (const [v] of pairs) if (SYN[v] && SYN[v].test(s)) return v;
+      const hit = pairs.filter(([, l]) => l.length >= 1 && rx(l.replace(/\(.*?\)/g, '')).test(s)).sort((x, y) => y[1].length - x[1].length)[0];
+      if (hit) return hit[0];
+      return t === 'list' ? s : null;
+    }
+    if (t === 'member') {
+      const names = [...new Set(S().members.map(m => m.name).filter(n => n && n.length >= 2))].sort((x, y) => y.length - x.length);
+      const n = names.find(x => s.includes(x)) || s.split(/\s+/)[0];
+      const r = Members.resolve(n); return r.memberId ? Members.inputValue(r.memberId) : n;
+    }
+    if (t === 'textarea') return String(a).trim().replace(Voice.CORR_HEAD, '').trim() || null;
+    const person = /자$|인도자|담당|기도자|심방자|전도자|세대주|대표|강사|이름|성명/.test(L) || f.k === 'name';
+    if (person) return s.split(/\s+/)[0].replace(/(집사님|권사님|장로님|성도님|목사님|전도사님|집사|권사|장로|성도|목사|전도사|님|씨)$/, '') || null;
+    return s;
+  },
+  put(el, v) {
+    el.value = v;
+    if (el.tagName === 'SELECT' && el.value !== String(v)) return false;
+    el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+    el.classList.add('vfilled'); setTimeout(() => el.classList.remove('vfilled'), 2500);
+    return true;
+  },
+
+  /* ---------- 대화형 안내 입력 ---------- */
+  async guide(ov) {
+    if (Asst.busy) { Asst.stop(); return; }
+    if (!Voice.on() || !ov || !ov._vfields) return;
+    Asst.busy = true; Asst.cancelled = false;
+    const gb = $('.vguide', ov); gb && gb.classList.add('rec');
+    const anchor = gb || $('.vfill', ov);
+    try { await Asst.runGuide(ov, anchor); } finally {
+      Asst.busy = false; gb && gb.classList.remove('rec');
+      ov.querySelectorAll('.vask').forEach(e => e.classList.remove('vask'));
+      setTimeout(() => { if (!Voice.rec) Voice.bubble(''); }, 2500);
+      Asst.sbResume();
+    }
+  },
+  async runGuide(ov, anchor) {
+    const items = []; let sec = '';
+    for (const f of ov._vfields) {
+      if (f.section) { sec = f.section; continue; }
+      if (!f.k || f.type === 'html') continue;
+      const el = ov.querySelector(`[name="${f.k}"]`);
+      if (!el || el.disabled || el.readOnly || el.type === 'hidden' || el.type === 'checkbox' || el.type === 'file' || el.closest('[hidden]')) continue;
+      items.push({ f, el, sec });
+    }
+    if (!items.length) return;
+    const title = ($('.modal-h h3', ov)?.textContent || '').trim();
+    const alive = () => ov.isConnected && !Asst.cancelled;
+    const isEdit = !!(ov.querySelector('[name=name]') && ov.querySelector('[name=name]').value.trim());
+    await Asst.say(isEdit
+      ? I18N.t('{0}입니다. 비어 있는 칸을 차례로 여쭤볼게요. 고칠 칸이 있으면 칸 이름을 말씀하세요. 건너뛰려면 "패스", 그만하려면 "그만"이라고 하세요.').replace('{0}', Asst.name())
+      : I18N.t('{0}입니다. {1} 입력을 도와드릴게요. 건너뛰려면 "패스", 그만하려면 "그만"이라고 하세요.').replace('{0}', Asst.name()).replace('{1}', title.split(/[—\-]/)[0].trim()), anchor);
+    const asked = []; let i = 0, lastSec = items[0].sec, quiet = 0, saved = false;
+    const skipSec = s => { while (i < items.length && items[i].sec === s) i++; };
+    const consentDone = new Set();
+    while (i < items.length && alive()) {
+      const it = items[i];
+      // 항목(묶음)이 바뀌면 입력할지 묻기 — 개인정보 동의는 동의서 작성 안내
+      if (it.sec !== lastSec && it.sec) {
+        lastSec = it.sec;
+        if (/동의/.test(it.sec) && !consentDone.has(it.sec)) {
+          consentDone.add(it.sec);
+          const yes = await Asst.yesno(ov, I18N.t('개인정보 수집·이용 동의서를 작성해야 합니다. 지금 작성하시겠습니까?'), anchor);
+          if (yes === null || Asst.cancelled) break;
+          if (!yes) { await Asst.say(I18N.t('동의서는 나중에 받아 주세요. 동의일 칸은 비워 둡니다.'), anchor); skipSec(it.sec); continue; }
+          const pb = [...ov.querySelectorAll('button')].find(b => /동의서/.test(b.textContent));
+          if (pb) {
+            const pr = await Asst.yesno(ov, I18N.t('입력한 이름·생일·연락처를 채운 동의서를 인쇄할까요? 동의 여부는 본인이 직접 표시하고 서명해야 합니다.'), anchor);
+            if (pr === null || Asst.cancelled) break;
+            if (pr) { pb.click(); await Asst.say(I18N.t('동의서를 인쇄했습니다. 본인이 서명하면 동의 내용을 여쭤볼게요.'), anchor); }
+          }
+          it.consent = true; items.filter(x => x.sec === it.sec).forEach(x => { x.consent = true; });
+        } else if (!/동의/.test(it.sec) && asked.length) {
+          const empty = items.filter(x => x.sec === it.sec && !x.el.value.trim()).length;
+          if (!empty) { skipSec(it.sec); continue; }
+          const yes = await Asst.yesno(ov, I18N.t('다음은 {0} 항목입니다. 입력하시겠어요?').replace('{0}', I18N.t(it.sec)), anchor);
+          if (yes === null || Asst.cancelled) break;
+          if (!yes) { skipSec(it.sec); continue; }
+        }
+      }
+      if (it.el.value.trim() && !it.again) { i++; continue; } // 이미 있는 칸은 건너뜀
+      it.again = false;
+      it.el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      ov.querySelectorAll('.vask').forEach(e => e.classList.remove('vask')); it.el.classList.add('vask');
+      // 동의일 칸은 "동의하셨나요?"로
+      const consentQ = it.consent && it.f.type === 'date';
+      const q = consentQ ? I18N.t('{0}에 동의하셨나요?').replace('{0}', I18N.t(Asst.lab(it.f).replace(/동의일$/, '').replace(/\s*\(.*?\)/g, '').trim())) : Asst.question(it.f, it.el);
+      const ans = await Asst.ask(q, it.el);
+      if (!alive()) break;
+      if (!ans) {
+        if (++quiet >= 2) { await Asst.say(I18N.t('말씀이 없어 안내를 멈춥니다. 필요하시면 다시 불러 주세요.'), anchor); break; }
+        await Asst.say(I18N.t('잘 듣지 못했어요. 다시 말씀해 주세요.'), anchor); continue;
+      }
+      quiet = 0;
+      const a = ans[0];
+      if (Asst.STOP.test(a) || Voice.END_RE.test(a)) { await Asst.say(I18N.t('안내를 마칩니다. 확인한 뒤 저장해 주세요.'), anchor); break; }
+      if (Voice.SAVE_RE.test(a) && !a.replace(Voice.SAVE_RE, '').trim()) { saved = Asst.save(ov); break; }
+      if (Asst.REST.test(a)) { const c = items.findIndex((x, k) => k > i && /동의/.test(x.sec) && !consentDone.has(x.sec)); if (c > 0) { i = c; lastSec = ''; continue; } break; }
+      if (Asst.SECT.test(a)) { skipSec(it.sec); continue; }
+      if (Asst.BACK.test(a)) { const p = asked.pop(); if (p !== undefined) { i = p; items[i].again = true; } continue; }
+      // 고침 말만: 바로 앞 칸을 지우고 다시 묻기
+      if (Voice.CORR_HEAD.test(a) && !a.replace(Voice.CORR_HEAD, '').replace(/[\s,.!?~]/g, '')) { const p = asked.pop(); if (p !== undefined) { i = p; Asst.put(items[i].el, ''); items[i].again = true; await Asst.say(I18N.t('네, 다시 여쭤볼게요.'), anchor); } continue; }
+      if (Asst.PASS.test(a)) { asked.push(i); i++; continue; }
+      if (consentQ) {
+        if (Asst.YES.test(a)) Asst.put(it.el, today()); else if (!Asst.NO.test(a)) { await Asst.say(I18N.t('"네" 또는 "아니요"로 말씀해 주세요.'), anchor); continue; }
+        asked.push(i); i++; continue;
+      }
+      // 다른 칸 이름만 말함 → 그 칸으로
+      const sq = Voice.squash(a).replace(/(칸|으로|로|가자|가|이동|에)+$/, '');
+      const jump = items.findIndex(x => Voice.squash(Asst.lab(x.f)) === sq);
+      if (jump >= 0 && jump !== i) { asked.push(i); i = jump; items[i].again = true; lastSec = items[i].sec; continue; }
+      // 여러 칸을 한 번에 말함 ("직업은 주부이고 결혼은 했어") → 말로 채우기 규칙으로
+      {
+        const p = Voice.fillPlan(ov, ov._vfields, a, { edit: true, focus: it.f.k });
+        if (Object.keys(p.vals).some(k => k !== it.f.k)) {
+          if (p.memoKey !== it.f.k) p.memoKey = null; // 다른 칸 말이 섞였으면 남은 말을 메모로 보내지 않음
+          Voice.applyPlan(ov, p);
+          if (it.el.value.trim()) { asked.push(i); i++; continue; }
+        }
+      }
+      const v = ans.map(x => Asst.value(it.f, it.el, x)).find(x => x !== null && x !== '');
+      if (v === undefined || !Asst.put(it.el, v)) { await Asst.say(I18N.t('잘 알아듣지 못했어요. 다시 말씀해 주시거나 "패스"라고 해 주세요.'), anchor); continue; }
+      asked.push(i); i++;
+    }
+    if (!saved && alive() && i >= items.length) {
+      const yes = await Asst.yesno(ov, I18N.t('모두 여쭤봤습니다. 저장할까요?'), anchor);
+      if (yes) Asst.save(ov); else if (yes === false) await Asst.say(I18N.t('확인한 뒤 직접 저장해 주세요.'), anchor);
+    }
+  },
+  save(ov) { const sv = $('.modal-f .primary', ov); if (!sv) return false; sv.click(); if (!ov.isConnected) Asst.say(I18N.t('저장했습니다.')); return true; },
+  /** 네/아니요 묻기 → true / false / null(대답 없음·그만) */
+  async yesno(ov, q, anchor) {
+    for (let k = 0; k < 2 && !Asst.cancelled && (!ov || ov.isConnected); k++) {
+      const ans = await Asst.ask(q, anchor);
+      if (!ans) { if (k === 0) { await Asst.say(I18N.t('잘 듣지 못했어요.'), anchor); continue; } return null; }
+      const a = ans[0];
+      if (Asst.STOP.test(a)) return null;
+      if (Asst.NO.test(a) || Asst.PASS.test(a)) return false;
+      if (Asst.YES.test(a)) return true;
+      await Asst.say(I18N.t('"네" 또는 "아니요"로 말씀해 주세요.'), anchor);
+    }
+    return null;
+  },
+
+  /* ---------- 부르기: 무엇을 도와드릴까요? ---------- */
+  PAGES: { members: ['새 교인', '교적', '교인', '성도'], newcomers: ['새신자', '새가족'], prospects: ['태신자', '전도 대상', '전도대상'], visits: ['심방'], cells: ['구역', '셀', '목장'], courses: ['교육', '양육'], depts: ['교회학교', '주일학교'], choirs: ['찬양대', '성가대'], events: ['행사', '일정'], attendance: ['출석'], cmembers: ['회원', '후원자'], branches: ['지부'], projects: ['사업'], meetings: ['이사회', '총회', '회의'], officers: ['임원'], income: ['수입', '헌금'], expense: ['지출'], fin: ['재정 현황', '재정'], journal: ['출납장', '현금출납'], budget: ['예산'], receipt: ['기부금 영수증', '영수증'], pledges: ['작정'], stats: ['집계'], approve: ['결재'], settle: ['결산'], settings: ['환경설정', '설정'], help: ['도움말'], home: ['메인', '처음 화면', '홈'], chome: ['메인', '처음 화면', '홈'], sponsor: ['정기후원'] },
+  pageOf(s) {
+    const sq = Voice.squash(s), cands = [];
+    for (const n of NAV) {
+      if (!n.p || !App.allowed(n)) continue;
+      const words = [n.l, n.lc, ...(Asst.PAGES[n.p] || [])].filter(Boolean).map(w => Voice.squash(w.replace(/\(.*?\)/g, '')));
+      for (const w of words) if (w.length >= 1 && sq.includes(w)) cands.push({ p: n.p, l: n.l, w });
+    }
+    return cands.sort((a, b) => b.w.length - a.w.length)[0] || null;
+  },
+  async call(text) {
+    if (Asst.busy || Voice.rec || Voice.keep) { Asst.stop(); return; }
+    if (!Voice.on()) return toast(I18N.t('환경설정에서 음성 입력을 먼저 켜 주세요.'), 'err');
+    const ov = [...document.querySelectorAll('.overlay')].pop();
+    if (ov && ov._vfields) { if (text) { const p = Voice.fillPlan(ov, ov._vfields, text, {}); if (p.n) Voice.applyPlan(ov, p); } return Asst.guide(ov); }
+    Asst.busy = true; Asst.cancelled = false;
+    try {
+      let ans = text ? [text] : await Asst.ask(I18N.t('네, {0}입니다. 무엇을 도와드릴까요?').replace('{0}', Asst.name()), Asst.btn);
+      if (!ans && !Asst.cancelled) ans = await Asst.ask(I18N.t('무엇을 도와드릴까요? 예: 새신자 등록해 줘'), Asst.btn);
+      if (!ans) { if (!Asst.cancelled) await Asst.say(I18N.t('필요하시면 다시 불러 주세요.'), Asst.btn); return; }
+      await Asst.handle(ans[0]);
+    } finally { Asst.busy = false; setTimeout(() => { if (!Voice.rec && !Asst.busy) Voice.bubble(''); }, 3000); Asst.sbResume(); }
+  },
+  async goPage(p) { App.go(p); await new Promise(r => setTimeout(r, 350)); return $('#main'); },
+  async handle(a) {
+    const s = a.trim(), sq = Voice.squash(s);
+    if (/도움|뭘\s*할\s*수|뭐\s*할\s*수|무엇을\s*할\s*수|사용법|help/i.test(s)) return Asst.say(I18N.t('새신자 등록, 심방 기록, 교인 정보 수정, 헌금 입력, 화면 열기를 도와드려요. 예: "새신자 등록해 줘", "김개똥 주소 수원시로 수정", "헌금 입력", "심방 화면 열어 줘"'), Asst.btn);
+    if (Asst.STOP.test(s) || Asst.NO.test(s)) return Asst.say(I18N.t('네, 필요하시면 다시 불러 주세요.'), Asst.btn);
+    if (/동의서/.test(s)) {
+      const pg = Asst.pageOf(s) || Asst.pageOf(isCorp() ? '회원' : '교적');
+      const el = await Asst.goPage(pg ? pg.p : 'members');
+      const b = [...el.querySelectorAll('button')].find(x => /동의서/.test(x.textContent));
+      if (b) { b.click(); return Asst.say(I18N.t('동의서 화면을 열었습니다. 빈 서식이나 미제출자 동의서를 인쇄할 수 있어요.'), Asst.btn); }
+      return Asst.say(I18N.t('이 화면에는 동의서 기능이 없습니다.'), Asst.btn);
+    }
+    const pg = Asst.pageOf(s);
+    // 헌금·지출 입력 → 문장 입력으로
+    if (/(헌금|수입|지출)/.test(s) && /(입력|기록|등록|넣|받)/.test(s) && !/(수정|고쳐|바꿔)/.test(s)) {
+      const p = /지출/.test(s) ? 'expense' : 'income';
+      if (!App.allowed(NAV.find(n => n.p === p) || {})) return Asst.say(I18N.t('이 화면을 쓸 권한이 없습니다.'), Asst.btn);
+      await Asst.goPage(p);
+      if (!App.finUnlocked() || !Voice.page) return Asst.say(I18N.t('재정 화면을 먼저 열어 주세요.'), Asst.btn);
+      await Asst.say(p === 'income' ? I18N.t('헌금자와 항목, 금액을 말씀해 주세요. 예: 김미자 십일조 30만 원') : I18N.t('지급처와 항목, 금액을 말씀해 주세요. 예: 문구점 사무용품비 3만 원'), Asst.btn);
+      Asst.busy = false; Voice.page.start(); return;
+    }
+    // 수정: "김개똥 주소 수원시로 수정"
+    if (/(수정|고쳐|고치|바꿔|바꾸|변경)/.test(s)) {
+      let el = $('#main');
+      let rest = s;
+      if (pg) { if (location.hash.split('?')[0] !== '#/' + pg.p) el = await Asst.goPage(pg.p); rest = s.replace(new RegExp(pg.w.split('').join('\\s*')), ' ').replace(/^\s*(에서|의)\s*/, '').trim(); }
+      Asst.busy = false;
+      if (Voice.editBy(el, [rest])) return;
+      return;
+    }
+    // 새로 입력: "새신자 등록해 줘", "심방 기록할게"
+    if (/(등록|추가|입력|기록|작성|만들|새로|적어)/.test(s)) {
+      const el = pg ? await Asst.goPage(pg.p) : $('#main');
+      const add = [...el.querySelectorAll('.page-head .actions .btn.primary')].find(b => /^＋/.test(b.textContent.trim()));
+      if (!add) return Asst.say(I18N.t('이 화면에서는 새로 입력할 수 없습니다.'), Asst.btn);
+      Asst.pendingGuide = true; Asst.busy = false; add.click();
+      setTimeout(() => { Asst.pendingGuide = false; }, 1500);
+      return;
+    }
+    if (pg) { await Asst.goPage(pg.p); return Asst.say(I18N.t('{0} 화면을 열었습니다.').replace('{0}', I18N.t(pg.l)), Asst.btn); }
+    return Asst.say(I18N.t('죄송해요, 잘 알아듣지 못했어요. "새신자 등록해 줘"처럼 말씀해 주세요.'), Asst.btn);
+  },
+
+  /* ---------- 이름 부르기 (대기 듣기) ---------- */
+  wakeRe() { const n = Asst.name().replace(/\s/g, '').split('').map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*'); return new RegExp('^\\s*(헤이|hey|저기|야)?\\s*' + n + '\\s*(야|아|씨|님|비서)?(?=[\\s,.!?]|$)[\\s,.!?]*', 'i'); },
+  sbOn() { try { return !!(Asst.cfg().wake && Voice.on() && Voice.supported() && !document.hidden); } catch (_) { return false; } },
+  sbStart() {
+    if (!Asst.sbOn() || Asst.sbRec || Asst.busy || Voice.rec || Voice.keep || Asst.sbPaused) return;
+    const SR = Voice.SR(), rec = new SR();
+    rec.lang = I18N.locale || 'ko-KR'; rec.continuous = true; rec.interimResults = false; rec.maxAlternatives = 3;
+    if (Voice.cfg().local) { try { rec.processLocally = true; } catch (_) { /* 옛 브라우저 */ } }
+    Asst.sbRec = rec;
+    rec.onresult = e => {
+      const r = e.results[e.results.length - 1]; if (!r.isFinal) return;
+      const alts = [...r].map(x => x.transcript.trim());
+      const hit = alts.find(x => Asst.wakeRe().test(x)); if (hit === undefined) return;
+      const rest = hit.replace(Asst.wakeRe(), '').trim();
+      Asst.sbStop(); setTimeout(() => Asst.call(rest || null), 250);
+    };
+    rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { Asst.sbBlocked = true; } };
+    rec.onend = () => { Asst.sbRec = null; if (!Asst.sbBlocked) setTimeout(() => Asst.sbStart(), 600); };
+    try { rec.start(); Asst.refresh(); } catch (_) { Asst.sbRec = null; }
+  },
+  sbStop() { const r = Asst.sbRec; Asst.sbRec = null; if (r) { r.onend = null; try { r.abort(); } catch (_) { /* 끝남 */ } } Asst.refresh(); },
+  async sbPause() { if (!Asst.sbRec) return; Asst.sbPaused = true; Asst.sbStop(); await new Promise(r => setTimeout(r, 200)); },
+  sbResume() { Asst.sbPaused = false; setTimeout(() => { if (!Voice.rec && !Voice.keep && !Asst.busy) Asst.sbStart(); }, 800); },
+
+  /* ---------- 화면 ---------- */
+  init() {
+    const b = document.createElement('button');
+    b.id = 'asstBtn'; b.type = 'button'; b.className = 'asst-btn';
+    b.onclick = () => Asst.call();
+    document.body.appendChild(b); Asst.btn = b;
+    document.addEventListener('keydown', e => { if (e.key === 'F9' && Voice.on()) { e.preventDefault(); Asst.call(); } });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) Asst.sbStop(); else Asst.sbResume(); });
+    if ('speechSynthesis' in window) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (_) { /* 없음 */ } }
+    Asst.refresh(); setTimeout(() => Asst.sbStart(), 1500);
+  },
+  refresh() {
+    const b = Asst.btn; if (!b) return;
+    let on = false; try { on = Voice.on(); } catch (_) { on = false; }
+    b.style.display = on ? '' : 'none';
+    b.textContent = `🙋 ${Asst.name()}`;
+    b.classList.toggle('wake', !!Asst.sbRec);
+    b.title = Asst.sbRec ? I18N.t('"{0}야"라고 부르면 도와드립니다 (F9)').replace('{0}', Asst.name()) : I18N.t('누르거나 F9를 누르면 비서가 도와드립니다');
+  },
+  cardHtml(admin) {
+    const c = Asst.cfg(), dis = admin ? '' : 'disabled';
+    return `<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
+      <h4 style="margin:0 0 6px">🙋 음성 비서</h4>
+      <p class="hint" style="margin:0 0 8px">${esc(I18N.t('오른쪽 아래 [🙋 {0}] 단추나 F9를 누르면 비서가 "무엇을 도와드릴까요?"라고 묻습니다. "새신자 등록해 줘"라고 하면 입력 창을 열고 칸마다 "이름은 무엇인가요?"처럼 물어보며 채웁니다. "패스"는 건너뛰기, "이전"은 앞 칸, "그만"은 마침, "저장해 줘"는 저장입니다. 개인정보 동의 항목에 이르면 동의서 작성을 안내합니다. 묻는 말에는 칸 이름만 담고 교인 정보는 소리 내어 읽지 않습니다. 모든 처리는 이 기기 안에서 합니다.').replace('{0}', Asst.name()))}</p>
+      <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px">비서 이름 <input id="vcName" value="${esc(Asst.name())}" maxlength="8" style="width:120px" ${dis}></label>
+      <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="vcSpeak" ${c.speak !== false ? 'checked' : ''} ${dis}> 묻는 말을 소리로 읽기</label>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vcWake" ${c.wake ? 'checked' : ''} ${dis}> ${esc(I18N.t('이름을 부르면 깨어나기 ("{0}야") — 화면을 띄워 둔 동안 마이크가 계속 켜져 있습니다').replace('{0}', Asst.name()))}</label>
+    </div>`;
+  },
+  bindCard(el) {
+    const nm = $('#vcName', el), sp = $('#vcSpeak', el), wk = $('#vcWake', el); if (!nm || nm.disabled) return;
+    const save = msg => { const v = S().church.voice || {}; S().church.voice = Object.assign({}, v, { name: nm.value.trim() || '온유', speak: sp.checked, wake: wk.checked }); Store.save(); toast(msg); Asst.refresh(); if (wk.checked) Asst.sbResume(); else Asst.sbStop(); };
+    nm.onchange = () => save(I18N.t('비서 이름을 {0}(으)로 정했습니다.').replace('{0}', nm.value.trim() || '온유'));
+    sp.onchange = () => save(sp.checked ? I18N.t('묻는 말을 소리로 읽습니다.') : I18N.t('묻는 말을 화면에만 표시합니다.'));
+    wk.onchange = async () => {
+      if (wk.checked && !(await confirmBox(I18N.t('이름 부르기를 켜면 이 화면을 띄워 둔 동안 마이크가 계속 켜져 주변 말소리를 듣습니다. [기기 안에서만 처리]가 꺼져 있으면 그 말소리가 브라우저 회사 서버로 전송됩니다. 상담·심방 대화가 오가는 곳에서는 켜지 마세요. 그래도 켤까요?'), I18N.t('켜기'), false))) { wk.checked = false; return; }
+      save(wk.checked ? I18N.t('"{0}야"라고 부르면 비서가 깨어납니다.').replace('{0}', nm.value.trim() || '온유') : I18N.t('이름 부르기를 껐습니다.'));
+    };
+  },
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => Asst.init()); else Asst.init();
 
 </script>
 <script>
