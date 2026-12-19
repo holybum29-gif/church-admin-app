@@ -307,6 +307,10 @@ body.demo #saveInd{display:none}
 @keyframes vpulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}50%{box-shadow:0 0 0 6px rgba(229,72,77,0)}}
 .voice-bubble{position:fixed;z-index:10051;max-width:320px;background:#1f2a44;color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none}
 @media print{.voice-btn,.voice-bubble{display:none!important}}
+.voice-entry{display:inline-flex;align-items:center;gap:10px;align-self:end}
+.voice-entry .chk{display:flex;flex-direction:row;gap:6px;align-items:center;font-size:13px;color:#444;white-space:nowrap}
+#lVoice.rec{background:#e5484d;border-color:#e5484d;color:#fff;animation:vpulse 1s infinite}
+.voice-entry .chk input{width:auto}
 
 </style>
 </head>
@@ -2454,6 +2458,16 @@ window.CLOUD_CONFIG = {
 "이 언어는 음성 인식을 지원하지 않습니다.":"Speech recognition does not support this language.",
 "음성 인식 중 문제가 생겼습니다.":"A problem occurred during speech recognition.",
 "음성 인식을 시작하지 못했습니다.":"Could not start speech recognition.",
+"🎤 말로 입력":"🎤 Speak entry",
+"바로 저장·계속 듣기":"Save at once · keep listening",
+"알아들으면 바로 저장하고 다음 분을 계속 듣습니다. '그만'이라고 말하면 멈춥니다.":"Saves as soon as it understands and keeps listening for the next person. Say \"stop\" to end.",
+"예: 김미자, 십일조 30만 원":"e.g. Kim Mija, tithe 300,000",
+"예: 문구점, 사무용품비 3만 원":"e.g. Stationery shop, office supplies 30,000",
+"음성 입력을 마쳤습니다.":"Voice input ended.",
+"동명이인이 있어 저장하지 않았습니다. 목록에서 교적번호가 붙은 분을 골라 주세요.":"Not saved because more than one member has this name. Choose the person with the member number from the list.",
+"알아듣지 못한 항목":"Not understood",
+"Enter를 누르면 저장됩니다":"press Enter to save",
+"수입·지출 기록 화면에서는 [🎤 말로 입력]을 누르고 \"김미자, 십일조 30만 원\"처럼 한 번에 말하면 헌금자·항목·금액이 함께 채워집니다. [바로 저장·계속 듣기]를 켜면 저장한 뒤 다음 분을 계속 듣고, \"그만\"이라고 말하면 멈춥니다. 동명이인이거나 이름·금액을 못 알아들으면 저장하지 않고 멈춥니다.":"On the income and expense screens, press [🎤 Speak entry] and say everything at once, like \"Kim Mija, tithe 300,000\", to fill in donor, item and amount together. With [Save at once · keep listening] on, it saves and keeps listening for the next person; say \"stop\" to end. If a name is shared by several members, or the name or amount is not understood, it stops without saving.",
 "후원 영수증":"Donation receipts",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Prints a general donation receipt per donor for the year's gifts. Choose which income items count in [Items].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Check the organization details for receipts (name, address, representative) in Settings.",
@@ -5034,6 +5048,16 @@ window.CLOUD_CONFIG = {
 "이 언어는 음성 인식을 지원하지 않습니다.":"该语言不支持语音识别。",
 "음성 인식 중 문제가 생겼습니다.":"语音识别时出现问题。",
 "음성 인식을 시작하지 못했습니다.":"无法启动语音识别。",
+"🎤 말로 입력":"🎤 语音录入",
+"바로 저장·계속 듣기":"立即保存·继续收听",
+"알아들으면 바로 저장하고 다음 분을 계속 듣습니다. '그만'이라고 말하면 멈춥니다.":"识别后立即保存并继续收听下一位。说\"停止\"即停止。",
+"예: 김미자, 십일조 30만 원":"例：金美子，十一奉献 30万",
+"예: 문구점, 사무용품비 3만 원":"例：文具店，办公用品费 3万",
+"음성 입력을 마쳤습니다.":"语音输入已结束。",
+"동명이인이 있어 저장하지 않았습니다. 목록에서 교적번호가 붙은 분을 골라 주세요.":"有同名者，未保存。请从列表中选择带教籍编号的人。",
+"알아듣지 못한 항목":"未识别的项目",
+"Enter를 누르면 저장됩니다":"按 Enter 保存",
+"수입·지출 기록 화면에서는 [🎤 말로 입력]을 누르고 \"김미자, 십일조 30만 원\"처럼 한 번에 말하면 헌금자·항목·금액이 함께 채워집니다. [바로 저장·계속 듣기]를 켜면 저장한 뒤 다음 분을 계속 듣고, \"그만\"이라고 말하면 멈춥니다. 동명이인이거나 이름·금액을 못 알아들으면 저장하지 않고 멈춥니다.":"在收入·支出记录画面按[🎤 语音录入]，像\"金美子，十一奉献 30万\"这样一次说完，即可同时填入奉献者、项目和金额。开启[立即保存·继续收听]后，保存后会继续收听下一位，说\"停止\"即停止。遇到同名者或未能识别姓名、金额时，不保存并停止。",
 "후원 영수증":"捐款收据",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"按捐款人汇总全年捐款并打印一般捐款收据。收据对象项目在[基础项目]中指定。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"请在设置中确认收据所需的机构信息(名称、地址、负责人)。",
@@ -7614,6 +7638,16 @@ window.CLOUD_CONFIG = {
 "이 언어는 음성 인식을 지원하지 않습니다.":"この言語は音声認識に対応していません。",
 "음성 인식 중 문제가 생겼습니다.":"音声認識中に問題が発生しました。",
 "음성 인식을 시작하지 못했습니다.":"音声認識を開始できませんでした。",
+"🎤 말로 입력":"🎤 音声で入力",
+"바로 저장·계속 듣기":"すぐ保存・続けて聞く",
+"알아들으면 바로 저장하고 다음 분을 계속 듣습니다. '그만'이라고 말하면 멈춥니다.":"認識したらすぐ保存し、次の方を続けて聞きます。「やめて」と言うと止まります。",
+"예: 김미자, 십일조 30만 원":"例：キム・ミジャ、十分の一献金 30万ウォン",
+"예: 문구점, 사무용품비 3만 원":"例：文具店、事務用品費 3万ウォン",
+"음성 입력을 마쳤습니다.":"音声入力を終了しました。",
+"동명이인이 있어 저장하지 않았습니다. 목록에서 교적번호가 붙은 분을 골라 주세요.":"同姓同名の方がいるため保存しませんでした。一覧から教籍番号付きの方を選んでください。",
+"알아듣지 못한 항목":"認識できなかった項目",
+"Enter를 누르면 저장됩니다":"Enter で保存します",
+"수입·지출 기록 화면에서는 [🎤 말로 입력]을 누르고 \"김미자, 십일조 30만 원\"처럼 한 번에 말하면 헌금자·항목·금액이 함께 채워집니다. [바로 저장·계속 듣기]를 켜면 저장한 뒤 다음 분을 계속 듣고, \"그만\"이라고 말하면 멈춥니다. 동명이인이거나 이름·금액을 못 알아들으면 저장하지 않고 멈춥니다.":"収入・支出記録画面で[🎤 音声で入力]を押し、「キム・ミジャ、十分の一献金 30万ウォン」のように一度に話すと、献金者・項目・金額がまとめて入ります。[すぐ保存・続けて聞く]をオンにすると保存後に次の方を続けて聞き、「やめて」と言うと止まります。同姓同名の方がいる場合や、名前・金額を認識できない場合は保存せずに止まります。",
 "후원 영수증":"寄付受領書",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"1年間の寄付を寄付者ごとにまとめ、一般の寄付受領書を印刷します。対象項目は[基礎項目]で指定します。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"受領書に載る団体情報(名称・住所・代表者)を環境設定で確認してください。",
@@ -10194,6 +10228,16 @@ window.CLOUD_CONFIG = {
 "이 언어는 음성 인식을 지원하지 않습니다.":"El reconocimiento de voz no admite este idioma.",
 "음성 인식 중 문제가 생겼습니다.":"Se produjo un problema en el reconocimiento de voz.",
 "음성 인식을 시작하지 못했습니다.":"No se pudo iniciar el reconocimiento de voz.",
+"🎤 말로 입력":"🎤 Dictar registro",
+"바로 저장·계속 듣기":"Guardar al instante · seguir escuchando",
+"알아들으면 바로 저장하고 다음 분을 계속 듣습니다. '그만'이라고 말하면 멈춥니다.":"Guarda en cuanto entiende y sigue escuchando a la siguiente persona. Diga \"basta\" para terminar.",
+"예: 김미자, 십일조 30만 원":"p. ej. Kim Mija, diezmo 300,000",
+"예: 문구점, 사무용품비 3만 원":"p. ej. Papelería, material de oficina 30,000",
+"음성 입력을 마쳤습니다.":"Entrada por voz terminada.",
+"동명이인이 있어 저장하지 않았습니다. 목록에서 교적번호가 붙은 분을 골라 주세요.":"No se guardó porque hay varios miembros con ese nombre. Elija en la lista a la persona con su número.",
+"알아듣지 못한 항목":"No se entendió",
+"Enter를 누르면 저장됩니다":"pulse Enter para guardar",
+"수입·지출 기록 화면에서는 [🎤 말로 입력]을 누르고 \"김미자, 십일조 30만 원\"처럼 한 번에 말하면 헌금자·항목·금액이 함께 채워집니다. [바로 저장·계속 듣기]를 켜면 저장한 뒤 다음 분을 계속 듣고, \"그만\"이라고 말하면 멈춥니다. 동명이인이거나 이름·금액을 못 알아들으면 저장하지 않고 멈춥니다.":"En las pantallas de ingresos y gastos, pulse [🎤 Dictar registro] y diga todo de una vez, como \"Kim Mija, diezmo 300,000\", para rellenar donante, concepto e importe. Con [Guardar al instante · seguir escuchando] activado, guarda y sigue escuchando a la siguiente persona; diga \"basta\" para terminar. Si varios miembros comparten el nombre o no se entiende el nombre o el importe, se detiene sin guardar.",
 "후원 영수증":"Recibos de donación",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Imprime un recibo general por donante con las donaciones del año. Los conceptos incluidos se eligen en [Conceptos].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Revise en Configuración los datos de la organización para los recibos (nombre, dirección, representante).",
@@ -12705,7 +12749,8 @@ function ledgerView(kind) {
         ${corp ? `<label>${isIn ? '입금' : '출금'} 계좌<select name="fund">${Corp.fundOptions(st.fund)}</select></label>
           <label>회계 구분<select name="unit">${opt('', '항목 기본값', st.unit)}${Object.entries(UNITS).map(([k, v]) => opt(k, v, st.unit)).join('')}</select></label>
           <label>사업<select name="proj">${Corp.projOptions(st.proj)}</select></label><label>지부<select name="branch">${Corp.branchOptions(st.branch)}</select></label>` : ''}
-        <button class="btn ${isIn ? 'fin' : 'primary'}" type="submit">추가 ↵</button></form>
+        <button class="btn ${isIn ? 'fin' : 'primary'}" type="submit">추가 ↵</button>
+        ${Voice.on() ? `<span class="voice-entry"><button class="btn" type="button" id="lVoice" title="F8">🎤 말로 입력</button><label class="chk" title="알아들으면 바로 저장하고 다음 분을 계속 듣습니다. '그만'이라고 말하면 멈춥니다."><input type="checkbox" id="lVAuto" ${localStorage.getItem('cs-vauto') === '1' ? 'checked' : ''}> 바로 저장·계속 듣기</label></span>` : ''}</form>
         <p class="hint">${isIn ? '금액 입력 후 <b>Enter</b>를 누르면 바로 저장되고 헌금자 칸으로 돌아갑니다. 날짜·항목은 유지되므로 같은 항목을 연속 입력할 수 있습니다. 교적에 없는 분은 이름만 입력하면 \'교적외\'로 저장됩니다.' : '금액 입력 후 <b>Enter</b>를 누르면 저장됩니다.'}</p></div>
       <div class="toolbar">${periodBar(st)}
         <select id="lfItem">${isIn ? Fin.inOptions(st.fitem, true) : Fin.outOptions(st.fitem, true)}</select>
@@ -12718,6 +12763,10 @@ function ledgerView(kind) {
       <div class="card fin-strip" id="lStat"></div>`;
     const form = $('#lf', el);
     bindMoney(form);
+    if ($('#lVoice', el)) {
+      $('#lVAuto', el).onchange = e => localStorage.setItem('cs-vauto', e.target.checked ? '1' : '0');
+      Voice.bindSentence({ form, kind, tagKey: corp ? '' : tk, button: $('#lVoice', el), auto: () => $('#lVAuto', el) && $('#lVAuto', el).checked });
+    }
     // 법인: 항목을 바꾸면 사업·지부·회계구분은 비움 (앞 기록의 사업이 다른 항목에 잘못 붙는 것을 막음)
     if (corp) form.itemId.addEventListener('change', () => { for (const k of ['proj', 'branch', 'unit']) { form[k].value = ''; st[k] = ''; } });
     const redraw = () => {
@@ -15774,7 +15823,7 @@ const Voice = {
   },
 
   /* ---------- 한국어 숫자 읽기 ---------- */
-  /** "삼십오만 원" → 350000, "1억 2천" → 120000000, "35만5천" → 355000. 못 읽으면 null */
+  /** "삼십오만 원" → 350000, "일억 이천만" → 120000000, "35만5천" → 355000. 못 읽으면 null */
   parseAmount(text) {
     let s = String(text || '').replace(/[,\s]/g, '').replace(/(원|정|입니다|이요|요)$/g, '').replace(/원/g, '');
     if (!s) return null;
@@ -15804,20 +15853,23 @@ const Voice = {
     btn.addEventListener('click', () => Voice.start(Voice.target));
     document.body.appendChild(btn);
     Voice.btn = btn;
-    document.addEventListener('focusin', e => { if (Voice.on() && Voice.eligible(e.target)) { Voice.target = e.target; Voice.place(); } else if (e.target !== btn) Voice.hide(); });
+    document.addEventListener('focusin', e => { if (Voice.on() && Voice.eligible(e.target) && !Voice.inSentence(e.target)) { Voice.target = e.target; Voice.place(); } else if (e.target !== btn) Voice.hide(); });
     document.addEventListener('focusout', () => setTimeout(() => { if (!Voice.rec && document.activeElement !== Voice.target) Voice.hide(); }, 150));
     window.addEventListener('scroll', () => Voice.place(), true);
     window.addEventListener('resize', () => Voice.place());
     document.addEventListener('keydown', e => {
       if (e.key !== 'F8' || !Voice.on()) return;
       const t = document.activeElement;
-      if (Voice.rec) { e.preventDefault(); Voice.stop(); return; }
+      if (Voice.rec) { e.preventDefault(); Voice.cont = false; Voice.stop(); return; }
+      if (Voice.inSentence(t) || (Voice.page && !Voice.eligible(t) && !$('.overlay'))) { e.preventDefault(); Voice.page.start(); return; }
       if (Voice.eligible(t)) { e.preventDefault(); Voice.target = t; Voice.start(t); }
     });
   },
+  /** 문장 입력 화면(수입·지출 입력 칸) 안의 칸인지 */
+  inSentence: el => !!(Voice.page && Voice.page.form && Voice.page.form.isConnected && el && Voice.page.form.contains(el)),
   place() {
     const t = Voice.target, b = Voice.btn;
-    if (!b || !t || !t.isConnected || !Voice.on()) return Voice.hide();
+    if (!b || !t || !t.isConnected || !Voice.on() || Voice.inSentence(t)) return Voice.hide();
     const r = t.getBoundingClientRect();
     if (!r.width) return Voice.hide();
     b.style.display = '';
@@ -15826,9 +15878,10 @@ const Voice = {
   },
   hide() { if (Voice.btn && !Voice.rec) Voice.btn.style.display = 'none'; },
 
-  /* ---------- 인식 ---------- */
-  async start(t) {
-    if (!t || !Voice.on()) return;
+  /* ---------- 인식 (공통) ---------- */
+  /** 한 번 듣기. o = { anchor, prompt, onFinal(alts), onEnd(), onState(on) } */
+  async listen(o) {
+    if (!Voice.on()) return;
     if (Voice.rec) return Voice.stop();
     const SR = Voice.SR(), lang = I18N.locale || 'ko-KR', rec = new SR();
     rec.lang = lang; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 3;
@@ -15843,34 +15896,48 @@ const Voice = {
     } catch (_) { local = false; }
     if (Voice.cfg().local && !local) return toast('이 브라우저는 기기 안 음성 인식을 지원하지 않습니다. 관리자가 [기기 안에서만 처리]를 끄면 쓸 수 있습니다.', 'err');
     if (local) { try { rec.processLocally = true; } catch (_) { /* 옛 브라우저 */ } }
-    const money = t.classList.contains('money');
-    const start = t.selectionStart ?? t.value.length, end = t.selectionEnd ?? t.value.length, before = t.value.slice(0, start), after = t.value.slice(end);
-    Voice.rec = rec; Voice.target = t;
-    Voice.btn.classList.add('rec'); Voice.place(); Voice.bubble(I18N.t(money ? '금액을 말씀하세요 (예: 삼십오만 원)' : '말씀하세요'));
+    Voice.rec = rec; Voice.anchor = o.anchor;
+    o.onState && o.onState(true); Voice.bubble(o.prompt);
+    let heard = false;
     rec.onresult = e => {
       let fin = '', mid = '';
       for (let i = e.resultIndex; i < e.results.length; i++) (e.results[i].isFinal ? (fin += e.results[i][0].transcript) : (mid += e.results[i][0].transcript));
       if (mid) Voice.bubble(mid);
       if (!fin) return;
-      if (money) {
-        const alts = [...e.results[e.results.length - 1]].map(a => a.transcript);
-        const v = alts.map(Voice.parseAmount).find(x => x !== null && x >= 0);
-        if (v === undefined) { toast('금액으로 알아듣지 못했습니다. 숫자만 다시 말씀해 주세요.', 'err'); return; }
-        t.value = String(v); t.dispatchEvent(new Event('input', { bubbles: true }));
-      } else {
-        const add = fin.trim(), sep = before && !/\s$/.test(before) ? ' ' : '';
-        t.value = before + sep + add + after;
-        const pos = (before + sep + add).length; try { t.setSelectionRange(pos, pos); } catch (_) { /* 일부 칸 */ }
-        t.dispatchEvent(new Event('input', { bubbles: true }));
-      }
-      t.dispatchEvent(new Event('change', { bubbles: true }));
+      heard = true;
+      o.onFinal([...e.results[e.results.length - 1]].map(a => a.transcript).filter(Boolean));
     };
     rec.onerror = e => {
+      Voice.cont = false;
       const m = { 'not-allowed': '마이크 사용이 허락되지 않았습니다. 브라우저 주소창의 자물쇠 → 마이크 허용을 눌러 주세요.', 'service-not-allowed': '이 화면에서는 음성 인식을 쓸 수 없습니다.', 'no-speech': '말소리가 들리지 않았습니다.', 'audio-capture': '마이크를 찾을 수 없습니다.', network: '음성 인식 서버에 연결하지 못했습니다.', 'language-not-supported': '이 언어는 음성 인식을 지원하지 않습니다.' };
       if (e.error !== 'aborted') toast(m[e.error] || '음성 인식 중 문제가 생겼습니다.', 'err');
     };
-    rec.onend = () => { Voice.rec = null; Voice.btn.classList.remove('rec'); Voice.bubble(''); if (t.isConnected) t.focus(); Voice.place(); };
-    try { rec.start(); } catch (_) { Voice.rec = null; Voice.btn.classList.remove('rec'); Voice.bubble(''); toast('음성 인식을 시작하지 못했습니다.', 'err'); }
+    rec.onend = () => { Voice.rec = null; o.onState && o.onState(false); Voice.bubble(''); o.onEnd && o.onEnd(heard); };
+    try { rec.start(); } catch (_) { Voice.rec = null; o.onState && o.onState(false); Voice.bubble(''); toast('음성 인식을 시작하지 못했습니다.', 'err'); }
+  },
+  /** 칸 하나에 받아쓰기 */
+  start(t) {
+    if (!t) return;
+    const money = t.classList.contains('money');
+    const start = t.selectionStart ?? t.value.length, end = t.selectionEnd ?? t.value.length, before = t.value.slice(0, start), after = t.value.slice(end);
+    Voice.target = t;
+    return Voice.listen({
+      anchor: t, prompt: I18N.t(money ? '금액을 말씀하세요 (예: 삼십오만 원)' : '말씀하세요'),
+      onState: on => { Voice.btn.classList.toggle('rec', on); Voice.place(); },
+      onFinal: alts => {
+        if (money) {
+          const v = alts.map(Voice.parseAmount).find(x => x !== null && x >= 0);
+          if (v === undefined) { toast('금액으로 알아듣지 못했습니다. 숫자만 다시 말씀해 주세요.', 'err'); return; }
+          t.value = String(v);
+        } else {
+          const add = alts[0].trim(), sep = before && !/\s$/.test(before) ? ' ' : '';
+          t.value = before + sep + add + after;
+          const pos = (before + sep + add).length; try { t.setSelectionRange(pos, pos); } catch (_) { /* 일부 칸 */ }
+        }
+        t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true }));
+      },
+      onEnd: () => { if (t.isConnected) t.focus(); Voice.place(); },
+    });
   },
   stop() { try { Voice.rec && Voice.rec.stop(); } catch (_) { /* 이미 끝남 */ } },
   bubble(text) {
@@ -15878,9 +15945,104 @@ const Voice = {
     if (!text) { if (b) b.remove(); return; }
     if (!b) { b = document.createElement('div'); b.id = 'voiceBubble'; b.className = 'voice-bubble nt'; document.body.appendChild(b); }
     b.textContent = text;
-    const r = Voice.target.getBoundingClientRect();
-    Object.assign(b.style, { left: Math.max(8, Math.min(r.left, innerWidth - 320)) + 'px', top: (r.bottom + 6 + 40 > innerHeight ? r.top - 40 : r.bottom + 6) + 'px' });
+    const a = Voice.anchor && Voice.anchor.isConnected ? Voice.anchor : Voice.target;
+    if (!a) return;
+    const r = a.getBoundingClientRect();
+    Object.assign(b.style, { left: Math.max(8, Math.min(r.left, innerWidth - 340)) + 'px', top: (r.bottom + 6 + 40 > innerHeight ? r.top - 40 : r.bottom + 6) + 'px' });
   },
+
+  /* ---------- 문장 입력: "김미자, 십일조 30만원" ---------- */
+  /** 띄어쓰기·문장부호를 없앤 비교용 글자 */
+  squash: s => String(s || '').replace(/[\s,.·!?~'"()\-:;]/g, ''),
+  /** 글 안에서 낱말을 찾아 한 번 지움. [찾았나, 남은 글] */
+  cut(text, word) { const i = text.indexOf(word); return i < 0 ? [false, text] : [true, text.slice(0, i) + ' ' + text.slice(i + word.length)]; },
+  /**
+   * 말한 문장을 수입·지출 입력값으로 풉니다.
+   * kind: 'in' | 'out'. 반환: { who, memberId, ambiguous, itemId, amount, method, tag, memo }
+   */
+  parseEntry(raw, kind) {
+    const isIn = kind === 'in', r = {};
+    let t = ' ' + Voice.squash(raw) + ' ';
+    // 비고·적요: 그 뒤는 모두 메모
+    const mm = t.match(/(비고|메모|적요)(.*)$/);
+    if (mm) { r.memo = String(raw).split(/비고|메모|적요/).slice(1).join(' ').replace(/^[\s,.:]+/, '').trim(); t = t.slice(0, mm.index) + ' '; }
+    if (/무명/.test(t)) { r.who = '무명'; t = t.replace('무명', ' '); }
+    // 헌금자: 교적 이름을 먼저 (긴 이름부터) — '이주일'처럼 항목 이름이 든 이름을 지키기 위해
+    if (isIn && !r.who) {
+      const names = [...new Set(S().members.map(m => m.name).filter(n => n && n.length >= 2))].sort((a, b) => b.length - a.length);
+      const hit = names.filter(n => t.includes(n)).sort((a, b) => t.indexOf(a) - t.indexOf(b) || b.length - a.length)[0];
+      if (hit) { r.who = hit; t = Voice.cut(t, hit)[1]; }
+    }
+    // 항목: 이름 그대로, '헌금'을 뺀 이름 (긴 것부터)
+    const items = isIn ? S().incomeItems : S().expenseItems, keys = [];
+    items.forEach(it => { const n = Voice.squash(it.name); keys.push([n, it.id]); const b = n.replace(/(헌금|비|금)$/, ''); if (b.length >= 2 && b !== n) keys.push([b, it.id]); });
+    keys.sort((a, b) => b[0].length - a[0].length);
+    for (const [k, id] of keys) { const [f, rest] = Voice.cut(t, k); if (f) { r.itemId = id; t = rest; break; } }
+    // 예배·부서
+    const tags = (isIn ? Fin.svcs() : Fin.depts()).map(n => [Voice.squash(n), n]).sort((a, b) => b[0].length - a[0].length);
+    for (const [k, n] of tags) { const [f, rest] = Voice.cut(t, k); if (f) { r.tag = n; t = rest; break; } }
+    // 방법
+    for (const [k, m] of [['계좌이체', '계좌이체'], ['이체', '계좌이체'], ['송금', '계좌이체'], ['온라인', '계좌이체'], ['현금', '현금'], ['카드', '카드'], ['수표', '수표']]) { const [f, rest] = Voice.cut(t, k); if (f) { r.method = m; t = rest; break; } }
+    // 금액: 숫자 덩어리 중 단위(원·만·천·백)나 아라비아 숫자가 든 것을 우선
+    const NUM = /[0-9.일이삼사오육칠팔구십백천만억조영공]+(원정|원)?/g;
+    const cands = [...t.matchAll(NUM)].map(x => ({ s: x[0], i: x.index, v: Voice.parseAmount(x[0]) })).filter(x => x.v !== null && x.v > 0);
+    const good = cands.filter(x => /[0-9원만천백억]/.test(x.s));
+    const pick = (good.length ? good : []).sort((a, b) => b.v - a.v)[0];
+    if (pick) { r.amount = pick.v; t = t.slice(0, pick.i) + ' ' + t.slice(pick.i + pick.s.length); }
+    // 남은 말: 호칭·끝말을 떼고 이름(수입) 또는 지급처(지출)로
+    const END = /(집사님|권사님|장로님|성도님|목사님|전도사님|선생님|집사|권사|장로|성도|목사|전도사|님|입니다|이고요|이고|이요|하고|헌금|으로|에서|에게|께서|요|은|는|이|가|을|를)$/;
+    const toks = t.split(/\s+/).map(w => { let x = w, y; while (x.length > 1 && (y = x.replace(END, '')) !== x && y.length >= 2) x = y; return END.test(x) && x.length < 2 ? '' : x; }).filter(w => w && !/^(으로|로|에서|에게|께서|이고|하고|요|님|원)$/.test(w));
+    const rest = toks.join(' ');
+    if (isIn) {
+      if (!r.who && toks.length === 1 && /^[가-힣]{2,5}$/.test(toks[0])) r.who = toks[0];
+      if (r.who && r.who !== '무명') {
+        const same = S().members.filter(m => m.name === r.who);
+        if (same.length === 1) r.memberId = same[0].id; else if (same.length > 1) r.ambiguous = same.length;
+      }
+    } else if (rest) r.who = rest.replace(/\s/g, '');
+    return r;
+  },
+  /** 수입·지출 입력 칸에 문장 입력을 연결. o = { form, kind, tagKey, button, auto() } */
+  bindSentence(o) {
+    Voice.page = {
+      form: o.form,
+      start: () => {
+        if (!o.form.isConnected) return;
+        if (Voice.rec) { Voice.cont = false; return Voice.stop(); }
+        Voice.cont = !!(o.auto && o.auto());
+        Voice.listenEntry(o);
+      },
+    };
+    if (o.button) o.button.onclick = () => Voice.page.start();
+  },
+  listenEntry(o) {
+    const isIn = o.kind === 'in', f = o.form;
+    Voice.listen({
+      anchor: o.button || f,
+      prompt: I18N.t(isIn ? '예: 김미자, 십일조 30만 원' : '예: 문구점, 사무용품비 3만 원'),
+      onState: on => { if (o.button) o.button.classList.toggle('rec', on); },
+      onFinal: alts => {
+        if (/^(그만|끝|종료|멈춰|중지|stop|停止|停|やめて|ストップ|basta|parar)/i.test(Voice.squash(alts[0]))) { Voice.cont = false; toast('음성 입력을 마쳤습니다.'); return; }
+        const r = alts.map(a => Voice.parseEntry(a, o.kind)).sort((a, b) => Voice.score(b) - Voice.score(a))[0];
+        if (r.itemId) f.itemId.value = r.itemId;
+        if (r.method) f.method.value = r.method;
+        if (r.tag && f[o.tagKey]) f[o.tagKey].value = r.tag;
+        if (r.memo !== undefined) f.memo.value = r.memo;
+        if (r.amount) { f.amount.value = String(r.amount); f.amount.dispatchEvent(new Event('input', { bubbles: true })); }
+        const nameEl = isIn ? f.donor : f.payee;
+        if (r.who) nameEl.value = r.memberId ? Members.inputValue(r.memberId) : r.who;
+        const miss = [!r.who && (isIn ? '헌금자' : '지급처'), !r.amount && '금액'].filter(Boolean);
+        const sum = [r.who || '?', r.itemId ? (isIn ? Fin.inName(r.itemId) : Fin.outName(r.itemId)) : '', r.amount ? won(r.amount) + '원' : '?'].filter(Boolean).join(' · ');
+        if (r.ambiguous) { Voice.cont = false; nameEl.value = r.who; nameEl.focus(); toast(I18N.t('동명이인이 있어 저장하지 않았습니다. 목록에서 교적번호가 붙은 분을 골라 주세요.'), 'err'); return; }
+        if (miss.length) { Voice.cont = false; (r.amount ? nameEl : f.amount).focus(); toast(`${I18N.t('알아듣지 못한 항목')}: ${miss.map(x => I18N.t(x)).join(', ')}`, 'err'); return; }
+        if (Voice.cont) { f.requestSubmit(); if (f.amount.value || $('.overlay')) Voice.cont = false; else toast(`🎤 ${sum}`); } // 저장이 안 됐거나 확인 창이 뜨면 멈춤
+        else { f.amount.focus(); toast(`🎤 ${sum} — ${I18N.t('Enter를 누르면 저장됩니다')}`); }
+      },
+      onEnd: () => { if (Voice.cont && o.form.isConnected && !$('.overlay')) setTimeout(() => { if (Voice.cont && !Voice.rec) Voice.listenEntry(o); }, 350); },
+    });
+  },
+  /** 알아들은 정도 (여러 후보 중 고르기) */
+  score: r => (r.memberId ? 4 : r.who ? 2 : 0) + (r.itemId ? 2 : 0) + (r.amount ? 3 : 0) - (r.ambiguous ? 1 : 0),
 
   /* ---------- 환경설정 카드 ---------- */
   card() {
@@ -15888,6 +16050,7 @@ const Voice = {
     const st = !Voice.supported() ? '<span class="badge">이 브라우저는 음성 인식을 지원하지 않습니다 (크롬·엣지 권장)</span>' : c.on ? '<span class="badge b-green">사용 중</span>' : '<span class="badge">꺼짐</span>';
     return `<div class="card" id="vcCard"><h3>🎤 음성 입력 ${st}</h3>
       <p class="hint" style="margin:0 0 10px">켜면 금액·적요·내용 칸을 누를 때 칸 오른쪽에 🎤 단추가 나타납니다. 단추를 누르거나 F8 키를 누르고 말하면 입력됩니다. 금액 칸은 "삼십오만 원"처럼 말하면 350,000으로 들어갑니다.</p>
+      <p class="hint" style="margin:0 0 10px">수입·지출 기록 화면에서는 [🎤 말로 입력]을 누르고 "김미자, 십일조 30만 원"처럼 한 번에 말하면 헌금자·항목·금액이 함께 채워집니다. [바로 저장·계속 듣기]를 켜면 저장한 뒤 다음 분을 계속 듣고, "그만"이라고 말하면 멈춥니다. 동명이인이거나 이름·금액을 못 알아들으면 저장하지 않고 멈춥니다.</p>
       <p class="hint" style="margin:0 0 10px">⚠ 크롬·엣지의 음성 인식은 보통 말소리를 구글·마이크로소프트 서버로 보내 글자로 바꿉니다. 교인 이름과 헌금 금액은 민감정보이므로, 외부 전송을 원하지 않으면 [기기 안에서만 처리]를 함께 켜세요. 그러면 기기 안 인식을 지원하는 브라우저에서만 동작합니다.</p>
       <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="vcOn" ${c.on ? 'checked' : ''} ${admin ? '' : 'disabled'}> 음성 입력 사용</label>
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vcLocal" ${c.local ? 'checked' : ''} ${admin ? '' : 'disabled'}> 기기 안에서만 처리 (외부 서버로 보내지 않음)</label>
