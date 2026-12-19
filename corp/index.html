@@ -2656,6 +2656,34 @@ window.APP_EDITION = 'corp';
 "칸에 넣지 않은 말":"Words not put in any field",
 "'{0}'(으)로 들려 교적의 {1}(으)로 맞췄습니다. 맞으면 Enter를 누르세요.":"Heard '{0}', matched to member {1}. Press Enter if correct.",
 "비슷하게 들린 이름으로 맞췄습니다. 확인해 주세요.":"Matched to a similar-sounding name. Please check.",
+"{0}입니다. 편하게 말씀해 주세요. 다 되면 \"저장\"이라고 하세요.":"{0}. Please speak freely. When you're done, say \"save\".",
+"대화 입력을 마칩니다.":"Ending conversational input.",
+"사용자":"User",
+"생각하는 중입니다…":"Thinking…",
+"이 PC의 AI가 응답하지 않아 기본 방식으로 넣었습니다.":"The AI on this PC did not respond, so the basic method was used.",
+"더 말씀하실 것이 있나요? 다 되면 \"저장\"이라고 하세요.":"Anything else? When you're done, say \"save\".",
+"🖥 이 PC에 설치한 AI (대화형 입력)":"🖥 AI installed on this PC (conversational input)",
+"고사양 PC에 무료 AI 실행 도구(Ollama)와 한국어 모델을 설치하면 비서와 대화하며 입력할 수 있습니다. 이 설정은 이 PC에만 저장되며, AI가 없는 PC는 지금처럼 동작합니다. 말한 내용은 이 PC 안의 AI에만 전달되고 외부로 나가지 않습니다.":"On a high-spec PC, install the free AI runner (Ollama) and a model to enter data by talking with the assistant. This setting is saved only on this PC; PCs without the AI work as before. What you say goes only to the AI inside this PC and never leaves it.",
+"연결 확인":"Test connection",
+"모델":"Model",
+"이 PC의 AI로 대화형 입력 쓰기":"Use conversational input with this PC's AI",
+"설치 방법 (처음 한 번)":"How to install (once)",
+"ollama.com에서 Windows용 Ollama를 내려받아 설치합니다.":"Download and install Ollama for Windows from ollama.com.",
+"명령 프롬프트를 열고 모델을 내려받습니다. 메모리 32GB 또는 그래픽카드가 있는 PC: ollama pull gemma3:12b · 그보다 가벼운 PC: ollama pull gemma3:4b":"Open Command Prompt and download a model. PC with 32GB RAM or a graphics card: ollama pull gemma3:12b · lighter PC: ollama pull gemma3:4b",
+"이 사이트에서 쓰려면 Windows 검색에서 \"시스템 환경 변수 편집\" → [환경 변수] → 새로 만들기: 이름 OLLAMA_ORIGINS, 값 {0} 을 넣고 Ollama를 껐다가 다시 켭니다.":"To use it from this site, search Windows for \"Edit the system environment variables\" → [Environment Variables] → New: name OLLAMA_ORIGINS, value {0}, then quit and restart Ollama.",
+"위의 [연결 확인]을 누르고 모델을 고른 뒤 [이 PC의 AI로 대화형 입력 쓰기]를 켭니다. 크롬이 이 PC의 다른 프로그램 접근을 물으면 허용합니다.":"Press [Test connection] above, choose a model and turn on [Use conversational input with this PC's AI]. If Chrome asks for access to other programs on this PC, allow it.",
+"보안을 위해 이 PC 자신의 주소(localhost)만 쓸 수 있습니다.":"For security, only this PC's own address (localhost) is allowed.",
+"ℹ 이 PC에서 AI(Ollama)를 찾지 못했습니다. 설치 방법을 참고하세요. 설치하지 않아도 지금처럼 쓸 수 있습니다.":"ℹ No AI (Ollama) found on this PC. See the install steps. You can keep working as before without it.",
+"연결하지 못했습니다. Ollama가 켜져 있는지, OLLAMA_ORIGINS 설정을 했는지 확인해 주세요.":"Could not connect. Check that Ollama is running and OLLAMA_ORIGINS is set.",
+"Ollama는 연결됐지만 내려받은 모델이 없습니다. 설치 방법 2번을 참고하세요.":"Ollama is connected but no model is downloaded. See install step 2.",
+"✅ 이 PC의 AI와 연결되었습니다. 입력 창의 [🙋 대화로 입력]이나 비서를 부르면 대화하며 입력합니다.":"✅ Connected to this PC's AI. Use [🙋 Talk to enter] in a form or call the assistant to enter data by conversation.",
+"✅ 연결되었습니다. 모델을 고르고 [이 PC의 AI로 대화형 입력 쓰기]를 켜 주세요.":"✅ Connected. Choose a model and turn on [Use conversational input with this PC's AI].",
+"모델을 바꿨습니다.":"Model changed.",
+"이 PC에서 대화형 입력을 씁니다.":"Conversational input is on for this PC.",
+"대화형 입력을 껐습니다. 기본 방식으로 입력합니다.":"Conversational input turned off. Using the basic method.",
+"ℹ 설치하지 않은 PC는 이 칸을 그대로 두세요. 지금처럼 동작합니다.":"ℹ On PCs without the AI, leave this as is. Everything works as before.",
+"대화로 입력":"Talk to enter",
+"이 PC의 AI와 대화하며 입력합니다":"Enter data by talking with this PC's AI",
 "국가별 양식":"Country forms",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"Set the registration number name, date format, receipt wording, and annual checklist to fit this country's system. Blank fields use the grey default. Text you enter is printed exactly as written (not translated), so write legally required wording in the local language.",
 "단체 등록번호 이름":"Registration number label",
@@ -5398,6 +5426,34 @@ window.APP_EDITION = 'corp';
 "칸에 넣지 않은 말":"未填入栏位的话",
 "'{0}'(으)로 들려 교적의 {1}(으)로 맞췄습니다. 맞으면 Enter를 누르세요.":"听到“{0}”，已匹配为教籍中的 {1}。正确请按 Enter。",
 "비슷하게 들린 이름으로 맞췄습니다. 확인해 주세요.":"已匹配为发音相近的姓名，请确认。",
+"{0}입니다. 편하게 말씀해 주세요. 다 되면 \"저장\"이라고 하세요.":"{0}。请随意说。说完后请说“保存”。",
+"대화 입력을 마칩니다.":"结束对话输入。",
+"사용자":"用户",
+"생각하는 중입니다…":"正在思考…",
+"이 PC의 AI가 응답하지 않아 기본 방식으로 넣었습니다.":"本电脑的 AI 没有响应，已用基本方式填写。",
+"더 말씀하실 것이 있나요? 다 되면 \"저장\"이라고 하세요.":"还有要说的吗？说完后请说“保存”。",
+"🖥 이 PC에 설치한 AI (대화형 입력)":"🖥 本电脑安装的 AI（对话式输入）",
+"고사양 PC에 무료 AI 실행 도구(Ollama)와 한국어 모델을 설치하면 비서와 대화하며 입력할 수 있습니다. 이 설정은 이 PC에만 저장되며, AI가 없는 PC는 지금처럼 동작합니다. 말한 내용은 이 PC 안의 AI에만 전달되고 외부로 나가지 않습니다.":"在高配置电脑上安装免费 AI 运行工具（Ollama）和模型后，即可与助手对话录入。此设置只保存在本电脑；没有 AI 的电脑照常运行。所说内容只传给本电脑内的 AI，不会外传。",
+"연결 확인":"检查连接",
+"모델":"模型",
+"이 PC의 AI로 대화형 입력 쓰기":"用本电脑的 AI 进行对话式输入",
+"설치 방법 (처음 한 번)":"安装方法（仅一次）",
+"ollama.com에서 Windows용 Ollama를 내려받아 설치합니다.":"从 ollama.com 下载并安装 Windows 版 Ollama。",
+"명령 프롬프트를 열고 모델을 내려받습니다. 메모리 32GB 또는 그래픽카드가 있는 PC: ollama pull gemma3:12b · 그보다 가벼운 PC: ollama pull gemma3:4b":"打开命令提示符下载模型。内存 32GB 或有显卡的电脑：ollama pull gemma3:12b · 较轻的电脑：ollama pull gemma3:4b",
+"이 사이트에서 쓰려면 Windows 검색에서 \"시스템 환경 변수 편집\" → [환경 변수] → 새로 만들기: 이름 OLLAMA_ORIGINS, 값 {0} 을 넣고 Ollama를 껐다가 다시 켭니다.":"要在本网站使用，请在 Windows 搜索“编辑系统环境变量” → [环境变量] → 新建：名称 OLLAMA_ORIGINS，值 {0}，然后关闭并重新启动 Ollama。",
+"위의 [연결 확인]을 누르고 모델을 고른 뒤 [이 PC의 AI로 대화형 입력 쓰기]를 켭니다. 크롬이 이 PC의 다른 프로그램 접근을 물으면 허용합니다.":"按上方[检查连接]，选择模型后开启[用本电脑的 AI 进行对话式输入]。若 Chrome 询问访问本电脑其他程序，请允许。",
+"보안을 위해 이 PC 자신의 주소(localhost)만 쓸 수 있습니다.":"出于安全考虑，只能使用本电脑自身的地址（localhost）。",
+"ℹ 이 PC에서 AI(Ollama)를 찾지 못했습니다. 설치 방법을 참고하세요. 설치하지 않아도 지금처럼 쓸 수 있습니다.":"ℹ 在本电脑上未找到 AI（Ollama）。请参考安装方法。不安装也可照常使用。",
+"연결하지 못했습니다. Ollama가 켜져 있는지, OLLAMA_ORIGINS 설정을 했는지 확인해 주세요.":"无法连接。请确认 Ollama 已启动并已设置 OLLAMA_ORIGINS。",
+"Ollama는 연결됐지만 내려받은 모델이 없습니다. 설치 방법 2번을 참고하세요.":"已连接 Ollama，但没有下载模型。请参考安装方法第 2 步。",
+"✅ 이 PC의 AI와 연결되었습니다. 입력 창의 [🙋 대화로 입력]이나 비서를 부르면 대화하며 입력합니다.":"✅ 已连接本电脑的 AI。点输入窗口中的[🙋 对话录入]或呼叫助手即可对话录入。",
+"✅ 연결되었습니다. 모델을 고르고 [이 PC의 AI로 대화형 입력 쓰기]를 켜 주세요.":"✅ 已连接。请选择模型并开启[用本电脑的 AI 进行对话式输入]。",
+"모델을 바꿨습니다.":"已更换模型。",
+"이 PC에서 대화형 입력을 씁니다.":"本电脑已启用对话式输入。",
+"대화형 입력을 껐습니다. 기본 방식으로 입력합니다.":"已关闭对话式输入，改用基本方式。",
+"ℹ 설치하지 않은 PC는 이 칸을 그대로 두세요. 지금처럼 동작합니다.":"ℹ 未安装的电脑请保持不变，照常运行。",
+"대화로 입력":"对话录入",
+"이 PC의 AI와 대화하며 입력합니다":"与本电脑的 AI 对话录入",
 "국가별 양식":"国家/地区表单",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"按本国制度设置登记号名称、日期格式、捐款收据文字和年度检查项目。空白处使用灰色默认值。自行填写的文字不翻译、按原样打印,因此当地法律规定的文字请用当地语言填写。",
 "단체 등록번호 이름":"登记号名称",
@@ -5927,7 +5983,7 @@ window.APP_EDITION = 'corp';
 "집전화":"自宅電話",
 "이메일":"メール",
 "우편번호":"郵便番号",
-"주소":"住所",
+"주소":"アドレス",
 "신앙·조직":"信仰・組織",
 "신급":"信仰段階",
 "세례":"洗礼",
@@ -8140,6 +8196,34 @@ window.APP_EDITION = 'corp';
 "칸에 넣지 않은 말":"欄に入れなかった言葉",
 "'{0}'(으)로 들려 교적의 {1}(으)로 맞췄습니다. 맞으면 Enter를 누르세요.":"「{0}」と聞こえたので教籍の {1} に合わせました。正しければ Enter を押してください。",
 "비슷하게 들린 이름으로 맞췄습니다. 확인해 주세요.":"似た音の名前に合わせました。確認してください。",
+"{0}입니다. 편하게 말씀해 주세요. 다 되면 \"저장\"이라고 하세요.":"{0}です。自由にお話しください。終わったら「保存」と言ってください。",
+"대화 입력을 마칩니다.":"会話入力を終了します。",
+"사용자":"ユーザー",
+"생각하는 중입니다…":"考えています…",
+"이 PC의 AI가 응답하지 않아 기본 방식으로 넣었습니다.":"この PC の AI が応答しないため、基本の方法で入力しました。",
+"더 말씀하실 것이 있나요? 다 되면 \"저장\"이라고 하세요.":"ほかにありますか？終わったら「保存」と言ってください。",
+"🖥 이 PC에 설치한 AI (대화형 입력)":"🖥 この PC にインストールした AI（会話入力）",
+"고사양 PC에 무료 AI 실행 도구(Ollama)와 한국어 모델을 설치하면 비서와 대화하며 입력할 수 있습니다. 이 설정은 이 PC에만 저장되며, AI가 없는 PC는 지금처럼 동작합니다. 말한 내용은 이 PC 안의 AI에만 전달되고 외부로 나가지 않습니다.":"高性能 PC に無料の AI 実行ツール（Ollama）とモデルをインストールすると、アシスタントと会話しながら入力できます。この設定はこの PC にだけ保存され、AI のない PC はこれまでどおり動作します。話した内容はこの PC 内の AI にだけ渡され、外部には出ません。",
+"연결 확인":"接続を確認",
+"모델":"モデル",
+"이 PC의 AI로 대화형 입력 쓰기":"この PC の AI で会話入力を使う",
+"설치 방법 (처음 한 번)":"インストール方法（最初に一度）",
+"ollama.com에서 Windows용 Ollama를 내려받아 설치합니다.":"ollama.com から Windows 版 Ollama をダウンロードしてインストールします。",
+"명령 프롬프트를 열고 모델을 내려받습니다. 메모리 32GB 또는 그래픽카드가 있는 PC: ollama pull gemma3:12b · 그보다 가벼운 PC: ollama pull gemma3:4b":"コマンドプロンプトを開いてモデルをダウンロードします。メモリ 32GB またはグラフィックカードのある PC：ollama pull gemma3:12b ・ それより軽い PC：ollama pull gemma3:4b",
+"이 사이트에서 쓰려면 Windows 검색에서 \"시스템 환경 변수 편집\" → [환경 변수] → 새로 만들기: 이름 OLLAMA_ORIGINS, 값 {0} 을 넣고 Ollama를 껐다가 다시 켭니다.":"このサイトで使うには、Windows の検索で「システム環境変数の編集」→［環境変数］→ 新規：名前 OLLAMA_ORIGINS、値 {0} を入れ、Ollama を終了して再起動します。",
+"위의 [연결 확인]을 누르고 모델을 고른 뒤 [이 PC의 AI로 대화형 입력 쓰기]를 켭니다. 크롬이 이 PC의 다른 프로그램 접근을 물으면 허용합니다.":"上の［接続を確認］を押してモデルを選び、［この PC の AI で会話入力を使う］をオンにします。Chrome がこの PC の他のプログラムへのアクセスを尋ねたら許可します。",
+"보안을 위해 이 PC 자신의 주소(localhost)만 쓸 수 있습니다.":"セキュリティのため、この PC 自身のアドレス（localhost）だけ使えます。",
+"ℹ 이 PC에서 AI(Ollama)를 찾지 못했습니다. 설치 방법을 참고하세요. 설치하지 않아도 지금처럼 쓸 수 있습니다.":"ℹ この PC で AI（Ollama）が見つかりませんでした。インストール方法を参照してください。インストールしなくてもこれまでどおり使えます。",
+"연결하지 못했습니다. Ollama가 켜져 있는지, OLLAMA_ORIGINS 설정을 했는지 확인해 주세요.":"接続できませんでした。Ollama が起動しているか、OLLAMA_ORIGINS を設定したか確認してください。",
+"Ollama는 연결됐지만 내려받은 모델이 없습니다. 설치 방법 2번을 참고하세요.":"Ollama には接続しましたが、ダウンロードしたモデルがありません。インストール方法の 2 を参照してください。",
+"✅ 이 PC의 AI와 연결되었습니다. 입력 창의 [🙋 대화로 입력]이나 비서를 부르면 대화하며 입력합니다.":"✅ この PC の AI と接続しました。入力画面の［🙋 会話で入力］かアシスタントを呼ぶと会話しながら入力します。",
+"✅ 연결되었습니다. 모델을 고르고 [이 PC의 AI로 대화형 입력 쓰기]를 켜 주세요.":"✅ 接続しました。モデルを選んで［この PC の AI で会話入力を使う］をオンにしてください。",
+"모델을 바꿨습니다.":"モデルを変更しました。",
+"이 PC에서 대화형 입력을 씁니다.":"この PC で会話入力を使います。",
+"대화형 입력을 껐습니다. 기본 방식으로 입력합니다.":"会話入力をオフにしました。基本の方法で入力します。",
+"ℹ 설치하지 않은 PC는 이 칸을 그대로 두세요. 지금처럼 동작합니다.":"ℹ インストールしていない PC ではこのままにしてください。これまでどおり動作します。",
+"대화로 입력":"会話で入力",
+"이 PC의 AI와 대화하며 입력합니다":"この PC の AI と会話しながら入力します",
 "국가별 양식":"国別様式",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"この国の制度に合わせて、登録番号の名称、日付の表記、寄付受領書の文言、年間チェック項目を決めます。空欄は薄い文字の既定値を使います。直接入力した文言は翻訳されずそのまま印刷されるため、現地の法令が定める文言は現地の言語で入力してください。",
 "단체 등록번호 이름":"登録番号の名称",
@@ -10882,6 +10966,34 @@ window.APP_EDITION = 'corp';
 "칸에 넣지 않은 말":"Palabras no colocadas en ningún campo",
 "'{0}'(으)로 들려 교적의 {1}(으)로 맞췄습니다. 맞으면 Enter를 누르세요.":"Se oyó '{0}' y se asoció al miembro {1}. Si es correcto, pulse Enter.",
 "비슷하게 들린 이름으로 맞췄습니다. 확인해 주세요.":"Se asoció a un nombre parecido. Revíselo, por favor.",
+"{0}입니다. 편하게 말씀해 주세요. 다 되면 \"저장\"이라고 하세요.":"{0}. Hable con libertad. Cuando termine, diga \"guardar\".",
+"대화 입력을 마칩니다.":"Termina la entrada por conversación.",
+"사용자":"Usuario",
+"생각하는 중입니다…":"Pensando…",
+"이 PC의 AI가 응답하지 않아 기본 방식으로 넣었습니다.":"La IA de este equipo no respondió; se usó el método básico.",
+"더 말씀하실 것이 있나요? 다 되면 \"저장\"이라고 하세요.":"¿Algo más? Cuando termine, diga \"guardar\".",
+"🖥 이 PC에 설치한 AI (대화형 입력)":"🖥 IA instalada en este equipo (entrada por conversación)",
+"고사양 PC에 무료 AI 실행 도구(Ollama)와 한국어 모델을 설치하면 비서와 대화하며 입력할 수 있습니다. 이 설정은 이 PC에만 저장되며, AI가 없는 PC는 지금처럼 동작합니다. 말한 내용은 이 PC 안의 AI에만 전달되고 외부로 나가지 않습니다.":"En un equipo potente, instale la herramienta gratuita Ollama y un modelo para registrar datos conversando con el asistente. Este ajuste se guarda solo en este equipo; los equipos sin IA funcionan como antes. Lo que dice solo llega a la IA de este equipo y nunca sale.",
+"연결 확인":"Probar conexión",
+"모델":"Modelo",
+"이 PC의 AI로 대화형 입력 쓰기":"Usar entrada por conversación con la IA de este equipo",
+"설치 방법 (처음 한 번)":"Cómo instalar (una vez)",
+"ollama.com에서 Windows용 Ollama를 내려받아 설치합니다.":"Descargue e instale Ollama para Windows desde ollama.com.",
+"명령 프롬프트를 열고 모델을 내려받습니다. 메모리 32GB 또는 그래픽카드가 있는 PC: ollama pull gemma3:12b · 그보다 가벼운 PC: ollama pull gemma3:4b":"Abra el Símbolo del sistema y descargue un modelo. Equipo con 32 GB de RAM o tarjeta gráfica: ollama pull gemma3:12b · equipo más ligero: ollama pull gemma3:4b",
+"이 사이트에서 쓰려면 Windows 검색에서 \"시스템 환경 변수 편집\" → [환경 변수] → 새로 만들기: 이름 OLLAMA_ORIGINS, 값 {0} 을 넣고 Ollama를 껐다가 다시 켭니다.":"Para usarlo desde este sitio, busque en Windows \"Editar las variables de entorno del sistema\" → [Variables de entorno] → Nueva: nombre OLLAMA_ORIGINS, valor {0}; luego cierre y reinicie Ollama.",
+"위의 [연결 확인]을 누르고 모델을 고른 뒤 [이 PC의 AI로 대화형 입력 쓰기]를 켭니다. 크롬이 이 PC의 다른 프로그램 접근을 물으면 허용합니다.":"Pulse [Probar conexión], elija un modelo y active [Usar entrada por conversación con la IA de este equipo]. Si Chrome pide acceso a otros programas de este equipo, permítalo.",
+"보안을 위해 이 PC 자신의 주소(localhost)만 쓸 수 있습니다.":"Por seguridad, solo se permite la dirección de este equipo (localhost).",
+"ℹ 이 PC에서 AI(Ollama)를 찾지 못했습니다. 설치 방법을 참고하세요. 설치하지 않아도 지금처럼 쓸 수 있습니다.":"ℹ No se encontró IA (Ollama) en este equipo. Vea los pasos de instalación. Puede seguir trabajando como antes sin ella.",
+"연결하지 못했습니다. Ollama가 켜져 있는지, OLLAMA_ORIGINS 설정을 했는지 확인해 주세요.":"No se pudo conectar. Compruebe que Ollama esté en marcha y que OLLAMA_ORIGINS esté configurado.",
+"Ollama는 연결됐지만 내려받은 모델이 없습니다. 설치 방법 2번을 참고하세요.":"Ollama está conectado pero no hay modelos descargados. Vea el paso 2.",
+"✅ 이 PC의 AI와 연결되었습니다. 입력 창의 [🙋 대화로 입력]이나 비서를 부르면 대화하며 입력합니다.":"✅ Conectado a la IA de este equipo. Use [🙋 Conversar para registrar] en un formulario o llame al asistente.",
+"✅ 연결되었습니다. 모델을 고르고 [이 PC의 AI로 대화형 입력 쓰기]를 켜 주세요.":"✅ Conectado. Elija un modelo y active [Usar entrada por conversación con la IA de este equipo].",
+"모델을 바꿨습니다.":"Modelo cambiado.",
+"이 PC에서 대화형 입력을 씁니다.":"Entrada por conversación activada en este equipo.",
+"대화형 입력을 껐습니다. 기본 방식으로 입력합니다.":"Entrada por conversación desactivada. Se usa el método básico.",
+"ℹ 설치하지 않은 PC는 이 칸을 그대로 두세요. 지금처럼 동작합니다.":"ℹ En equipos sin la IA, deje esto como está. Todo funciona como antes.",
+"대화로 입력":"Conversar para registrar",
+"이 PC의 AI와 대화하며 입력합니다":"Registrar conversando con la IA de este equipo",
 "국가별 양식":"Formularios del país",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"Defina el nombre del número de registro, el formato de fecha, el texto del recibo y la lista anual según el sistema de este país. Los campos vacíos usan el valor gris por defecto. Lo que escriba se imprime tal cual (sin traducir), así que escriba en el idioma local el texto exigido por la ley.",
 "단체 등록번호 이름":"Nombre del número de registro",
@@ -16845,11 +16957,11 @@ const Voice = {
     f.prepend(b);
     if (typeof Asst !== 'undefined') {
       const g = document.createElement('button');
-      g.type = 'button'; g.className = 'btn vguide'; g.textContent = '🙋 ' + I18N.t('하나씩 묻기'); g.title = I18N.t('비서가 칸마다 물어보며 입력을 안내합니다') + ' (F9)';
+      g.type = 'button'; g.className = 'btn vguide'; const conv = typeof LLM !== 'undefined' && LLM.cfg().on && LLM.st !== 'down'; g.textContent = '🙋 ' + I18N.t(conv ? '대화로 입력' : '하나씩 묻기'); g.title = I18N.t(conv ? '이 PC의 AI와 대화하며 입력합니다' : '비서가 칸마다 물어보며 입력을 안내합니다') + ' (F9)';
       g.onclick = () => Asst.guide(ov);
       b.after(g);
       if (Asst.pendingGuide) { Asst.pendingGuide = false; Voice.pendingFill = false; setTimeout(() => Asst.guide(ov), 150); return; }
-      if (Asst.pendingFree !== undefined) { const t = Asst.pendingFree; Asst.pendingFree = undefined; Voice.pendingFill = false; setTimeout(() => Voice.fillListen(ov, t ? { said: t } : {}), 150); return; }
+      if (Asst.pendingFree !== undefined) { const t = Asst.pendingFree; Asst.pendingFree = undefined; Voice.pendingFill = false; setTimeout(async () => { if (typeof LLM !== 'undefined' && await LLM.ready()) Asst.converse(ov, t || null); else Voice.fillListen(ov, t ? { said: t } : {}); }, 150); return; }
     }
     if (Voice.pendingFill) { Voice.pendingFill = false; setTimeout(() => Voice.fillListen(ov), 120); }
     else if (Voice.vedit) { const v = Voice.vedit; Voice.vedit = null; setTimeout(() => Voice.fillListen(ov, { edit: true, said: v.rest, once: v.end }), 120); }
@@ -17127,6 +17239,50 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 <script>
 'use strict';
 /* =========================================================
+ * 이 PC에 설치한 AI (Ollama) — 대화형 입력용 (선택 기능)
+ *  - 고사양 PC에 Ollama와 한국어 모델을 설치했을 때만 씀. 없으면 기존 방식(규칙·크롬 내장 AI) 그대로
+ *  - 설정은 이 PC(브라우저)에만 저장: 선교지 등 다른 PC에는 영향 없음
+ *  - 주소는 이 PC 자신(localhost)만 허용: 말한 내용이 외부 서버로 나가지 않음
+ * ========================================================= */
+const LLM = {
+  DEF: { on: false, url: 'http://localhost:11434', model: '' },
+  cfg() { try { return Object.assign({}, LLM.DEF, JSON.parse(localStorage.getItem('cs-llm') || '{}')); } catch (_) { return Object.assign({}, LLM.DEF); } },
+  setCfg(c) { try { localStorage.setItem('cs-llm', JSON.stringify(Object.assign(LLM.cfg(), c))); } catch (_) { /* 저장 못함 */ } LLM.st = undefined; },
+  /** 이 PC 자신만 (외부 주소는 거부) */
+  safe(url) { try { const u = new URL(url); return /^https?:$/.test(u.protocol) && ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname); } catch (_) { return false; } },
+  base() { return LLM.cfg().url.replace(/\/+$/, ''); },
+  async req(path, body, ms) {
+    if (!LLM.safe(LLM.cfg().url)) throw new Error('unsafe');
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms);
+    try {
+      const r = await fetch(LLM.base() + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ac.signal } : { signal: ac.signal });
+      if (!r.ok) throw new Error('http ' + r.status);
+      return await r.json();
+    } finally { clearTimeout(tm); }
+  },
+  /** 설치된 모델 이름들 */
+  async models() { const j = await LLM.req('/api/tags', null, 4000); return (j.models || []).map(m => m.name || m.model).filter(Boolean); },
+  /** 쓸 수 있나: 켜져 있고, 연결되고, 고른 모델이 있음 */
+  async ready() {
+    const c = LLM.cfg(); if (!c.on || !c.model || !LLM.safe(c.url)) return false;
+    if (LLM.st === undefined || (LLM.st !== 'ok' && Date.now() - (LLM.at || 0) > 30000)) {
+      LLM.at = Date.now();
+      try { LLM.st = (await LLM.models()).includes(c.model) ? 'ok' : 'nomodel'; } catch (_) { LLM.st = 'down'; }
+    }
+    return LLM.st === 'ok';
+  },
+  /** 대화 → JSON (형식은 schema로 강제) */
+  async chat(messages, schema, ms = 120000) {
+    const j = await LLM.req('/api/chat', { model: LLM.cfg().model, messages, stream: false, format: schema, keep_alive: '30m', options: { temperature: 0.1 } }, ms);
+    const t = String((j.message && j.message.content) || '').replace(/^```(json)?|```$/g, '').trim();
+    return JSON.parse(t);
+  },
+};
+
+</script>
+<script>
+'use strict';
+/* =========================================================
  * 기기 안 AI (크롬 내장 Gemini Nano · Prompt API)
  *  - 말한 문장 전체를 읽고 칸마다 들어갈 값만 뽑아 정리 (군말·고친 말 처리)
  *  - 이 기기 안에서만 동작: 브라우저에 내장된 모델이 이 컴퓨터에서 돌고, 글을 외부로 보내지 않음
@@ -17144,7 +17300,12 @@ const LocalAI = {
     try { LocalAI.st = await A.availability(LocalAI.opts()); } catch (_) { LocalAI.st = 'unavailable'; }
     return LocalAI.st;
   },
-  async ready() { if (!LocalAI.enabled()) return false; return (LocalAI.st || await LocalAI.state()) === 'available'; },
+  async ready() { if (typeof LLM !== 'undefined' && await LLM.ready()) return true; if (!LocalAI.enabled()) return false; return (LocalAI.st || await LocalAI.state()) === 'available'; },
+  /** 입력 창에서 AI가 다룰 칸 */
+  usable: (ov, fields) => fields.filter(f => f.k && !f.section && f.type !== 'html' && ov.querySelector(`[name="${f.k}"]`) && !ov.querySelector(`[name="${f.k}"]`).disabled && ov.querySelector(`[name="${f.k}"]`).type !== 'hidden'),
+  optsOf: f => (typeof f.options === 'function' ? f.options() : f.options || []).map(o => (Array.isArray(o) ? [String(o[0]), String(o[1])] : [String(o), String(o)])).filter(o => o[0] !== ''),
+  line(f, cur) { const o = LocalAI.optsOf(f), kind = { date: '날짜', money: '금액', number: '숫자', tel: '전화', email: '이메일', member: '사람 이름', textarea: '긴 글' }[f.type] || '글';
+    return `- ${f.k}: ${String(f.label).replace(/\s*\(.*?\)/g, '')} (${kind})${o.length && f.type === 'select' ? ' 선택지: ' + o.map(x => x[1]).join(' | ') : ''}${cur !== undefined ? ' = ' + (cur || '(비어 있음)') : ''}`; },
   /** 모델 내려받기 (사용자가 단추를 눌렀을 때만) */
   async download(onPct) {
     const A = LocalAI.api(); if (!A) return false;
@@ -17177,7 +17338,7 @@ const LocalAI = {
   },
   /** 말한 글 → { 칸: 값 } (확인을 통과한 값만) */
   async extract(ov, fields, text) {
-    const A = LocalAI.api(); if (!A) return {};
+    const A = LocalAI.api(), pc = typeof LLM !== 'undefined' && await LLM.ready(); if (!A && !pc) return {};
     fields = fields.filter(f => f.k && !f.section && f.type !== 'html' && ov.querySelector(`[name="${f.k}"]`) && !ov.querySelector(`[name="${f.k}"]`).disabled);
     const optsOf = f => (typeof f.options === 'function' ? f.options() : f.options || []).map(o => (Array.isArray(o) ? [String(o[0]), String(o[1])] : [String(o), String(o)])).filter(o => o[0] !== '');
     const lines = fields.map(f => {
@@ -17185,13 +17346,17 @@ const LocalAI = {
       return `- ${f.k}: ${String(f.label).replace(/\s*\(.*?\)/g, '')} (${kind})${o.length && f.type === 'select' ? ' 선택지: ' + o.map(x => x[1]).join(' | ') : ''}`;
     }).join('\n');
     const schema = { type: 'object', properties: Object.fromEntries(fields.map(f => [f.k, { type: 'string' }])), required: fields.map(f => f.k), additionalProperties: false };
+    const ask = `오늘 날짜: ${today()}\n입력 칸:\n${lines}\n\n말한 내용: """${text}"""`;
+    let out = {};
+    if (pc) out = await LLM.chat([{ role: 'system', content: LocalAI.SYS }, { role: 'user', content: ask }], schema);
+    else {
     const base = LocalAI.sess || (LocalAI.sess = await A.create(Object.assign(LocalAI.opts(), { initialPrompts: [{ role: 'system', content: LocalAI.SYS }] })));
     const s = typeof base.clone === 'function' ? await base.clone() : base;
-    let out = {};
     try {
-      const r = await Promise.race([s.prompt(`오늘 날짜: ${today()}\n입력 칸:\n${lines}\n\n말한 내용: """${text}"""`, { responseConstraint: schema }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 20000))]);
+      const r = await Promise.race([s.prompt(ask, { responseConstraint: schema }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 20000))]);
       out = JSON.parse(String(r).replace(/^```(json)?|```$/g, '').trim());
     } finally { if (s !== base && s.destroy) s.destroy(); }
+    }
     const res = {};
     const named = /(메모|비고|특이|참고|기타)/.test(text);
     for (const f of fields) { if (Voice.isMemo(f) && !named) continue; const v = LocalAI.check(f, out[f.k], text, optsOf(f)); if (v !== null) res[f.k] = v; }
@@ -17381,8 +17546,65 @@ const Asst = {
   },
 
   /* ---------- 대화형 안내 입력 ---------- */
+  /* ---------- 대화형 입력 (이 PC에 설치한 AI가 있을 때) ---------- */
+  CONV: '너는 교회·법인 행정 프로그램의 입력 도우미다. 사용자와 짧게 대화하며 입력 창의 칸을 채운다. 매번 JSON으로만 답한다.\n'
+    + '규칙: 1) vals에는 지금까지 사용자가 실제로 말한 값만 넣는다. 말하지 않은 것은 절대 지어내지 않는다. 사용자가 고쳐 말하면 고친 값을 넣는다. '
+    + '2) 날짜는 YYYY-MM-DD, 전화번호는 010-1234-5678 꼴, 금액·숫자는 숫자만, 선택 칸은 주어진 선택지 가운데 하나를 그대로 쓴다. '
+    + '3) 이름·사람 칸에는 호칭(집사·권사 등)을 뺀 이름만 쓴다. 4) 비고·메모 칸은 사용자가 "메모는…", "비고는…"처럼 직접 말했을 때만 채운다. '
+    + '5) say는 사용자에게 할 다음 말로, 존댓말 한 문장(30자 안팎)이다. 아직 비어 있는 중요한 칸(★) 가운데 하나만 자연스럽게 묻는다. '
+    + '사용자가 넘기거나(패스, 몰라, 나중에, 됐어, 없어) 대답하지 않으려 한 칸은 다시 묻지 않는다. 같은 것을 두 번 묻지 않는다. '
+    + '6) 더 물을 중요한 칸이 없으면 say로 "저장할까요?"라고 묻는다. 사용자가 저장하라고 하거나 그 물음에 그러라고 하면 next를 "save"로, 그만하자고 하면 "stop"으로, 그 밖에는 "ask"로 한다.',
+  /** 대화하며 채우기: 말 → AI가 칸을 채우고 필요한 것 하나만 물음 → … → 저장 */
+  async converse(ov, first) {
+    if (Asst.busy) { Asst.stop(); return; }
+    if (!ov || !ov._vfields) return;
+    Asst.busy = true; Asst.cancelled = false;
+    const gb = $('.vguide', ov), anchor = gb || $('.vfill', ov); gb && gb.classList.add('rec');
+    const fields = LocalAI.usable(ov, ov._vfields), els = fields.map(f => ov.querySelector(`[name="${f.k}"]`)), snap = els.map(e => e.value);
+    const imp = new Set(fields.filter((f, i) => f.req || (i < 6 && f.type !== 'textarea')).map(f => f.k));
+    const title = ($('.modal-h h3', ov)?.textContent || '').trim(), said = [], talk = [];
+    const schema = { type: 'object', properties: { vals: { type: 'object', properties: Object.fromEntries(fields.map(f => [f.k, { type: 'string' }])) }, say: { type: 'string' }, next: { type: 'string', enum: ['ask', 'save', 'stop'] } }, required: ['vals', 'say', 'next'] };
+    let q = I18N.t('{0}입니다. 편하게 말씀해 주세요. 다 되면 "저장"이라고 하세요.').replace('{0}', title), quiet = 0, saved = false;
+    try {
+      for (let turn = 0; turn < 20 && ov.isConnected && !Asst.cancelled; turn++) {
+        let ans;
+        if (first) { ans = [first]; first = null; } else ans = await Asst.ask(q, anchor);
+        if (!ov.isConnected || Asst.cancelled) break;
+        if (!ans) { if (++quiet >= 2) break; continue; }
+        quiet = 0;
+        const u = ans[0].trim(), su = Voice.squash(u);
+        if (Asst.STOP.test(su) && !/저장/.test(u)) { await Asst.say(I18N.t('대화 입력을 마칩니다.'), anchor); break; }
+        said.push(u); talk.push(I18N.t('사용자') + ': ' + u);
+        const cur = fields.map(f => LocalAI.line(f, (ov.querySelector(`[name="${f.k}"]`) || {}).value || '') + (imp.has(f.k) ? ' ★' : '')).join('\n');
+        Voice.bubble('🤖 ' + I18N.t('생각하는 중입니다…'));
+        let r;
+        try { r = await LLM.chat([{ role: 'system', content: Asst.CONV }, { role: 'user', content: `오늘 날짜: ${today()}\n입력 창: ${title}\n칸 (키: 이름 (종류) = 지금 값, ★ 중요):\n${cur}\n\n대화:\n${talk.join('\n')}` }], schema); } catch (_) { r = null; }
+        Voice.bubble('');
+        if (!r) { toast(I18N.t('이 PC의 AI가 응답하지 않아 기본 방식으로 넣었습니다.'), 'err'); const pl = Voice.fillPlan(ov, ov._vfields, said.join(' '), { edit: true }); pl.memoKey = null; Voice.applyPlan(ov, pl); break; }
+        // 말한 글에 실제로 있는 값만 넣음
+        const text = said.join(' '), named = /(메모|비고|특이|참고|기타)/.test(text), vals = {};
+        for (const f of fields) {
+          if (!r.vals || r.vals[f.k] === undefined || (Voice.isMemo(f) && !named)) continue;
+          const v = LocalAI.check(f, r.vals[f.k], text, LocalAI.optsOf(f)), el = ov.querySelector(`[name="${f.k}"]`);
+          if (v !== null && el && el.value !== v) vals[f.k] = v;
+        }
+        if (Object.keys(vals).length) Voice.applyPlan(ov, { vals });
+        const say = String(r.say || '').trim();
+        talk.push(Asst.name() + ': ' + say);
+        if (r.next === 'save' || Voice.SAVE_RE.test(u)) { saved = Asst.save(ov) && !ov.isConnected; break; }
+        if (r.next === 'stop') { await Asst.say(say || I18N.t('대화 입력을 마칩니다.'), anchor); break; }
+        q = say || I18N.t('더 말씀하실 것이 있나요? 다 되면 "저장"이라고 하세요.');
+      }
+    } finally {
+      Asst.busy = false; gb && gb.classList.remove('rec');
+      if (!saved && ov.isConnected) Voice.fillDone(ov, { els, snap, said: '', segs: [], edit: false, wantSave: false });
+      setTimeout(() => { if (!Voice.rec) Voice.bubble(''); }, 2500);
+      Asst.sbResume();
+    }
+  },
   async guide(ov) {
     if (Asst.busy) { Asst.stop(); return; }
+    if (typeof LLM !== 'undefined' && await LLM.ready()) return Asst.converse(ov);
     if (!Voice.on() || !ov || !ov._vfields) return;
     Asst.busy = true; Asst.cancelled = false;
     const gb = $('.vguide', ov); gb && gb.classList.add('rec');
@@ -17517,7 +17739,7 @@ const Asst = {
     if (Asst.busy || Voice.rec || Voice.keep) { Asst.stop(); return; }
     if (!Voice.on()) return toast(I18N.t('환경설정에서 음성 입력을 먼저 켜 주세요.'), 'err');
     const ov = [...document.querySelectorAll('.overlay')].pop();
-    if (ov && ov._vfields) { if (text && /하나씩/.test(text)) return Asst.guide(ov); return Voice.fillListen(ov, text ? { said: text } : {}); }
+    if (ov && ov._vfields) { if (typeof LLM !== 'undefined' && await LLM.ready()) return Asst.converse(ov, text || null); if (text && /하나씩/.test(text)) return Asst.guide(ov); return Voice.fillListen(ov, text ? { said: text } : {}); }
     Asst.busy = true; Asst.cancelled = false;
     try {
       let ans = text ? [text] : await Asst.ask(I18N.t('네, {0}입니다. 무엇을 도와드릴까요?').replace('{0}', Asst.name()), Asst.btn);
@@ -17636,9 +17858,47 @@ const Asst = {
       <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="vcAI" ${c.ai !== false ? 'checked' : ''} ${dis}> 기기 안 AI로 말 정리하기 (크롬 내장 AI · 이 컴퓨터 안에서만 동작)</label>
       <p class="hint" style="margin:0 0 8px" id="vcAISt"></p>
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vcWake" ${c.wake ? 'checked' : ''} ${dis}> ${esc(I18N.t('이름을 부르면 깨어나기 ("{0}야") — 화면을 띄워 둔 동안 마이크가 계속 켜져 있습니다').replace('{0}', Asst.name()))}</label>
+      ${Asst.llmHtml()}
     </div>`;
   },
+  /** 이 PC의 AI(Ollama) 연결 — 이 PC에만 저장 */
+  llmHtml() {
+    const c = LLM.cfg();
+    return `<div style="border-top:1px dashed var(--line);margin-top:12px;padding-top:12px" id="llmBox">
+      <h4 style="margin:0 0 6px">🖥 이 PC에 설치한 AI (대화형 입력)</h4>
+      <p class="hint" style="margin:0 0 8px">고사양 PC에 무료 AI 실행 도구(Ollama)와 한국어 모델을 설치하면 비서와 대화하며 입력할 수 있습니다. 이 설정은 이 PC에만 저장되며, AI가 없는 PC는 지금처럼 동작합니다. 말한 내용은 이 PC 안의 AI에만 전달되고 외부로 나가지 않습니다.</p>
+      <div class="toolbar" style="flex-wrap:wrap;gap:8px"><label>주소 <input id="llmUrl" value="${esc(c.url)}" style="width:200px"></label><button class="btn sm" type="button" id="llmTest">연결 확인</button>
+        <label>모델 <select id="llmModel">${c.model ? `<option value="${esc(c.model)}">${esc(c.model)}</option>` : `<option value="">-</option>`}</select></label>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="llmOn" ${c.on ? 'checked' : ''}> 이 PC의 AI로 대화형 입력 쓰기</label></div>
+      <p class="hint" id="llmSt" style="margin:6px 0"></p>
+      <details><summary>설치 방법 (처음 한 번)</summary><ol class="hint" style="margin:6px 0 0 18px;padding:0">
+        <li>ollama.com에서 Windows용 Ollama를 내려받아 설치합니다.</li>
+        <li>명령 프롬프트를 열고 모델을 내려받습니다. 메모리 32GB 또는 그래픽카드가 있는 PC: ollama pull gemma3:12b · 그보다 가벼운 PC: ollama pull gemma3:4b</li>
+        <li>${esc(I18N.t('이 사이트에서 쓰려면 Windows 검색에서 "시스템 환경 변수 편집" → [환경 변수] → 새로 만들기: 이름 OLLAMA_ORIGINS, 값 {0} 을 넣고 Ollama를 껐다가 다시 켭니다.').replace('{0}', /^https?:$/.test(location.protocol) ? location.origin : '*'))}</li>
+        <li>위의 [연결 확인]을 누르고 모델을 고른 뒤 [이 PC의 AI로 대화형 입력 쓰기]를 켭니다. 크롬이 이 PC의 다른 프로그램 접근을 물으면 허용합니다.</li></ol></details>
+    </div>`;
+  },
+  bindLLM(el) {
+    const u = $('#llmUrl', el), m = $('#llmModel', el), on = $('#llmOn', el), st = $('#llmSt', el), tb = $('#llmTest', el); if (!u) return;
+    const show = (t, err) => { st.textContent = I18N.t(t); st.className = err ? 'err-s' : 'hint'; };
+    const test = async quiet => {
+      if (!LLM.safe(u.value.trim())) return show('보안을 위해 이 PC 자신의 주소(localhost)만 쓸 수 있습니다.', true);
+      LLM.setCfg({ url: u.value.trim() });
+      let ms;
+      try { ms = await LLM.models(); } catch (_) { return show(quiet ? 'ℹ 이 PC에서 AI(Ollama)를 찾지 못했습니다. 설치 방법을 참고하세요. 설치하지 않아도 지금처럼 쓸 수 있습니다.' : '연결하지 못했습니다. Ollama가 켜져 있는지, OLLAMA_ORIGINS 설정을 했는지 확인해 주세요.', !quiet); }
+      if (!ms.length) return show('Ollama는 연결됐지만 내려받은 모델이 없습니다. 설치 방법 2번을 참고하세요.', true);
+      const cur = LLM.cfg().model;
+      m.innerHTML = ms.map(x => `<option value="${esc(x)}" ${x === cur ? 'selected' : ''}>${esc(x)}</option>`).join('');
+      if (!ms.includes(cur)) { LLM.setCfg({ model: m.value }); }
+      show(LLM.cfg().on ? '✅ 이 PC의 AI와 연결되었습니다. 입력 창의 [🙋 대화로 입력]이나 비서를 부르면 대화하며 입력합니다.' : '✅ 연결되었습니다. 모델을 고르고 [이 PC의 AI로 대화형 입력 쓰기]를 켜 주세요.');
+    };
+    tb.onclick = () => test(false);
+    m.onchange = () => { LLM.setCfg({ model: m.value }); toast(I18N.t('모델을 바꿨습니다.')); };
+    on.onchange = async () => { LLM.setCfg({ on: on.checked, model: m.value }); if (on.checked) { await test(false); if (!(await LLM.ready())) { on.checked = false; LLM.setCfg({ on: false }); } else toast(I18N.t('이 PC에서 대화형 입력을 씁니다.')); } else { toast(I18N.t('대화형 입력을 껐습니다. 기본 방식으로 입력합니다.')); show(''); } };
+    if (LLM.cfg().on) test(true); else show('ℹ 설치하지 않은 PC는 이 칸을 그대로 두세요. 지금처럼 동작합니다.');
+  },
   bindCard(el) {
+    Asst.bindLLM(el);
     // 기기 안 AI 상태 (크롬 내장 AI가 없으면 규칙으로만 정리)
     const aiSt = $('#vcAISt', el);
     const showAI = st => { if (!aiSt) return; aiSt.innerHTML = ''; aiSt.textContent = I18N.t({ available: '✅ 기기 안 AI를 쓸 수 있습니다. 말한 내용을 AI가 정리해 채웁니다.', downloadable: '⬇ 기기 안 AI 모델을 내려받으면 쓸 수 있습니다 (수 GB, 한 번만).', downloading: '⏳ 기기 안 AI 모델을 내려받는 중입니다.' }[st] || 'ℹ 이 브라우저에는 기기 안 AI가 없어 정해진 규칙으로 정리합니다.');
