@@ -300,6 +300,13 @@ body.demo #saveInd{display:none}
 .pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 10px;max-height:340px;overflow:auto;padding:6px;border:1px solid #d8dee8;border-radius:8px}
 .pick-grid label{display:flex;gap:6px;align-items:center;font-size:13px;padding:2px 0}
 .fin-strip{margin-top:12px;padding:6px 10px}.fs-t td,.fs-t th{padding:6px 10px}.fs-t .k{font-weight:600;color:var(--muted,#667)}.fs-t tr.tot td{border-top:2px solid #d8dee8}
+/* 음성 입력 */
+.voice-btn{position:fixed;z-index:10050;border:1px solid #cbd2dc;background:#fff;border-radius:50%;padding:0;font-size:14px;line-height:1;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center}
+.voice-btn:hover{background:#eef4ff;border-color:#7aa5e8}
+.voice-btn.rec{background:#e5484d;border-color:#e5484d;animation:vpulse 1s infinite}
+@keyframes vpulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}50%{box-shadow:0 0 0 6px rgba(229,72,77,0)}}
+.voice-bubble{position:fixed;z-index:10051;max-width:320px;background:#1f2a44;color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none}
+@media print{.voice-btn,.voice-bubble{display:none!important}}
 
 </style>
 </head>
@@ -2399,6 +2406,35 @@ window.APP_EDITION = 'corp';
 "🔒 교회 정보는 담임목사(관리자)만 고칠 수 있습니다.":"🔒 Only the senior pastor (administrator) can edit church details.",
 "🔒 읽기 전용":"🔒 Read-only",
 "교적 수정은 관리자·행정 담당만 할 수 있습니다":"Only administrators and office staff can edit member records",
+"🎤 음성 입력":"🎤 Voice input",
+"음성 입력":"Voice input",
+"음성 입력 (F8)":"Voice input (F8)",
+"꺼짐":"Off",
+"이 브라우저는 음성 인식을 지원하지 않습니다 (크롬·엣지 권장)":"This browser does not support speech recognition (Chrome or Edge recommended)",
+"켜면 금액·적요·내용 칸을 누를 때 칸 오른쪽에 🎤 단추가 나타납니다. 단추를 누르거나 F8 키를 누르고 말하면 입력됩니다. 금액 칸은 \"삼십오만 원\"처럼 말하면 350,000으로 들어갑니다.":"When on, a 🎤 button appears at the right of amount, description and content fields. Press it or the F8 key and speak. In amount fields, saying \"three hundred fifty thousand\" enters 350,000.",
+"⚠ 크롬·엣지의 음성 인식은 보통 말소리를 구글·마이크로소프트 서버로 보내 글자로 바꿉니다. 교인 이름과 헌금 금액은 민감정보이므로, 외부 전송을 원하지 않으면 [기기 안에서만 처리]를 함께 켜세요. 그러면 기기 안 인식을 지원하는 브라우저에서만 동작합니다.":"⚠ Speech recognition in Chrome and Edge usually sends your voice to Google or Microsoft servers to convert it to text. Member names and offering amounts are sensitive data; if you do not want them sent outside, also turn on [Process on this device only]. It will then work only in browsers that support on-device recognition.",
+"음성 입력 사용":"Use voice input",
+"기기 안에서만 처리 (외부 서버로 보내지 않음)":"Process on this device only (never send to outside servers)",
+"🔒 음성 입력 설정은 관리자만 바꿀 수 있습니다.":"🔒 Only administrators can change voice input settings.",
+"음성 입력을 켜면 크롬·엣지에서는 말소리가 브라우저 회사 서버로 전송되어 글자로 바뀝니다. 교인 이름·헌금 금액 같은 민감정보가 포함될 수 있습니다. 그래도 켤까요?":"With voice input on, Chrome and Edge send your voice to the browser maker's servers to convert it to text. This may include sensitive data such as member names and offering amounts. Turn it on anyway?",
+"켜기":"Turn on",
+"음성 입력을 켰습니다.":"Voice input turned on.",
+"음성 입력을 껐습니다.":"Voice input turned off.",
+"기기 안에서만 처리하도록 했습니다.":"Set to process on this device only.",
+"기기 안 처리 제한을 풀었습니다.":"On-device-only restriction removed.",
+"금액을 말씀하세요 (예: 삼십오만 원)":"Say the amount (e.g. 350,000)",
+"말씀하세요":"Speak now",
+"금액으로 알아듣지 못했습니다. 숫자만 다시 말씀해 주세요.":"Could not recognize an amount. Please say just the number again.",
+"기기 안 음성 인식 파일을 내려받고 있습니다. 잠시 뒤 다시 눌러 주세요.":"Downloading on-device speech recognition files. Please try again shortly.",
+"이 브라우저는 기기 안 음성 인식을 지원하지 않습니다. 관리자가 [기기 안에서만 처리]를 끄면 쓸 수 있습니다.":"This browser does not support on-device speech recognition. It can be used if an administrator turns off [Process on this device only].",
+"마이크 사용이 허락되지 않았습니다. 브라우저 주소창의 자물쇠 → 마이크 허용을 눌러 주세요.":"Microphone access was not allowed. Click the lock icon in the address bar → allow microphone.",
+"이 화면에서는 음성 인식을 쓸 수 없습니다.":"Speech recognition is not available on this screen.",
+"말소리가 들리지 않았습니다.":"No speech was heard.",
+"마이크를 찾을 수 없습니다.":"No microphone was found.",
+"음성 인식 서버에 연결하지 못했습니다.":"Could not connect to the speech recognition server.",
+"이 언어는 음성 인식을 지원하지 않습니다.":"Speech recognition does not support this language.",
+"음성 인식 중 문제가 생겼습니다.":"A problem occurred during speech recognition.",
+"음성 인식을 시작하지 못했습니다.":"Could not start speech recognition.",
 "후원 영수증":"Donation receipts",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Prints a general donation receipt per donor for the year's gifts. Choose which income items count in [Items].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Check the organization details for receipts (name, address, representative) in Settings.",
@@ -2518,7 +2554,6 @@ window.APP_EDITION = 'corp';
 "새 시작 암호 확인이 일치하지 않습니다.":"The new start password confirmation does not match.",
 "힌트에 암호를 그대로 적을 수 없습니다.":"The hint cannot contain the password itself.",
 "시작 암호를 켭니다. 암호를 잊으면 백업 파일 없이는 자료를 되살릴 수 없습니다. 먼저 백업을 받아 두셨나요?":"Turning on the start password. If you forget it, your data cannot be recovered without a backup file. Have you made a backup first?",
-"켜기":"Turn on",
 "시작 암호를 바꿨습니다.":"Start password changed.",
 "시작 암호를 켰습니다. 다음에 프로그램을 열 때부터 암호를 묻습니다.":"Start password is on. The program will ask for it from the next time it is opened.",
 "시작 암호를 사용하지 않습니다.":"Start password turned off.",
@@ -4951,6 +4986,35 @@ window.APP_EDITION = 'corp';
 "🔒 교회 정보는 담임목사(관리자)만 고칠 수 있습니다.":"🔒 教会信息仅限主任牧师（管理员）修改。",
 "🔒 읽기 전용":"🔒 只读",
 "교적 수정은 관리자·행정 담당만 할 수 있습니다":"仅管理员和行政负责人可修改教籍",
+"🎤 음성 입력":"🎤 语音输入",
+"음성 입력":"语音输入",
+"음성 입력 (F8)":"语音输入 (F8)",
+"꺼짐":"关闭",
+"이 브라우저는 음성 인식을 지원하지 않습니다 (크롬·엣지 권장)":"此浏览器不支持语音识别（建议使用 Chrome、Edge）",
+"켜면 금액·적요·내용 칸을 누를 때 칸 오른쪽에 🎤 단추가 나타납니다. 단추를 누르거나 F8 키를 누르고 말하면 입력됩니다. 금액 칸은 \"삼십오만 원\"처럼 말하면 350,000으로 들어갑니다.":"开启后，点击金额、摘要、内容栏时右侧会出现 🎤 按钮。按下按钮或 F8 键后说话即可输入。金额栏说\"三十五万\"即输入 350,000。",
+"⚠ 크롬·엣지의 음성 인식은 보통 말소리를 구글·마이크로소프트 서버로 보내 글자로 바꿉니다. 교인 이름과 헌금 금액은 민감정보이므로, 외부 전송을 원하지 않으면 [기기 안에서만 처리]를 함께 켜세요. 그러면 기기 안 인식을 지원하는 브라우저에서만 동작합니다.":"⚠ Chrome、Edge 的语音识别通常会将声音发送到 Google、Microsoft 服务器转为文字。信徒姓名和奉献金额属于敏感信息，如不希望外传，请同时开启[仅在本机处理]。这样仅在支持本机识别的浏览器中可用。",
+"음성 입력 사용":"使用语音输入",
+"기기 안에서만 처리 (외부 서버로 보내지 않음)":"仅在本机处理（不发送到外部服务器）",
+"🔒 음성 입력 설정은 관리자만 바꿀 수 있습니다.":"🔒 语音输入设置仅限管理员修改。",
+"음성 입력을 켜면 크롬·엣지에서는 말소리가 브라우저 회사 서버로 전송되어 글자로 바뀝니다. 교인 이름·헌금 금액 같은 민감정보가 포함될 수 있습니다. 그래도 켤까요?":"开启语音输入后，Chrome、Edge 会将声音发送到浏览器公司的服务器转为文字，可能包含信徒姓名、奉献金额等敏感信息。仍要开启吗？",
+"켜기":"启用",
+"음성 입력을 켰습니다.":"已开启语音输入。",
+"음성 입력을 껐습니다.":"已关闭语音输入。",
+"기기 안에서만 처리하도록 했습니다.":"已设为仅在本机处理。",
+"기기 안 처리 제한을 풀었습니다.":"已解除仅本机处理限制。",
+"금액을 말씀하세요 (예: 삼십오만 원)":"请说出金额（例：三十五万）",
+"말씀하세요":"请说话",
+"금액으로 알아듣지 못했습니다. 숫자만 다시 말씀해 주세요.":"未能识别为金额。请只说数字。",
+"기기 안 음성 인식 파일을 내려받고 있습니다. 잠시 뒤 다시 눌러 주세요.":"正在下载本机语音识别文件，请稍后再试。",
+"이 브라우저는 기기 안 음성 인식을 지원하지 않습니다. 관리자가 [기기 안에서만 처리]를 끄면 쓸 수 있습니다.":"此浏览器不支持本机语音识别。管理员关闭[仅在本机处理]后即可使用。",
+"마이크 사용이 허락되지 않았습니다. 브라우저 주소창의 자물쇠 → 마이크 허용을 눌러 주세요.":"未允许使用麦克风。请点击地址栏的锁形图标 → 允许麦克风。",
+"이 화면에서는 음성 인식을 쓸 수 없습니다.":"此画面无法使用语音识别。",
+"말소리가 들리지 않았습니다.":"未听到声音。",
+"마이크를 찾을 수 없습니다.":"找不到麦克风。",
+"음성 인식 서버에 연결하지 못했습니다.":"无法连接语音识别服务器。",
+"이 언어는 음성 인식을 지원하지 않습니다.":"该语言不支持语音识别。",
+"음성 인식 중 문제가 생겼습니다.":"语音识别时出现问题。",
+"음성 인식을 시작하지 못했습니다.":"无法启动语音识别。",
 "후원 영수증":"捐款收据",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"按捐款人汇总全年捐款并打印一般捐款收据。收据对象项目在[基础项目]中指定。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"请在设置中确认收据所需的机构信息(名称、地址、负责人)。",
@@ -5070,7 +5134,6 @@ window.APP_EDITION = 'corp';
 "새 시작 암호 확인이 일치하지 않습니다.":"新启动密码确认不一致。",
 "힌트에 암호를 그대로 적을 수 없습니다.":"提示中不能包含密码本身。",
 "시작 암호를 켭니다. 암호를 잊으면 백업 파일 없이는 자료를 되살릴 수 없습니다. 먼저 백업을 받아 두셨나요?":"即将启用启动密码。如果忘记密码，没有备份文件将无法恢复资料。是否已先做好备份？",
-"켜기":"启用",
 "시작 암호를 바꿨습니다.":"已更改启动密码。",
 "시작 암호를 켰습니다. 다음에 프로그램을 열 때부터 암호를 묻습니다.":"已启用启动密码。下次打开程序时将要求输入密码。",
 "시작 암호를 사용하지 않습니다.":"已停用启动密码。",
@@ -7503,6 +7566,35 @@ window.APP_EDITION = 'corp';
 "🔒 교회 정보는 담임목사(관리자)만 고칠 수 있습니다.":"🔒 教会情報は主任牧師（管理者）のみ編集できます。",
 "🔒 읽기 전용":"🔒 閲覧のみ",
 "교적 수정은 관리자·행정 담당만 할 수 있습니다":"教籍の編集は管理者・行政担当のみ可能です",
+"🎤 음성 입력":"🎤 音声入力",
+"음성 입력":"音声入力",
+"음성 입력 (F8)":"音声入力 (F8)",
+"꺼짐":"オフ",
+"이 브라우저는 음성 인식을 지원하지 않습니다 (크롬·엣지 권장)":"このブラウザは音声認識に対応していません（Chrome・Edge推奨）",
+"켜면 금액·적요·내용 칸을 누를 때 칸 오른쪽에 🎤 단추가 나타납니다. 단추를 누르거나 F8 키를 누르고 말하면 입력됩니다. 금액 칸은 \"삼십오만 원\"처럼 말하면 350,000으로 들어갑니다.":"オンにすると、金額・摘要・内容欄を押したとき欄の右に 🎤 ボタンが表示されます。ボタンか F8 キーを押して話すと入力されます。金額欄は「35万円」のように話すと 350,000 と入ります。",
+"⚠ 크롬·엣지의 음성 인식은 보통 말소리를 구글·마이크로소프트 서버로 보내 글자로 바꿉니다. 교인 이름과 헌금 금액은 민감정보이므로, 외부 전송을 원하지 않으면 [기기 안에서만 처리]를 함께 켜세요. 그러면 기기 안 인식을 지원하는 브라우저에서만 동작합니다.":"⚠ Chrome・Edge の音声認識は通常、音声を Google・Microsoft のサーバーに送って文字に変換します。教会員の名前や献金額は機微情報のため、外部送信を望まない場合は[端末内でのみ処理]も オンにしてください。端末内認識に対応したブラウザでのみ動作します。",
+"음성 입력 사용":"音声入力を使う",
+"기기 안에서만 처리 (외부 서버로 보내지 않음)":"端末内でのみ処理（外部サーバーに送らない）",
+"🔒 음성 입력 설정은 관리자만 바꿀 수 있습니다.":"🔒 音声入力の設定は管理者のみ変更できます。",
+"음성 입력을 켜면 크롬·엣지에서는 말소리가 브라우저 회사 서버로 전송되어 글자로 바뀝니다. 교인 이름·헌금 금액 같은 민감정보가 포함될 수 있습니다. 그래도 켤까요?":"音声入力をオンにすると、Chrome・Edge では音声がブラウザ会社のサーバーに送られて文字に変換されます。教会員の名前や献金額などの機微情報が含まれる場合があります。それでもオンにしますか？",
+"켜기":"オンにする",
+"음성 입력을 켰습니다.":"音声入力をオンにしました。",
+"음성 입력을 껐습니다.":"音声入力をオフにしました。",
+"기기 안에서만 처리하도록 했습니다.":"端末内でのみ処理するよう設定しました。",
+"기기 안 처리 제한을 풀었습니다.":"端末内処理の制限を解除しました。",
+"금액을 말씀하세요 (예: 삼십오만 원)":"金額をお話しください（例：35万円）",
+"말씀하세요":"お話しください",
+"금액으로 알아듣지 못했습니다. 숫자만 다시 말씀해 주세요.":"金額として認識できませんでした。数字だけもう一度お話しください。",
+"기기 안 음성 인식 파일을 내려받고 있습니다. 잠시 뒤 다시 눌러 주세요.":"端末内音声認識ファイルをダウンロードしています。しばらくしてから再度押してください。",
+"이 브라우저는 기기 안 음성 인식을 지원하지 않습니다. 관리자가 [기기 안에서만 처리]를 끄면 쓸 수 있습니다.":"このブラウザは端末内音声認識に対応していません。管理者が[端末内でのみ処理]をオフにすると使えます。",
+"마이크 사용이 허락되지 않았습니다. 브라우저 주소창의 자물쇠 → 마이크 허용을 눌러 주세요.":"マイクの使用が許可されていません。アドレスバーの鍵アイコン → マイクを許可を押してください。",
+"이 화면에서는 음성 인식을 쓸 수 없습니다.":"この画面では音声認識を使えません。",
+"말소리가 들리지 않았습니다.":"音声が聞こえませんでした。",
+"마이크를 찾을 수 없습니다.":"マイクが見つかりません。",
+"음성 인식 서버에 연결하지 못했습니다.":"音声認識サーバーに接続できませんでした。",
+"이 언어는 음성 인식을 지원하지 않습니다.":"この言語は音声認識に対応していません。",
+"음성 인식 중 문제가 생겼습니다.":"音声認識中に問題が発生しました。",
+"음성 인식을 시작하지 못했습니다.":"音声認識を開始できませんでした。",
 "후원 영수증":"寄付受領書",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"1年間の寄付を寄付者ごとにまとめ、一般の寄付受領書を印刷します。対象項目は[基礎項目]で指定します。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"受領書に載る団体情報(名称・住所・代表者)を環境設定で確認してください。",
@@ -7622,7 +7714,6 @@ window.APP_EDITION = 'corp';
 "새 시작 암호 확인이 일치하지 않습니다.":"新しい起動パスワードの確認が一致しません。",
 "힌트에 암호를 그대로 적을 수 없습니다.":"ヒントにパスワードをそのまま書くことはできません。",
 "시작 암호를 켭니다. 암호를 잊으면 백업 파일 없이는 자료를 되살릴 수 없습니다. 먼저 백업을 받아 두셨나요?":"起動パスワードをオンにします。パスワードを忘れると、バックアップファイルがなければデータを復元できません。先にバックアップを取りましたか？",
-"켜기":"オンにする",
 "시작 암호를 바꿨습니다.":"起動パスワードを変更しました。",
 "시작 암호를 켰습니다. 다음에 프로그램을 열 때부터 암호를 묻습니다.":"起動パスワードをオンにしました。次にプログラムを開くときからパスワードを求めます。",
 "시작 암호를 사용하지 않습니다.":"起動パスワードを使用しません。",
@@ -10055,6 +10146,35 @@ window.APP_EDITION = 'corp';
 "🔒 교회 정보는 담임목사(관리자)만 고칠 수 있습니다.":"🔒 Solo el pastor principal (administrador) puede editar los datos de la iglesia.",
 "🔒 읽기 전용":"🔒 Solo lectura",
 "교적 수정은 관리자·행정 담당만 할 수 있습니다":"Solo los administradores y el personal administrativo pueden editar los registros",
+"🎤 음성 입력":"🎤 Entrada por voz",
+"음성 입력":"Entrada por voz",
+"음성 입력 (F8)":"Entrada por voz (F8)",
+"꺼짐":"Desactivado",
+"이 브라우저는 음성 인식을 지원하지 않습니다 (크롬·엣지 권장)":"Este navegador no admite reconocimiento de voz (se recomienda Chrome o Edge)",
+"켜면 금액·적요·내용 칸을 누를 때 칸 오른쪽에 🎤 단추가 나타납니다. 단추를 누르거나 F8 키를 누르고 말하면 입력됩니다. 금액 칸은 \"삼십오만 원\"처럼 말하면 350,000으로 들어갑니다.":"Al activarlo, aparece un botón 🎤 a la derecha de los campos de importe, concepto y contenido. Púlselo o pulse F8 y hable. En importes, al decir \"trescientos cincuenta mil\" se introduce 350,000.",
+"⚠ 크롬·엣지의 음성 인식은 보통 말소리를 구글·마이크로소프트 서버로 보내 글자로 바꿉니다. 교인 이름과 헌금 금액은 민감정보이므로, 외부 전송을 원하지 않으면 [기기 안에서만 처리]를 함께 켜세요. 그러면 기기 안 인식을 지원하는 브라우저에서만 동작합니다.":"⚠ El reconocimiento de voz de Chrome y Edge suele enviar la voz a servidores de Google o Microsoft para convertirla en texto. Los nombres de miembros y los importes de ofrendas son datos sensibles; si no quiere enviarlos fuera, active también [Procesar solo en este dispositivo]. Entonces solo funcionará en navegadores con reconocimiento en el dispositivo.",
+"음성 입력 사용":"Usar entrada por voz",
+"기기 안에서만 처리 (외부 서버로 보내지 않음)":"Procesar solo en este dispositivo (no enviar a servidores externos)",
+"🔒 음성 입력 설정은 관리자만 바꿀 수 있습니다.":"🔒 Solo los administradores pueden cambiar la entrada por voz.",
+"음성 입력을 켜면 크롬·엣지에서는 말소리가 브라우저 회사 서버로 전송되어 글자로 바뀝니다. 교인 이름·헌금 금액 같은 민감정보가 포함될 수 있습니다. 그래도 켤까요?":"Con la entrada por voz, Chrome y Edge envían la voz a los servidores del fabricante del navegador para convertirla en texto. Puede incluir datos sensibles como nombres y ofrendas. ¿Activarla de todos modos?",
+"켜기":"Activar",
+"음성 입력을 켰습니다.":"Entrada por voz activada.",
+"음성 입력을 껐습니다.":"Entrada por voz desactivada.",
+"기기 안에서만 처리하도록 했습니다.":"Configurado para procesar solo en este dispositivo.",
+"기기 안 처리 제한을 풀었습니다.":"Se quitó la restricción de procesar solo en el dispositivo.",
+"금액을 말씀하세요 (예: 삼십오만 원)":"Diga el importe (p. ej. 350,000)",
+"말씀하세요":"Hable ahora",
+"금액으로 알아듣지 못했습니다. 숫자만 다시 말씀해 주세요.":"No se reconoció un importe. Diga solo el número de nuevo.",
+"기기 안 음성 인식 파일을 내려받고 있습니다. 잠시 뒤 다시 눌러 주세요.":"Descargando archivos de reconocimiento en el dispositivo. Inténtelo de nuevo en breve.",
+"이 브라우저는 기기 안 음성 인식을 지원하지 않습니다. 관리자가 [기기 안에서만 처리]를 끄면 쓸 수 있습니다.":"Este navegador no admite reconocimiento en el dispositivo. Podrá usarse si un administrador desactiva [Procesar solo en este dispositivo].",
+"마이크 사용이 허락되지 않았습니다. 브라우저 주소창의 자물쇠 → 마이크 허용을 눌러 주세요.":"No se permitió el micrófono. Pulse el candado de la barra de direcciones → permitir micrófono.",
+"이 화면에서는 음성 인식을 쓸 수 없습니다.":"El reconocimiento de voz no está disponible en esta pantalla.",
+"말소리가 들리지 않았습니다.":"No se oyó ninguna voz.",
+"마이크를 찾을 수 없습니다.":"No se encontró ningún micrófono.",
+"음성 인식 서버에 연결하지 못했습니다.":"No se pudo conectar con el servidor de reconocimiento de voz.",
+"이 언어는 음성 인식을 지원하지 않습니다.":"El reconocimiento de voz no admite este idioma.",
+"음성 인식 중 문제가 생겼습니다.":"Se produjo un problema en el reconocimiento de voz.",
+"음성 인식을 시작하지 못했습니다.":"No se pudo iniciar el reconocimiento de voz.",
 "후원 영수증":"Recibos de donación",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Imprime un recibo general por donante con las donaciones del año. Los conceptos incluidos se eligen en [Conceptos].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Revise en Configuración los datos de la organización para los recibos (nombre, dirección, representante).",
@@ -10174,7 +10294,6 @@ window.APP_EDITION = 'corp';
 "새 시작 암호 확인이 일치하지 않습니다.":"La confirmación de la nueva contraseña no coincide.",
 "힌트에 암호를 그대로 적을 수 없습니다.":"La pista no puede contener la contraseña.",
 "시작 암호를 켭니다. 암호를 잊으면 백업 파일 없이는 자료를 되살릴 수 없습니다. 먼저 백업을 받아 두셨나요?":"Se activará la contraseña de inicio. Si la olvida, no podrá recuperar los datos sin un archivo de copia. ¿Ya hizo una copia de seguridad?",
-"켜기":"Activar",
 "시작 암호를 바꿨습니다.":"Contraseña de inicio cambiada.",
 "시작 암호를 켰습니다. 다음에 프로그램을 열 때부터 암호를 묻습니다.":"Contraseña de inicio activada. Se pedirá a partir de la próxima vez que abra el programa.",
 "시작 암호를 사용하지 않습니다.":"Contraseña de inicio desactivada.",
@@ -15609,6 +15728,166 @@ Views.help = el => {
 
 </script>
 <script>
+'use strict';
+/* =========================================================
+ * 음성 입력 (🎤)
+ *  - 관리자가 환경설정에서 켜야 동작합니다 (기본 꺼짐). 설정은 기관 정보(church.voice)에 저장됩니다.
+ *  - 브라우저 음성 인식은 보통 말소리를 브라우저 회사 서버로 보내 글자로 바꿉니다.
+ *    '기기 안에서만 처리'를 켜면, 기기 안 인식을 지원하는 브라우저에서만 쓸 수 있습니다.
+ *  - 금액 칸(.money): "삼십오만 원" → 350,000 처럼 숫자로 바꿔 넣습니다.
+ *  - 글 칸(적요·비고·내용 등): 말한 내용을 커서 자리에 이어 넣습니다.
+ * ========================================================= */
+const Voice = {
+  SR: () => window.SpeechRecognition || window.webkitSpeechRecognition || null,
+  cfg: () => (S().church && S().church.voice) || {},
+  supported: () => !!Voice.SR(),
+  on: () => !!Voice.cfg().on && Voice.supported(),
+  /** 음성 입력을 붙일 칸: 금액, 여러 줄 글, 이름이 정해진 글 칸 */
+  eligible(el) {
+    if (!el || !el.matches) return false;
+    if (el.disabled || el.readOnly) return false;
+    if (el.matches('textarea')) return true;
+    if (!el.matches('input')) return false;
+    if (el.classList.contains('money')) return true;
+    const t = (el.getAttribute('type') || 'text').toLowerCase();
+    if (!['text', 'search', ''].includes(t)) return false;
+    return /^(memo|donor|payee|content|title|name|why|note|place|speaker|prayer|counsel|summary|subject|target|leader)$/.test(el.name || '') || el.matches('.roster-add input,[data-voice]');
+  },
+
+  /* ---------- 한국어 숫자 읽기 ---------- */
+  /** "삼십오만 원" → 350000, "1억 2천" → 120000000, "35만5천" → 355000. 못 읽으면 null */
+  parseAmount(text) {
+    let s = String(text || '').replace(/[,\s]/g, '').replace(/(원|정|입니다|이요|요)$/g, '').replace(/원/g, '');
+    if (!s) return null;
+    const D = { 영: 0, 공: 0, 일: 1, 이: 2, 삼: 3, 사: 4, 오: 5, 육: 6, 륙: 6, 칠: 7, 팔: 8, 구: 9, 한: 1, 두: 2, 세: 3, 네: 4 };
+    const SMALL = { 십: 10, 백: 100, 천: 1000 }, BIG = { 만: 1e4, 억: 1e8, 조: 1e12 };
+    let total = 0, section = 0, cur = null, seen = false;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (/\d/.test(ch)) { let j = i; while (j < s.length && /[\d.]/.test(s[j])) j++; cur = Number(s.slice(i, j)); i = j - 1; seen = true; continue; }
+      if (ch in D) { cur = D[ch]; seen = true; continue; }
+      if (ch in SMALL) { section += (cur === null ? 1 : cur) * SMALL[ch]; cur = null; seen = true; continue; }
+      if (ch in BIG) { section += cur === null ? 0 : cur; total += (section || 1) * BIG[ch]; section = 0; cur = null; seen = true; continue; }
+      return null; // 숫자가 아닌 말이 섞임
+    }
+    if (!seen) return null;
+    const v = total + section + (cur === null ? 0 : cur);
+    return isFinite(v) ? Math.round(v * 100) / 100 : null;
+  },
+
+  /* ---------- 화면에 단추 붙이기 ---------- */
+  init() {
+    if (Voice._init) return; Voice._init = true;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.id = 'voiceBtn'; btn.className = 'voice-btn'; btn.textContent = '🎤';
+    btn.title = '음성 입력 (F8)'; btn.setAttribute('aria-label', '음성 입력'); btn.style.display = 'none';
+    btn.addEventListener('mousedown', e => e.preventDefault()); // 칸의 커서를 잃지 않게
+    btn.addEventListener('click', () => Voice.start(Voice.target));
+    document.body.appendChild(btn);
+    Voice.btn = btn;
+    document.addEventListener('focusin', e => { if (Voice.on() && Voice.eligible(e.target)) { Voice.target = e.target; Voice.place(); } else if (e.target !== btn) Voice.hide(); });
+    document.addEventListener('focusout', () => setTimeout(() => { if (!Voice.rec && document.activeElement !== Voice.target) Voice.hide(); }, 150));
+    window.addEventListener('scroll', () => Voice.place(), true);
+    window.addEventListener('resize', () => Voice.place());
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'F8' || !Voice.on()) return;
+      const t = document.activeElement;
+      if (Voice.rec) { e.preventDefault(); Voice.stop(); return; }
+      if (Voice.eligible(t)) { e.preventDefault(); Voice.target = t; Voice.start(t); }
+    });
+  },
+  place() {
+    const t = Voice.target, b = Voice.btn;
+    if (!b || !t || !t.isConnected || !Voice.on()) return Voice.hide();
+    const r = t.getBoundingClientRect();
+    if (!r.width) return Voice.hide();
+    b.style.display = '';
+    const sz = Math.min(28, Math.max(22, r.height - 6));
+    Object.assign(b.style, { width: sz + 'px', height: sz + 'px', left: (r.right - sz - 4) + 'px', top: (t.tagName === 'TEXTAREA' ? r.bottom - sz - 4 : r.top + (r.height - sz) / 2) + 'px' });
+  },
+  hide() { if (Voice.btn && !Voice.rec) Voice.btn.style.display = 'none'; },
+
+  /* ---------- 인식 ---------- */
+  async start(t) {
+    if (!t || !Voice.on()) return;
+    if (Voice.rec) return Voice.stop();
+    const SR = Voice.SR(), lang = I18N.locale || 'ko-KR', rec = new SR();
+    rec.lang = lang; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 3;
+    // 기기 안 인식: 관리자가 [기기 안에서만 처리]를 켠 경우에만 확인 (지원하는 브라우저만)
+    let local = false;
+    if (Voice.cfg().local) try {
+      if (typeof SR.available === 'function') {
+        const a = await SR.available({ langs: [lang], processLocally: true });
+        if (a === 'available') local = true;
+        else if (a === 'downloadable' && typeof SR.install === 'function') { toast('기기 안 음성 인식 파일을 내려받고 있습니다. 잠시 뒤 다시 눌러 주세요.'); SR.install({ langs: [lang], processLocally: true }).catch(() => {}); return; }
+      }
+    } catch (_) { local = false; }
+    if (Voice.cfg().local && !local) return toast('이 브라우저는 기기 안 음성 인식을 지원하지 않습니다. 관리자가 [기기 안에서만 처리]를 끄면 쓸 수 있습니다.', 'err');
+    if (local) { try { rec.processLocally = true; } catch (_) { /* 옛 브라우저 */ } }
+    const money = t.classList.contains('money');
+    const start = t.selectionStart ?? t.value.length, end = t.selectionEnd ?? t.value.length, before = t.value.slice(0, start), after = t.value.slice(end);
+    Voice.rec = rec; Voice.target = t;
+    Voice.btn.classList.add('rec'); Voice.place(); Voice.bubble(I18N.t(money ? '금액을 말씀하세요 (예: 삼십오만 원)' : '말씀하세요'));
+    rec.onresult = e => {
+      let fin = '', mid = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) (e.results[i].isFinal ? (fin += e.results[i][0].transcript) : (mid += e.results[i][0].transcript));
+      if (mid) Voice.bubble(mid);
+      if (!fin) return;
+      if (money) {
+        const alts = [...e.results[e.results.length - 1]].map(a => a.transcript);
+        const v = alts.map(Voice.parseAmount).find(x => x !== null && x >= 0);
+        if (v === undefined) { toast('금액으로 알아듣지 못했습니다. 숫자만 다시 말씀해 주세요.', 'err'); return; }
+        t.value = String(v); t.dispatchEvent(new Event('input', { bubbles: true }));
+      } else {
+        const add = fin.trim(), sep = before && !/\s$/.test(before) ? ' ' : '';
+        t.value = before + sep + add + after;
+        const pos = (before + sep + add).length; try { t.setSelectionRange(pos, pos); } catch (_) { /* 일부 칸 */ }
+        t.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      t.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    rec.onerror = e => {
+      const m = { 'not-allowed': '마이크 사용이 허락되지 않았습니다. 브라우저 주소창의 자물쇠 → 마이크 허용을 눌러 주세요.', 'service-not-allowed': '이 화면에서는 음성 인식을 쓸 수 없습니다.', 'no-speech': '말소리가 들리지 않았습니다.', 'audio-capture': '마이크를 찾을 수 없습니다.', network: '음성 인식 서버에 연결하지 못했습니다.', 'language-not-supported': '이 언어는 음성 인식을 지원하지 않습니다.' };
+      if (e.error !== 'aborted') toast(m[e.error] || '음성 인식 중 문제가 생겼습니다.', 'err');
+    };
+    rec.onend = () => { Voice.rec = null; Voice.btn.classList.remove('rec'); Voice.bubble(''); if (t.isConnected) t.focus(); Voice.place(); };
+    try { rec.start(); } catch (_) { Voice.rec = null; Voice.btn.classList.remove('rec'); Voice.bubble(''); toast('음성 인식을 시작하지 못했습니다.', 'err'); }
+  },
+  stop() { try { Voice.rec && Voice.rec.stop(); } catch (_) { /* 이미 끝남 */ } },
+  bubble(text) {
+    let b = $('#voiceBubble');
+    if (!text) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('div'); b.id = 'voiceBubble'; b.className = 'voice-bubble nt'; document.body.appendChild(b); }
+    b.textContent = text;
+    const r = Voice.target.getBoundingClientRect();
+    Object.assign(b.style, { left: Math.max(8, Math.min(r.left, innerWidth - 320)) + 'px', top: (r.bottom + 6 + 40 > innerHeight ? r.top - 40 : r.bottom + 6) + 'px' });
+  },
+
+  /* ---------- 환경설정 카드 ---------- */
+  card() {
+    const c = Voice.cfg(), admin = !Cloud.on || Cloud.role === 'admin';
+    const st = !Voice.supported() ? '<span class="badge">이 브라우저는 음성 인식을 지원하지 않습니다 (크롬·엣지 권장)</span>' : c.on ? '<span class="badge b-green">사용 중</span>' : '<span class="badge">꺼짐</span>';
+    return `<div class="card" id="vcCard"><h3>🎤 음성 입력 ${st}</h3>
+      <p class="hint" style="margin:0 0 10px">켜면 금액·적요·내용 칸을 누를 때 칸 오른쪽에 🎤 단추가 나타납니다. 단추를 누르거나 F8 키를 누르고 말하면 입력됩니다. 금액 칸은 "삼십오만 원"처럼 말하면 350,000으로 들어갑니다.</p>
+      <p class="hint" style="margin:0 0 10px">⚠ 크롬·엣지의 음성 인식은 보통 말소리를 구글·마이크로소프트 서버로 보내 글자로 바꿉니다. 교인 이름과 헌금 금액은 민감정보이므로, 외부 전송을 원하지 않으면 [기기 안에서만 처리]를 함께 켜세요. 그러면 기기 안 인식을 지원하는 브라우저에서만 동작합니다.</p>
+      <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="vcOn" ${c.on ? 'checked' : ''} ${admin ? '' : 'disabled'}> 음성 입력 사용</label>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vcLocal" ${c.local ? 'checked' : ''} ${admin ? '' : 'disabled'}> 기기 안에서만 처리 (외부 서버로 보내지 않음)</label>
+      ${admin ? '' : '<p class="hint" style="margin:8px 0 0">🔒 음성 입력 설정은 관리자만 바꿀 수 있습니다.</p>'}</div>`;
+  },
+  bindCard(el) {
+    const on = $('#vcOn', el), lo = $('#vcLocal', el); if (!on || on.disabled) return;
+    const save = msg => { S().church.voice = { on: on.checked, local: lo.checked }; Store.save(); toast(msg); Voice.place(); };
+    on.onchange = async () => {
+      if (on.checked && !lo.checked && !(await confirmBox('음성 입력을 켜면 크롬·엣지에서는 말소리가 브라우저 회사 서버로 전송되어 글자로 바뀝니다. 교인 이름·헌금 금액 같은 민감정보가 포함될 수 있습니다. 그래도 켤까요?', '켜기', false))) { on.checked = false; return; }
+      save(on.checked ? '음성 입력을 켰습니다.' : '음성 입력을 껐습니다.');
+    };
+    lo.onchange = () => save(lo.checked ? '기기 안에서만 처리하도록 했습니다.' : '기기 안 처리 제한을 풀었습니다.');
+  },
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => Voice.init()); else Voice.init();
+
+</script>
+<script>
 /* =========================================================
  * 앱 설치(PWA)와 새 버전 알림
  * 웹 주소(https)로 배포했을 때만 동작합니다. 파일로 연 경우나 Claude 앱 안에서는 쉬고 있습니다.
@@ -15860,7 +16139,7 @@ Views.settings = el => {
           <div class="form-grid">${fieldHtml({ k: 'pwCur', label: '현재 비밀번호', type: 'password' }, '')}${fieldHtml({ k: 'pw1', label: '새 비밀번호', type: 'password' }, '')}${fieldHtml({ k: 'pw2', label: '새 비밀번호 확인', type: 'password' }, '')}</div>
           <div class="actions" style="justify-content:flex-end;margin-top:12px"><button class="btn fin" id="pwSave">비밀번호 저장</button></div></div>
       </div></div>
-    ${AppLock.card()}${regionCard()}${regionFormCard()}${langPackCard()}${Appr.card()}${Cloud.on ? '' : orgCard()}${cloudCard()}${Pwa.card()}${Cloud.on ? '' : Demo.card()}
+    ${AppLock.card()}${Voice.card()}${regionCard()}${regionFormCard()}${langPackCard()}${Appr.card()}${Cloud.on ? '' : orgCard()}${cloudCard()}${Pwa.card()}${Cloud.on ? '' : Demo.card()}
     <div class="card"><h3>💾 데이터 관리 <span class="sub">마지막 백업: ${lb ? lb.replace('T', ' ').slice(0, 16) : '없음'} · 저장 방식: ${{ indexeddb: '브라우저 저장소(IndexedDB)', localstorage: '브라우저 저장소(localStorage)', memory: '임시 메모리 — 꼭 백업하세요', cloud: '클라우드 서버', demo: '체험 모드 (저장 안 됨)' }[Store.mode]}</span></h3>
       <p class="hint" style="margin:0 0 12px">모든 자료는 <b>이 컴퓨터의 이 브라우저</b>에만 저장되며 인터넷으로 전송되지 않습니다. 컴퓨터 고장·브라우저 초기화에 대비해 <b>매주 백업 파일을 USB나 클라우드에 보관</b>하세요. 다른 컴퓨터로 옮길 때도 백업 파일을 복원하면 됩니다.</p>
       <div class="actions">
@@ -15874,7 +16153,7 @@ Views.settings = el => {
     if (!f.value) f.value = `${y}-01-01`; if (!t.value) t.value = `${y + 5}-12-31`;
     toast(`발급기간을 ${y}.01.01 ~ ${y + 5}.12.31(6년)로 채웠습니다. 지정 고시 내용과 같은지 확인하세요.`);
   }); }
-  Appr.bindCard(el); Pwa.bindCard(el); AppLock.bindCard(el); DataCheck.bindCard(el); bindRegionCard(el); bindRegionFormCard(el); bindLangPackCard(el);
+  Appr.bindCard(el); Pwa.bindCard(el); AppLock.bindCard(el); Voice.bindCard(el); DataCheck.bindCard(el); bindRegionCard(el); bindRegionFormCard(el); bindLangPackCard(el);
   $('#chSave').onclick = async () => {
     const v = readForm($('#chForm'), chFields); if (!v) return;
     const was = FY.sm(), now = Number(v.fyStart) || 1;
