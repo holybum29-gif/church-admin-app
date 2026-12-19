@@ -2397,6 +2397,8 @@ window.APP_EDITION = 'corp';
 "총회, 세미나, 선교 여행, 후원의 밤 등 법인 행사 일정을 관리합니다.":"Manage event schedules such as general meetings, seminars, mission trips and supporter evenings.",
 "🔒 법인 정보는 대표(관리자)만 고칠 수 있습니다.":"🔒 Only the representative (administrator) can edit organization details.",
 "🔒 교회 정보는 담임목사(관리자)만 고칠 수 있습니다.":"🔒 Only the senior pastor (administrator) can edit church details.",
+"🔒 읽기 전용":"🔒 Read-only",
+"교적 수정은 관리자·행정 담당만 할 수 있습니다":"Only administrators and office staff can edit member records",
 "후원 영수증":"Donation receipts",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Prints a general donation receipt per donor for the year's gifts. Choose which income items count in [Items].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Check the organization details for receipts (name, address, representative) in Settings.",
@@ -4947,6 +4949,8 @@ window.APP_EDITION = 'corp';
 "총회, 세미나, 선교 여행, 후원의 밤 등 법인 행사 일정을 관리합니다.":"管理大会、研讨会、宣教旅行、后援之夜等法人活动日程。",
 "🔒 법인 정보는 대표(관리자)만 고칠 수 있습니다.":"🔒 法人信息仅限代表（管理员）修改。",
 "🔒 교회 정보는 담임목사(관리자)만 고칠 수 있습니다.":"🔒 教会信息仅限主任牧师（管理员）修改。",
+"🔒 읽기 전용":"🔒 只读",
+"교적 수정은 관리자·행정 담당만 할 수 있습니다":"仅管理员和行政负责人可修改教籍",
 "후원 영수증":"捐款收据",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"按捐款人汇总全年捐款并打印一般捐款收据。收据对象项目在[基础项目]中指定。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"请在设置中确认收据所需的机构信息(名称、地址、负责人)。",
@@ -7497,6 +7501,8 @@ window.APP_EDITION = 'corp';
 "총회, 세미나, 선교 여행, 후원의 밤 등 법인 행사 일정을 관리합니다.":"総会、セミナー、宣教旅行、後援の夕べなど法人行事の日程を管理します。",
 "🔒 법인 정보는 대표(관리자)만 고칠 수 있습니다.":"🔒 法人情報は代表（管理者）のみ編集できます。",
 "🔒 교회 정보는 담임목사(관리자)만 고칠 수 있습니다.":"🔒 教会情報は主任牧師（管理者）のみ編集できます。",
+"🔒 읽기 전용":"🔒 閲覧のみ",
+"교적 수정은 관리자·행정 담당만 할 수 있습니다":"教籍の編集は管理者・行政担当のみ可能です",
 "후원 영수증":"寄付受領書",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"1年間の寄付を寄付者ごとにまとめ、一般の寄付受領書を印刷します。対象項目は[基礎項目]で指定します。",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"受領書に載る団体情報(名称・住所・代表者)を環境設定で確認してください。",
@@ -10047,6 +10053,8 @@ window.APP_EDITION = 'corp';
 "총회, 세미나, 선교 여행, 후원의 밤 등 법인 행사 일정을 관리합니다.":"Gestione eventos como asambleas, seminarios, viajes misioneros y noches de apoyo.",
 "🔒 법인 정보는 대표(관리자)만 고칠 수 있습니다.":"🔒 Solo el representante (administrador) puede editar los datos de la organización.",
 "🔒 교회 정보는 담임목사(관리자)만 고칠 수 있습니다.":"🔒 Solo el pastor principal (administrador) puede editar los datos de la iglesia.",
+"🔒 읽기 전용":"🔒 Solo lectura",
+"교적 수정은 관리자·행정 담당만 할 수 있습니다":"Solo los administradores y el personal administrativo pueden editar los registros",
 "후원 영수증":"Recibos de donación",
 "한 해 동안의 후원 내역을 후원자별로 묶어 일반 후원 영수증을 인쇄합니다. 영수증 대상 항목은 [기초항목]에서 지정합니다.":"Imprime un recibo general por donante con las donaciones del año. Los conceptos incluidos se eligen en [Conceptos].",
 "영수증에 들어갈 기관 정보(기관명, 주소, 대표자)를 환경설정에서 확인하세요.":"Revise en Configuración los datos de la organización para los recibos (nombre, dirección, representante).",
@@ -11946,6 +11954,7 @@ function memberListTab(body, st, pageEl) {
     const d = $('#mDetail');
     if (!m) { d.innerHTML = `<div class="card"><p class="empty-s">왼쪽 목록에서 교인을 선택하세요.</p></div>`; return; }
     d.innerHTML = memberDetailHtml(m, st.dtab);
+    if (Cloud.on && !Cloud.canWrite('members')) $('[data-m=edit]', d)?.closest('.actions')?.insertAdjacentHTML('afterbegin', '<span class="badge" title="교적 수정은 관리자·행정 담당만 할 수 있습니다">🔒 읽기 전용</span>');
     $$('.tabs button', d).forEach(b => b.onclick = () => { st.dtab = b.dataset.d; drawDetail(); });
     $('[data-m=edit]', d).onclick = () => editMember(m, () => redraw());
     $('[data-m=card]', d).onclick = () => printMemberCard(m);
