@@ -348,8 +348,7 @@ body.demo #saveInd{display:none}
 .tbl tr.grp-h td{background:#eef4fb;color:#1f3b5c;padding-top:10px;border-top:2px solid var(--line2)}
 .tbl tr.grp-s td{background:#f7f9fc;border-bottom:2px solid var(--line2)}
 @media print{.tbl tr.grp-h td,.tbl tr.grp-s td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-#lSum .tbl td:first-child,#lSum .tbl th:first-child{font-weight:700;background:#f5f7fb;position:sticky;left:0}
-#lSum .tbl td:last-child,#lSum .tbl th:last-child{font-weight:700;background:#eef6f1}
+#lSum{max-width:760px}
 
 </style>
 </head>
@@ -14542,7 +14541,7 @@ function ledgerView(kind) {
       const total = Fin.sum(rows);
       const by = {}; rows.forEach(r => { by[r.itemId] = (by[r.itemId] || 0) + r.amount; });
       const sumT = ledgerSumTable(rows, isIn);
-      $('#lSum').innerHTML = `<h3 style="padding:10px 12px 0;margin:0">${esc(I18N.t(sumT.title))} <span class="sub nv">${esc(fmtD(st.from))} ~ ${esc(fmtD(st.to))}</span></h3>` + tableHtml(sumT.cols, sumT.rows, { empty: '해당 기간에 입력된 내역이 없습니다.' });
+      $('#lSum').innerHTML = `<h3 style="padding:10px 12px 0;margin:0">${esc(I18N.t(sumT.title))} <span class="sub nv">${esc(fmtD(st.from))} ~ ${esc(fmtD(st.to))}</span></h3>` + tableHtml(sumT.cols, sumT.rows, { rowNo: true, foot: sumT.rows.length ? sumT.foot : null, empty: '해당 기간에 입력된 내역이 없습니다.' });
       const groups = st.view === 'item' ? ledgerGroups(rows, isIn) : null;
       $('#lTbl').innerHTML = tableHtml(cols, groups ? groups.flatMap(g => g.rows) : rows, { actions: true, rowNo: true, foot: cols.map((c, i) => (c.label === '금액' ? total : i === 0 ? '합계' : '')), empty: '해당 기간에 입력된 내역이 없습니다.' });
       if (groups) ledgerSubtotals($('#lTbl'), cols, groups);
@@ -15661,12 +15660,12 @@ function ledgerSubtotals(box, cols, groups) {
   }
 }
 
-/** 항목별 합계 표 (가로): 십일조 · 감사헌금 · 주일헌금 … · 합계 — 기초항목 순서, 건수와 금액 두 줄 */
+/** 항목별 합계 표 (세로): 항목마다 한 줄 — 기초항목 순서, 건수·금액·비율, 맨 아래 합계 */
 function ledgerSumTable(rows, isIn) {
-  const G = ledgerGroups(rows, isIn), cols = [C('구분', 'k'), ...G.map(g => CM(g.title, r => r.v[g.id] || 0)), CM('합계', r => r.t)];
-  const n = { id: 'n', k: I18N.t('건수'), v: {}, t: rows.length }, a = { id: 'a', k: I18N.t('금액'), v: {}, t: Fin.sum(rows) };
-  G.forEach(g => { n.v[g.id] = g.rows.length; a.v[g.id] = g.sum; });
-  return { title: '항목별 합계', cols, rows: rows.length ? [a, n] : [] };
+  const G = ledgerGroups(rows, isIn), total = Fin.sum(rows), items = isIn ? S().incomeItems : S().expenseItems;
+  const data = G.map(g => { const it = items.find(x => x.id === g.id) || {}; return { id: g.id, cat: it.cat || '', name: isIn ? Fin.inName(g.id) : Fin.outName(g.id), n: g.rows.length, a: g.sum }; });
+  const cols = [...(isIn ? [] : [C('관', 'cat')]), C('항목', 'name'), C('건수', r => r.n, 'num'), CM('금액', r => r.a), C('비율', r => pct(r.a, total) + '%', 'num')];
+  return { title: '항목별 합계', cols, rows: data, foot: [...(isIn ? [] : ['']), '합계', rows.length, total, rows.length ? '100%' : ''] };
 }
 
 </script>
