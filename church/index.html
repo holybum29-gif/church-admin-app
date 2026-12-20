@@ -336,6 +336,12 @@ body.demo #saveInd{display:none}
 /* 야베스 가져오기 */
 .jb-pick{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0 6px}.jb-pick label{display:inline-flex;align-items:center;gap:4px}
 .jb-log li{margin:2px 0}.jb-tbl{max-height:none}
+.ok-s{color:var(--ok,#1e8449)}
+.vt-list{margin:8px 0 0 18px;padding:0}
+.vt-row{padding:8px 0;border-bottom:1px solid var(--line)}
+.vt-row .vt-say{font-size:1.1em;margin-bottom:4px}
+.vt-row .btn.on{background:var(--danger,#c0392b);color:#fff}
+.vt-res{margin-top:4px}
 
 </style>
 </head>
@@ -2416,7 +2422,7 @@ window.APP_EDITION = 'church';
 "월별 헌금 내역":"Monthly offering details",
 "수입 항목을 누르면 그 항목을 낸 사람별 합계가 열립니다.":"Click an income item to see totals by giver for that item.",
 "이름별 합계":"Totals by name",
-"횟수":"Count",
+"횟수":"Times",
 "🧾 기부금 영수증":"🧾 Donation receipt",
 "날짜마다 한 장씩 결재란이 있는 전표를 인쇄합니다":"Print one voucher per day with an approval box",
 "🧾 입금전표":"🧾 Receipt voucher",
@@ -2880,6 +2886,27 @@ window.APP_EDITION = 'church';
 "🗣 지난 대화 한 번: 묻는 말 읽기 {0}초 · 받아쓰기 {1}초 · AI {2}":"🗣 Last conversation turn: reading the question {0} s · transcription {1} s · AI {2}",
 "안 씀":"not used",
 "{0}초":"{0} s",
+"🎓 발음 익히기":"🎓 Pronunciation training",
+"문장 몇 개를 읽어 주면, 이 PC가 내 말투에서 자주 틀리게 받아 적는 낱말을 배워 다음부터 바로 고쳐 넣습니다. 말로 넣은 값을 비슷한 말로 고쳐 저장할 때도 저절로 배웁니다. 말소리는 저장하지 않습니다.":"Read a few sentences aloud and this PC learns the words it often mishears in your speech, then corrects them automatically next time. It also learns when you correct a spoken value to a similar-sounding word and save. Your voice is never stored.",
+"배운 낱말 {0}개":"{0} learned words",
+"보기 · 지우기":"View · delete",
+"먼저 [음성 입력 사용]을 켜 주세요.":"Please turn on [Use voice input] first.",
+"아래 문장을 하나씩 [🎤 읽기]를 누르고 평소처럼 읽어 주세요. 받아 적은 글과 비교해서, 자주 틀리게 받아 적는 낱말을 이 PC에 기억해 두었다가 다음부터는 바로 고쳐 넣습니다.":"Press [🎤 Read] for each sentence below and read it as you normally speak. The program compares it with what was transcribed, remembers words that are often mistranscribed on this PC, and corrects them right away next time.",
+"🔒 말소리는 녹음하거나 저장하지 않습니다. \"이렇게 들림 → 이것이 맞음\" 글자 짝만 이 PC에 저장되고 밖으로 나가지 않습니다.":"🔒 Your voice is never recorded or stored. Only text pairs (\"heard as → correct\") are saved on this PC and never leave it.",
+"읽은 문장 {0} / {1} · 새로 기억한 낱말 {2}개":"Sentences read {0} / {1} · newly learned words {2}",
+"읽어 주세요: {0}":"Please read: {0}",
+"들린 글":"Heard",
+"로 기억했습니다":" — remembered",
+"너무 다르게 들려 기억하지 않았습니다. 천천히 한 번 더 읽어 주세요.":"It sounded too different, so nothing was learned. Please read it once more, slowly.",
+"잘 받아 적었습니다":"Transcribed correctly",
+"배운 내용 보기 · 지우기":"View · delete learned words",
+"이 PC에서 자주 틀리게 받아 적던 낱말과, 그것을 무엇으로 고쳐 넣는지 보여 줍니다. 잘못 배운 것은 지우면 됩니다. 이 목록은 이 PC에만 있습니다.":"Shows words this PC often mistranscribed and what they are corrected to. Delete anything learned wrongly. This list exists only on this PC.",
+"이렇게 들림":"Heard as",
+"이렇게 고침":"Corrected to",
+"아직 배운 낱말이 없습니다. [🎓 발음 익히기]로 시작하거나, 말로 넣은 값을 고쳐서 저장하면 저절로 배웁니다.":"No learned words yet. Start with [🎓 Pronunciation training], or it learns automatically when you correct a spoken value and save.",
+"모두 지우기":"Delete all",
+"배운 낱말을 모두 지울까요?":"Delete all learned words?",
+"배운 낱말을 모두 지웠습니다.":"All learned words were deleted.",
 "{0}년도":"FY {0}",
 "{0}년도 ({1})":"FY {0} ({1})",
 "{0}년 ({1})":"{0} ({1})",
@@ -5481,7 +5508,7 @@ window.APP_EDITION = 'church';
 "AI 모델을 내려받지 못했습니다.":"未能下载 AI 模型。",
 "기기 안 AI가 있으면 말을 정리하는 데 씁니다.":"有设备内 AI 时将用于整理语音。",
 "정해진 규칙으로만 말을 정리합니다.":"仅按固定规则整理语音。",
-"읽기":"读取",
+"읽기":"朗读",
 "비우면 무명":"留空即为无名",
 "통장":"存折",
 "교적 연결":"已关联教籍",
@@ -5786,6 +5813,27 @@ window.APP_EDITION = 'church';
 "🗣 지난 대화 한 번: 묻는 말 읽기 {0}초 · 받아쓰기 {1}초 · AI {2}":"🗣 上一轮对话：朗读问题 {0} 秒 · 转写 {1} 秒 · AI {2}",
 "안 씀":"未使用",
 "{0}초":"{0} 秒",
+"🎓 발음 익히기":"🎓 发音训练",
+"문장 몇 개를 읽어 주면, 이 PC가 내 말투에서 자주 틀리게 받아 적는 낱말을 배워 다음부터 바로 고쳐 넣습니다. 말로 넣은 값을 비슷한 말로 고쳐 저장할 때도 저절로 배웁니다. 말소리는 저장하지 않습니다.":"朗读几句话后，本电脑会学习它经常听错的您的词语，下次自动更正。您把语音输入的值改成发音相近的词并保存时也会自动学习。不保存声音。",
+"배운 낱말 {0}개":"已学词语 {0} 个",
+"보기 · 지우기":"查看 · 删除",
+"먼저 [음성 입력 사용]을 켜 주세요.":"请先开启［使用语音输入］。",
+"아래 문장을 하나씩 [🎤 읽기]를 누르고 평소처럼 읽어 주세요. 받아 적은 글과 비교해서, 자주 틀리게 받아 적는 낱말을 이 PC에 기억해 두었다가 다음부터는 바로 고쳐 넣습니다.":"请逐句按［🎤 朗读］并像平时一样朗读。程序会与转写结果比较，把经常听错的词记在本电脑上，下次直接更正。",
+"🔒 말소리는 녹음하거나 저장하지 않습니다. \"이렇게 들림 → 이것이 맞음\" 글자 짝만 이 PC에 저장되고 밖으로 나가지 않습니다.":"🔒 不录音也不保存声音。只在本电脑保存“听成 → 正确”的文字对，不会外传。",
+"읽은 문장 {0} / {1} · 새로 기억한 낱말 {2}개":"已读句子 {0} / {1} · 新学词语 {2} 个",
+"읽어 주세요: {0}":"请朗读：{0}",
+"들린 글":"听到的内容",
+"로 기억했습니다":" — 已记住",
+"너무 다르게 들려 기억하지 않았습니다. 천천히 한 번 더 읽어 주세요.":"听起来差别太大，未记住。请慢慢再读一遍。",
+"잘 받아 적었습니다":"转写正确",
+"배운 내용 보기 · 지우기":"查看 · 删除已学内容",
+"이 PC에서 자주 틀리게 받아 적던 낱말과, 그것을 무엇으로 고쳐 넣는지 보여 줍니다. 잘못 배운 것은 지우면 됩니다. 이 목록은 이 PC에만 있습니다.":"显示本电脑经常听错的词及更正内容。学错的可以删除。此列表只在本电脑上。",
+"이렇게 들림":"听成",
+"이렇게 고침":"更正为",
+"아직 배운 낱말이 없습니다. [🎓 발음 익히기]로 시작하거나, 말로 넣은 값을 고쳐서 저장하면 저절로 배웁니다.":"还没有学到的词。可从［🎓 发音训练］开始，或修改语音输入的值并保存时自动学习。",
+"모두 지우기":"全部删除",
+"배운 낱말을 모두 지울까요?":"要删除所有已学词语吗？",
+"배운 낱말을 모두 지웠습니다.":"已删除所有已学词语。",
 "{0}년도":"{0}财年",
 "{0}년도 ({1})":"{0}财年({1})",
 "{0}년 ({1})":"{0}年({1})",
@@ -8387,7 +8435,7 @@ window.APP_EDITION = 'church';
 "AI 모델을 내려받지 못했습니다.":"AI モデルをダウンロードできませんでした。",
 "기기 안 AI가 있으면 말을 정리하는 데 씁니다.":"端末内 AI があれば話の整理に使います。",
 "정해진 규칙으로만 말을 정리합니다.":"決まったルールだけで話を整理します。",
-"읽기":"読み取る",
+"읽기":"読む",
 "비우면 무명":"空欄なら匿名",
 "통장":"通帳",
 "교적 연결":"教籍と連結",
@@ -8692,6 +8740,27 @@ window.APP_EDITION = 'church';
 "🗣 지난 대화 한 번: 묻는 말 읽기 {0}초 · 받아쓰기 {1}초 · AI {2}":"🗣 前回の対話1回：質問の読み上げ {0}秒 · 書き取り {1}秒 · AI {2}",
 "안 씀":"使わず",
 "{0}초":"{0}秒",
+"🎓 발음 익히기":"🎓 発音トレーニング",
+"문장 몇 개를 읽어 주면, 이 PC가 내 말투에서 자주 틀리게 받아 적는 낱말을 배워 다음부터 바로 고쳐 넣습니다. 말로 넣은 값을 비슷한 말로 고쳐 저장할 때도 저절로 배웁니다. 말소리는 저장하지 않습니다.":"いくつかの文を読むと、このPCがあなたの話し方でよく聞き間違える言葉を覚え、次からすぐ直して入力します。音声で入れた値を似た言葉に直して保存したときも自動で覚えます。音声は保存しません。",
+"배운 낱말 {0}개":"覚えた言葉 {0}個",
+"보기 · 지우기":"表示 · 削除",
+"먼저 [음성 입력 사용]을 켜 주세요.":"先に［音声入力を使う］をオンにしてください。",
+"아래 문장을 하나씩 [🎤 읽기]를 누르고 평소처럼 읽어 주세요. 받아 적은 글과 비교해서, 자주 틀리게 받아 적는 낱말을 이 PC에 기억해 두었다가 다음부터는 바로 고쳐 넣습니다.":"下の文を一つずつ［🎤 読む］を押して普段どおり読んでください。書き取った文と比べ、よく間違える言葉をこのPCに覚えておき、次からすぐ直して入力します。",
+"🔒 말소리는 녹음하거나 저장하지 않습니다. \"이렇게 들림 → 이것이 맞음\" 글자 짝만 이 PC에 저장되고 밖으로 나가지 않습니다.":"🔒 音声は録音も保存もしません。「こう聞こえた → これが正しい」という文字の組だけをこのPCに保存し、外へは出ません。",
+"읽은 문장 {0} / {1} · 새로 기억한 낱말 {2}개":"読んだ文 {0} / {1} · 新たに覚えた言葉 {2}個",
+"읽어 주세요: {0}":"読んでください：{0}",
+"들린 글":"聞こえた文",
+"로 기억했습니다":" と覚えました",
+"너무 다르게 들려 기억하지 않았습니다. 천천히 한 번 더 읽어 주세요.":"違いが大きすぎて覚えませんでした。ゆっくりもう一度読んでください。",
+"잘 받아 적었습니다":"正しく書き取りました",
+"배운 내용 보기 · 지우기":"覚えた内容の表示 · 削除",
+"이 PC에서 자주 틀리게 받아 적던 낱말과, 그것을 무엇으로 고쳐 넣는지 보여 줍니다. 잘못 배운 것은 지우면 됩니다. 이 목록은 이 PC에만 있습니다.":"このPCでよく書き間違えた言葉と、何に直して入力するかを表示します。間違って覚えたものは削除してください。この一覧はこのPCにだけあります。",
+"이렇게 들림":"こう聞こえた",
+"이렇게 고침":"こう直す",
+"아직 배운 낱말이 없습니다. [🎓 발음 익히기]로 시작하거나, 말로 넣은 값을 고쳐서 저장하면 저절로 배웁니다.":"まだ覚えた言葉はありません。［🎓 発音トレーニング］から始めるか、音声で入れた値を直して保存すると自動で覚えます。",
+"모두 지우기":"すべて削除",
+"배운 낱말을 모두 지울까요?":"覚えた言葉をすべて削除しますか？",
+"배운 낱말을 모두 지웠습니다.":"覚えた言葉をすべて削除しました。",
 "{0}년도":"{0}年度",
 "{0}년도 ({1})":"{0}年度({1})",
 "{0}년 ({1})":"{0}年({1})",
@@ -11598,6 +11667,27 @@ window.APP_EDITION = 'church';
 "🗣 지난 대화 한 번: 묻는 말 읽기 {0}초 · 받아쓰기 {1}초 · AI {2}":"🗣 Último turno: leer la pregunta {0} s · transcripción {1} s · IA {2}",
 "안 씀":"sin usar",
 "{0}초":"{0} s",
+"🎓 발음 익히기":"🎓 Entrenamiento de pronunciación",
+"문장 몇 개를 읽어 주면, 이 PC가 내 말투에서 자주 틀리게 받아 적는 낱말을 배워 다음부터 바로 고쳐 넣습니다. 말로 넣은 값을 비슷한 말로 고쳐 저장할 때도 저절로 배웁니다. 말소리는 저장하지 않습니다.":"Lea algunas frases en voz alta y este PC aprenderá las palabras que suele oír mal en su habla, y las corregirá automáticamente la próxima vez. También aprende cuando corrige un valor dictado por una palabra parecida y guarda. Su voz nunca se guarda.",
+"배운 낱말 {0}개":"{0} palabras aprendidas",
+"보기 · 지우기":"Ver · borrar",
+"먼저 [음성 입력 사용]을 켜 주세요.":"Primero active [Usar entrada de voz].",
+"아래 문장을 하나씩 [🎤 읽기]를 누르고 평소처럼 읽어 주세요. 받아 적은 글과 비교해서, 자주 틀리게 받아 적는 낱말을 이 PC에 기억해 두었다가 다음부터는 바로 고쳐 넣습니다.":"Pulse [🎤 Leer] en cada frase y léala como habla normalmente. Se compara con lo transcrito, se recuerdan en este PC las palabras que suelen transcribirse mal y se corrigen la próxima vez.",
+"🔒 말소리는 녹음하거나 저장하지 않습니다. \"이렇게 들림 → 이것이 맞음\" 글자 짝만 이 PC에 저장되고 밖으로 나가지 않습니다.":"🔒 Su voz nunca se graba ni se guarda. Solo se guardan en este PC pares de texto («se oyó → correcto») y no salen de él.",
+"읽은 문장 {0} / {1} · 새로 기억한 낱말 {2}개":"Frases leídas {0} / {1} · palabras nuevas aprendidas {2}",
+"읽어 주세요: {0}":"Lea, por favor: {0}",
+"들린 글":"Se oyó",
+"로 기억했습니다":" — recordado",
+"너무 다르게 들려 기억하지 않았습니다. 천천히 한 번 더 읽어 주세요.":"Sonó demasiado distinto y no se aprendió. Léalo otra vez, despacio.",
+"잘 받아 적었습니다":"Transcrito correctamente",
+"배운 내용 보기 · 지우기":"Ver · borrar lo aprendido",
+"이 PC에서 자주 틀리게 받아 적던 낱말과, 그것을 무엇으로 고쳐 넣는지 보여 줍니다. 잘못 배운 것은 지우면 됩니다. 이 목록은 이 PC에만 있습니다.":"Muestra las palabras que este PC solía transcribir mal y su corrección. Borre lo aprendido por error. Esta lista solo está en este PC.",
+"이렇게 들림":"Se oyó así",
+"이렇게 고침":"Se corrige a",
+"아직 배운 낱말이 없습니다. [🎓 발음 익히기]로 시작하거나, 말로 넣은 값을 고쳐서 저장하면 저절로 배웁니다.":"Aún no hay palabras aprendidas. Empiece con [🎓 Entrenamiento de pronunciación] o aprenderá solo al corregir un valor dictado y guardar.",
+"모두 지우기":"Borrar todo",
+"배운 낱말을 모두 지울까요?":"¿Borrar todas las palabras aprendidas?",
+"배운 낱말을 모두 지웠습니다.":"Se borraron todas las palabras aprendidas.",
 "{0}년도":"Ejercicio {0}",
 "{0}년도 ({1})":"Ejercicio {0} ({1})",
 "{0}년 ({1})":"{0} ({1})",
@@ -17284,7 +17374,7 @@ const Voice = {
       if (mid) Voice.bubble((o.live ? o.live() + ' ' : '') + mid);
       if (!fin) return;
       heard = true;
-      const alts = [...e.results[e.results.length - 1]].map(a => a.transcript).filter(Boolean);
+      const alts = [...e.results[e.results.length - 1]].map(a => (o.raw || typeof VFix === 'undefined' ? a.transcript : VFix.fix(a.transcript))).filter(Boolean);
       if (o.keep && alts.some(a => Voice.END_RE.test(a.trim()))) {
         const rest = alts.map(a => a.trim().replace(Voice.END_RE, '').trim());
         if (rest.some(Boolean)) o.onFinal(rest.filter(Boolean));
@@ -17369,14 +17459,14 @@ const Voice = {
     try {
       // Whisper: 헌금·지출 항목·예배·부서 이름과 교인 이름 일부를 힌트로 (너무 길면 오히려 지어내므로 짧게)
       if (rec.isWhisper) {
-        const s = S(), out = [];
+        const s = S(), out = typeof VFix !== 'undefined' ? VFix.targets().slice(0, 15) : [];
         [...s.incomeItems, ...s.expenseItems].forEach(i => i.name && out.push(i.name));
         Members.active().forEach(m => m.name && m.name.length >= 2 && out.push(m.name));
         let p = ''; for (const w of [...new Set(out)]) { if ((p + w).length > 200) break; p += (p ? ', ' : '') + w; }
         rec.prompt = p; return true;
       }
       if (typeof window.SpeechRecognitionPhrase !== 'function' || !('phrases' in rec)) return false;
-      rec.phrases = Voice.hints().map(p => new window.SpeechRecognitionPhrase(p, 3));
+      rec.phrases = [...new Set([...(typeof VFix !== 'undefined' ? VFix.targets() : []), ...Voice.hints()])].slice(0, 800).map(p => new window.SpeechRecognitionPhrase(p, 3));
       return true;
     } catch (_) { return false; }
   },
@@ -17410,8 +17500,10 @@ const Voice = {
       const fin = String(el.value || '').trim(), h = el._vheard, set = el._vset;
       delete el._vheard; delete el._vset;
       if (!fin || fin === set || !el.name || Voice.squash(h).length < 2 || h.length > 30 || el.type === 'date') continue;
-      // 교인을 고른 경우만 배움: 들은 말이 실제 교인 이름이면 사람을 바꾼 것이므로 배우지 않음
-      const r = Members.resolve(fin); if (!r.memberId || S().members.some(m => m.name === h.replace(/\s/g, ''))) continue;
+      // 교인을 고른 경우: 들은 말이 실제 교인 이름이면 사람을 바꾼 것이므로 배우지 않음
+      const r = Members.resolve(fin);
+      if (!r.memberId) { if (typeof VFix !== 'undefined' && VFix.similar(h, fin)) VFix.add(h, fin); continue; } // 다른 칸: 비슷한 소리로 고친 것만 이 PC 고침표에
+      if (S().members.some(m => m.name === h.replace(/\s/g, ''))) continue;
       (s.settings.vlearn ||= {})[el.name + '|' + Voice.squash(h)] = fin; n++;
     }
     if (n) { const L = s.settings.vlearn, ks = Object.keys(L); if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(k => delete L[k]); Store.save(); }
@@ -17862,6 +17954,7 @@ const Voice = {
       <p class="hint" style="margin:0 0 10px">🔒 교인 정보·헌금·상담 내용은 민감정보이므로, 말소리와 대화 내용은 이 기기 안에서만 처리하고 외부 서버(음성 인식 회사·AI)로 보내지 않습니다. 기기 안 음성 인식을 지원하지 않는 브라우저에서는 음성 기능이 켜지지 않습니다. 비서가 읽어 주는 소리도 기기 안 음성만 씁니다.</p>
       <p class="hint" style="margin:0 0 10px" id="vcLocalSt"></p>
       <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="checkbox" id="vcOn" ${c.on ? 'checked' : ''} ${admin ? '' : 'disabled'}> 음성 입력 사용</label>
+      ${typeof VFix !== 'undefined' ? VFix.cardHtml() : ''}
       ${Voice.whHtml()}
       ${typeof Asst !== 'undefined' ? Asst.cardHtml(admin) : ''}
       ${admin ? '' : '<p class="hint" style="margin:8px 0 0">🔒 음성 입력 설정은 관리자만 바꿀 수 있습니다.</p>'}</div>`;
@@ -17906,6 +17999,7 @@ const Voice = {
   },
   bindCard(el) {
     Voice.bindWh(el);
+    if (typeof VFix !== 'undefined') VFix.bind(el);
     // 이 기기의 기기 안 인식 상태 표시
     const stEl = $('#vcLocalSt', el), SR = Voice.SR();
     const show = st => { if (stEl) stEl.textContent = I18N.t({ available: '✅ 이 기기에서 기기 안 음성 인식을 쓸 수 있습니다.', downloadable: '⬇ 이 기기에 음성 인식 파일을 내려받으면 쓸 수 있습니다. [음성 입력 사용]을 켜면 내려받습니다.', downloading: '⏳ 음성 인식 파일을 내려받는 중입니다. 잠시 뒤 다시 열어 보세요.' }[st] || '⛔ 이 브라우저(기기)는 기기 안 음성 인식을 지원하지 않아 음성 기능을 쓸 수 없습니다.'); };
@@ -17927,6 +18021,188 @@ const Voice = {
   },
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => Voice.init()); else Voice.init();
+
+</script>
+<script>
+/* ==========================================================
+ * 발음 익히기 · 소리 고침표
+ * - 사람마다 말투·발음이 달라 자주 틀리게 받아 적는 낱말을 이 PC에 기억했다가
+ *   다음부터는 받아 적은 글을 바로 고쳐 줍니다.
+ * - 말소리(녹음)는 저장하지 않고 "이렇게 들림 → 이것이 맞음" 글자 짝만 이 PC에 저장합니다.
+ * ========================================================== */
+const VFix = {
+  KEY: 'cs-vfix',
+  MAX: 300,
+  all() { try { return JSON.parse(localStorage.getItem(VFix.KEY) || '{}') || {}; } catch (_) { return {}; } },
+  put(o) { try { localStorage.setItem(VFix.KEY, JSON.stringify(o)); } catch (_) { /* 저장 못함 */ } VFix._re = null; },
+  count() { return Object.keys(VFix.all()).length; },
+  /** 이미 아는 낱말(교인 이름·항목 이름)인가: 그런 말은 다른 말로 바꾸지 않음 */
+  known(w) {
+    try {
+      const s = S(), q = Voice.squash(w);
+      return Members.active().some(m => m.name === q) || [...s.incomeItems, ...s.expenseItems].some(i => Voice.squash(i.name) === q);
+    } catch (_) { return false; }
+  },
+  /** 짝 하나 기억. 들린 말 h → 맞는 말 to */
+  add(h, to) {
+    h = Voice.squash(h); to = String(to || '').trim();
+    if (h.length < 2 || h.length > 20 || !to || to.length > 30 || h === Voice.squash(to) || /\d/.test(h) || VFix.known(h)) return false;
+    const o = VFix.all(), e = o[h] || { n: 0 };
+    o[h] = { to, n: (e.to === to ? e.n : 0) + 1, at: Date.now() };
+    const ks = Object.keys(o);
+    if (ks.length > VFix.MAX) ks.sort((a, b) => o[a].at - o[b].at).slice(0, ks.length - VFix.MAX).forEach(k => delete o[k]);
+    VFix.put(o); return true;
+  },
+  del(h) { const o = VFix.all(); delete o[h]; VFix.put(o); },
+  clear() { VFix.put({}); },
+  /** 기억한 짝으로 받아 적은 글 고치기 (긴 것부터, 띄어쓰기가 끼어 있어도) */
+  fix(t) {
+    t = String(t || ''); const o = VFix.all(), ks = Object.keys(o);
+    if (!ks.length || !t) return t;
+    if (!VFix._re) {
+      const esc1 = c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      ks.sort((a, b) => b.length - a.length);
+      VFix._re = new RegExp(ks.map(k => [...k].map(esc1).join('\\s*')).join('|'), 'g');
+      VFix._map = o;
+    }
+    return t.replace(VFix._re, m => (VFix._map[Voice.squash(m)] || {}).to || m);
+  },
+  /** 맞는 말 목록 (자주 고친 것부터) — 받아쓰기 AI에 미리 알려 줄 낱말 */
+  targets() { const o = VFix.all(); return [...new Set(Object.values(o).sort((a, b) => b.n - a.n || b.at - a.at).map(e => e.to))]; },
+
+  /** 비슷한 소리 거리: 글자 하나 넣기·빼기 = 1, 바꾸기 = 낱자(초·중·종성) 차이 / 3 */
+  dist(a, b) {
+    const A = Voice.jamo(a), B = Voice.jamo(b), sub = (x, y) => {
+      if (x[1] === '' || y[1] === '') return x[0] === y[0] ? 0 : 1;
+      return (Voice.jdiff(x[0], y[0], 'c') + Voice.jdiff(x[1], y[1], 'v') + Voice.jdiff(x[2], y[2], 'j')) / 3;
+    };
+    let p = Array.from({ length: B.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= A.length; i++) {
+      const c = [i];
+      for (let j = 1; j <= B.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + sub(A[i - 1], B[j - 1]));
+      p = c;
+    }
+    return p[B.length];
+  },
+  /** 비슷한 소리로 잘못 받아 적은 것인가 (사람이 아예 다른 말로 바꾼 것과 구분) */
+  similar(h, to) {
+    const a = Voice.squash(h), b = Voice.squash(to);
+    if (!/^[가-힣]{2,12}$/.test(a) || !/^[가-힣]{2,12}$/.test(b) || Math.abs(a.length - b.length) > 1) return false;
+    return VFix.dist(a, b) <= Math.max(0.7, b.length * 0.34);
+  },
+  /** 들린 글에서 낱말(key)에 가장 가까운 부분 찾기. 없으면 null */
+  closest(heard, key, avoid) {
+    const hs = Voice.squash(heard), k = Voice.squash(key);
+    if (!k || hs.includes(k)) return null;
+    let best = null, bd = 99;
+    for (let L = Math.max(2, k.length - 1); L <= k.length + 1; L++) {
+      for (let i = 0; i + L <= hs.length; i++) {
+        const w = hs.slice(i, i + L);
+        if (!/^[가-힣]+$/.test(w) || (avoid && avoid.some(a => a.includes(w) || w.includes(a)))) continue;
+        const d = VFix.dist(w, k) + Math.abs(L - k.length) * 0.01;
+        if (d < bd) { bd = d; best = w; }
+      }
+    }
+    return best && bd <= Math.max(0.7, k.length * 0.4) && !VFix.known(best) ? best : null;
+  },
+
+  /* ---------- 🎓 발음 익히기 화면 ---------- */
+  sentences() {
+    const s = S(), inN = new Set((s.incomeItems || []).map(i => i.name));
+    const it = ['십일조', '감사헌금', '주일헌금', '건축헌금', '선교헌금', '절기헌금'].filter(n => !inN.size || inN.has(n));
+    const L = [];
+    if (it[0]) L.push({ t: '{0} 삼십만 원'.replace('{0}', it[0]), k: [it[0]] });
+    if (it[1]) L.push({ t: '{0} 오만 원'.replace('{0}', it[1]), k: [it[1]] });
+    if (it[2] && it[3]) L.push({ t: '{0}하고 {1}'.replace('{0}', it[2]).replace('{1}', it[3]), k: [it[2], it[3]] });
+    if (it[4] && it[5]) L.push({ t: '{0}과 {1}'.replace('{0}', it[4]).replace('{1}', it[5]), k: [it[4], it[5]] });
+    L.push({ t: '집사, 권사, 장로', k: ['집사', '권사', '장로'] });
+    L.push({ t: '안수집사와 서리집사', k: ['안수집사', '서리집사'] });
+    L.push({ t: '전도사와 목사', k: ['전도사', '목사'] });
+    L.push({ t: '세대주와의 관계는 배우자', k: ['세대주', '관계', '배우자'] });
+    L.push({ t: '새신자 등록해 줘', k: ['새신자', '등록'] });
+    L.push({ t: '입력 끝, 저장해 줘', k: ['입력', '저장'] });
+    // 교인 이름: 실제 교적에서 몇 분 (이름만 이 PC 화면에 보이고 밖으로 나가지 않음)
+    const names = [...new Set(Members.active().map(m => m.name).filter(n => /^[가-힣]{2,4}$/.test(n || '')))];
+    for (let i = names.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [names[i], names[j]] = [names[j], names[i]]; }
+    names.slice(0, 4).forEach((n, i) => L.push({ t: ['세대주는 {0}입니다', '{0} 성도 십일조', '헌금자는 {0}', '{0} 집사님 심방'][i].replace('{0}', n), k: [n], nm: true }));
+    return L;
+  },
+  train() {
+    if (!Voice.on()) return toast(I18N.t('먼저 [음성 입력 사용]을 켜 주세요.'), 'err');
+    const L = VFix.sentences(), done = new Set(); let learnedN = 0;
+    const row = (x, i) => `<li class="vt-row" data-i="${i}"><div class="vt-say"><b class="nt">${esc(x.t)}</b></div>
+      <button class="btn sm" type="button" data-mic="${i}">🎤 ${esc(I18N.t('읽기'))}</button><div class="vt-res hint" id="vtRes${i}"></div></li>`;
+    modal({
+      title: '🎓 발음 익히기', wide: true,
+      body: `<p class="hint">아래 문장을 하나씩 [🎤 읽기]를 누르고 평소처럼 읽어 주세요. 받아 적은 글과 비교해서, 자주 틀리게 받아 적는 낱말을 이 PC에 기억해 두었다가 다음부터는 바로 고쳐 넣습니다.</p>
+        <p class="hint">🔒 말소리는 녹음하거나 저장하지 않습니다. "이렇게 들림 → 이것이 맞음" 글자 짝만 이 PC에 저장되고 밖으로 나가지 않습니다.</p>
+        <p class="hint" id="vtProg"></p><ol class="vt-list">${L.map(row).join('')}</ol>`,
+      buttons: [{ label: '닫기', onClick: c => c() }],
+      onOpen: ov => {
+        const prog = () => { ov.querySelector('#vtProg').textContent = I18N.t('읽은 문장 {0} / {1} · 새로 기억한 낱말 {2}개').replace('{0}', done.size).replace('{1}', L.length).replace('{2}', learnedN); };
+        prog();
+        ov.querySelectorAll('[data-mic]').forEach(b => b.onclick = () => {
+          const i = +b.dataset.mic, x = L[i], res = ov.querySelector('#vtRes' + i);
+          if (Voice.rec) return Voice.stop();
+          Voice.listen({
+            anchor: b, raw: true, prompt: I18N.t('읽어 주세요: {0}').replace('{0}', x.t),
+            alive: () => document.body.contains(ov),
+            onState: on => { b.classList.toggle('on', on); },
+            onFinal: alts => {
+              const h = alts[0] || '', fixed = VFix.fix(h), out = [];
+              const others = x.k.map(Voice.squash);
+              for (const k of x.k) {
+                if (Voice.squash(fixed).includes(Voice.squash(k))) continue; // 이미 맞게 (또는 기억한 고침으로) 들림
+                const w = VFix.closest(h, k, others.filter(o => o !== Voice.squash(k)));
+                if (w && VFix.add(w, k)) { out.push([w, k]); learnedN++; }
+              }
+              const miss = x.k.filter(k => !Voice.squash(fixed).includes(Voice.squash(k)) && !out.some(p => p[1] === k));
+              done.add(i);
+              res.innerHTML = `<span>${esc(I18N.t('들린 글'))}: </span><span class="nt">${esc(h)}</span><br>` +
+                (out.length ? out.map(([w, k]) => `<span class="ok-s">✓ </span><span class="nt">"${esc(w)}" → "${esc(k)}"</span><span>${esc(I18N.t('로 기억했습니다'))}</span>`).join('<br>')
+                  : miss.length ? `<span class="err-s">${esc(I18N.t('너무 다르게 들려 기억하지 않았습니다. 천천히 한 번 더 읽어 주세요.'))}</span>`
+                    : `<span class="ok-s">✓ ${esc(I18N.t('잘 받아 적었습니다'))}</span>`);
+              prog();
+            }
+          });
+        });
+      },
+      onClose: () => { if (Voice.rec) Voice.stop(); const c = document.querySelector('#vtCount'); if (c) c.textContent = VFix.countText(); }
+    });
+  },
+  countText() { return I18N.t('배운 낱말 {0}개').replace('{0}', VFix.count()); },
+  /** 배운 내용 보기 · 지우기 */
+  manage() {
+    const draw = ov => {
+      const o = VFix.all(), ks = Object.keys(o).sort((a, b) => o[b].at - o[a].at), box = ov.querySelector('#vtTbl');
+      box.innerHTML = ks.length ? `<table class="tbl"><thead><tr><th>${esc(I18N.t('이렇게 들림'))}</th><th>${esc(I18N.t('이렇게 고침'))}</th><th>${esc(I18N.t('횟수'))}</th><th></th></tr></thead><tbody>${ks.map(k => `<tr><td class="nt">${esc(k)}</td><td class="nt">${esc(o[k].to)}</td><td>${o[k].n}</td><td><button class="btn sm" type="button" data-del="${esc(k)}">${esc(I18N.t('지우기'))}</button></td></tr>`).join('')}</tbody></table>`
+        : `<p class="hint">${esc(I18N.t('아직 배운 낱말이 없습니다. [🎓 발음 익히기]로 시작하거나, 말로 넣은 값을 고쳐서 저장하면 저절로 배웁니다.'))}</p>`;
+      box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { VFix.del(b.dataset.del); draw(ov); });
+    };
+    modal({
+      title: '배운 내용 보기 · 지우기', wide: true,
+      body: `<p class="hint">이 PC에서 자주 틀리게 받아 적던 낱말과, 그것을 무엇으로 고쳐 넣는지 보여 줍니다. 잘못 배운 것은 지우면 됩니다. 이 목록은 이 PC에만 있습니다.</p><div id="vtTbl"></div>`,
+      buttons: [
+        { label: '모두 지우기', cls: 'danger', onClick: async (c, ov) => { if (!VFix.count() || !(await confirmBox(I18N.t('배운 낱말을 모두 지울까요?'), '모두 지우기'))) return; VFix.clear(); draw(ov); toast(I18N.t('배운 낱말을 모두 지웠습니다.')); } },
+        { label: '닫기', onClick: c => c() }
+      ],
+      onOpen: draw,
+      onClose: () => { const c = document.querySelector('#vtCount'); if (c) c.textContent = VFix.countText(); }
+    });
+  },
+  cardHtml() {
+    return `<div style="border-top:1px dashed var(--line);margin-top:12px;padding-top:12px" id="vtBox">
+      <h4 style="margin:0 0 6px">🎓 발음 익히기</h4>
+      <p class="hint" style="margin:0 0 8px">문장 몇 개를 읽어 주면, 이 PC가 내 말투에서 자주 틀리게 받아 적는 낱말을 배워 다음부터 바로 고쳐 넣습니다. 말로 넣은 값을 비슷한 말로 고쳐 저장할 때도 저절로 배웁니다. 말소리는 저장하지 않습니다.</p>
+      <div class="toolbar" style="flex-wrap:wrap;gap:8px"><button class="btn sm" type="button" id="vtTrain">🎓 발음 익히기</button>
+        <span class="hint" id="vtCount">${esc(VFix.countText())}</span><button class="btn sm" type="button" id="vtList">보기 · 지우기</button></div></div>`;
+  },
+  bind(el) {
+    const t = $('#vtTrain', el), l = $('#vtList', el);
+    if (t) t.onclick = () => VFix.train();
+    if (l) l.onclick = () => VFix.manage();
+  }
+};
 
 </script>
 <script>
