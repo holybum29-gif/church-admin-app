@@ -355,6 +355,19 @@ body.demo #saveInd{display:none}
 .ec-msg ul{margin:4px 0 4px 18px;padding:0}
 .ec-msg .btn{margin:0 2px}
 .ec-tog{white-space:nowrap}
+/* 입력 칸 강조: 지금 입력하는 칸·핵심 칸(헌금자·금액)·교적 확인 색 */
+.entry-form.ec-form{row-gap:26px}
+.ec-form label{position:relative}
+.ec-form label:focus-within{color:var(--pri);font-weight:700}
+.ec-form label:focus-within input,.ec-form label:focus-within select{border:2px solid var(--pri);background:#fffef3;box-shadow:0 0 0 3px rgba(31,95,191,.15);padding:7px 8px;outline:none}
+.ec-form .ec-key{color:var(--ink);font-weight:700;font-size:13px}
+.ec-form .ec-key input{font-size:16px;font-weight:600;border-color:#9fb4d6;background:#f7faff}
+.ec-form .ec-good input{border-color:var(--ok)!important;background:#f0fdf4!important}
+.ec-form .ec-warn input{border-color:#f59e0b!important;background:#fffbeb!important}
+.ec-under{position:absolute;left:2px;top:100%;margin-top:2px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--muted)}
+.ec-good .ec-under{color:var(--ok)}
+.ec-warn .ec-under{color:var(--warn)}
+.ec-form .money+.ec-under{color:var(--pri)}
 
 </style>
 </head>
@@ -1667,7 +1680,7 @@ window.APP_EDITION = 'church';
 "관찰여부":"Follow-up",
 "정착":"Settled",
 "관찰중":"Following up",
-"교적":"Member record",
+"교적":"Roll",
 "등록됨":"Registered",
 "직업":"Occupation",
 "회사원":"Office worker",
@@ -3055,6 +3068,9 @@ window.APP_EDITION = 'church';
 "교적에 없는 이름이나 이상한 금액을 입력하면 소리로 알려 줍니다":"Plays a sound when a name is not on the roll or an amount looks wrong",
 "🔔 확인 알림음":"🔔 Check sound",
 "확인 알림음":"Check sound",
+"무명 헌금":"Anonymous offering",
+"동명이인 — 목록에서 고르세요":"Same name — pick from the list",
+"교적에 없음":"Not on the roll",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -4718,7 +4734,7 @@ window.APP_EDITION = 'church';
 "관찰여부":"关注状态",
 "정착":"已适应",
 "관찰중":"关注中",
-"교적":"信徒名册",
+"교적":"名册",
 "등록됨":"已登记",
 "직업":"职业",
 "회사원":"公司职员",
@@ -6106,6 +6122,9 @@ window.APP_EDITION = 'church';
 "교적에 없는 이름이나 이상한 금액을 입력하면 소리로 알려 줍니다":"输入名册中没有的姓名或异常金额时发出提示音",
 "🔔 확인 알림음":"🔔 确认提示音",
 "확인 알림음":"确认提示音",
+"무명 헌금":"无名奉献",
+"동명이인 — 목록에서 고르세요":"同名 — 请从列表中选择",
+"교적에 없음":"不在名册中",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -7769,7 +7788,7 @@ window.APP_EDITION = 'church';
 "관찰여부":"観察状況",
 "정착":"定着",
 "관찰중":"観察中",
-"교적":"信徒名簿",
+"교적":"教籍",
 "등록됨":"登録済み",
 "직업":"職業",
 "회사원":"会社員",
@@ -9157,6 +9176,9 @@ window.APP_EDITION = 'church';
 "교적에 없는 이름이나 이상한 금액을 입력하면 소리로 알려 줍니다":"教籍にない名前やおかしな金額を入力すると音で知らせます",
 "🔔 확인 알림음":"🔔 確認アラーム音",
 "확인 알림음":"確認アラーム音",
+"무명 헌금":"無記名献金",
+"동명이인 — 목록에서 고르세요":"同姓同名 — 一覧から選んでください",
+"교적에 없음":"教籍になし",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -10820,7 +10842,7 @@ window.APP_EDITION = 'church';
 "관찰여부":"Seguimiento",
 "정착":"Integrado",
 "관찰중":"En seguimiento",
-"교적":"Registro de miembro",
+"교적":"Padrón",
 "등록됨":"Registrado",
 "직업":"Ocupación",
 "회사원":"Empleado",
@@ -12208,6 +12230,9 @@ window.APP_EDITION = 'church';
 "교적에 없는 이름이나 이상한 금액을 입력하면 소리로 알려 줍니다":"Emite un sonido si el nombre no está en el padrón o el importe parece incorrecto",
 "🔔 확인 알림음":"🔔 Sonido de aviso",
 "확인 알림음":"Sonido de aviso",
+"무명 헌금":"Ofrenda anónima",
+"동명이인 — 목록에서 고르세요":"Nombre repetido: elija de la lista",
+"교적에 없음":"No está en el padrón",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -18354,11 +18379,11 @@ const EntryCheck = {
     try {
       const ac = EntryCheck.ac ||= new (window.AudioContext || window.webkitAudioContext)();
       if (ac.state === 'suspended') ac.resume();
-      const tones = kind === 'warn' ? [[880, 0, 0.13], [620, 0.16, 0.18]] : [[740, 0, 0.09]];
+      const tones = kind === 'warn' ? [[784, 0, 0.09], [587, 0.12, 0.12]] : [[700, 0, 0.07]], vol = 0.07; // 가볍고 짧은 소리
       tones.forEach(([f, at, len]) => {
         const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
-        o.type = 'triangle'; o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
         o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len + 0.02);
       });
       EntryCheck.played = (EntryCheck.played || 0) + 1;
@@ -18412,13 +18437,41 @@ const EntryCheck = {
     }
     return out;
   },
+  /** 금액 읽기: 1250000 → '125만 원', 123456000 → '1억 2,345만 6,000원' */
+  readKo(n) {
+    n = Math.floor(Number(n) || 0); if (!n) return '';
+    const e = Math.floor(n / 1e8), m = Math.floor((n % 1e8) / 1e4), r = n % 1e4, f = v => v.toLocaleString('en-US');
+    return [e ? f(e) + '억' : '', m ? f(m) + '만' : '', r ? f(r) : ''].filter(Boolean).join(' ') + (r ? '원' : ' 원');
+  },
+  /** 입력 칸 아래 작은 안내 (헌금자: 교적 확인 / 금액: 읽는 법) */
+  under(input) {
+    const lab = input.closest('label'); if (!lab) return null;
+    let u = $('.ec-under', lab); if (!u) { u = document.createElement('small'); u.className = 'ec-under nv'; lab.appendChild(u); }
+    return u;
+  },
+  live(form, isIn) {
+    const key = [isIn ? form.donor : form.payee, form.amount].filter(Boolean);
+    key.forEach(i => i.closest('label').classList.add('ec-key'));
+    const donor = () => {
+      const i = form.donor, lab = i.closest('label'), u = EntryCheck.under(i), t = i.value.trim();
+      lab.classList.remove('ec-good', 'ec-warn'); u.textContent = '';
+      if (!t || DonorFix.isAnon(t)) { if (t) u.textContent = I18N.t('무명 헌금'); return; }
+      const r = Members.resolve(t);
+      if (r.memberId) { const m = Members.byId(r.memberId) || {}; lab.classList.add('ec-good'); u.textContent = '✓ ' + [I18N.t('교적'), m.title, m.no ? Number(m.no) : ''].filter(Boolean).join(' · '); }
+      else { lab.classList.add('ec-warn'); u.textContent = r.error ? '⚠ ' + I18N.t('동명이인 — 목록에서 고르세요') : '⚠ ' + I18N.t('교적에 없음'); }
+    };
+    const amount = () => { const u = EntryCheck.under(form.amount); u.textContent = isKR() ? EntryCheck.readKo(num(form.amount.value)) : ''; };
+    if (isIn && form.donor) { let tm; form.donor.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(donor, 120); }); form.donor.addEventListener('change', donor); }
+    form.amount.addEventListener('input', amount);
+    form.addEventListener('submit', () => setTimeout(() => { if (isIn && form.donor) donor(); amount(); }, 0));
+  },
   /** 입력 칸 아래 알림 줄 */
   msgBox(form) { let b = $('.ec-msg', form.parentElement); if (!b) { b = document.createElement('div'); b.className = 'ec-msg'; b.setAttribute('role', 'alert'); form.insertAdjacentElement('afterend', b); } return b; },
   clear(form) { const b = $('.ec-msg', form.parentElement); if (b) { b.innerHTML = ''; b.hidden = true; } },
   show(form, html) { const b = EntryCheck.msgBox(form); b.innerHTML = html; b.hidden = false; },
   /** 수입·지출 입력 칸에 붙이기 */
   attach(form, isIn) {
-    form._ecOk = '';
+    form._ecOk = ''; form.classList.add('ec-form'); EntryCheck.live(form, isIn);
     const sig = rec => JSON.stringify([rec.date, rec.itemId, rec.amount, rec.memberId || rec.name || rec.payee || '']);
     form.addEventListener('input', e => { if (e.target.name !== 'amount' || !form._ecOk) EntryCheck.clear(form); form._ecOk = ''; });
     if (isIn && form.donor) {
