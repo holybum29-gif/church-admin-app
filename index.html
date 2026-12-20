@@ -376,6 +376,14 @@ body.demo #saveInd{display:none}
 @keyframes ecFlash{0%{box-shadow:0 0 0 4px #22c55e;background:#dcfce7}100%{box-shadow:none}}
 .toast.trash-t{display:flex;gap:10px;align-items:center;max-width:520px}
 .toast.trash-t .btn{background:#fff;color:#1f2937;border-color:#fff;white-space:nowrap}
+/* 이름 자동 완성 */
+.ac-list{position:fixed;z-index:400;background:#fff;border:1px solid var(--line2,#cfd6e0);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.15);max-height:340px;overflow:auto;padding:4px 0}
+.ac-i{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:7px 12px;cursor:pointer;font-size:15px}
+.ac-i.on{background:#e8f0fe}
+.ac-i b{color:var(--pri,#1d4ed8)}
+.ac-i small{color:var(--muted,#6b7280);font-size:12.5px;white-space:nowrap}
+.ac-h{font-size:11.5px;color:var(--muted,#6b7280);padding:5px 12px 3px;border-top:1px solid var(--line,#e5e7eb);margin-top:2px}
+@media print{.ac-list{display:none!important}}
 
 </style>
 </head>
@@ -3157,6 +3165,7 @@ window.CLOUD_CONFIG = {
 "구별":"Marker",
 "동명이인 구별 표시 (화면에만 보이고 인쇄에는 안 나옴)":"Same-name marker (shown on screen, not printed)",
 "구별 칸이 비어 있으면 저장할 때 1, 2, 3… 이 붙습니다(화면에만 보이고 인쇄에는 안 나옴).":"If the marker box is empty, 1, 2, 3… are added on saving (shown on screen, not printed).",
+"↑↓ 고르기 · Enter 넣기 · Esc 닫기":"↑↓ choose · Enter insert · Esc close",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -4349,7 +4358,7 @@ window.CLOUD_CONFIG = {
 "이월금 {0}원 포함":"含结转金{0}원",
 "최근 입력 내역":"最近录入明细",
 "{0}년 월별 수입·지출":"{0}年月度收入·支出",
-"교적외":"名册外",
+"교적외":"非教籍",
 "관":"类",
 "계좌":"账户",
 "고유":"固有",
@@ -6269,6 +6278,7 @@ window.CLOUD_CONFIG = {
 "구별":"区分",
 "동명이인 구별 표시 (화면에만 보이고 인쇄에는 안 나옴)":"同名区分标记（仅屏幕显示，不打印）",
 "구별 칸이 비어 있으면 저장할 때 1, 2, 3… 이 붙습니다(화면에만 보이고 인쇄에는 안 나옴).":"如果区分栏为空，保存时会加上1、2、3…（仅屏幕显示，不打印）。",
+"↑↓ 고르기 · Enter 넣기 · Esc 닫기":"↑↓ 选择 · Enter 填入 · Esc 关闭",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -7461,7 +7471,7 @@ window.CLOUD_CONFIG = {
 "이월금 {0}원 포함":"繰越金{0}원を含む",
 "최근 입력 내역":"最近の入力内訳",
 "{0}년 월별 수입·지출":"{0}年 月別収入・支出",
-"교적외":"名簿外",
+"교적외":"教籍外",
 "관":"款",
 "계좌":"口座",
 "고유":"固有",
@@ -9381,6 +9391,7 @@ window.CLOUD_CONFIG = {
 "구별":"区別",
 "동명이인 구별 표시 (화면에만 보이고 인쇄에는 안 나옴)":"同姓同名の区別表示（画面のみ、印刷されません）",
 "구별 칸이 비어 있으면 저장할 때 1, 2, 3… 이 붙습니다(화면에만 보이고 인쇄에는 안 나옴).":"区別欄が空なら保存時に1、2、3…が付きます（画面のみ、印刷されません）。",
+"↑↓ 고르기 · Enter 넣기 · Esc 닫기":"↑↓ 選択 · Enter 入力 · Esc 閉じる",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -10573,7 +10584,7 @@ window.CLOUD_CONFIG = {
 "이월금 {0}원 포함":"Incl. saldo anterior {0}원",
 "최근 입력 내역":"Últimos registros",
 "{0}년 월별 수입·지출":"Ingresos y gastos mensuales {0}",
-"교적외":"No miembro",
+"교적외":"No registrado",
 "관":"Categoría",
 "계좌":"Cuenta",
 "고유":"Misión",
@@ -12493,6 +12504,7 @@ window.CLOUD_CONFIG = {
 "구별":"Distintivo",
 "동명이인 구별 표시 (화면에만 보이고 인쇄에는 안 나옴)":"Distintivo (en pantalla, no se imprime)",
 "구별 칸이 비어 있으면 저장할 때 1, 2, 3… 이 붙습니다(화면에만 보이고 인쇄에는 안 나옴).":"Si el distintivo está vacío, al guardar se añade 1, 2, 3… (en pantalla, no se imprime).",
+"↑↓ 고르기 · Enter 넣기 · Esc 닫기":"↑↓ elegir · Enter insertar · Esc cerrar",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -14821,6 +14833,7 @@ Views.attendance = el => {
     $('#aS').onchange = e => { st.service = e.target.value; draw(); };
     $('#aG').onchange = e => { st.group = e.target.value; draw(); };
     $('#aQ').oninput = e => { st.q = e.target.value; draw(); };
+    AutoName.attach($('#aQ'), { pool: groupMembers, onPick: it => { const q = $('#aQ'); q._acPick = it.m; q.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); } });
     EntryCheck.attQuick($('#aQ'), {
       list: groupMembers,
       mark: m => { const r = rec(true); if (r.present.includes(m.id)) return 'already'; r.present.push(m.id); attSave(r, [m.id], []); st.q = ''; draw(); const c = $(`#aGrid [data-id="${m.id}"]`); if (c) { c.classList.add('ec-flash'); c.scrollIntoView({ block: 'nearest' }); } return 'ok'; },
@@ -18767,6 +18780,7 @@ const EntryCheck = {
     const sig = rec => JSON.stringify([rec.date, rec.itemId, rec.amount, rec.memberId || rec.name || rec.payee || '']);
     form.addEventListener('input', e => { if (e.target.name !== 'amount' || !form._ecOk) EntryCheck.clear(form); form._ecOk = ''; });
     if (isIn && form.donor) {
+      AutoName.attach(form.donor, { outside: true, onPick: (it, byTab) => { form._ecName = ''; EntryCheck.clear(form); if (!byTab) form.amount.focus(); } });
       form.donor.addEventListener('keydown', e => {
         if (e.key !== 'Enter' || e.isComposing) return;
         e.preventDefault();
@@ -18819,6 +18833,7 @@ Object.assign(EntryCheck, {
       const inp = $(`[name="${f.k}"]`, grid); if (!inp) return;
       if (f.type === 'money') { const go = () => { EntryCheck.under(inp).textContent = isKR() ? EntryCheck.readKo(num(inp.value)) : ''; }; inp.addEventListener('input', go); go(); }
       if (f.type === 'member') {
+        AutoName.attach(inp, {});
         const go = () => { const t = inp.value.trim(); if (!t) return setSt(inp, '', ''); const r = Members.resolve(t);
           if (r.memberId) setSt(inp, 'ec-good', '✓ ' + I18N.t('교적'));
           else setSt(inp, 'ec-warn', '⚠ ' + I18N.t(r.error ? '동명이인 — 목록에서 고르세요' : '교적에 없음')); };
@@ -18879,7 +18894,8 @@ Object.assign(EntryCheck, {
       if (e.key !== 'Enter' || e.isComposing) return;
       e.preventDefault();
       const t = input.value.trim(); if (!t) return;
-      const k = DonorFix.key(t), L = list(), hit = L.filter(m => m.name === t || DonorFix.key(m.name) === k);
+      const k = DonorFix.key(t), L = list(), pk = input._acPick; input._acPick = null;
+      const hit = pk && L.some(m => m.id === pk.id) ? [pk] : L.filter(m => m.name === t || NameTag.vis(m.name) === t || DonorFix.key(m.name) === k);
       if (hit.length === 1) { const r = mark(hit[0]); input.value = ''; input.dispatchEvent(new Event('input')); if (r === 'already') { EntryCheck.beep('soft'); msg(I18N.t('{0} 님은 이미 출석으로 표시되어 있습니다.').replace('{0}', hit[0].name), 'soft'); } else msg(''); return; }
       if (hit.length > 1) { EntryCheck.beep('soft'); msg(I18N.t('같은 이름이 {0}명 있습니다. 아래에서 눌러 표시해 주세요.').replace('{0}', hit.length), 'soft'); return; }
       const all = S().members.filter(m => DonorFix.key(m.name) === k);
@@ -18889,6 +18905,102 @@ Object.assign(EntryCheck, {
     });
   },
 });
+
+</script>
+<script>
+/* ==========================================================
+ * 이름 자동 완성
+ * - "김"만 쳐도 김씨 교인이 아래에 뜨고, "김미"까지 치면 김미자·김미애만 남습니다
+ * - 한글을 치는 도중의 글자도 알아봅니다: "김ㅁ", "김밎"(→ 김미자), 초성만 "ㄱㅁㅈ"
+ * - 자주 헌금하신 분이 위에 오고, 직분·교적번호·동명이인 구별이 함께 보입니다
+ * - ↑↓로 고르고 Enter(또는 Tab)로 넣습니다. 마우스로 눌러도 됩니다. Esc는 닫기
+ * - 헌금자 칸에는 전에 입력한 교적외 이름도 함께 나옵니다
+ * ========================================================== */
+const AutoName = {
+  CHO: 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',
+  JONG: ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'],
+  SPLIT: { 'ㄳ': 'ㄱㅅ', 'ㄵ': 'ㄴㅈ', 'ㄶ': 'ㄴㅎ', 'ㄺ': 'ㄹㄱ', 'ㄻ': 'ㄹㅁ', 'ㄼ': 'ㄹㅂ', 'ㄽ': 'ㄹㅅ', 'ㄾ': 'ㄹㅌ', 'ㄿ': 'ㄹㅍ', 'ㅀ': 'ㄹㅎ', 'ㅄ': 'ㅂㅅ' },
+  dec(ch) { const c = ch.charCodeAt(0) - 0xac00; return c < 0 || c > 11171 ? null : [Math.floor(c / 588), Math.floor((c % 588) / 28), c % 28]; },
+  isCho: ch => AutoName.CHO.includes(ch),
+  /** 이름 v가 친 글자 q로 시작하는지 (한글 치는 도중도 인정) */
+  match(q, v) {
+    q = q.replace(/\s/g, '').toLowerCase(); v = NameTag.vis(v).replace(/\s/g, '').toLowerCase();
+    if (!q || q.length > v.length + 0) { if (!q) return false; }
+    for (let i = 0; i < q.length; i++) {
+      const a = q[i], b = v[i]; if (b == null) return false;
+      const last = i === q.length - 1;
+      if (a === b) continue;
+      if (AutoName.isCho(a)) { const d = AutoName.dec(b); if (d && AutoName.CHO[d[0]] === a) continue; return false; }
+      const da = AutoName.dec(a), db = AutoName.dec(b);
+      if (!last || !da || !db || da[0] !== db[0] || da[1] !== db[1]) return false;
+      // 마지막 글자: 받침까지 아직 안 쳤거나(미 → 민), 받침이 다음 글자의 첫소리일 수 있음(밎 → 미자)
+      if (!da[2]) return true;
+      const j = AutoName.JONG[da[2]], n = AutoName.dec(v[i + 1] || '');
+      if (!db[2] && n && AutoName.CHO[n[0]] === j) return true;
+      const sp = AutoName.SPLIT[j]; if (sp && AutoName.JONG[db[2]] === sp[0] && n && AutoName.CHO[n[0]] === sp[1]) return true;
+      return false;
+    }
+    return true;
+  },
+  freq() {
+    if (AutoName._f && Date.now() - AutoName._ft < 5000) return AutoName._f;
+    const f = {}, out = {}; (S().incomes || []).forEach(r => { if (r.memberId) f[r.memberId] = (f[r.memberId] || 0) + 1; else if (r.name && !DonorFix.isAnon(r.name)) out[r.name] = (out[r.name] || 0) + 1; });
+    AutoName._f = { f, out }; AutoName._ft = Date.now(); return AutoName._f;
+  },
+  /** 후보: [{value, name, sub, n}] */
+  cands(q, o) {
+    if (!q || !q.trim()) return [];
+    const { f, out } = AutoName.freq(), pool = o.pool ? o.pool() : S().members, act = new Set(Members.active().map(m => m.id));
+    const vis = m => NameTag.vis(m.name), cnt = {}; pool.forEach(m => { cnt[vis(m)] = (cnt[vis(m)] || 0) + 1; });
+    const L = pool.filter(m => m.name && AutoName.match(q, m.name)).map(m => ({ value: cnt[vis(m)] > 1 ? Members.label(m) : vis(m), name: vis(m), m,
+      sub: [m.title, m.no ? Number(m.no) : '', act.has(m.id) ? '' : m.status].filter(Boolean).join(' · '), n: f[m.id] || 0, a: act.has(m.id) ? 0 : 1 }));
+    if (o.outside) Object.entries(out).forEach(([nm, n]) => { if (AutoName.match(q, nm) && !pool.some(m => vis(m) === nm)) L.push({ value: nm, name: nm, sub: I18N.t('교적외'), n, a: 2 }); });
+    const qq = q.replace(/\s/g, '');
+    return L.sort((x, y) => (y.name === qq) - (x.name === qq) || x.a - y.a || y.n - x.n || sortKo(x.name, y.name)).slice(0, 8);
+  },
+  box: null,
+  close() { if (AutoName.box) AutoName.box.hidden = true; AutoName.cur = null; },
+  show(inp, L, o) {
+    const b = AutoName.box ||= Object.assign(document.createElement('div'), { className: 'ac-list nt', hidden: true });
+    if (!b.isConnected) document.body.appendChild(b);
+    if (!L.length) return AutoName.close();
+    const q = inp.value.replace(/\s/g, ''), r = inp.getBoundingClientRect();
+    b.style.left = r.left + 'px'; b.style.top = (r.bottom + 2) + 'px'; b.style.minWidth = Math.max(r.width, 220) + 'px';
+    b.innerHTML = L.map((c, i) => { const k = Math.min(q.length, c.name.length); return `<div class="ac-i ${i === 0 ? 'on' : ''}" data-i="${i}"><span><b>${esc(c.name.slice(0, k))}</b>${esc(c.name.slice(k))}</span><small>${esc(c.sub || '')}</small></div>`; }).join('')
+      + `<div class="ac-h">${esc(I18N.t('↑↓ 고르기 · Enter 넣기 · Esc 닫기'))}</div>`;
+    b.hidden = false; AutoName.cur = { inp, L, i: 0, o };
+    $$('.ac-i', b).forEach(el => el.addEventListener('mousedown', e => { e.preventDefault(); AutoName.cur.i = Number(el.dataset.i); AutoName.pick(); }));
+  },
+  move(d) { const c = AutoName.cur; if (!c) return; c.i = (c.i + d + c.L.length) % c.L.length; $$('.ac-i', AutoName.box).forEach((el, i) => el.classList.toggle('on', i === c.i)); },
+  pick(byTab) {
+    const c = AutoName.cur; if (!c) return false;
+    const it = c.L[c.i]; AutoName.close();
+    c.inp.value = it.value; c.inp.dispatchEvent(new Event('input', { bubbles: true })); c.inp.dispatchEvent(new Event('change', { bubbles: true }));
+    AutoName.close();
+    if (c.o.onPick) c.o.onPick(it, byTab);
+    return true;
+  },
+  /** 입력 칸에 붙이기. o: {pool(), outside, onPick(item, byTab)} */
+  attach(inp, o = {}) {
+    if (!inp || inp._ac) return; inp._ac = true;
+    inp.removeAttribute('list'); inp.setAttribute('autocomplete', 'off');
+    const upd = () => { if (document.activeElement !== inp) return; AutoName.show(inp, AutoName.cands(inp.value, o), o); };
+    inp.addEventListener('input', e => { if (e.isTrusted === false && !AutoName.cur) return; upd(); });
+    inp.addEventListener('compositionupdate', () => setTimeout(upd, 0));
+    inp.addEventListener('keydown', e => {
+      const c = AutoName.cur; if (!c || c.inp !== inp || AutoName.box.hidden) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); AutoName.move(e.key === 'ArrowDown' ? 1 : -1); return; }
+      if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); AutoName.close(); return; }
+      if (e.key === 'Enter' || e.key === 'Tab') {
+        // 이미 후보와 똑같이 쳤으면(교적외 새 이름 포함) 그대로 둠
+        if (e.key === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); }
+        if (e.isComposing) setTimeout(() => AutoName.pick(e.key === 'Tab'), 30); else AutoName.pick(e.key === 'Tab');
+      }
+    }, true);
+    inp.addEventListener('blur', () => setTimeout(() => { if (AutoName.cur && AutoName.cur.inp === inp) AutoName.close(); }, 120));
+    window.addEventListener('scroll', () => { if (AutoName.cur && AutoName.cur.inp === inp) AutoName.close(); }, true);
+  },
+};
 
 </script>
 <script>
