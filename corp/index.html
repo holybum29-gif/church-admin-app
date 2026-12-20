@@ -350,6 +350,12 @@ body.demo #saveInd{display:none}
 @media print{.tbl tr.grp-h td,.tbl tr.grp-s td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 #lSum{max-width:760px}
 
+.ec-msg{margin:8px 0 0;padding:8px 12px;border-radius:8px;background:#fff4e5;border:1px solid #f5c27a;color:#7a4a00}
+.ec-msg[hidden]{display:none}
+.ec-msg ul{margin:4px 0 4px 18px;padding:0}
+.ec-msg .btn{margin:0 2px}
+.ec-tog{white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -3033,6 +3039,22 @@ window.APP_EDITION = 'corp';
 "끝나는 해로 부름 (예: 4월 시작이면 2026.04~2027.03 = 2027년도)":"Named by end year (e.g. April start: 2026.04–2027.03 = FY 2027)",
 "회계연도 시작을 {0}월에서 {1}월로 바꿀까요? 이미 입력한 예산·이월금·기초잔액은 그 해에 시작하는 회계연도의 것으로 읽힙니다(예: 2026년 예산 → 2026년도 예산). 바꾼 뒤 예산 화면에서 금액을 확인해 주세요.":"Change the fiscal year start from month {0} to month {1}? Budgets, carry-overs and opening balances already entered will be read as belonging to the fiscal year that starts in that year (e.g. 2026 budget → FY 2026 budget). Check the amounts on the Budget screen afterwards.",
 "회계연도 시작일({0}) 현재":"As of fiscal year start ({0})",
+"교적에 없는 이름입니다: {0}":"Not on the member roll: {0}",
+"혹시 이 분인가요?":"Did you mean?",
+"전에 교적외로 {0}번 입력된 이름입니다.":"Entered {0} time(s) before as a non-member.",
+"처음 입력하는 이름입니다. 이름을 확인해 주세요.":"This name is new. Please check it.",
+"오늘 이후 날짜입니다 ({0}).":"The date is in the future ({0}).",
+"같은 날 같은 {0}·같은 항목·같은 금액이 이미 있습니다. 두 번 입력하지 않았는지 확인해 주세요.":"An entry with the same date, {0}, item and amount already exists. Check that it wasn't entered twice.",
+"평소 금액({0}원)과 크게 다릅니다. 0을 더 누르거나 덜 누르지 않았는지 확인해 주세요.":"Very different from the usual amount ({0}). Check for an extra or missing zero.",
+"이 항목의 보통 금액({0}원)보다 아주 큽니다. 금액을 확인해 주세요.":"Much larger than the usual amount for this item ({0}). Please check the amount.",
+"1,000원보다 적은 금액입니다. 금액을 확인해 주세요.":"The amount is under 1,000 won. Please check it.",
+"끝자리가 100원 단위가 아닙니다. 금액을 확인해 주세요.":"The amount is not in units of 100 won. Please check it.",
+"맞는 이름이면 그대로 금액을 입력하세요.":"If the name is correct, just enter the amount.",
+"확인해 주세요":"Please check",
+"맞으면 Enter(추가)를 한 번 더 누르면 그대로 저장됩니다.":"If it is correct, press Enter (Add) once more to save as is.",
+"교적에 없는 이름이나 이상한 금액을 입력하면 소리로 알려 줍니다":"Plays a sound when a name is not on the roll or an amount looks wrong",
+"🔔 확인 알림음":"🔔 Check sound",
+"확인 알림음":"Check sound",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6068,6 +6090,22 @@ window.APP_EDITION = 'corp';
 "끝나는 해로 부름 (예: 4월 시작이면 2026.04~2027.03 = 2027년도)":"按结束年份命名(例:4月开始时 2026.04~2027.03 = 2027财年)",
 "회계연도 시작을 {0}월에서 {1}월로 바꿀까요? 이미 입력한 예산·이월금·기초잔액은 그 해에 시작하는 회계연도의 것으로 읽힙니다(예: 2026년 예산 → 2026년도 예산). 바꾼 뒤 예산 화면에서 금액을 확인해 주세요.":"要将会计年度起始从{0}月改为{1}月吗?已录入的预算、结转金和期初余额将视为该年开始的会计年度的数据(例:2026年预算 → 2026财年预算)。修改后请在预算页面确认金额。",
 "회계연도 시작일({0}) 현재":"截至会计年度开始日({0})",
+"교적에 없는 이름입니다: {0}":"名册中没有此姓名：{0}",
+"혹시 이 분인가요?":"是不是这位？",
+"전에 교적외로 {0}번 입력된 이름입니다.":"以前作为名册外姓名输入过 {0} 次。",
+"처음 입력하는 이름입니다. 이름을 확인해 주세요.":"这是第一次输入的姓名，请确认。",
+"오늘 이후 날짜입니다 ({0}).":"日期晚于今天（{0}）。",
+"같은 날 같은 {0}·같은 항목·같은 금액이 이미 있습니다. 두 번 입력하지 않았는지 확인해 주세요.":"同一天已有相同{0}、相同项目、相同金额的记录。请确认是否重复输入。",
+"평소 금액({0}원)과 크게 다릅니다. 0을 더 누르거나 덜 누르지 않았는지 확인해 주세요.":"与平时金额（{0}）相差很大。请确认是否多按或少按了0。",
+"이 항목의 보통 금액({0}원)보다 아주 큽니다. 금액을 확인해 주세요.":"远大于该项目的一般金额（{0}）。请确认金额。",
+"1,000원보다 적은 금액입니다. 금액을 확인해 주세요.":"金额少于1,000韩元。请确认金额。",
+"끝자리가 100원 단위가 아닙니다. 금액을 확인해 주세요.":"金额尾数不是100韩元单位。请确认金额。",
+"맞는 이름이면 그대로 금액을 입력하세요.":"如果姓名正确，请直接输入金额。",
+"확인해 주세요":"请确认",
+"맞으면 Enter(추가)를 한 번 더 누르면 그대로 저장됩니다.":"如果无误，再按一次 Enter（添加）即可保存。",
+"교적에 없는 이름이나 이상한 금액을 입력하면 소리로 알려 줍니다":"输入名册中没有的姓名或异常金额时发出提示音",
+"🔔 확인 알림음":"🔔 确认提示音",
+"확인 알림음":"确认提示音",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9103,6 +9141,22 @@ window.APP_EDITION = 'corp';
 "끝나는 해로 부름 (예: 4월 시작이면 2026.04~2027.03 = 2027년도)":"終わる年で呼ぶ(例:4月始まりなら 2026.04~2027.03 = 2027年度)",
 "회계연도 시작을 {0}월에서 {1}월로 바꿀까요? 이미 입력한 예산·이월금·기초잔액은 그 해에 시작하는 회계연도의 것으로 읽힙니다(예: 2026년 예산 → 2026년도 예산). 바꾼 뒤 예산 화면에서 금액을 확인해 주세요.":"会計年度の開始を{0}月から{1}月に変えますか?入力済みの予算・繰越金・期首残高は、その年に始まる会計年度のものとして読み込まれます(例:2026年の予算 → 2026年度の予算)。変更後、予算画面で金額を確認してください。",
 "회계연도 시작일({0}) 현재":"会計年度開始日({0})現在",
+"교적에 없는 이름입니다: {0}":"教籍にない名前です：{0}",
+"혹시 이 분인가요?":"もしかしてこの方ですか？",
+"전에 교적외로 {0}번 입력된 이름입니다.":"以前、教籍外として{0}回入力された名前です。",
+"처음 입력하는 이름입니다. 이름을 확인해 주세요.":"初めて入力する名前です。名前を確認してください。",
+"오늘 이후 날짜입니다 ({0}).":"今日より後の日付です（{0}）。",
+"같은 날 같은 {0}·같은 항목·같은 금액이 이미 있습니다. 두 번 입력하지 않았는지 확인해 주세요.":"同じ日に同じ{0}・同じ項目・同じ金額の記録がすでにあります。二重入力でないか確認してください。",
+"평소 금액({0}원)과 크게 다릅니다. 0을 더 누르거나 덜 누르지 않았는지 확인해 주세요.":"普段の金額（{0}）と大きく違います。0を多く/少なく押していないか確認してください。",
+"이 항목의 보통 금액({0}원)보다 아주 큽니다. 금액을 확인해 주세요.":"この項目の普段の金額（{0}）よりかなり大きいです。金額を確認してください。",
+"1,000원보다 적은 금액입니다. 금액을 확인해 주세요.":"1,000ウォン未満の金額です。金額を確認してください。",
+"끝자리가 100원 단위가 아닙니다. 금액을 확인해 주세요.":"端数が100ウォン単位ではありません。金額を確認してください。",
+"맞는 이름이면 그대로 금액을 입력하세요.":"正しい名前ならそのまま金額を入力してください。",
+"확인해 주세요":"確認してください",
+"맞으면 Enter(추가)를 한 번 더 누르면 그대로 저장됩니다.":"正しければ Enter（追加）をもう一度押すとそのまま保存されます。",
+"교적에 없는 이름이나 이상한 금액을 입력하면 소리로 알려 줍니다":"教籍にない名前やおかしな金額を入力すると音で知らせます",
+"🔔 확인 알림음":"🔔 確認アラーム音",
+"확인 알림음":"確認アラーム音",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12138,6 +12192,22 @@ window.APP_EDITION = 'corp';
 "끝나는 해로 부름 (예: 4월 시작이면 2026.04~2027.03 = 2027년도)":"Por el año de cierre (p. ej., inicio en abril: 2026.04–2027.03 = Ejercicio 2027)",
 "회계연도 시작을 {0}월에서 {1}월로 바꿀까요? 이미 입력한 예산·이월금·기초잔액은 그 해에 시작하는 회계연도의 것으로 읽힙니다(예: 2026년 예산 → 2026년도 예산). 바꾼 뒤 예산 화면에서 금액을 확인해 주세요.":"¿Cambiar el inicio del ejercicio del mes {0} al mes {1}? Los presupuestos, remanentes y saldos iniciales ya introducidos se leerán como del ejercicio que empieza ese año (p. ej., presupuesto 2026 → presupuesto del Ejercicio 2026). Revise los importes en la pantalla de Presupuesto.",
 "회계연도 시작일({0}) 현재":"A la fecha de inicio del ejercicio ({0})",
+"교적에 없는 이름입니다: {0}":"No está en el padrón: {0}",
+"혹시 이 분인가요?":"¿Quiso decir?",
+"전에 교적외로 {0}번 입력된 이름입니다.":"Ya se ingresó {0} vez/veces como no miembro.",
+"처음 입력하는 이름입니다. 이름을 확인해 주세요.":"Es un nombre nuevo. Revíselo, por favor.",
+"오늘 이후 날짜입니다 ({0}).":"La fecha es futura ({0}).",
+"같은 날 같은 {0}·같은 항목·같은 금액이 이미 있습니다. 두 번 입력하지 않았는지 확인해 주세요.":"Ya existe un registro con la misma fecha, {0}, partida e importe. Compruebe que no lo ingresó dos veces.",
+"평소 금액({0}원)과 크게 다릅니다. 0을 더 누르거나 덜 누르지 않았는지 확인해 주세요.":"Muy distinto del importe habitual ({0}). Revise si sobra o falta un cero.",
+"이 항목의 보통 금액({0}원)보다 아주 큽니다. 금액을 확인해 주세요.":"Mucho mayor que el importe habitual de esta partida ({0}). Revise el importe.",
+"1,000원보다 적은 금액입니다. 금액을 확인해 주세요.":"El importe es inferior a 1.000 wones. Revíselo.",
+"끝자리가 100원 단위가 아닙니다. 금액을 확인해 주세요.":"El importe no está en unidades de 100 wones. Revíselo.",
+"맞는 이름이면 그대로 금액을 입력하세요.":"Si el nombre es correcto, ingrese el importe.",
+"확인해 주세요":"Revise, por favor",
+"맞으면 Enter(추가)를 한 번 더 누르면 그대로 저장됩니다.":"Si es correcto, pulse Enter (Agregar) otra vez para guardar.",
+"교적에 없는 이름이나 이상한 금액을 입력하면 소리로 알려 줍니다":"Emite un sonido si el nombre no está en el padrón o el importe parece incorrecto",
+"🔔 확인 알림음":"🔔 Sonido de aviso",
+"확인 알림음":"Sonido de aviso",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -14627,7 +14697,7 @@ function ledgerView(kind) {
           <label>사업<select name="proj">${Corp.projOptions(st.proj)}</select></label><label>지부<select name="branch">${Corp.branchOptions(st.branch)}</select></label>` : ''}
         <button class="btn ${isIn ? 'fin' : 'primary'}" type="submit">추가 ↵</button>
         ${Voice.on() ? `<span class="voice-entry"><button class="btn" type="button" id="lVoice" title="F8">🎤 말로 입력</button><label class="chk" title="알아들으면 바로 저장하고 다음 분을 계속 듣습니다. '그만'이라고 말하면 멈춥니다."><input type="checkbox" id="lVAuto" ${localStorage.getItem('cs-vauto') === '1' ? 'checked' : ''}> 바로 저장·계속 듣기</label></span>` : ''}</form>
-        <p class="hint">${isIn ? '금액 입력 후 <b>Enter</b>를 누르면 바로 저장되고 헌금자 칸으로 돌아갑니다. 날짜·항목은 유지되므로 같은 항목을 연속 입력할 수 있습니다. 교적에 없는 분은 이름만 입력하면 \'교적외\'로 저장됩니다.' : '금액 입력 후 <b>Enter</b>를 누르면 저장됩니다.'}</p></div>
+        <p class="hint" style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap"><span style="flex:1 1 400px">${isIn ? '금액 입력 후 <b>Enter</b>를 누르면 바로 저장되고 헌금자 칸으로 돌아갑니다. 날짜·항목은 유지되므로 같은 항목을 연속 입력할 수 있습니다. 교적에 없는 분은 이름만 입력하면 \'교적외\'로 저장됩니다.' : '금액 입력 후 <b>Enter</b>를 누르면 저장됩니다.'}</span>${EntryCheck.toggleHtml()}</p></div>
       <div class="toolbar">${periodBar(st)}
         <select id="lfItem">${isIn ? Fin.inOptions(st.fitem, true) : Fin.outOptions(st.fitem, true)}</select>
         ${corp ? '' : `<select id="lfTag">${opt('', isIn ? '전체 예배' : '전체 부서', st.ftag)}${tagList().map(n => opt(n, n, st.ftag)).join('')}</select>`}
@@ -14640,6 +14710,7 @@ function ledgerView(kind) {
       <div class="card fin-strip" id="lStat"></div>`;
     const form = $('#lf', el);
     bindMoney(form);
+    EntryCheck.attach(form, isIn); EntryCheck.bindToggle(el);
     if ($('#lVoice', el)) {
       $('#lVAuto', el).onchange = e => localStorage.setItem('cs-vauto', e.target.checked ? '1' : '0');
       Voice.bindSentence({ form, kind, tagKey: corp ? '' : tk, button: $('#lVoice', el), auto: () => $('#lVAuto', el) && $('#lVAuto', el).checked });
@@ -14672,6 +14743,7 @@ function ledgerView(kind) {
         if (r.error) { form.donor.focus(); return toast(r.error, 'err'); }
         rec.memberId = r.memberId; rec.name = r.name || '무명';
       } else rec.payee = fd.payee.trim();
+      if (!form._ecPass(rec)) return;
       const commit = () => {
       Appr.stamp(rec, apK);
       coll().push(rec);
@@ -18255,6 +18327,132 @@ const MemMerge = {
       },
     });
   },
+};
+
+</script>
+<script>
+/* ==========================================================
+ * 입력 확인 알림음
+ * - 헌금자 칸에서 Enter: 교적에 없는 이름이면 "삐-삐" 소리와 함께 비슷한 교인 이름을 보여 줍니다
+ *   (예: 김이자 → 혹시 김미자?) 맞는 이름이면 아무 소리 없이 금액 칸으로 넘어갑니다
+ * - 금액에서 Enter(저장): 실수로 보이는 것이 있으면 소리를 내고 저장을 한 번 멈춥니다
+ *   · 같은 날 같은 분·같은 항목·같은 금액이 이미 있음(두 번 입력)
+ *   · 이분의 평소 금액보다 10배 이상 크거나 작음 (0을 하나 더/덜 누름)
+ *   · 항목의 보통 금액보다 아주 큼, 끝자리가 100원 단위가 아님, 1,000원 미만
+ *   · 오늘 이후 날짜
+ *   확인하고 그대로 맞으면 Enter를 한 번 더 누르면 저장됩니다
+ * - 소리는 이 컴퓨터에서 직접 만듭니다(인터넷·외부 전송 없음). 끄고 켤 수 있습니다
+ * ========================================================== */
+const EntryCheck = {
+  KEY: 'cs-beep',
+  on: () => localStorage.getItem(EntryCheck.KEY) !== '0',
+  set(v) { localStorage.setItem(EntryCheck.KEY, v ? '1' : '0'); },
+  ac: null,
+  /** kind: 'warn'(삐-삐, 확인 필요) | 'soft'(짧게 한 번, 참고) */
+  beep(kind = 'warn') {
+    if (!EntryCheck.on()) return;
+    try {
+      const ac = EntryCheck.ac ||= new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const tones = kind === 'warn' ? [[880, 0, 0.13], [620, 0.16, 0.18]] : [[740, 0, 0.09]];
+      tones.forEach(([f, at, len]) => {
+        const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
+        o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+        o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len + 0.02);
+      });
+      EntryCheck.played = (EntryCheck.played || 0) + 1;
+    } catch (_) { /* 소리를 낼 수 없는 환경 */ }
+  },
+  /** 교적에서 비슷한 이름 (성이 같고 한두 소리만 다른 이름, 최대 3명) */
+  similar(name) {
+    const w = String(name || '').replace(/\s/g, '');
+    if (!/^[가-힣]{2,5}$/.test(w) || typeof Voice === 'undefined' || !Voice.jamo) return [];
+    const A = Voice.jamo(w), pool = [...new Set(Members.active().map(m => m.name).filter(Boolean))], out = [];
+    for (const n of pool) {
+      if (n === w || n.length !== w.length) continue;
+      const B = Voice.jamo(n); let d = n[0] === w[0] ? 0 : 1;
+      for (let i = 0; i < A.length && d <= 1.5; i++) if (i || n[0] !== w[0]) d += Voice.jdiff(A[i][0], B[i][0], 'c') + Voice.jdiff(A[i][1], B[i][1], 'v') + Voice.jdiff(A[i][2], B[i][2], 'j');
+      if (d <= 1.5) out.push([d, n]);
+    }
+    // 띄어쓰기·직분만 다른 교인 이름
+    const k = DonorFix.key(w); pool.forEach(n => { if (n !== w && DonorFix.key(n) === k && !out.some(x => x[1] === n)) out.unshift([0, n]); });
+    return out.sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1]);
+  },
+  /** 헌금자 이름 확인 → null(문제없음) 또는 {msg, sims} */
+  checkName(text) {
+    const t = String(text || '').trim();
+    if (!t || DonorFix.isAnon(t)) return null;
+    const r = Members.resolve(t);
+    if (r.error) return { msg: r.error, sims: [] };
+    if (r.memberId) return null;
+    const used = S().incomes.filter(x => !x.memberId && x.name === t).length, sims = EntryCheck.similar(t);
+    const msg = I18N.t('교적에 없는 이름입니다: {0}').replace('{0}', t) + (sims.length ? ' — ' + I18N.t('혹시 이 분인가요?') : used ? ' — ' + I18N.t('전에 교적외로 {0}번 입력된 이름입니다.').replace('{0}', used) : ' — ' + I18N.t('처음 입력하는 이름입니다. 이름을 확인해 주세요.'));
+    return { msg, sims, used };
+  },
+  median(a) { a = [...a].sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : 0; },
+  /** 저장 전 확인 → 알림 문구 목록 [[field, msg]] */
+  checkRec(rec, isIn) {
+    const out = [], list = isIn ? S().incomes : S().expenses, a = Number(rec.amount) || 0;
+    if (rec.date && rec.date > today()) out.push(['date', I18N.t('오늘 이후 날짜입니다 ({0}).').replace('{0}', fmtD(rec.date))]);
+    const who = r => (isIn ? (r.memberId ? 'm:' + r.memberId : 'n:' + (r.name || '')) : 'p:' + (r.payee || ''));
+    const me = who(rec), named = isIn ? !!(rec.memberId || (rec.name && !DonorFix.isAnon(rec.name))) : !!rec.payee;
+    if (named && list.some(r => r.date === rec.date && r.itemId === rec.itemId && Number(r.amount) === a && who(r) === me))
+      out.push(['amount', I18N.t('같은 날 같은 {0}·같은 항목·같은 금액이 이미 있습니다. 두 번 입력하지 않았는지 확인해 주세요.').replace('{0}', I18N.t(isIn ? '헌금자' : '지급처'))]);
+    if (named) {
+      const past = list.filter(r => r.itemId === rec.itemId && who(r) === me).slice(-20).map(r => Number(r.amount) || 0).filter(Boolean);
+      const med = EntryCheck.median(past);
+      if (past.length >= 2 && med && (a >= med * 10 || a * 10 <= med)) out.push(['amount', I18N.t('평소 금액({0}원)과 크게 다릅니다. 0을 더 누르거나 덜 누르지 않았는지 확인해 주세요.').replace('{0}', won(med))]);
+    }
+    const all = list.filter(r => r.itemId === rec.itemId).slice(-300).map(r => Number(r.amount) || 0).filter(Boolean), im = EntryCheck.median(all);
+    if (!out.some(x => x[0] === 'amount') && all.length >= 10 && im && a >= im * 20 && (!isKR() || a >= 1000000)) out.push(['amount', I18N.t('이 항목의 보통 금액({0}원)보다 아주 큽니다. 금액을 확인해 주세요.').replace('{0}', won(im))]);
+    if (isKR() && isIn && a) {
+      if (a < 1000) out.push(['amount', I18N.t('1,000원보다 적은 금액입니다. 금액을 확인해 주세요.')]);
+      else if (a % 100) out.push(['amount', I18N.t('끝자리가 100원 단위가 아닙니다. 금액을 확인해 주세요.')]);
+    }
+    return out;
+  },
+  /** 입력 칸 아래 알림 줄 */
+  msgBox(form) { let b = $('.ec-msg', form.parentElement); if (!b) { b = document.createElement('div'); b.className = 'ec-msg'; b.setAttribute('role', 'alert'); form.insertAdjacentElement('afterend', b); } return b; },
+  clear(form) { const b = $('.ec-msg', form.parentElement); if (b) { b.innerHTML = ''; b.hidden = true; } },
+  show(form, html) { const b = EntryCheck.msgBox(form); b.innerHTML = html; b.hidden = false; },
+  /** 수입·지출 입력 칸에 붙이기 */
+  attach(form, isIn) {
+    form._ecOk = '';
+    const sig = rec => JSON.stringify([rec.date, rec.itemId, rec.amount, rec.memberId || rec.name || rec.payee || '']);
+    form.addEventListener('input', e => { if (e.target.name !== 'amount' || !form._ecOk) EntryCheck.clear(form); form._ecOk = ''; });
+    if (isIn && form.donor) {
+      form.donor.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' || e.isComposing) return;
+        e.preventDefault();
+        setTimeout(() => {
+          const r = EntryCheck.checkName(form.donor.value);
+          if (r) {
+            EntryCheck.beep(r.sims.length || !r.used ? 'warn' : 'soft');
+            EntryCheck.show(form, `<b>🔔 ${esc(r.msg)}</b> ${r.sims.map(n => `<button type="button" class="btn sm" data-sim="${esc(n)}">${esc(n)}</button>`).join(' ')}
+              <span class="hint">${esc(I18N.t('맞는 이름이면 그대로 금액을 입력하세요.'))}</span>`);
+            $$('[data-sim]', form.parentElement).forEach(bt => bt.onclick = () => { form.donor.value = bt.dataset.sim; EntryCheck.clear(form); form.amount.focus(); });
+            form._ecName = form.donor.value.trim();
+          } else EntryCheck.clear(form);
+          form.amount.focus();
+        }, 0);
+      });
+    }
+    /** submit 처리 앞에서 부름: true면 저장 진행 */
+    form._ecPass = rec => {
+      const w = EntryCheck.checkRec(rec, isIn);
+      if (isIn && !rec.memberId && form._ecName !== (rec.name || '').trim()) { const r = EntryCheck.checkName(rec.name); if (r && (r.sims.length || !r.used)) w.unshift(['donor', r.msg + (r.sims.length ? ' ' + r.sims.join(', ') : '')]); }
+      if (!w.length) { EntryCheck.clear(form); form._ecOk = ''; form._ecName = ''; return true; }
+      const s = sig(rec);
+      if (form._ecOk === s) { form._ecOk = ''; form._ecName = ''; EntryCheck.clear(form); return true; } // 확인하고 한 번 더 Enter
+      form._ecOk = s; EntryCheck.beep('warn');
+      EntryCheck.show(form, `<b>🔔 ${esc(I18N.t('확인해 주세요'))}</b><ul>${w.map(([, m]) => `<li>${esc(m)}</li>`).join('')}</ul><span class="hint">${esc(I18N.t('맞으면 Enter(추가)를 한 번 더 누르면 그대로 저장됩니다.'))}</span>`);
+      const f = form[w[0][0]]; if (f && f.focus) f.focus();
+      return false;
+    };
+  },
+  toggleHtml() { return `<label class="chk ec-tog" title="${esc(I18N.t('교적에 없는 이름이나 이상한 금액을 입력하면 소리로 알려 줍니다'))}"><input type="checkbox" class="ec-on" ${EntryCheck.on() ? 'checked' : ''}> 🔔 확인 알림음</label>`; },
+  bindToggle(root) { $$('.ec-on', root).forEach(c => c.onchange = () => { EntryCheck.set(c.checked); if (c.checked) EntryCheck.beep('soft'); }); },
 };
 
 </script>
