@@ -15477,12 +15477,15 @@ Views.stats = el => {
       controls = `<label>회계연도 <select id="stY">${FY.opts(st.y)}</select></label><label>단기 <select id="stM">${Array.from({ length: 12 }, (_, i) => opt(FY.mn(i), FY.mn(i) + '월', st.m)).join('')}</select></label>`;
       const cy = FY.ym(st.y, (st.m - FY.sm() + 12) % 12)[0], [f, t] = monthRange(cy, st.m);
       const nw = weeksInMonth(cy, st.m), W = Array.from({ length: nw }, (_, i) => i + 1), wr = W.map(k => weekRange(f, t, k));
+      const SUN = isCorp() ? '일요일' : '주일', sunOf = k => (parseDate(wr[k - 1][0]).getDay() === 0 ? wr[k - 1][0] : null), md = d => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`;
+      const hd = k => (sunOf(k) ? `${k}주 (${md(sunOf(k))} ${SUN})` : `${k}주 (${Number(wr[k - 1][0].slice(8))}~${Number(wr[k - 1][1].slice(8))}일)`);
       const build = (list, items, nameF, catF) => items.map(it => { const v = W.map(() => 0); list.filter(r => r.itemId === it.id).forEach(r => { v[weekOfMonth(r.date) - 1] += r.amount; }); return { id: it.id, cat: catF ? catF(it) : '', name: nameF(it), v, t: v.reduce((a, b) => a + b, 0) }; }).filter(r => r.t);
-      const wcols = (cat) => [...(cat ? [C('관', 'cat')] : []), C('항목', 'name'), ...W.map(w => CM(`${w}주(${Number(wr[w - 1][0].slice(8))}~${Number(wr[w - 1][1].slice(8))})`, r => r.v[w - 1])), CM('합계', r => r.t)];
+      const wcols = (cat) => [...(cat ? [C('관', 'cat')] : []), C('항목', 'name'), ...W.map(w => CM(hd(w), r => r.v[w - 1])), CM('합계', r => r.t)];
       const wfoot = (rows, cat) => ['합계', ...(cat ? [''] : []), ...W.map((_, i) => rows.reduce((a, r) => a + r.v[i], 0)), rows.reduce((a, r) => a + r.t, 0)];
       const ir = build(Fin.incomes(f, t), s.incomeItems, it => it.name), er = build(Fin.expenses(f, t), s.expenseItems, it => it.name, it => it.cat);
       tables = [{ title: '수입', cols: wcols(false), rows: ir, foot: wfoot(ir) }, { title: '지출', cols: wcols(true), rows: er, foot: wfoot(er, true) }];
       title = `${cy}년 ${st.m}월 주별 집계`;
+      tables.wsub = W.map(k => `${k}주 ${md(wr[k - 1][0])}~${md(wr[k - 1][1])}${sunOf(k) ? ` (${SUN} ${fmtD(sunOf(k))})` : ''}`).join(' · ');
       note = '주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.';
       break;
     }
@@ -15557,12 +15560,12 @@ Views.stats = el => {
   on('stUnit', 'onchange', e => { st.unit = e.target.value; Views.stats(el); });
   on('stY', 'onchange', e => { st.y = Number(e.target.value); Views.stats(el); });
   on('stM', 'onchange', e => { st.m = Number(e.target.value); Views.stats(el); });
-  const sub = ['weekly', 'monthly'].includes(st.tab) ? '' : `${fmtD(st.from)} ~ ${fmtD(st.to)}`;
+  const sub = st.tab === 'weekly' ? tables.wsub || '' : st.tab === 'monthly' ? '' : `${fmtD(st.from)} ~ ${fmtD(st.to)}`;
   on('stKind', 'onchange', e => { st.kind = e.target.value; st.ditem = ''; Views.stats(el); });
   on('stDItem', 'onchange', e => { st.ditem = e.target.value; Views.stats(el); });
   on('stPB', 'onchange', e => { st.pb = e.target.checked; });
   on('stX', 'onclick', () => ItemBook.xlsx(title, tables, sub));
-  $('#stP').onclick = () => (st.tab === 'itemdetail' ? ItemBook.print(title, tables, sub, st.pb) : printTables(title || '집계', tables, { sub, landscape: st.tab === 'monthly' || st.tab === 'byperson' }));
+  $('#stP').onclick = () => (st.tab === 'itemdetail' ? ItemBook.print(title, tables, sub, st.pb) : printTables(title || '집계', tables, { sub, landscape: ['monthly', 'byperson', 'weekly'].includes(st.tab) }));
   $('#stC').onclick = () => downloadCSV(title || '집계', st.tab === 'itemdetail' ? [...tables.map(t => Object.assign({}, t, { title: t.sub ? `${I18N.t(t.title)} — ${t.sub}` : t.title })), ...(tables.grand ? [{ title: tables.grand, cols: [], rows: [] }] : [])] : tables);
 };
 function personTables(rows, family) {
