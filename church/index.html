@@ -345,6 +345,9 @@ body.demo #saveInd{display:none}
 .yr-pick{font-weight:600;margin-left:6px}.yr-pick select{font-weight:600}
 
 .tbl-scroll .tbl tfoot td,.tbl-scroll .tbl tfoot th{position:sticky;bottom:0;z-index:1}
+.tbl tr.grp-h td{background:#eef4fb;color:#1f3b5c;padding-top:10px;border-top:2px solid var(--line2)}
+.tbl tr.grp-s td{background:#f7f9fc;border-bottom:2px solid var(--line2)}
+@media print{.tbl tr.grp-h td,.tbl tr.grp-s td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 </style>
 </head>
@@ -2978,6 +2981,10 @@ window.APP_EDITION = 'church';
 "내역":"Entries",
 "{0}건 · 합계 {1}원":"{0} entries · total {1}",
 "전체 합계: {0}개 항목 · {1}건 · {2}원":"Grand total: {0} items · {1} entries · {2}",
+"소계":"Subtotal",
+"날짜순 보기":"By date",
+"항목별 소계 보기":"By item with subtotals",
+"항목별 소계를 넣어 묶어 보거나, 날짜순으로 봅니다":"Group by item with subtotals, or view by date",
 "{0}년도":"FY {0}",
 "{0}년도 ({1})":"FY {0} ({1})",
 "{0}년 ({1})":"{0} ({1})",
@@ -5972,6 +5979,10 @@ window.APP_EDITION = 'church';
 "내역":"明细",
 "{0}건 · 합계 {1}원":"{0} 笔 · 合计 {1}",
 "전체 합계: {0}개 항목 · {1}건 · {2}원":"总计：{0} 个项目 · {1} 笔 · {2}",
+"소계":"小计",
+"날짜순 보기":"按日期查看",
+"항목별 소계 보기":"按项目小计查看",
+"항목별 소계를 넣어 묶어 보거나, 날짜순으로 봅니다":"按项目分组并显示小计，或按日期查看",
 "{0}년도":"{0}财年",
 "{0}년도 ({1})":"{0}财年({1})",
 "{0}년 ({1})":"{0}年({1})",
@@ -8966,6 +8977,10 @@ window.APP_EDITION = 'church';
 "내역":"明細",
 "{0}건 · 합계 {1}원":"{0}件 · 合計 {1}",
 "전체 합계: {0}개 항목 · {1}건 · {2}원":"総合計：{0}項目 · {1}件 · {2}円",
+"소계":"小計",
+"날짜순 보기":"日付順に表示",
+"항목별 소계 보기":"項目別小計で表示",
+"항목별 소계를 넣어 묶어 보거나, 날짜순으로 봅니다":"項目別に小計を入れてまとめるか、日付順で見ます",
 "{0}년도":"{0}年度",
 "{0}년도 ({1})":"{0}年度({1})",
 "{0}년 ({1})":"{0}年({1})",
@@ -11960,6 +11975,10 @@ window.APP_EDITION = 'church';
 "내역":"Registros",
 "{0}건 · 합계 {1}원":"{0} registros · total {1}",
 "전체 합계: {0}개 항목 · {1}건 · {2}원":"Total general: {0} partidas · {1} registros · {2}",
+"소계":"Subtotal",
+"날짜순 보기":"Por fecha",
+"항목별 소계 보기":"Por partida con subtotales",
+"항목별 소계를 넣어 묶어 보거나, 날짜순으로 봅니다":"Agrupar por partida con subtotales o ver por fecha",
 "{0}년도":"Ejercicio {0}",
 "{0}년도 ({1})":"Ejercicio {0} ({1})",
 "{0}년 ({1})":"{0} ({1})",
@@ -14388,7 +14407,7 @@ Views.fin = el => {
 /* ---------------- 수입/지출 기록 ---------------- */
 function ledgerView(kind) {
   const isIn = kind === 'in';
-  const st = { date: lastSunday(), item: '', method: '현금', from: lastSunday(), to: lastSunday(), fitem: '', q: '', fund: '', unit: '', proj: '', branch: '', corp: null, tag: '', ftag: '' };
+  const st = { date: lastSunday(), item: '', method: '현금', from: lastSunday(), to: lastSunday(), fitem: '', q: '', fund: '', unit: '', proj: '', branch: '', corp: null, tag: '', ftag: '', view: kind === 'out' ? 'item' : 'date' };
   const tk = isIn ? 'svc' : 'dept', tLabel = isIn ? '예배' : '부서';
   return el => {
     const corp = isCorp();
@@ -14429,6 +14448,7 @@ function ledgerView(kind) {
       <div class="toolbar">${periodBar(st)}
         <select id="lfItem">${isIn ? Fin.inOptions(st.fitem, true) : Fin.outOptions(st.fitem, true)}</select>
         ${corp ? '' : `<select id="lfTag">${opt('', isIn ? '전체 예배' : '전체 부서', st.ftag)}${tagList().map(n => opt(n, n, st.ftag)).join('')}</select>`}
+        <select id="lView" title="${esc(I18N.t('항목별 소계를 넣어 묶어 보거나, 날짜순으로 봅니다'))}">${opt('date', '날짜순 보기', st.view)}${opt('item', '항목별 소계 보기', st.view)}</select>
         <input type="search" id="lQ" placeholder="${isIn ? '헌금자·비고 검색' : '지급처·적요 검색'}" value="${esc(st.q)}">
         <span class="grow"></span>${isIn && !corp ? '<button class="btn" id="lCarry" title="회계연도 시작 때 넘어온 잔액(이월금)을 입력합니다">💼 이월금</button>' : ''}${isIn ? `${corp ? '' : '<button class="btn" id="lScan" title="헌금 봉투를 카메라로 찍으면 이름·항목·금액을 읽어 채웁니다">📷 봉투 찍기</button>'}<button class="btn" id="lBank" title="통장 거래내역 파일이나 입금 알림 문자로 계좌 입금 헌금을 한 번에 입력합니다">🏦 통장 입금</button>` : ''}${isIn && !corp ? DonorFix.btn() : ''}${isIn ? '<button class="btn" id="lNames">📄 헌금자 명단(주보용)</button><button class="btn" id="lImp" title="다른 프로그램·엑셀의 헌금 내역 가져오기">⤒ 가져오기</button>' : '<button class="btn" id="lImp" title="다른 프로그램·엑셀의 지출 내역 가져오기 (지난 해 자료도 한 해씩)">⤒ 가져오기</button>'}
         <button class="btn" id="lSlip" title="날짜마다 한 장씩 결재란이 있는 전표를 인쇄합니다">🧾 ${isIn ? '입금전표' : '출금전표'}</button><button class="btn" id="lByItem" title="${esc(I18N.t('이 기간의 내역을 항목별로 나누어 보고 인쇄·엑셀로 받습니다'))}">📑 항목별</button><button class="btn" id="lPrint">🖨 인쇄</button><button class="btn" id="lCsv">⤓ 엑셀(CSV)</button></div>
@@ -14448,7 +14468,9 @@ function ledgerView(kind) {
       const total = Fin.sum(rows);
       const by = {}; rows.forEach(r => { by[r.itemId] = (by[r.itemId] || 0) + r.amount; });
       $('#lSum').innerHTML = Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="chip">${esc(isIn ? Fin.inName(k) : Fin.outName(k))}<b>${won(v)}</b></span>`).join('') + `<span class="chip total">합계 ${rows.length}건<b>${won(total)}원</b></span>`;
-      $('#lTbl').innerHTML = tableHtml(cols, rows, { actions: true, rowNo: true, foot: cols.map((c, i) => (c.label === '금액' ? total : i === 0 ? '합계' : '')), empty: '해당 기간에 입력된 내역이 없습니다.' });
+      const groups = st.view === 'item' ? ledgerGroups(rows, isIn) : null;
+      $('#lTbl').innerHTML = tableHtml(cols, groups ? groups.flatMap(g => g.rows) : rows, { actions: true, rowNo: true, foot: cols.map((c, i) => (c.label === '금액' ? total : i === 0 ? '합계' : '')), empty: '해당 기간에 입력된 내역이 없습니다.' });
+      if (groups) ledgerSubtotals($('#lTbl'), cols, groups);
       $$('[data-p]', el).forEach(i => { i.value = st[i.dataset.p]; });
       $('#lStat').innerHTML = finStrip(st.date);
     };
@@ -14535,13 +14557,17 @@ function ledgerView(kind) {
     Appr.bindBar(el);
     bindPeriod(el, st, redraw);
     $('#lfItem').onchange = e => { st.fitem = e.target.value; redraw(); };
+    $('#lView').onchange = e => { st.view = e.target.value; redraw(); };
     if ($('#lfTag')) $('#lfTag').onchange = e => { st.ftag = e.target.value; redraw(); };
     $('#lQ').oninput = e => { st.q = e.target.value; redraw(); };
     const title = () => `${isIn ? '수입' : '지출'} 내역 (${fmtD(st.from)} ~ ${fmtD(st.to)})`;
-    $('#lPrint').onclick = () => { const rows = rowsNow(); printTables(title(), [{ cols, rows, foot: cols.map((c, i) => (c.label === '금액' ? Fin.sum(rows) : i === 0 ? '합계' : '')) }], { landscape: !isIn }); };
+    const groupTables = rows => { const T = ledgerGroups(rows, isIn).map(g => ({ title: g.title, sub: I18N.t('{0}건 · 합계 {1}원').replace('{0}', won(g.rows.length)).replace('{1}', won(g.sum)), cols, rows: g.rows, foot: cols.map((c, i) => (c.label === '금액' ? g.sum : i === 0 ? '소계' : '')) }));
+      T.grand = I18N.t('전체 합계: {0}개 항목 · {1}건 · {2}원').replace('{0}', T.length).replace('{1}', won(rows.length)).replace('{2}', won(Fin.sum(rows))); return T; };
+    $('#lPrint').onclick = () => { const rows = rowsNow(); if (st.view === 'item') return ItemBook.print(title(), groupTables(rows), '', false, !isIn); printTables(title(), [{ cols, rows, foot: cols.map((c, i) => (c.label === '금액' ? Fin.sum(rows) : i === 0 ? '합계' : '')) }], { landscape: !isIn }); };
     $('#lSlip').onclick = () => slipModal(kind, st.from, st.to, r => (!st.fitem || r.itemId === st.fitem) && (!st.ftag || r[tk] === st.ftag));
     $('#lByItem').onclick = () => { Views.stats.st = Object.assign(Views.stats.st || {}, { tab: 'itemdetail', kind: kind, from: st.from, to: st.to, ditem: st.fitem || '' }); if (Views.stats.st.pb === undefined) Views.stats.st.pb = true; location.hash = '#/stats'; };
-    $('#lCsv').onclick = () => downloadCSV(isIn ? '수입내역' : '지출내역', [{ cols, rows: rowsNow() }]);
+    $('#lCsv').onclick = () => { const rows = rowsNow(); if (st.view !== 'item') return downloadCSV(isIn ? '수입내역' : '지출내역', [{ cols, rows, foot: cols.map((c, i) => (c.label === '금액' ? Fin.sum(rows) : i === 0 ? '합계' : '')) }]);
+      const T = groupTables(rows); downloadCSV(isIn ? '수입내역_항목별' : '지출내역_항목별', [...T.map(t => Object.assign({}, t, { title: `${t.title} — ${t.sub}` })), { title: T.grand, cols: [], rows: [] }]); };
     if ($('#lDonor')) $('#lDonor').onclick = () => DonorFix.open(() => Views.income(el));
     if ($('#lCarry')) $('#lCarry').onclick = () => carryModal(() => redraw());
     if ($('#lScan')) $('#lScan').onclick = () => Scan.open(form);
@@ -15528,11 +15554,37 @@ const ItemBook = {
     if (sub) sheets[0].rows = [[I18N.t(title) + ' (' + sub + ')'], ...sheets[0].rows]; sheets[0].bold = [1, ...(sheets[0].bold || []).map(i => i + 1)];
     return Xlsx.download(I18N.t(title || '항목별 내역'), sheets, I18N.t('엑셀 파일을 저장했습니다. 항목마다 시트가 하나씩 들어 있습니다.'));
   },
-  print(title, tables, sub, pb) {
+  print(title, tables, sub, pb, landscape) {
     const html = (tables.grand ? `<p><b>${esc(tables.grand)}</b></p>` : '') + tables.map((t, i) => `<section${pb && i > 0 ? ' style="page-break-before:always;break-before:page"' : ''}>${t.title ? `<h3>${esc(I18N.t(t.title))}${t.sub ? ` <small>${esc(t.sub)}</small>` : ''}</h3>` : ''}${tableHtml(t.cols, t.rows, { rowNo: true, foot: t.foot, empty: '자료 없음' })}</section>`).join('');
-    printHtml(title, html, { sub });
+    printHtml(title, html, { sub, landscape: !!landscape });
   }
 };
+
+/* ---------------- 수입·지출 기록: 항목별 소계 보기 ---------------- */
+/** 기록을 항목(기초항목 순서)별로 묶고, 묶음 안은 날짜순 */
+function ledgerGroups(rows, isIn) {
+  const items = isIn ? S().incomeItems : S().expenseItems, order = new Map(items.map((it, i) => [it.id, i]));
+  const by = new Map();
+  rows.forEach(r => { if (!by.has(r.itemId)) by.set(r.itemId, []); by.get(r.itemId).push(r); });
+  return [...by.entries()].sort((a, b) => (order.get(a[0]) ?? 9999) - (order.get(b[0]) ?? 9999)).map(([id, l]) => {
+    l.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+    const it = items.find(x => x.id === id);
+    return { id, title: `${!isIn && it && it.cat ? it.cat + ' · ' : ''}${isIn ? Fin.inName(id) : Fin.outName(id)}`, rows: l, sum: Fin.sum(l) };
+  });
+}
+/** 그려진 표에 항목 머리줄과 소계 줄 끼워 넣기 */
+function ledgerSubtotals(box, cols, groups) {
+  const tb = box.querySelector('tbody'); if (!tb) return;
+  const ncol = tb.querySelector('tr') ? tb.querySelector('tr').children.length : cols.length + 2, mi = cols.findIndex(c => c.label === '금액');
+  for (const g of groups) {
+    const first = tb.querySelector(`tr[data-id="${CSS.escape(g.rows[0].id)}"]`), last = tb.querySelector(`tr[data-id="${CSS.escape(g.rows[g.rows.length - 1].id)}"]`);
+    if (!first || !last) continue;
+    first.insertAdjacentHTML('beforebegin', `<tr class="grp-h"><td colspan="${ncol}"><b class="nt">${esc(g.title)}</b> <span class="sub nv">${esc(I18N.t('{0}건 · 합계 {1}원').replace('{0}', won(g.rows.length)).replace('{1}', won(g.sum)))}</span></td></tr>`);
+    const tds = ['<td></td>', ...cols.map((c, i) => (i === 0 ? `<td><b>${esc(I18N.t('소계'))}</b> <span class="nv">${esc(I18N.t('{0}건').replace('{0}', won(g.rows.length)))}</span></td>` : i === mi ? `<td class="num"><b>${won(g.sum)}</b></td>` : '<td></td>'))];
+    while (tds.length < ncol) tds.push('<td></td>');
+    last.insertAdjacentHTML('afterend', `<tr class="grp-s">${tds.join('')}</tr>`);
+  }
+}
 
 </script>
 <script>
