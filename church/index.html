@@ -2794,6 +2794,27 @@ window.APP_EDITION = 'church';
 "기획재정부 지정·고시를 받은 법인은 지정일이 속한 해의 1월 1일부터 6년간만 기부금영수증을 발급할 수 있습니다(법인세법 시행령 제39조). 예: 2026년 12월 30일 지정 → 2026.01.01 ~ 2031.12.31. 지정일을 넣으면 발급기간이 자동으로 채워지며, 이 기간 밖의 기부금은 영수증에서 빠집니다.":"Corporations designated by the Ministry of Economy and Finance may issue donation receipts only for 6 years from January 1 of the designation year (Enforcement Decree of the Corporate Tax Act, Art. 39). E.g. designated on 2026-12-30 → 2026.01.01 ~ 2031.12.31. Entering the designation date fills in the period automatically; donations outside it are left off receipts.",
 "종교 보급 목적으로 허가받은 법인처럼 지정 없이 발급하는 법인은 발급 근거에서 [지정 없이 발급]을 고르세요. 지정일·발급기간은 쓰지 않습니다.":"Corporations that issue receipts without designation, such as those licensed for religious purposes, should choose [Issued without designation] as the basis. The designation date and period are not used.",
 "근거법령과 기부금 유형·코드는 지금까지 발급한 영수증과 똑같이 맞추고, 애매하면 세무사에게 확인하세요.":"Match the legal basis and the donation type/code exactly to the receipts issued so far, and check with a tax accountant if unsure.",
+"저장할까요?":"Shall I save?",
+"⏱ 속도 측정":"⏱ Speed test",
+"Ollama가 켜져 있지 않습니다. 먼저 [연결 확인]을 눌러 주세요.":"Ollama is not running. Please click [Check connection] first.",
+"⏱ 측정 중입니다… (처음에는 AI를 메모리에 올리느라 시간이 더 걸립니다)":"⏱ Measuring… (the first run takes longer while the AI loads into memory)",
+"⏱ 한 번 대답에 {0}초 · 초당 {1}토큰 · {2}. {3}":"⏱ {0} s per answer · {1} tokens/s · {2}. {3}",
+"그래픽카드 사용":"using the graphics card",
+"그래픽카드 일부 사용 (메모리 부족)":"partly using the graphics card (not enough memory)",
+"그래픽카드 없이 CPU로 실행":"running on CPU without a graphics card",
+"확인 못 함":"unknown",
+"이 PC에 잘 맞습니다.":"A good fit for this PC.",
+"조금 느립니다. 더 작은 모델(gemma3:4b)을 권합니다.":"A little slow. A smaller model (gemma3:4b) is recommended.",
+"쓸 만합니다. 대부분의 입력은 AI 없이 바로 처리되고, 필요할 때만 AI를 씁니다.":"Usable. Most input is handled instantly without AI; AI is used only when needed.",
+"이 PC에서는 AI가 느립니다. 대화형 입력을 끄고 [하나씩 묻기]를 쓰셔도 됩니다.":"AI is slow on this PC. You may turn off conversational input and use [Ask one by one].",
+"이 PC에는 무겁습니다. 더 작은 모델(gemma3:1b)을 권합니다.":"Too heavy for this PC. A smaller model (gemma3:1b) is recommended.",
+"측정하지 못했습니다. 모델 이름과 Ollama가 켜져 있는지 확인해 주세요.":"Could not measure. Please check the model name and that Ollama is running.",
+"명령 프롬프트를 열고 모델을 내려받습니다. 그래픽카드 메모리 16GB 이상: ollama pull gemma3:12b · NVIDIA 그래픽카드 8GB급(RTX 4060·5060 등): ollama pull gemma3:4b · 그래픽카드가 없거나 약한 PC: ollama pull gemma3:1b. 설치한 뒤 [⏱ 속도 측정]을 누르면 이 PC에 맞는지 알려 드립니다.":"Open Command Prompt and download a model. Graphics memory 16GB or more: ollama pull gemma3:12b · NVIDIA 8GB class (RTX 4060/5060 etc.): ollama pull gemma3:4b · No or weak graphics card: ollama pull gemma3:1b. After installing, click [⏱ Speed test] to see whether it suits this PC.",
+"반응 빠르기":"Response speed",
+"빠르게 (말 끝나고 0.5초)":"Fast (0.5 s after you stop)",
+"보통 (0.8초)":"Normal (0.8 s)",
+"천천히 (1.2초 · 말을 자주 멈추는 분)":"Slow (1.2 s · for people who pause often)",
+"받아쓰기 반응 빠르기를 바꿨습니다.":"Transcription response speed changed.",
 "국가별 양식":"Country forms",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"Set the registration number name, date format, receipt wording, and annual checklist to fit this country's system. Blank fields use the grey default. Text you enter is printed exactly as written (not translated), so write legally required wording in the local language.",
 "단체 등록번호 이름":"Registration number label",
@@ -5669,6 +5690,27 @@ window.APP_EDITION = 'church';
 "기획재정부 지정·고시를 받은 법인은 지정일이 속한 해의 1월 1일부터 6년간만 기부금영수증을 발급할 수 있습니다(법인세법 시행령 제39조). 예: 2026년 12월 30일 지정 → 2026.01.01 ~ 2031.12.31. 지정일을 넣으면 발급기간이 자동으로 채워지며, 이 기간 밖의 기부금은 영수증에서 빠집니다.":"经企划财政部指定·公告的法人，只能在指定日所在年度 1 月 1 日起 6 年内开具捐款收据（《法人税法施行令》第 39 条）。例：2026 年 12 月 30 日指定 → 2026.01.01 ~ 2031.12.31。输入指定日后会自动填入开具期间，期间外的捐款不列入收据。",
 "종교 보급 목적으로 허가받은 법인처럼 지정 없이 발급하는 법인은 발급 근거에서 [지정 없이 발급]을 고르세요. 지정일·발급기간은 쓰지 않습니다.":"像以传教为目的获批的法人这样无需指定即可开具的法人，请在开具依据中选择［无需指定即可开具］。不使用指定日和开具期间。",
 "근거법령과 기부금 유형·코드는 지금까지 발급한 영수증과 똑같이 맞추고, 애매하면 세무사에게 확인하세요.":"依据法令和捐款类型·代码请与以往开具的收据完全一致，如有疑问请向税务师确认。",
+"저장할까요?":"要保存吗？",
+"⏱ 속도 측정":"⏱ 速度测试",
+"Ollama가 켜져 있지 않습니다. 먼저 [연결 확인]을 눌러 주세요.":"Ollama 未运行。请先点击［检查连接］。",
+"⏱ 측정 중입니다… (처음에는 AI를 메모리에 올리느라 시간이 더 걸립니다)":"⏱ 正在测试…（第一次需要把 AI 载入内存，会更久）",
+"⏱ 한 번 대답에 {0}초 · 초당 {1}토큰 · {2}. {3}":"⏱ 每次回答 {0} 秒 · 每秒 {1} 个词元 · {2}。{3}",
+"그래픽카드 사용":"使用显卡",
+"그래픽카드 일부 사용 (메모리 부족)":"部分使用显卡（显存不足）",
+"그래픽카드 없이 CPU로 실행":"不用显卡，在 CPU 上运行",
+"확인 못 함":"无法确认",
+"이 PC에 잘 맞습니다.":"很适合这台电脑。",
+"조금 느립니다. 더 작은 모델(gemma3:4b)을 권합니다.":"有点慢。建议使用更小的模型（gemma3:4b）。",
+"쓸 만합니다. 대부분의 입력은 AI 없이 바로 처리되고, 필요할 때만 AI를 씁니다.":"可以使用。大部分输入无需 AI 即可立即处理，只在需要时使用 AI。",
+"이 PC에서는 AI가 느립니다. 대화형 입력을 끄고 [하나씩 묻기]를 쓰셔도 됩니다.":"这台电脑上 AI 较慢。可以关闭对话式输入，改用［逐项询问］。",
+"이 PC에는 무겁습니다. 더 작은 모델(gemma3:1b)을 권합니다.":"对这台电脑来说太重。建议使用更小的模型（gemma3:1b）。",
+"측정하지 못했습니다. 모델 이름과 Ollama가 켜져 있는지 확인해 주세요.":"无法测试。请确认模型名称以及 Ollama 是否在运行。",
+"명령 프롬프트를 열고 모델을 내려받습니다. 그래픽카드 메모리 16GB 이상: ollama pull gemma3:12b · NVIDIA 그래픽카드 8GB급(RTX 4060·5060 등): ollama pull gemma3:4b · 그래픽카드가 없거나 약한 PC: ollama pull gemma3:1b. 설치한 뒤 [⏱ 속도 측정]을 누르면 이 PC에 맞는지 알려 드립니다.":"打开命令提示符下载模型。显存 16GB 以上：ollama pull gemma3:12b · NVIDIA 8GB 级（RTX 4060·5060 等）：ollama pull gemma3:4b · 没有或较弱的显卡：ollama pull gemma3:1b。安装后点击［⏱ 速度测试］即可知道是否适合这台电脑。",
+"반응 빠르기":"反应速度",
+"빠르게 (말 끝나고 0.5초)":"快（说完后 0.5 秒）",
+"보통 (0.8초)":"普通（0.8 秒）",
+"천천히 (1.2초 · 말을 자주 멈추는 분)":"慢（1.2 秒 · 适合说话常停顿的人）",
+"받아쓰기 반응 빠르기를 바꿨습니다.":"已更改转写反应速度。",
 "국가별 양식":"国家/地区表单",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"按本国制度设置登记号名称、日期格式、捐款收据文字和年度检查项目。空白处使用灰色默认值。自行填写的文字不翻译、按原样打印,因此当地法律规定的文字请用当地语言填写。",
 "단체 등록번호 이름":"登记号名称",
@@ -8544,6 +8586,27 @@ window.APP_EDITION = 'church';
 "기획재정부 지정·고시를 받은 법인은 지정일이 속한 해의 1월 1일부터 6년간만 기부금영수증을 발급할 수 있습니다(법인세법 시행령 제39조). 예: 2026년 12월 30일 지정 → 2026.01.01 ~ 2031.12.31. 지정일을 넣으면 발급기간이 자동으로 채워지며, 이 기간 밖의 기부금은 영수증에서 빠집니다.":"企画財政部の指定・告示を受けた法人は、指定日が属する年の1月1日から6年間だけ寄付金領収書を発行できます（法人税法施行令第39条）。例：2026年12月30日指定 → 2026.01.01〜2031.12.31。指定日を入れると発行期間が自動で入り、期間外の寄付金は領収書から除かれます。",
 "종교 보급 목적으로 허가받은 법인처럼 지정 없이 발급하는 법인은 발급 근거에서 [지정 없이 발급]을 고르세요. 지정일·발급기간은 쓰지 않습니다.":"宗教普及目的で許可を受けた法人のように指定なしで発行する法人は、発行根拠で［指定なしで発行］を選んでください。指定日・発行期間は使いません。",
 "근거법령과 기부금 유형·코드는 지금까지 발급한 영수증과 똑같이 맞추고, 애매하면 세무사에게 확인하세요.":"根拠法令と寄付金の種類・コードはこれまで発行した領収書とまったく同じにし、不明な場合は税理士に確認してください。",
+"저장할까요?":"保存しますか？",
+"⏱ 속도 측정":"⏱ 速度測定",
+"Ollama가 켜져 있지 않습니다. 먼저 [연결 확인]을 눌러 주세요.":"Ollama が起動していません。先に［接続確認］を押してください。",
+"⏱ 측정 중입니다… (처음에는 AI를 메모리에 올리느라 시간이 더 걸립니다)":"⏱ 測定中です…（初回は AI をメモリに読み込むため時間がかかります）",
+"⏱ 한 번 대답에 {0}초 · 초당 {1}토큰 · {2}. {3}":"⏱ 1回の回答に {0}秒 · 毎秒 {1}トークン · {2}。{3}",
+"그래픽카드 사용":"グラフィックカード使用",
+"그래픽카드 일부 사용 (메모리 부족)":"グラフィックカードを一部使用（メモリ不足）",
+"그래픽카드 없이 CPU로 실행":"グラフィックカードなしで CPU で実行",
+"확인 못 함":"確認できません",
+"이 PC에 잘 맞습니다.":"この PC によく合っています。",
+"조금 느립니다. 더 작은 모델(gemma3:4b)을 권합니다.":"少し遅いです。より小さいモデル（gemma3:4b）をおすすめします。",
+"쓸 만합니다. 대부분의 입력은 AI 없이 바로 처리되고, 필요할 때만 AI를 씁니다.":"使えます。ほとんどの入力は AI なしですぐ処理され、必要なときだけ AI を使います。",
+"이 PC에서는 AI가 느립니다. 대화형 입력을 끄고 [하나씩 묻기]를 쓰셔도 됩니다.":"この PC では AI が遅いです。対話型入力をオフにして［一つずつ質問］を使っても構いません。",
+"이 PC에는 무겁습니다. 더 작은 모델(gemma3:1b)을 권합니다.":"この PC には重すぎます。より小さいモデル（gemma3:1b）をおすすめします。",
+"측정하지 못했습니다. 모델 이름과 Ollama가 켜져 있는지 확인해 주세요.":"測定できませんでした。モデル名と Ollama が起動しているか確認してください。",
+"명령 프롬프트를 열고 모델을 내려받습니다. 그래픽카드 메모리 16GB 이상: ollama pull gemma3:12b · NVIDIA 그래픽카드 8GB급(RTX 4060·5060 등): ollama pull gemma3:4b · 그래픽카드가 없거나 약한 PC: ollama pull gemma3:1b. 설치한 뒤 [⏱ 속도 측정]을 누르면 이 PC에 맞는지 알려 드립니다.":"コマンドプロンプトを開いてモデルをダウンロードします。グラフィックメモリ16GB以上：ollama pull gemma3:12b · NVIDIA 8GB級（RTX 4060・5060など）：ollama pull gemma3:4b · グラフィックカードがない・弱い PC：ollama pull gemma3:1b。インストール後［⏱ 速度測定］を押すと、この PC に合うかお知らせします。",
+"반응 빠르기":"反応の速さ",
+"빠르게 (말 끝나고 0.5초)":"速く（話し終えて0.5秒）",
+"보통 (0.8초)":"ふつう（0.8秒）",
+"천천히 (1.2초 · 말을 자주 멈추는 분)":"ゆっくり（1.2秒 · よく間をあける方）",
+"받아쓰기 반응 빠르기를 바꿨습니다.":"書き取りの反応の速さを変えました。",
 "국가별 양식":"国別様式",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"この国の制度に合わせて、登録番号の名称、日付の表記、寄付受領書の文言、年間チェック項目を決めます。空欄は薄い文字の既定値を使います。直接入力した文言は翻訳されずそのまま印刷されるため、現地の法令が定める文言は現地の言語で入力してください。",
 "단체 등록번호 이름":"登録番号の名称",
@@ -11419,6 +11482,27 @@ window.APP_EDITION = 'church';
 "기획재정부 지정·고시를 받은 법인은 지정일이 속한 해의 1월 1일부터 6년간만 기부금영수증을 발급할 수 있습니다(법인세법 시행령 제39조). 예: 2026년 12월 30일 지정 → 2026.01.01 ~ 2031.12.31. 지정일을 넣으면 발급기간이 자동으로 채워지며, 이 기간 밖의 기부금은 영수증에서 빠집니다.":"Las entidades designadas por el Ministerio de Economía y Finanzas solo pueden emitir recibos durante 6 años desde el 1 de enero del año de designación (Decreto del Impuesto de Sociedades, art. 39). P. ej.: designada el 2026-12-30 → 2026.01.01 ~ 2031.12.31. Al introducir la fecha se rellena el período; las donaciones fuera de él no se incluyen.",
 "종교 보급 목적으로 허가받은 법인처럼 지정 없이 발급하는 법인은 발급 근거에서 [지정 없이 발급]을 고르세요. 지정일·발급기간은 쓰지 않습니다.":"Las entidades que emiten sin designación, como las autorizadas con fines religiosos, deben elegir [Emisión sin designación]. No se usan la fecha ni el período de designación.",
 "근거법령과 기부금 유형·코드는 지금까지 발급한 영수증과 똑같이 맞추고, 애매하면 세무사에게 확인하세요.":"Haga coincidir la base legal y el tipo/código con los recibos emitidos hasta ahora y consulte a un asesor fiscal si tiene dudas.",
+"저장할까요?":"¿Lo guardo?",
+"⏱ 속도 측정":"⏱ Prueba de velocidad",
+"Ollama가 켜져 있지 않습니다. 먼저 [연결 확인]을 눌러 주세요.":"Ollama no está en marcha. Pulse primero [Comprobar conexión].",
+"⏱ 측정 중입니다… (처음에는 AI를 메모리에 올리느라 시간이 더 걸립니다)":"⏱ Midiendo… (la primera vez tarda más mientras la IA se carga en memoria)",
+"⏱ 한 번 대답에 {0}초 · 초당 {1}토큰 · {2}. {3}":"⏱ {0} s por respuesta · {1} tokens/s · {2}. {3}",
+"그래픽카드 사용":"usa la tarjeta gráfica",
+"그래픽카드 일부 사용 (메모리 부족)":"usa parcialmente la tarjeta gráfica (memoria insuficiente)",
+"그래픽카드 없이 CPU로 실행":"se ejecuta en la CPU sin tarjeta gráfica",
+"확인 못 함":"desconocido",
+"이 PC에 잘 맞습니다.":"Va bien en este equipo.",
+"조금 느립니다. 더 작은 모델(gemma3:4b)을 권합니다.":"Algo lento. Se recomienda un modelo más pequeño (gemma3:4b).",
+"쓸 만합니다. 대부분의 입력은 AI 없이 바로 처리되고, 필요할 때만 AI를 씁니다.":"Utilizable. La mayoría de las entradas se procesan al instante sin IA; la IA solo se usa cuando hace falta.",
+"이 PC에서는 AI가 느립니다. 대화형 입력을 끄고 [하나씩 묻기]를 쓰셔도 됩니다.":"La IA es lenta en este equipo. Puede desactivar la entrada conversacional y usar [Preguntar uno por uno].",
+"이 PC에는 무겁습니다. 더 작은 모델(gemma3:1b)을 권합니다.":"Demasiado pesado para este equipo. Se recomienda un modelo más pequeño (gemma3:1b).",
+"측정하지 못했습니다. 모델 이름과 Ollama가 켜져 있는지 확인해 주세요.":"No se pudo medir. Compruebe el nombre del modelo y que Ollama esté en marcha.",
+"명령 프롬프트를 열고 모델을 내려받습니다. 그래픽카드 메모리 16GB 이상: ollama pull gemma3:12b · NVIDIA 그래픽카드 8GB급(RTX 4060·5060 등): ollama pull gemma3:4b · 그래픽카드가 없거나 약한 PC: ollama pull gemma3:1b. 설치한 뒤 [⏱ 속도 측정]을 누르면 이 PC에 맞는지 알려 드립니다.":"Abra el Símbolo del sistema y descargue un modelo. Memoria gráfica de 16 GB o más: ollama pull gemma3:12b · NVIDIA de 8 GB (RTX 4060/5060, etc.): ollama pull gemma3:4b · Sin tarjeta gráfica o débil: ollama pull gemma3:1b. Después pulse [⏱ Prueba de velocidad] para ver si se adapta a este equipo.",
+"반응 빠르기":"Velocidad de respuesta",
+"빠르게 (말 끝나고 0.5초)":"Rápida (0,5 s tras terminar)",
+"보통 (0.8초)":"Normal (0,8 s)",
+"천천히 (1.2초 · 말을 자주 멈추는 분)":"Lenta (1,2 s · para quien hace pausas a menudo)",
+"받아쓰기 반응 빠르기를 바꿨습니다.":"Se cambió la velocidad de respuesta de la transcripción.",
 "국가별 양식":"Formularios del país",
 "이 나라의 제도에 맞게 등록번호 이름, 날짜 표기, 후원 영수증 문구, 연간 점검 항목을 정합니다. 빈칸은 흐린 글씨의 기본값을 씁니다. 직접 적은 문구는 번역하지 않고 적은 그대로 인쇄되므로, 현지 법령이 정한 문구는 현지 언어로 적으세요.":"Defina el nombre del número de registro, el formato de fecha, el texto del recibo y la lista anual según el sistema de este país. Los campos vacíos usan el valor gris por defecto. Lo que escriba se imprime tal cual (sin traducir), así que escriba en el idioma local el texto exigido por la ley.",
 "단체 등록번호 이름":"Nombre del número de registro",
@@ -17746,7 +17830,8 @@ const Voice = {
       <h4 style="margin:0 0 6px">🎧 이 PC에 설치한 받아쓰기 AI (Whisper)</h4>
       <p class="hint" style="margin:0 0 8px">무료 받아쓰기 AI(whisper.cpp)를 이 PC에 설치하면 크롬 기기 안 인식보다 한국어를 훨씬 정확하게 받아 적습니다. 말소리는 이 PC 안의 AI에게만 전달되고 외부로 나가지 않습니다. 이 설정은 이 PC에만 저장되며, 설치하지 않은 PC는 지금처럼 동작합니다.</p>
       <div class="toolbar" style="flex-wrap:wrap;gap:8px"><label>주소 <input id="whUrl" value="${esc(c.url)}" style="width:200px"></label><button class="btn sm" type="button" id="whTest">연결 확인</button>
-        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="whOn" ${c.on ? 'checked' : ''}> 이 PC의 받아쓰기 AI로 듣기</label></div>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="whOn" ${c.on ? 'checked' : ''}> 이 PC의 받아쓰기 AI로 듣기</label>
+        <label>반응 빠르기 <select id="whPause">${[[500, '빠르게 (말 끝나고 0.5초)'], [800, '보통 (0.8초)'], [1200, '천천히 (1.2초 · 말을 자주 멈추는 분)']].map(([v, l]) => `<option value="${v}" ${Whisper.pause() === v ? 'selected' : ''}>${esc(I18N.t(l))}</option>`).join('')}</select></label></div>
       <p class="hint" id="whSt" style="margin:6px 0"></p>
       <details><summary>설치 방법 (처음 한 번)</summary><ol class="hint" style="margin:6px 0 0 18px;padding:0">
         <li>github.com/ggml-org/whisper.cpp 의 Releases에서 whisper-bin-x64.zip을 내려받아 C:\whisper 폴더에 압축을 풉니다. (NVIDIA 그래픽카드가 있으면 이름에 cublas가 들어간 파일)</li>
@@ -17757,6 +17842,7 @@ const Voice = {
   },
   bindWh(el) {
     const u = $('#whUrl', el), on = $('#whOn', el), st = $('#whSt', el), tb = $('#whTest', el); if (!u) return;
+    const wp = $('#whPause', el); if (wp) wp.onchange = () => { Whisper.setCfg({ pause: Number(wp.value) }); toast(I18N.t('받아쓰기 반응 빠르기를 바꿨습니다.')); };
     const show = (t, err) => { st.textContent = I18N.t(t); st.className = err ? 'err-s' : 'hint'; };
     const test = async quiet => {
       if (!Whisper.safe(u.value.trim())) return show('보안을 위해 이 PC 주소(localhost 또는 127.0.0.1)만 쓸 수 있습니다.', true);
@@ -17838,11 +17924,31 @@ const LLM = {
       LLM.at = Date.now();
       try { LLM.st = (await LLM.models()).includes(c.model) ? 'ok' : 'nomodel'; } catch (_) { LLM.st = 'down'; }
     }
+    if (LLM.st === 'ok') LLM.warm();
     return LLM.st === 'ok';
+  },
+  /** 미리 깨워 두기: 모델을 메모리에 올려 첫 대답이 늦지 않게 (5분에 한 번만, 기다리지 않음) */
+  warm() {
+    const c = LLM.cfg(); if (!c.on || !c.model || Date.now() - (LLM.warmAt || 0) < 300000) return;
+    LLM.warmAt = Date.now();
+    LLM.req('/api/generate', { model: c.model, prompt: '', keep_alive: '30m' }, 120000).catch(() => { LLM.warmAt = 0; });
+  },
+  /** 속도 측정: 짧은 질문 하나로 응답 시간·초당 글자 수·그래픽카드 사용 여부 */
+  async bench() {
+    const t0 = Date.now();
+    const j = await LLM.req('/api/chat', { model: LLM.cfg().model, stream: false, keep_alive: '30m', format: { type: 'object', properties: { name: { type: 'string' } }, required: ['name'] },
+      messages: [{ role: 'user', content: '"이름은 홍길동이고 집사입니다"에서 이름만 JSON으로 답하세요.' }], options: { temperature: 0, num_ctx: 1024, num_predict: 40 } }, 180000);
+    const ms = Date.now() - t0, tps = j.eval_count && j.eval_duration ? j.eval_count / (j.eval_duration / 1e9) : 0;
+    let gpu = null;
+    try { const ps = await LLM.req('/api/ps', null, 4000); const m = (ps.models || []).find(x => (x.name || x.model) === LLM.cfg().model) || (ps.models || [])[0]; if (m) gpu = m.size_vram > 0 ? (m.size_vram >= m.size * 0.9 ? 'all' : 'part') : 'none'; } catch (_) { /* 모름 */ }
+    return { ms, tps: Math.round(tps * 10) / 10, gpu };
   },
   /** 대화 → JSON (형식은 schema로 강제) */
   async chat(messages, schema, ms = 120000) {
-    const j = await LLM.req('/api/chat', { model: LLM.cfg().model, messages, stream: false, format: schema, keep_alive: '30m', options: { temperature: 0.1 } }, ms);
+    // 짧은 기억(num_ctx)·짧은 대답(num_predict)으로: 그래픽카드 없는 PC에서도 빨리 끝나게
+    const t0 = Date.now();
+    const j = await LLM.req('/api/chat', { model: LLM.cfg().model, messages, stream: false, format: schema, keep_alive: '30m', options: { temperature: 0, num_ctx: 2048, num_predict: 256 } }, ms);
+    LLM.lastMs = Date.now() - t0;
     const t = String((j.message && j.message.content) || '').replace(/^```(json)?|```$/g, '').trim();
     return JSON.parse(t);
   },
@@ -17859,7 +17965,9 @@ const LLM = {
  *  - Voice 가 쓰는 SpeechRecognition 과 같은 모양(Whisper.Rec)이라 "입력 끝"·10초 멈춤·말로 수정 등은 그대로 동작
  * ========================================================= */
 const Whisper = {
-  DEF: { on: false, url: 'http://127.0.0.1:8080' },
+  DEF: { on: false, url: 'http://127.0.0.1:8080', pause: 800 },
+  /** 말이 끝났다고 보는 조용한 시간(밀리초): 빠르게 0.5초 · 보통 0.8초 · 천천히 1.2초 */
+  pause() { const p = Number(Whisper.cfg().pause); return [500, 800, 1200].includes(p) ? p : 800; },
   cfg() { try { return Object.assign({}, Whisper.DEF, JSON.parse(localStorage.getItem('cs-stt') || '{}')); } catch (_) { return Object.assign({}, Whisper.DEF); } },
   setCfg(c) { try { localStorage.setItem('cs-stt', JSON.stringify(Object.assign(Whisper.cfg(), c))); } catch (_) { /* 저장 못함 */ } Whisper.st = undefined; },
   safe: url => LLM.safe(url),
@@ -17932,7 +18040,7 @@ Whisper.Rec = class {
     if (this.cur) {
       this.cur.push(b);
       const len = this.cur.reduce((a, c) => a + c.length, 0) / this.rate;
-      if (now - this.last > 800 || len > 25) this.cut();
+      if (now - this.last > (this.pauseMs || (this.pauseMs = Whisper.pause())) || len > 25) this.cut();
     } else {
       this.pre.push(b); if (this.pre.length > 3) this.pre.shift();
       // 한 번 듣기(칸 하나): 8초 동안 말이 없으면 크롬처럼 no-speech
@@ -18070,7 +18178,9 @@ const LocalAI = {
     const sq = Voice.squash, T = sq(text), t = f.type;
     if (opts.length && (t === 'select' || t === 'list')) {
       const hit = opts.find(([val, l]) => val === v || l === v || l.replace(/\(.*?\)/g, '') === v);
-      if (hit) return hit[0];
+      // 선택지도 말한 글에 실제로 나온 것만 (AI가 그럴듯한 선택지를 지어내는 것 막기)
+      const SAY = { 남: ['남자', '남성', '형제', '남'], 여: ['여자', '여성', '자매', '여'], 결혼: ['결혼', '기혼', '유부'], 기혼: ['결혼', '기혼', '유부'], 미혼: ['미혼', '결혼안', '결혼은안', '결혼을안', '싱글', '독신'] };
+      if (hit) { const ws = [hit[0], hit[1], hit[1].replace(/\(.*?\)/g, ''), ...(SAY[hit[0]] || SAY[hit[1]] || [])].map(w => sq(w)).filter(w => w && (w.length >= 2 || SAY[w])); return ws.some(w => T.includes(w)) ? hit[0] : null; }
       if (t === 'select') return null;
     }
     if (t === 'date') { if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || isNaN(new Date(v)) || !Voice.DATE_RE.test(text)) return null; return v; }
@@ -18249,26 +18359,31 @@ const Asst = {
 
   /* ---------- 대화형 안내 입력 ---------- */
   /* ---------- 대화형 입력 (이 PC에 설치한 AI가 있을 때) ---------- */
-  CONV: '너는 교회·법인 행정 프로그램의 입력 도우미다. 사용자와 짧게 대화하며 입력 창의 칸을 채운다. 매번 JSON으로만 답한다.\n'
-    + '규칙: 1) vals에는 지금까지 사용자가 실제로 말한 값만 넣는다. 말하지 않은 것은 절대 지어내지 않는다. 사용자가 고쳐 말하면 고친 값을 넣는다. '
-    + '2) 날짜는 YYYY-MM-DD, 전화번호는 010-1234-5678 꼴, 금액·숫자는 숫자만, 선택 칸은 주어진 선택지 가운데 하나를 그대로 쓴다. '
-    + '3) 이름·사람 칸에는 호칭(집사·권사 등)을 뺀 이름만 쓴다. 4) 값에는 그 칸에 들어갈 낱말만 쓴다. 토씨·말끝(이고, 이에요, 했어요, 입니다)이나 군말, 다른 칸의 내용을 붙이지 않는다. 요약하거나 문장을 만들지 않는다. 어느 칸인지 애매하면 넣지 않는다. 사용자가 "아니", "다시", "…로 바꿔"처럼 고치면 마지막에 한 말을 따른다. '
-    + '5) say는 사용자에게 할 다음 말로, 존댓말 한 문장(30자 안팎)이다. 아직 비어 있는 중요한 칸(★) 가운데 하나만 자연스럽게 묻는다. '
-    + '사용자가 넘기거나(패스, 몰라, 나중에, 됐어, 없어) 대답하지 않으려 한 칸은 다시 묻지 않는다. 같은 것을 두 번 묻지 않는다. '
-    + '6) 더 물을 중요한 칸이 없으면 say로 "저장할까요?"라고 묻는다. 사용자가 저장하라고 하거나 그 물음에 그러라고 하면 next를 "save"로, 그만하자고 하면 "stop"으로, 그 밖에는 "ask"로 한다.',
-  /** 대화하며 채우기: 말 → AI가 칸을 채우고 필요한 것 하나만 물음 → … → 저장 */
+  /** 대화하며 채우기 (이 PC의 AI가 있을 때)
+   *  빠르게: 규칙으로 알아들은 말은 AI를 부르지 않고, 다음에 물을 말도 프로그램이 바로 만든다.
+   *  AI는 규칙으로 다 못 알아들은 말이 있을 때만, 아직 빈 칸만 보여 주고 값만 뽑게 한다. */
   async converse(ov, first) {
     if (Asst.busy) { Asst.stop(); return; }
     if (!ov || !ov._vfields) return;
     Asst.busy = true; Asst.cancelled = false;
+    if (typeof LLM !== 'undefined') LLM.warm();
     const gb = $('.vguide', ov), anchor = gb || $('.vfill', ov); gb && gb.classList.add('rec');
     const fields = LocalAI.usable(ov, ov._vfields).filter(f => f.type !== 'textarea' && !Voice.isMemo(f)), els = fields.map(f => ov.querySelector(`[name="${f.k}"]`)), snap = els.map(e => e.value);
-    const imp = new Set(fields.filter((f, i) => f.req || (i < 6 && f.type !== 'textarea')).map(f => f.k));
-    const title = ($('.modal-h h3', ov)?.textContent || '').trim(), said = [], talk = [];
-    const schema = { type: 'object', properties: { vals: { type: 'object', properties: Object.fromEntries(fields.map(f => [f.k, { type: 'string' }])) }, say: { type: 'string' }, next: { type: 'string', enum: ['ask', 'save', 'stop'] } }, required: ['vals', 'say', 'next'] };
-    let q = I18N.t('{0}입니다. 편하게 말씀해 주세요. 다 되면 "저장"이라고 하세요.').replace('{0}', title), quiet = 0, saved = false;
+    const imp = fields.filter((f, i) => f.req || i < 6);
+    const elOf = f => ov.querySelector(`[name="${f.k}"]`), empty = f => !String((elOf(f) || {}).value || '').trim();
+    const title = ($('.modal-h h3', ov)?.textContent || '').trim(), said = [], skipped = new Set(), asked = {};
+    let q = I18N.t('{0}입니다. 편하게 말씀해 주세요. 다 되면 "저장"이라고 하세요.').replace('{0}', title), quiet = 0, saved = false, target = null, waitSave = false;
+    Asst.aiCalls = 0;
+    const nextQ = () => {
+      ov.querySelectorAll('.vask').forEach(e => e.classList.remove('vask'));
+      const f = imp.find(x => empty(x) && !skipped.has(x.k) && (asked[x.k] || 0) < 2);
+      if (!f) { target = null; waitSave = true; return I18N.t('저장할까요?'); }
+      target = f; waitSave = false; asked[f.k] = (asked[f.k] || 0) + 1;
+      const el = elOf(f); if (el) { el.classList.add('vask'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      return Asst.question(f, el);
+    };
     try {
-      for (let turn = 0; turn < 20 && ov.isConnected && !Asst.cancelled; turn++) {
+      for (let turn = 0; turn < 30 && ov.isConnected && !Asst.cancelled; turn++) {
         let ans;
         if (first) { ans = [first]; first = null; } else ans = await Asst.ask(q, anchor);
         if (!ov.isConnected || Asst.cancelled) break;
@@ -18276,34 +18391,45 @@ const Asst = {
         quiet = 0;
         const u = ans[0].trim(), su = Voice.squash(u);
         if (Asst.STOP.test(su) && !/저장/.test(u)) { await Asst.say(I18N.t('대화 입력을 마칩니다.'), anchor); break; }
-        said.push(u); talk.push(I18N.t('사용자') + ': ' + u);
-        const cur = fields.map(f => LocalAI.line(f, (ov.querySelector(`[name="${f.k}"]`) || {}).value || '') + (imp.has(f.k) ? ' ★' : '')).join('\n');
-        Voice.bubble('🤖 ' + I18N.t('생각하는 중입니다…'));
-        let r;
-        try { r = await LLM.chat([{ role: 'system', content: Asst.CONV }, { role: 'user', content: `오늘 날짜: ${today()}\n입력 창: ${title}\n칸 (키: 이름 (종류) = 지금 값, ★ 중요):\n${cur}\n\n대화:\n${talk.join('\n')}` }], schema); } catch (_) { r = null; }
-        Voice.bubble('');
-        if (!r) { toast(I18N.t('이 PC의 AI가 응답하지 않아 기본 방식으로 넣었습니다.'), 'err'); const pl = Voice.fillPlan(ov, ov._vfields, said.join(' '), { edit: true }); pl.memoKey = null; Voice.applyPlan(ov, pl); break; }
-        // 말한 글에 실제로 있는 값만 넣음
-        // 이번 말을 규칙으로 먼저 읽음 ("직업은 주부", 날짜·전화·금액·선택지, "아니 …로 바꿔") → AI 값보다 우선
-        const nmEl = ov.querySelector('[name=name]'), rp = Voice.fillPlan(ov, fields, u, { edit: !!(nmEl && nmEl.value.trim()) });
-        const text = said.join(' '), vals = {};
-        for (const f of fields) {
-          const el = ov.querySelector(`[name="${f.k}"]`); if (!el) continue;
-          if (rp.vals[f.k] !== undefined) { if (el.value !== String(rp.vals[f.k])) vals[f.k] = rp.vals[f.k]; continue; }
-          if (!r.vals || r.vals[f.k] == null || r.vals[f.k] === '') continue;
-          // 이미 값이 있는 칸은 이번에 한 말에서 나온 값으로만 바꿈 (예전 말로 되돌리거나 엉뚱한 칸으로 옮기지 않음)
-          const raw = String(r.vals[f.k]), c = Asst.value(f, el, raw), v = LocalAI.check(f, c == null ? raw : c, el.value.trim() ? u : text, LocalAI.optsOf(f));
-          if (v !== null && el.value !== v && (['select', 'date', 'money', 'number'].includes(f.type) || !LocalAI.dup(ov, f.k, v, Object.assign({}, rp.vals, vals)))) vals[f.k] = v;
+        said.push(u);
+        const onlySave = Voice.SAVE_RE.test(u) && !u.replace(Voice.SAVE_RE, '').replace(/[\s,.!?~]/g, '');
+        if (onlySave || (waitSave && Asst.YES.test(u))) { saved = Asst.save(ov) && !ov.isConnected; break; }
+        if (waitSave && Asst.NO.test(u)) { waitSave = false; q = I18N.t('더 말씀하실 것이 있나요? 다 되면 "저장"이라고 하세요.'); continue; }
+        if (target && (Asst.PASS.test(u) || (/나중에|다음에|모르겠|몰라|없어요|없습니다|건너/.test(u) && u.split(/\s+/).length <= 5))) { skipped.add(target.k); q = nextQ(); continue; }
+        // 1) 규칙으로 먼저 (물어본 칸을 기준으로)
+        const nmEl = ov.querySelector('[name=name]'), edit = !!(nmEl && nmEl.value.trim());
+        const vals = {};
+        let rp = { vals: {}, fz: [], heardOf: {}, lost: '' };
+        const typed = target && ['date', 'select', 'money', 'number', 'tel', 'email'].includes(target.type);
+        // 물어본 칸의 값으로 맞는지 확인 (날짜 모양·선택지·금액이 실제로 말에 있어야)
+        const tv = typed ? ans.map(x => { const c = Asst.value(target, elOf(target), x); return c == null || c === '' ? null : LocalAI.check(target, c, x, LocalAI.optsOf(target)); }).find(x => x !== null && x !== '') : undefined;
+        if (tv !== undefined && u.split(/\s+/).length <= 6) vals[target.k] = tv; // "1965년 2월 1일", "남자예요" → 물어본 칸에
+        else {
+          rp = Voice.fillPlan(ov, fields, u, { edit, focus: target && !typed ? target.k : undefined }); // 날짜·선택 칸에 아무 말이나 넣지 않게
+          for (const f of fields) { const el = elOf(f); if (el && rp.vals[f.k] !== undefined && el.value !== String(rp.vals[f.k])) vals[f.k] = rp.vals[f.k]; }
+          // 2) 규칙으로 다 못 알아들은 말이 남았을 때만 AI (빈 칸만 보여 주고 값만 뽑음)
+          if ((rp.lost || !Object.keys(rp.vals).length) && typeof LLM !== 'undefined' && await LLM.ready()) {
+            const open = fields.filter(f => (empty(f) || (target && f.k === target.k)) && rp.vals[f.k] === undefined && !skipped.has(f.k));
+            if (open.length) {
+              Voice.bubble('🤖 ' + I18N.t('생각하는 중입니다…'));
+              let r = null; try { Asst.aiCalls++; r = await LocalAI.extract(ov, open, u); } catch (_) { r = null; }
+              Voice.bubble('');
+              if (r === null) toast(I18N.t('이 PC의 AI가 응답하지 않아 기본 방식으로 넣었습니다.'), 'err');
+              else for (const [k, v] of Object.entries(r)) if (vals[k] === undefined && !LocalAI.dup(ov, k, v, vals)) vals[k] = v;
+            }
+          }
         }
         if (Object.keys(vals).length) Voice.applyPlan(ov, { vals, fz: rp.fz, heardOf: rp.heardOf });
-        const say = String(r.say || '').trim();
-        talk.push(Asst.name() + ': ' + say);
-        if (r.next === 'save' || Voice.SAVE_RE.test(u)) { saved = Asst.save(ov) && !ov.isConnected; break; }
-        if (r.next === 'stop') { await Asst.say(say || I18N.t('대화 입력을 마칩니다.'), anchor); break; }
-        q = say || I18N.t('더 말씀하실 것이 있나요? 다 되면 "저장"이라고 하세요.');
+        else if (target && !typed) { // 물어본 칸에 짧게 답함 ("주부예요")
+          const v = ans.map(x => Asst.value(target, elOf(target), x)).find(x => x !== null && x !== '');
+          if (v !== undefined && u.split(/\s+/).length <= 4) Asst.put(elOf(target), v);
+        }
+        if (Voice.SAVE_RE.test(u)) { saved = Asst.save(ov) && !ov.isConnected; break; } // "… 저장해 줘"
+        q = nextQ();
       }
     } finally {
       Asst.busy = false; gb && gb.classList.remove('rec');
+      ov.querySelectorAll && ov.querySelectorAll('.vask').forEach(e => e.classList.remove('vask'));
       if (!saved && ov.isConnected) Voice.fillDone(ov, { els, snap, said: ov._vlines ? said.join(' ') : '', segs: [], edit: false, wantSave: false });
       setTimeout(() => { if (!Voice.rec) Voice.bubble(''); }, 2500);
       Asst.sbResume();
@@ -18543,6 +18669,8 @@ const Asst = {
 
   /* ---------- 화면 ---------- */
   init() {
+    // 이 PC의 AI를 쓰는 PC면 켤 때 미리 깨워 둠 (첫 대답이 늦지 않게)
+    setTimeout(() => { if (typeof LLM !== 'undefined' && LLM.cfg().on) LLM.ready().catch(() => {}); }, 4000);
     const b = document.createElement('button');
     b.id = 'asstBtn'; b.type = 'button'; b.className = 'asst-btn';
     b.onclick = () => Asst.call();
@@ -18581,11 +18709,12 @@ const Asst = {
       <p class="hint" style="margin:0 0 8px">고사양 PC에 무료 AI 실행 도구(Ollama)와 한국어 모델을 설치하면 비서와 대화하며 입력할 수 있습니다. 이 설정은 이 PC에만 저장되며, AI가 없는 PC는 지금처럼 동작합니다. 말한 내용은 이 PC 안의 AI에만 전달되고 외부로 나가지 않습니다.</p>
       <div class="toolbar" style="flex-wrap:wrap;gap:8px"><label>주소 <input id="llmUrl" value="${esc(c.url)}" style="width:200px"></label><button class="btn sm" type="button" id="llmTest">연결 확인</button>
         <label>모델 <select id="llmModel">${c.model ? `<option value="${esc(c.model)}">${esc(c.model)}</option>` : `<option value="">-</option>`}</select></label>
-        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="llmOn" ${c.on ? 'checked' : ''}> 이 PC의 AI로 대화형 입력 쓰기</label></div>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="llmOn" ${c.on ? 'checked' : ''}> 이 PC의 AI로 대화형 입력 쓰기</label>
+        <button class="btn sm" type="button" id="llmBench">⏱ 속도 측정</button></div>
       <p class="hint" id="llmSt" style="margin:6px 0"></p>
       <details><summary>설치 방법 (처음 한 번)</summary><ol class="hint" style="margin:6px 0 0 18px;padding:0">
         <li>ollama.com에서 Windows용 Ollama를 내려받아 설치합니다.</li>
-        <li>명령 프롬프트를 열고 모델을 내려받습니다. 메모리 32GB 또는 그래픽카드가 있는 PC: ollama pull gemma3:12b · 그보다 가벼운 PC: ollama pull gemma3:4b</li>
+        <li>명령 프롬프트를 열고 모델을 내려받습니다. 그래픽카드 메모리 16GB 이상: ollama pull gemma3:12b · NVIDIA 그래픽카드 8GB급(RTX 4060·5060 등): ollama pull gemma3:4b · 그래픽카드가 없거나 약한 PC: ollama pull gemma3:1b. 설치한 뒤 [⏱ 속도 측정]을 누르면 이 PC에 맞는지 알려 드립니다.</li>
         <li>${esc(I18N.t('이 사이트에서 쓰려면 Windows 검색에서 "시스템 환경 변수 편집" → [환경 변수] → 새로 만들기: 이름 OLLAMA_ORIGINS, 값 {0} 을 넣고 Ollama를 껐다가 다시 켭니다.').replace('{0}', /^https?:$/.test(location.protocol) ? location.origin : '*'))}</li>
         <li>위의 [연결 확인]을 누르고 모델을 고른 뒤 [이 PC의 AI로 대화형 입력 쓰기]를 켭니다. 크롬이 이 PC의 다른 프로그램 접근을 물으면 허용합니다.</li></ol></details>
     </div>`;
@@ -18605,6 +18734,19 @@ const Asst = {
       show(LLM.cfg().on ? '✅ 이 PC의 AI와 연결되었습니다. 입력 창의 [🙋 대화로 입력]이나 비서를 부르면 대화하며 입력합니다.' : '✅ 연결되었습니다. 모델을 고르고 [이 PC의 AI로 대화형 입력 쓰기]를 켜 주세요.');
     };
     tb.onclick = () => test(false);
+    const bb = $('#llmBench', el);
+    if (bb) bb.onclick = async () => {
+      if (!(await LLM.models().catch(() => null))) return show('Ollama가 켜져 있지 않습니다. 먼저 [연결 확인]을 눌러 주세요.', true);
+      LLM.setCfg({ model: m.value }); bb.disabled = true; show('⏱ 측정 중입니다… (처음에는 AI를 메모리에 올리느라 시간이 더 걸립니다)');
+      try {
+        await LLM.bench(); const r = await LLM.bench(); // 두 번째 값이 실제 속도 (첫 번째는 깨우는 시간 포함)
+        const sec = (r.ms / 1000).toFixed(1), gpu = { all: '그래픽카드 사용', part: '그래픽카드 일부 사용 (메모리 부족)', none: '그래픽카드 없이 CPU로 실행' }[r.gpu] || '';
+        const big = /:(12|14|27|32|70)b/.test(m.value), small = /:(1b|1\.5b|2b|3b)/.test(m.value);
+        const tip = r.ms <= 2500 ? '이 PC에 잘 맞습니다.' : r.ms <= 6000 ? (big ? '조금 느립니다. 더 작은 모델(gemma3:4b)을 권합니다.' : '쓸 만합니다. 대부분의 입력은 AI 없이 바로 처리되고, 필요할 때만 AI를 씁니다.') : (small ? '이 PC에서는 AI가 느립니다. 대화형 입력을 끄고 [하나씩 묻기]를 쓰셔도 됩니다.' : '이 PC에는 무겁습니다. 더 작은 모델(gemma3:1b)을 권합니다.');
+        show(I18N.t('⏱ 한 번 대답에 {0}초 · 초당 {1}토큰 · {2}. {3}').replace('{0}', sec).replace('{1}', r.tps || '?').replace('{2}', I18N.t(gpu || '확인 못 함')).replace('{3}', I18N.t(tip)), r.ms > 6000);
+      } catch (_) { show('측정하지 못했습니다. 모델 이름과 Ollama가 켜져 있는지 확인해 주세요.', true); }
+      bb.disabled = false;
+    };
     m.onchange = () => { LLM.setCfg({ model: m.value }); toast(I18N.t('모델을 바꿨습니다.')); };
     on.onchange = async () => { LLM.setCfg({ on: on.checked, model: m.value }); if (on.checked) { await test(false); if (!(await LLM.ready())) { on.checked = false; LLM.setCfg({ on: false }); } else toast(I18N.t('이 PC에서 대화형 입력을 씁니다.')); } else { toast(I18N.t('대화형 입력을 껐습니다. 기본 방식으로 입력합니다.')); show(''); } };
     if (LLM.cfg().on) test(true); else show('ℹ 설치하지 않은 PC는 이 칸을 그대로 두세요. 지금처럼 동작합니다.');
