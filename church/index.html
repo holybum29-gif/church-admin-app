@@ -384,6 +384,7 @@ body.demo #saveInd{display:none}
 .ac-i small{color:var(--muted,#6b7280);font-size:12.5px;white-space:nowrap}
 .ac-h{font-size:11.5px;color:var(--muted,#6b7280);padding:5px 12px 3px;border-top:1px solid var(--line,#e5e7eb);margin-top:2px}
 @media print{.ac-list{display:none!important}}
+.stack>.card{margin-bottom:14px}
 
 </style>
 </head>
@@ -3147,6 +3148,9 @@ window.APP_EDITION = 'church';
 "동명이인 구별 표시 (화면에만 보이고 인쇄에는 안 나옴)":"Same-name marker (shown on screen, not printed)",
 "구별 칸이 비어 있으면 저장할 때 1, 2, 3… 이 붙습니다(화면에만 보이고 인쇄에는 안 나옴).":"If the marker box is empty, 1, 2, 3… are added on saving (shown on screen, not printed).",
 "↑↓ 고르기 · Enter 넣기 · Esc 닫기":"↑↓ choose · Enter insert · Esc close",
+"주 결산 (당주·월 누계·누계)":"Weekly settlement (week, month to date & YTD)",
+"{0}월 누계":"Month {0} to date",
+"{0}월 {1}주":"Month {0}, week {1}",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6260,6 +6264,9 @@ window.APP_EDITION = 'church';
 "동명이인 구별 표시 (화면에만 보이고 인쇄에는 안 나옴)":"同名区分标记（仅屏幕显示，不打印）",
 "구별 칸이 비어 있으면 저장할 때 1, 2, 3… 이 붙습니다(화면에만 보이고 인쇄에는 안 나옴).":"如果区分栏为空，保存时会加上1、2、3…（仅屏幕显示，不打印）。",
 "↑↓ 고르기 · Enter 넣기 · Esc 닫기":"↑↓ 选择 · Enter 填入 · Esc 关闭",
+"주 결산 (당주·월 누계·누계)":"周决算(当周·月累计·累计)",
+"{0}월 누계":"{0}月累计",
+"{0}월 {1}주":"{0}月第{1}周",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9373,6 +9380,9 @@ window.APP_EDITION = 'church';
 "동명이인 구별 표시 (화면에만 보이고 인쇄에는 안 나옴)":"同姓同名の区別表示（画面のみ、印刷されません）",
 "구별 칸이 비어 있으면 저장할 때 1, 2, 3… 이 붙습니다(화면에만 보이고 인쇄에는 안 나옴).":"区別欄が空なら保存時に1、2、3…が付きます（画面のみ、印刷されません）。",
 "↑↓ 고르기 · Enter 넣기 · Esc 닫기":"↑↓ 選択 · Enter 入力 · Esc 閉じる",
+"주 결산 (당주·월 누계·누계)":"週次決算(当週・月累計・累計)",
+"{0}월 누계":"{0}月累計",
+"{0}월 {1}주":"{0}月第{1}週",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12486,6 +12496,9 @@ window.APP_EDITION = 'church';
 "동명이인 구별 표시 (화면에만 보이고 인쇄에는 안 나옴)":"Distintivo (en pantalla, no se imprime)",
 "구별 칸이 비어 있으면 저장할 때 1, 2, 3… 이 붙습니다(화면에만 보이고 인쇄에는 안 나옴).":"Si el distintivo está vacío, al guardar se añade 1, 2, 3… (en pantalla, no se imprime).",
 "↑↓ 고르기 · Enter 넣기 · Esc 닫기":"↑↓ elegir · Enter insertar · Esc cerrar",
+"주 결산 (당주·월 누계·누계)":"Cierre semanal (semana, mes y acumulado)",
+"{0}월 누계":"Acumulado del mes {0}",
+"{0}월 {1}주":"Mes {0}, semana {1}",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -13740,7 +13753,7 @@ function crudView(cfg) {
         <input type="search" class="search" placeholder="검색어 입력" value="${esc(st.q)}">
         ${cfg.filterHtml ? cfg.filterHtml(st.f) : ''}
         <span class="count"></span><span class="grow"></span>
-        ${cfg.tools || ''}<button class="btn" data-a="print">🖨 인쇄</button><button class="btn" data-a="csv">⤓ 엑셀(CSV)</button>
+        ${(typeof cfg.tools === 'function' ? cfg.tools() : cfg.tools) || ''}<button class="btn" data-a="print">🖨 인쇄</button><button class="btn" data-a="csv">⤓ 엑셀(CSV)</button>
       </div>
       <div class="card tbl-wrap tbl-scroll" id="crudTbl"></div>
       <div id="crudDetail"></div>`;
@@ -15322,32 +15335,38 @@ Views.budget = main => {
 
 /* ---------------- 결산 ---------------- */
 Views.settle = el => {
-  const st = Views.settle.st ||= { y: FY.cur(), m1: 1, m2: 12, hz: true, mode: 'range' };
+  const st = Views.settle.st ||= { y: FY.cur(), m1: 1, m2: 12, hz: true, mode: 'range', w: 1 };
   const s = S();
-  const MM = st.mode === 'month';
+  const WK = st.mode === 'week', MM = st.mode === 'month' || WK;
   if (MM) st.m1 = 1;
-  const from = FY.mRange(st.y, st.m1 - 1)[0], to = FY.mRange(st.y, st.m2 - 1)[1];
-  const [mf, mt] = FY.mRange(st.y, st.m2 - 1);
+  const [mf0, mt0] = FY.mRange(st.y, st.m2 - 1);
+  const wks = []; for (let k = 1; k <= 5; k++) { const r = weekRange(mf0, mt0, k); if (r) wks.push(r); }
+  if (!st.w || st.w > wks.length) st.w = 1;
+  const [mf, mt] = WK ? wks[st.w - 1] : [mf0, mt0];
+  const from = FY.mRange(st.y, st.m1 - 1)[0], to = WK ? mt : FY.mRange(st.y, st.m2 - 1)[1];
+  const wkLabel = k => I18N.t('{0}주 ({1}~{2}일)').replace('{0}', k).replace('{1}', Number(wks[k - 1][0].slice(8))).replace('{2}', Number(wks[k - 1][1].slice(8)));
+  const curLabel = WK ? `${FY.mn(st.m2 - 1)}월 ${st.w}주` : `${FY.mn(st.m2 - 1)}월`;
+  const mAcc = (list, id) => Fin.sum(list(mf0, mt).filter(r => r.itemId === id));
   const mon = (list, id) => Fin.sum(list(mf, mt).filter(r => r.itemId === id));
   const b = s.budgets[st.y] || {};
-  const iRows = s.incomeItems.map(it => { const a = Fin.sum(Fin.incomes(from, to).filter(r => r.itemId === it.id)); const bg = b['i:' + it.id] || 0; return { id: it.id, cat: it.cat || '', name: it.name, m: mon(Fin.incomes, it.id), bg, a, d: a - bg, p: bg ? pct(a, bg) + '%' : '' }; });
-  const eRows = s.expenseItems.map(it => { const a = Fin.sum(Fin.expenses(from, to).filter(r => r.itemId === it.id)); const bg = b['e:' + it.id] || 0; return { id: it.id, cat: it.cat, name: it.name, m: mon(Fin.expenses, it.id), bg, a, d: bg - a, p: bg ? pct(a, bg) + '%' : '' }; });
+  const iRows = s.incomeItems.map(it => { const a = Fin.sum(Fin.incomes(from, to).filter(r => r.itemId === it.id)); const bg = b['i:' + it.id] || 0; return { id: it.id, cat: it.cat || '', name: it.name, m: mon(Fin.incomes, it.id), mm: WK ? mAcc(Fin.incomes, it.id) : 0, bg, a, d: a - bg, p: bg ? pct(a, bg) + '%' : '' }; });
+  const eRows = s.expenseItems.map(it => { const a = Fin.sum(Fin.expenses(from, to).filter(r => r.itemId === it.id)); const bg = b['e:' + it.id] || 0; return { id: it.id, cat: it.cat, name: it.name, m: mon(Fin.expenses, it.id), mm: WK ? mAcc(Fin.expenses, it.id) : 0, bg, a, d: bg - a, p: bg ? pct(a, bg) + '%' : '' }; });
   const tot = rows => ['bg', 'a', 'd'].map(k => rows.reduce((x, r) => x + r[k], 0));
   const [ib, ia, id] = tot(iRows), [eb, ea, ed] = tot(eRows);
   const nz = r => !st.hz || r.bg || r.a, iShow = iRows.filter(nz), eShow = eRows.filter(nz);
   const carry = Number(s.carry[st.y]) || 0;
   const open = st.m1 === 1 ? carry : Fin.opening(from);
   const ic = !isCorp() && s.incomeItems.some(i => i.cat);
-  const iCols = [...(ic ? [C('항', 'cat')] : []), C('항목', 'name'), CM('예산', r => r.bg), ...(MM ? [CM(`${FY.mn(st.m2 - 1)}월`, r => r.m)] : []), CM(MM ? '누계' : '결산', r => r.a), CM('증감', r => r.d), C(MM ? '누계 달성률' : '달성률', 'p', 'num')];
-  const eCols = [C('관', 'cat'), C('항목', 'name'), CM('예산', r => r.bg), ...(MM ? [CM(`${FY.mn(st.m2 - 1)}월`, r => r.m)] : []), CM(MM ? '누계' : '집행', r => r.a), CM('잔액', r => r.d), C(MM ? '누계 집행률' : '집행률', 'p', 'num', r => (r.a > r.bg && (r.bg || r.a) ? `<b style="color:#b42318">${r.p || '예산 없음'} ▲</b>` : r.bg && r.a / r.bg * 100 >= BCtl.cfg().pct ? `<b style="color:#b45309">${r.p}</b>` : esc(r.p)))];
+  const iCols = [...(ic ? [C('항', 'cat')] : []), C('항목', 'name'), CM('예산', r => r.bg), ...(MM ? [CM(curLabel, r => r.m)] : []), ...(WK ? [CM(`${FY.mn(st.m2 - 1)}월 누계`, r => r.mm)] : []), CM(MM ? '누계' : '결산', r => r.a), CM('증감', r => r.d), C(MM ? '누계 달성률' : '달성률', 'p', 'num')];
+  const eCols = [C('관', 'cat'), C('항목', 'name'), CM('예산', r => r.bg), ...(MM ? [CM(curLabel, r => r.m)] : []), ...(WK ? [CM(`${FY.mn(st.m2 - 1)}월 누계`, r => r.mm)] : []), CM(MM ? '누계' : '집행', r => r.a), CM('잔액', r => r.d), C(MM ? '누계 집행률' : '집행률', 'p', 'num', r => (r.a > r.bg && (r.bg || r.a) ? `<b style="color:#b42318">${r.p || '예산 없음'} ▲</b>` : r.bg && r.a / r.bg * 100 >= BCtl.cfg().pct ? `<b style="color:#b45309">${r.p}</b>` : esc(r.p)))];
   const tables = [
-    { title: '수입', cols: iCols, rows: iShow, foot: ['합계', ...(ic ? [''] : []), ib, ...(MM ? [iRows.reduce((x, r) => x + r.m, 0)] : []), ia, id, ib ? pct(ia, ib) + '%' : ''] },
-    { title: '지출', cols: eCols, rows: eShow, foot: ['합계', '', eb, ...(MM ? [eRows.reduce((x, r) => x + r.m, 0)] : []), ea, ed, eb ? pct(ea, eb) + '%' : ''] },
+    { title: '수입', cols: iCols, rows: iShow, foot: ['합계', ...(ic ? [''] : []), ib, ...(MM ? [iRows.reduce((x, r) => x + r.m, 0)] : []), ...(WK ? [iRows.reduce((x, r) => x + r.mm, 0)] : []), ia, id, ib ? pct(ia, ib) + '%' : ''] },
+    { title: '지출', cols: eCols, rows: eShow, foot: ['합계', '', eb, ...(MM ? [eRows.reduce((x, r) => x + r.m, 0)] : []), ...(WK ? [eRows.reduce((x, r) => x + r.mm, 0)] : []), ea, ed, eb ? pct(ea, eb) + '%' : ''] },
   ];
   el.innerHTML = finHead('결산', '예산 대비 실적(수입 달성률·지출 집행률)과 잔액을 확인합니다.') + `
     <div class="toolbar"><label>회계연도 <select id="sY">${FY.opts(st.y)}</select></label>
-      <select id="sMode">${opt('range', '기간 결산', st.mode)}${opt('month', '월 결산 (당월·누계)', st.mode)}</select>
-      ${MM ? '' : `<select id="sM1">${Array.from({ length: 12 }, (_, i) => opt(i + 1, FY.mn(i) + '월', st.m1)).join('')}</select>~`}<select id="sM2">${Array.from({ length: 12 }, (_, i) => opt(i + 1, FY.mn(i) + '월', st.m2)).join('')}</select>
+      <select id="sMode">${opt('range', '기간 결산', st.mode)}${opt('month', '월 결산 (당월·누계)', st.mode)}${opt('week', '주 결산 (당주·월 누계·누계)', st.mode)}</select>
+      ${MM ? '' : `<select id="sM1">${Array.from({ length: 12 }, (_, i) => opt(i + 1, FY.mn(i) + '월', st.m1)).join('')}</select>~`}<select id="sM2">${Array.from({ length: 12 }, (_, i) => opt(i + 1, FY.mn(i) + '월', st.m2)).join('')}</select>${WK ? `<select id="sW">${wks.map((_, i) => opt(i + 1, wkLabel(i + 1), st.w)).join('')}</select>` : ''}
       <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sHz" ${st.hz ? 'checked' : ''}> 예산·실적 없는 항목 숨기기</label>
       <span class="grow"></span><button class="btn" id="sP">🖨 결산서 인쇄</button><button class="btn" id="sC">⤓ 엑셀(CSV)</button></div>
     <div class="grid4" style="margin-bottom:14px">
@@ -15355,13 +15374,14 @@ Views.settle = el => {
       <div class="stat fin"><div class="k">수입 결산</div><div class="v">${won(ia)}<small>원</small></div><div class="d">예산 대비 ${ib ? pct(ia, ib) + '%' : '-'}</div></div>
       <div class="stat"><div class="k">지출 결산</div><div class="v">${won(ea)}<small>원</small></div><div class="d">집행률 ${eb ? pct(ea, eb) + '%' : '-'}</div></div>
       <div class="stat fin"><div class="k">차기 이월(잔액)</div><div class="v">${won(open + ia - ea)}<small>원</small></div></div></div>
-    <div class="grid2">${tables.map(t => `<div class="card tbl-wrap"><h3 style="padding:12px 12px 0">${t.title}</h3>${tableHtml(t.cols, t.rows, { foot: t.foot })}</div>`).join('')}</div>`;
+    <div class="${WK ? 'stack' : 'grid2'}">${tables.map(t => `<div class="card tbl-wrap"><h3 style="padding:12px 12px 0">${t.title}</h3>${tableHtml(t.cols, t.rows, { foot: t.foot })}</div>`).join('')}</div>`;
   $('#sY').onchange = e => { st.y = Number(e.target.value); Views.settle(el); };
   $('#sHz').onchange = e => { st.hz = e.target.checked; Views.settle(el); };
-  $('#sMode').onchange = e => { st.mode = e.target.value; Views.settle(el); };
+  $('#sMode').onchange = e => { st.mode = e.target.value; if (st.mode !== 'range' && st.y === FY.cur()) { st.m2 = FY.idx(today()); st.w = Math.min(5, Math.ceil(Number(today().slice(8)) / 7)); } Views.settle(el); };
   if ($('#sM1')) $('#sM1').onchange = e => { st.m1 = Number(e.target.value); if (st.m2 < st.m1) st.m2 = st.m1; Views.settle(el); };
   $('#sM2').onchange = e => { st.m2 = Number(e.target.value); if (st.m2 < st.m1) st.m1 = st.m2; Views.settle(el); };
-  const sub = `${FY.label(st.y)} ${MM ? FY.mn(st.m2 - 1) + '월 결산 (누계 ' + FY.mn(0) + '월~)' : FY.mn(st.m1 - 1) + '월 ~ ' + FY.mn(st.m2 - 1) + '월'} · ${st.m1 === 1 ? '전년도 이월금' : '기초 잔액'} ${won(open)}원 / 수입 ${won(ia)}원 / 지출 ${won(ea)}원 / 잔액 ${won(open + ia - ea)}원`;
+  if ($('#sW')) $('#sW').onchange = e => { st.w = Number(e.target.value); Views.settle(el); };
+  const sub = `${FY.label(st.y)} ${WK ? `${FY.mn(st.m2 - 1)}월 ${st.w}주 결산 (${fmtD(mf)} ~ ${fmtD(mt)}, 누계 ${FY.mn(0)}월~)` : MM ? FY.mn(st.m2 - 1) + '월 결산 (누계 ' + FY.mn(0) + '월~)' : FY.mn(st.m1 - 1) + '월 ~ ' + FY.mn(st.m2 - 1) + '월'} · ${st.m1 === 1 ? '전년도 이월금' : '기초 잔액'} ${won(open)}원 / 수입 ${won(ia)}원 / 지출 ${won(ea)}원 / 잔액 ${won(open + ia - ea)}원`;
   $('#sP').onclick = () => printTables(`${FY.label(st.y, '도')} 결산서`, tables, { sub });
   $('#sC').onclick = () => downloadCSV(`결산_${st.y}`, tables);
 };
@@ -16371,8 +16391,9 @@ Views.cmembers = crudView({
     C('휴대폰', 'mobile'), C('소속', r => [r.org, r.branch && Corp.branchName(r.branch)].filter(Boolean).join(' / ')), C('가입일', r => fmtD(r.joinDate)), C('동의', r => (r.consent ? '○' : '✕'), 'c')],
   sort: (a, b) => sortKo(a.name, b.name),
   extra: [{ label: '동의서', run: m => Consent.print(m) }],
-  tools: '<button class="btn" data-a="consent">📄 동의서</button>',
-  bindTools: el => { $('[data-a=consent]', el).onclick = () => consentMenu(S().members.filter(m => m.status !== '탈퇴'), '회원'); },
+  tools: () => `${(!Cloud.on || Cloud.canWrite('members')) ? MemMerge.btn() : ''}${Trash.btn('mTrash')}<button class="btn" data-a="consent">📄 동의서</button>`,
+  bindTools: el => { $('[data-a=consent]', el).onclick = () => consentMenu(S().members.filter(m => m.status !== '탈퇴'), '회원');
+    const mm = $('#mMerge', el); if (mm) mm.onclick = () => MemMerge.open(() => App.route()); const tb = $('#mTrash', el); if (tb) tb.onclick = () => Trash.open(); },
   filterHtml: f => `<select data-ff="kind">${opt('', '전체 구분', f.kind)}${MEMBER_KINDS.map(k => opt(k, k, f.kind)).join('')}</select><select data-ff="status">${opt('', '정상+휴면', f.status)}${['정상', '휴면', '탈퇴', '전체'].map(k => opt(k, k, f.status)).join('')}</select>`,
   bindFilter: (tb, f, redraw) => $$('[data-ff]', tb).forEach(s => s.onchange = () => { f[s.dataset.ff] = s.value; redraw(); }),
   filter: (r, f) => (!f.kind || r.kind === f.kind) && (f.status === '전체' || (f.status ? r.status === f.status : r.status !== '탈퇴')),
