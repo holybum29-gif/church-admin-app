@@ -368,6 +368,14 @@ body.demo #saveInd{display:none}
 .ec-good .ec-under{color:var(--ok)}
 .ec-warn .ec-under{color:var(--warn)}
 .ec-form .money+.ec-under{color:var(--pri)}
+.form-grid.ec-form{row-gap:24px}
+.ec-msg.soft{background:#eef4ff;border-color:#b6c9ec;color:#1e3a6e}
+.ec-big{font-size:15px;min-width:230px;border:2px solid #9fb4d6;background:#f7faff}
+.ec-big:focus{border-color:var(--pri);background:#fffef3;outline:none;box-shadow:0 0 0 3px rgba(31,95,191,.15)}
+.att.ec-flash{animation:ecFlash 1.2s ease-out}
+@keyframes ecFlash{0%{box-shadow:0 0 0 4px #22c55e;background:#dcfce7}100%{box-shadow:none}}
+.toast.trash-t{display:flex;gap:10px;align-items:center;max-width:520px}
+.toast.trash-t .btn{background:#fff;color:#1f2937;border-color:#fff;white-space:nowrap}
 
 </style>
 </head>
@@ -953,7 +961,7 @@ window.APP_EDITION = 'church';
 "일":"Day",
 "지정사업":"Designated program",
 "약정이 없습니다.":"No pledges.",
-"사업":"Program",
+"사업":"Project",
 "후원 내역이 없습니다.":"No giving history.",
 "{0} · 회원번호 {1} · {2}년 후원 {3}원 · 누적 {4}원":"{0} · Member no. {1} · {2} giving {3}원 · total {4}원",
 "최근 후원 내역":"Recent giving",
@@ -1506,7 +1514,7 @@ window.APP_EDITION = 'church';
 "수입 항목{0}":"Income items{0}",
 "항목명":"Item name",
 "기부금영수증":"Donation receipt",
-"지출 항목":"Expense items",
+"지출 항목":"Expense item",
 "관(대분류) / 항목{0}":"Category / item{0}",
 "빈 이름은 사용할 수 없습니다.":"Names can't be blank.",
 "'{0}' 항목은 기록에서 사용 중이라 삭제할 수 없습니다.":"The item '{0}' is used in records and can't be deleted.",
@@ -1618,7 +1626,7 @@ window.APP_EDITION = 'church';
 "교인명단":"Member list",
 "기본정보":"Basic info",
 "가족 ({0})":"Family ({0})",
-"심방":"Visits",
+"심방":"Visit",
 "교육·봉사":"Education & service",
 "헌금 🔒":"Offerings 🔒",
 "만 {0}세":"Age {0}",
@@ -1735,7 +1743,7 @@ window.APP_EDITION = 'church';
 "대상":"Visitee",
 "심방자":"Visitor",
 "본문":"Scripture",
-"내용":"Content",
+"내용":"Details",
 "심방 대상":"Visit target",
 "심방 구분":"Visit type",
 "대심방":"Annual visit",
@@ -2075,7 +2083,7 @@ window.APP_EDITION = 'church';
 "예산 대비 결산":"Budget vs. actual",
 "결산보고서":"Financial reports",
 "집계":"Totals",
-"작정헌금":"Pledges",
+"작정헌금":"Pledge",
 "기부금 영수증":"Donation receipts",
 "기초항목":"Base items",
 "기초항목(수익·비용)":"Base items (revenue & expense)",
@@ -2764,7 +2772,7 @@ window.APP_EDITION = 'church';
 "가져올 자료":"Data to import",
 "이미 있는 교인":"Existing members",
 "명은 건너뜀":"skipped",
-"새신자":"Newcomers",
+"새신자":"Newcomer",
 "비어 있는 칸만 채움":"fills empty cells only",
 "이 프로그램에 이미 입력한 날짜의 헌금·지출은 건너뜀":"Skip offerings and expenses on dates already entered in this program",
 "자동으로 정리한 것":"Cleaned up automatically",
@@ -2866,7 +2874,7 @@ window.APP_EDITION = 'church';
 "양식 저장":"Save forms",
 "국가별 양식을 저장했습니다.":"Country forms saved.",
 "국가별 양식을 모두 기본값으로 되돌릴까요?":"Reset all country forms to defaults?",
-"되돌리기":"Reset",
+"되돌리기":"Undo",
 "기본값으로 되돌렸습니다.":"Reset to defaults.",
 "국가별 양식을 내려받았습니다. 같은 나라의 다른 기관(지부)에서 [양식 가져오기]로 쓸 수 있습니다.":"Country forms downloaded. Other organizations (branches) in the same country can use them via [Import forms].",
 "국가별 양식 파일이 아닙니다.":"This is not a country forms file.",
@@ -3071,6 +3079,51 @@ window.APP_EDITION = 'church';
 "무명 헌금":"Anonymous offering",
 "동명이인 — 목록에서 고르세요":"Same name — pick from the list",
 "교적에 없음":"Not on the roll",
+"같은 이름이 교적에 {0}명 있습니다":"{0} member(s) with the same name are on the roll",
+"같은 이름이 교적에 이미 있습니다: {0}. 동명이인이면 그대로 저장하세요.":"The same name is already on the roll: {0}. If it is a different person, save as is.",
+"휴대폰 번호 자릿수를 확인해 주세요 ({0}).":"Please check the number of digits in the mobile number ({0}).",
+"같은 휴대폰 번호를 쓰는 분이 있습니다: {0}":"Someone else uses the same mobile number: {0}",
+"생년월일을 확인해 주세요 ({0}).":"Please check the date of birth ({0}).",
+"맞으면 [저장]을 한 번 더 누르면 그대로 저장됩니다.":"If it is correct, press [Save] once more to save as is.",
+"{0} 님은 이미 출석으로 표시되어 있습니다.":"{0} is already marked present.",
+"같은 이름이 {0}명 있습니다. 아래에서 눌러 표시해 주세요.":"There are {0} people with this name. Click the right one below.",
+"{0} 님은 이 출석 대상(모임)에 없습니다.":"{0} is not in this attendance group.",
+"이름 입력 → Enter: 출석":"Type a name → Enter: present",
+"이름을 입력하고 Enter를 누르면 출석으로 표시합니다. 교적에 없는 이름이면 소리로 알려 줍니다.":"Type a name and press Enter to mark present. A sound plays if the name is not on the roll.",
+"전도 대상자":"Evangelism prospect",
+"구역예배":"Cell worship",
+"행사·일정":"Events",
+"부서":"Department",
+"전표":"Voucher",
+"후원 약정":"Sponsorship",
+"임원":"Officer",
+"외 {0}건":"and {0} more",
+"삭제되었습니다":"Deleted",
+"{0}건을 되살렸습니다.":"Restored {0} item(s).",
+"(이미 있는 {0}건은 건너뜀)":"({0} already present, skipped)",
+"지운 자료는 이 PC에 {0}일 동안 보관됩니다. 되살릴 것을 골라 [되살리기]를 누르세요.":"Deleted items are kept on this PC for {0} days. Choose what to restore and press [Restore].",
+"재정 자료는 재정 잠금을 푼 뒤에 보입니다.":"Finance items appear after unlocking finance.",
+"지운 때":"Deleted at",
+"종류":"Type",
+"되살리기":"Restore",
+"↶ 되살리기":"↶ Restore",
+"지운 자료가 없습니다.":"There are no deleted items.",
+"🗑 지운 자료 되살리기":"🗑 Restore deleted items",
+"지운 자료 되살리기":"Restore deleted items",
+"휴지통 비우기":"Empty trash",
+"고른 것 되살리기":"Restore selected",
+"보관 중인 지운 자료 {0}건을 완전히 없앨까요? 다시 되살릴 수 없습니다.":"Permanently remove {0} deleted item(s)? They cannot be restored.",
+"비우기":"Empty",
+"휴지통을 비웠습니다.":"Trash emptied.",
+"되살릴 자료를 골라 주세요.":"Choose items to restore.",
+"{0}건 고름":"{0} selected",
+"실수로 지운 교인·헌금·출석 등을 다시 살립니다":"Restores members, offerings, attendance, etc. deleted by mistake",
+"지운 자료":"Deleted items",
+"지운 자료 보기":"View deleted items",
+"실수로 지운 교인·헌금·지출·출석·심방 등을 30일 동안 이 PC에 보관합니다. 지운 바로 뒤에는 알림의 [↶ 되돌리기]로, 나중에는 여기서 골라 되살립니다.":"Members, offerings, expenses, attendance, visits, etc. deleted by mistake are kept on this PC for 30 days. Right after deleting use [↶ Undo] in the notice; later, restore them here.",
+"지운 자료(되살리기)":"Deleted items (restore)",
+"🗑 열기":"🗑 Open",
+"선택한 자료를 삭제할까요? 실수로 지웠으면 [🗑 지운 자료 되살리기]에서 되살릴 수 있습니다.":"Delete the selected item? If deleted by mistake, you can restore it in [🗑 Restore deleted items].",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -3447,7 +3500,6 @@ window.APP_EDITION = 'church';
 "이 이름을 목록에서 뺄까요? 이미 입력한 기록의 이름은 그대로 남습니다.":"Remove this name from the list? Entries already recorded keep the name.",
 "빼기":"Remove",
 "이미 있습니다.":"Already in the list.",
-"부서":"Department",
 "전체 예배":"All services",
 "전체 부서":"All departments",
 "예배·부서별 집계":"By service / department",
@@ -3954,7 +4006,7 @@ window.APP_EDITION = 'church';
 "예정된 회의가 없습니다.":"没有预定的会议。",
 "없습니다.":"没有。",
 "사업명":"事业名称",
-"지부":"分部",
+"지부":"支部",
 "집행률":"执行率",
 "진행 중인 사업이 없습니다. [사업 관리]에서 등록하세요.":"没有进行中的事业。请在[事业管理]中登记。",
 "지부 · 진행 사업":"分部 · 进行中的事业",
@@ -4007,7 +4059,7 @@ window.APP_EDITION = 'church';
 "일":"日",
 "지정사업":"指定事业",
 "약정이 없습니다.":"没有认献。",
-"사업":"事业",
+"사업":"项目",
 "후원 내역이 없습니다.":"没有捐助明细。",
 "{0} · 회원번호 {1} · {2}년 후원 {3}원 · 누적 {4}원":"{0} · 会员编号 {1} · {2}年捐助 {3}원 · 累计 {4}원",
 "최근 후원 내역":"最近捐助明细",
@@ -4667,7 +4719,7 @@ window.APP_EDITION = 'church';
 "왼쪽 목록에서 교인을 선택하세요.":"请从左侧列表选择信徒。",
 "'{0}' 님의 교적을 삭제할까요? 전출·소천의 경우 삭제 대신 '교인구분'을 변경하시면 기록이 보존됩니다. 헌금 기록은 이름만 남고 유지됩니다.":"要删除'{0}'的信徒资料吗？转出·安息时，请修改'信徒类别'而不是删除，以保留记录。奉献记录只保留姓名。",
 "삭제되었습니다.":"已删除。",
-"교인":"信徒",
+"교인":"会友",
 "교인 명단":"信徒名单",
 "교인명단":"信徒名单",
 "기본정보":"基本信息",
@@ -4818,7 +4870,7 @@ window.APP_EDITION = 'church';
 "중도포기":"中途放弃",
 "교육 관리":"教育管理",
 "새가족반, 성경공부, 제자훈련 등 교육과정과 수강생을 관리합니다. 과정을 클릭하면 수강생 명단이 열립니다.":"管理新家人班、查经、门徒训练等课程和学员。点击课程可打开学员名单。",
-"교육과정":"课程",
+"교육과정":"培训课程",
 "기간":"期间",
 "요일·시간":"星期·时间",
 "강사":"讲师",
@@ -5818,7 +5870,7 @@ window.APP_EDITION = 'church';
 "가져올 자료":"要导入的资料",
 "이미 있는 교인":"已有会友",
 "명은 건너뜀":"名已跳过",
-"새신자":"新人",
+"새신자":"新朋友",
 "비어 있는 칸만 채움":"只填空白格",
 "이 프로그램에 이미 입력한 날짜의 헌금·지출은 건너뜀":"跳过本程序中已录入日期的奉献与支出",
 "자동으로 정리한 것":"自动整理的内容",
@@ -5920,7 +5972,7 @@ window.APP_EDITION = 'church';
 "양식 저장":"保存表单",
 "국가별 양식을 저장했습니다.":"已保存国家/地区表单。",
 "국가별 양식을 모두 기본값으로 되돌릴까요?":"要将国家/地区表单全部恢复默认吗?",
-"되돌리기":"恢复",
+"되돌리기":"撤销",
 "기본값으로 되돌렸습니다.":"已恢复默认。",
 "국가별 양식을 내려받았습니다. 같은 나라의 다른 기관(지부)에서 [양식 가져오기]로 쓸 수 있습니다.":"已下载国家/地区表单。同一国家的其他机构(分部)可通过[导入表单]使用。",
 "국가별 양식 파일이 아닙니다.":"这不是国家/地区表单文件。",
@@ -6125,6 +6177,51 @@ window.APP_EDITION = 'church';
 "무명 헌금":"无名奉献",
 "동명이인 — 목록에서 고르세요":"同名 — 请从列表中选择",
 "교적에 없음":"不在名册中",
+"같은 이름이 교적에 {0}명 있습니다":"名册中有 {0} 位同名者",
+"같은 이름이 교적에 이미 있습니다: {0}. 동명이인이면 그대로 저장하세요.":"名册中已有同名者：{0}。如果是同名的不同人，请直接保存。",
+"휴대폰 번호 자릿수를 확인해 주세요 ({0}).":"请检查手机号码位数（{0}）。",
+"같은 휴대폰 번호를 쓰는 분이 있습니다: {0}":"有人使用相同的手机号码：{0}",
+"생년월일을 확인해 주세요 ({0}).":"请检查出生日期（{0}）。",
+"맞으면 [저장]을 한 번 더 누르면 그대로 저장됩니다.":"如果无误，再按一次[保存]即可保存。",
+"{0} 님은 이미 출석으로 표시되어 있습니다.":"{0} 已标记为出席。",
+"같은 이름이 {0}명 있습니다. 아래에서 눌러 표시해 주세요.":"有 {0} 位同名者。请在下方点选。",
+"{0} 님은 이 출석 대상(모임)에 없습니다.":"{0} 不在此出席名单（小组）中。",
+"이름 입력 → Enter: 출석":"输入姓名 → Enter：出席",
+"이름을 입력하고 Enter를 누르면 출석으로 표시합니다. 교적에 없는 이름이면 소리로 알려 줍니다.":"输入姓名并按 Enter 即标记为出席。名册中没有的姓名会发出提示音。",
+"전도 대상자":"传福音对象",
+"구역예배":"区域礼拜",
+"행사·일정":"活动·日程",
+"부서":"部门",
+"전표":"传票",
+"후원 약정":"赞助约定",
+"임원":"干事",
+"외 {0}건":"等 {0} 条",
+"삭제되었습니다":"已删除",
+"{0}건을 되살렸습니다.":"已恢复 {0} 条。",
+"(이미 있는 {0}건은 건너뜀)":"（已存在的 {0} 条已跳过）",
+"지운 자료는 이 PC에 {0}일 동안 보관됩니다. 되살릴 것을 골라 [되살리기]를 누르세요.":"删除的资料在本电脑保存 {0} 天。请选择要恢复的内容并点击[恢复]。",
+"재정 자료는 재정 잠금을 푼 뒤에 보입니다.":"财务资料需解除财务锁定后才会显示。",
+"지운 때":"删除时间",
+"종류":"类别",
+"되살리기":"恢复",
+"↶ 되살리기":"↶ 恢复",
+"지운 자료가 없습니다.":"没有已删除的资料。",
+"🗑 지운 자료 되살리기":"🗑 恢复已删除的资料",
+"지운 자료 되살리기":"恢复已删除的资料",
+"휴지통 비우기":"清空回收站",
+"고른 것 되살리기":"恢复所选",
+"보관 중인 지운 자료 {0}건을 완전히 없앨까요? 다시 되살릴 수 없습니다.":"要彻底清除保存的 {0} 条已删除资料吗？将无法恢复。",
+"비우기":"清空",
+"휴지통을 비웠습니다.":"回收站已清空。",
+"되살릴 자료를 골라 주세요.":"请选择要恢复的资料。",
+"{0}건 고름":"已选 {0} 条",
+"실수로 지운 교인·헌금·출석 등을 다시 살립니다":"恢复误删的会友、奉献、出席等",
+"지운 자료":"已删除资料",
+"지운 자료 보기":"查看已删除资料",
+"실수로 지운 교인·헌금·지출·출석·심방 등을 30일 동안 이 PC에 보관합니다. 지운 바로 뒤에는 알림의 [↶ 되돌리기]로, 나중에는 여기서 골라 되살립니다.":"误删的会友、奉献、支出、出席、探访等在本电脑保存30天。刚删除时可用提示中的[↶ 撤销]，之后可在这里选择恢复。",
+"지운 자료(되살리기)":"已删除资料（恢复）",
+"🗑 열기":"🗑 打开",
+"선택한 자료를 삭제할까요? 실수로 지웠으면 [🗑 지운 자료 되살리기]에서 되살릴 수 있습니다.":"要删除所选资料吗？如果误删，可在[🗑 恢复已删除的资料]中恢复。",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -6501,7 +6598,6 @@ window.APP_EDITION = 'church';
 "이 이름을 목록에서 뺄까요? 이미 입력한 기록의 이름은 그대로 남습니다.":"要从列表中移除此名称吗?已输入的记录仍保留该名称。",
 "빼기":"移除",
 "이미 있습니다.":"已存在。",
-"부서":"部门",
 "전체 예배":"全部礼拜",
 "전체 부서":"全部部门",
 "예배·부서별 집계":"按礼拜·部门统计",
@@ -7721,7 +7817,7 @@ window.APP_EDITION = 'church';
 "왼쪽 목록에서 교인을 선택하세요.":"左の一覧から信徒を選択してください。",
 "'{0}' 님의 교적을 삭제할까요? 전출·소천의 경우 삭제 대신 '교인구분'을 변경하시면 기록이 보존됩니다. 헌금 기록은 이름만 남고 유지됩니다.":"'{0}'さんの記録を削除しますか？転出・召天の場合は削除せず「信徒区分」を変更すると記録が残ります。献金記録は名前だけ残ります。",
 "삭제되었습니다.":"削除しました。",
-"교인":"信徒",
+"교인":"教人",
 "교인 명단":"信徒名簿",
 "교인명단":"信徒名簿",
 "기본정보":"基本情報",
@@ -8183,7 +8279,7 @@ window.APP_EDITION = 'church';
 "예산 대비 결산":"予算対比決算",
 "결산보고서":"決算報告書",
 "집계":"集計",
-"작정헌금":"誓約献金",
+"작정헌금":"約定献金",
 "기부금 영수증":"寄付金領収書",
 "기초항목":"基礎項目",
 "기초항목(수익·비용)":"基礎項目(収益・費用)",
@@ -8974,7 +9070,7 @@ window.APP_EDITION = 'church';
 "양식 저장":"様式を保存",
 "국가별 양식을 저장했습니다.":"国別様式を保存しました。",
 "국가별 양식을 모두 기본값으로 되돌릴까요?":"国別様式をすべて既定値に戻しますか?",
-"되돌리기":"戻す",
+"되돌리기":"元に戻す",
 "기본값으로 되돌렸습니다.":"既定値に戻しました。",
 "국가별 양식을 내려받았습니다. 같은 나라의 다른 기관(지부)에서 [양식 가져오기]로 쓸 수 있습니다.":"国別様式をダウンロードしました。同じ国の他の団体(支部)で[様式を読み込む]から使えます。",
 "국가별 양식 파일이 아닙니다.":"国別様式のファイルではありません。",
@@ -9179,6 +9275,51 @@ window.APP_EDITION = 'church';
 "무명 헌금":"無記名献金",
 "동명이인 — 목록에서 고르세요":"同姓同名 — 一覧から選んでください",
 "교적에 없음":"教籍になし",
+"같은 이름이 교적에 {0}명 있습니다":"教籍に同じ名前が{0}名います",
+"같은 이름이 교적에 이미 있습니다: {0}. 동명이인이면 그대로 저장하세요.":"同じ名前がすでに教籍にあります：{0}。同姓同名の別人ならそのまま保存してください。",
+"휴대폰 번호 자릿수를 확인해 주세요 ({0}).":"携帯番号の桁数を確認してください（{0}）。",
+"같은 휴대폰 번호를 쓰는 분이 있습니다: {0}":"同じ携帯番号の方がいます：{0}",
+"생년월일을 확인해 주세요 ({0}).":"生年月日を確認してください（{0}）。",
+"맞으면 [저장]을 한 번 더 누르면 그대로 저장됩니다.":"正しければ[保存]をもう一度押すとそのまま保存されます。",
+"{0} 님은 이미 출석으로 표시되어 있습니다.":"{0}さんはすでに出席になっています。",
+"같은 이름이 {0}명 있습니다. 아래에서 눌러 표시해 주세요.":"同じ名前が{0}名います。下で押して選んでください。",
+"{0} 님은 이 출석 대상(모임)에 없습니다.":"{0}さんはこの出席対象（集まり）にいません。",
+"이름 입력 → Enter: 출석":"名前入力 → Enter：出席",
+"이름을 입력하고 Enter를 누르면 출석으로 표시합니다. 교적에 없는 이름이면 소리로 알려 줍니다.":"名前を入力して Enter を押すと出席になります。教籍にない名前なら音で知らせます。",
+"전도 대상자":"伝道対象者",
+"구역예배":"区域礼拝",
+"행사·일정":"行事・日程",
+"부서":"部署",
+"전표":"伝票",
+"후원 약정":"後援約定",
+"임원":"役員",
+"외 {0}건":"ほか{0}件",
+"삭제되었습니다":"削除しました",
+"{0}건을 되살렸습니다.":"{0}件を元に戻しました。",
+"(이미 있는 {0}건은 건너뜀)":"（すでにある{0}件はスキップ）",
+"지운 자료는 이 PC에 {0}일 동안 보관됩니다. 되살릴 것을 골라 [되살리기]를 누르세요.":"削除した資料はこのPCに{0}日間保管されます。戻すものを選んで[元に戻す]を押してください。",
+"재정 자료는 재정 잠금을 푼 뒤에 보입니다.":"財務資料は財務ロックを解除すると表示されます。",
+"지운 때":"削除日時",
+"종류":"種類",
+"되살리기":"元に戻す",
+"↶ 되살리기":"↶ 元に戻す",
+"지운 자료가 없습니다.":"削除した資料はありません。",
+"🗑 지운 자료 되살리기":"🗑 削除した資料を元に戻す",
+"지운 자료 되살리기":"削除した資料を元に戻す",
+"휴지통 비우기":"ごみ箱を空にする",
+"고른 것 되살리기":"選んだものを戻す",
+"보관 중인 지운 자료 {0}건을 완전히 없앨까요? 다시 되살릴 수 없습니다.":"保管中の削除資料{0}件を完全に消しますか？元に戻せなくなります。",
+"비우기":"空にする",
+"휴지통을 비웠습니다.":"ごみ箱を空にしました。",
+"되살릴 자료를 골라 주세요.":"戻す資料を選んでください。",
+"{0}건 고름":"{0}件選択",
+"실수로 지운 교인·헌금·출석 등을 다시 살립니다":"誤って削除した教人・献金・出席などを元に戻します",
+"지운 자료":"削除した資料",
+"지운 자료 보기":"削除した資料を見る",
+"실수로 지운 교인·헌금·지출·출석·심방 등을 30일 동안 이 PC에 보관합니다. 지운 바로 뒤에는 알림의 [↶ 되돌리기]로, 나중에는 여기서 골라 되살립니다.":"誤って削除した教人・献金・支出・出席・訪問などを30日間このPCに保管します。削除直後は通知の[↶ 元に戻す]で、後からはここで選んで戻します。",
+"지운 자료(되살리기)":"削除した資料（元に戻す）",
+"🗑 열기":"🗑 開く",
+"선택한 자료를 삭제할까요? 실수로 지웠으면 [🗑 지운 자료 되살리기]에서 되살릴 수 있습니다.":"選んだ資料を削除しますか？誤って削除しても[🗑 削除した資料を元に戻す]で戻せます。",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -9555,7 +9696,6 @@ window.APP_EDITION = 'church';
 "이 이름을 목록에서 뺄까요? 이미 입력한 기록의 이름은 그대로 남습니다.":"この名前を一覧から外しますか?入力済みの記録の名前はそのまま残ります。",
 "빼기":"外す",
 "이미 있습니다.":"すでにあります。",
-"부서":"部署",
 "전체 예배":"すべての礼拝",
 "전체 부서":"すべての部署",
 "예배·부서별 집계":"礼拝・部署別集計",
@@ -10123,7 +10263,7 @@ window.APP_EDITION = 'church';
 "월 약정금액":"Importe mensual",
 "납부 방법":"Forma de pago",
 "출금(납부)일":"Día de cargo (pago)",
-"수입 항목":"Partida de ingreso",
+"수입 항목":"Partida de ingresos",
 "지정 사업(선택)":"Proyecto designado (opcional)",
 "종료일(비우면 계속)":"Fecha de fin (vacío = continúa)",
 "출금 은행·계좌(끝 4자리 권장)":"Banco y cuenta (últimos 4 dígitos)",
@@ -10211,7 +10351,7 @@ window.APP_EDITION = 'church';
 "예: 재적 이사 7명 중 6명 출석":"p. ej. 6 de 7 directores presentes",
 "서명자(쉼표로 구분)":"Firmantes (separados por comas)",
 "예: 이사 홍길동, 감사 김철수":"p. ej. Director Hong, Auditor Kim",
-"회의록":"Acta",
+"회의록":"Actas",
 "이사·감사 등 임원과 임기를 관리합니다. 임기 만료 90일 전부터 메인 화면에 알림이 표시됩니다.":"Gestione directivos (directores, auditores) y sus mandatos. Se avisa en la pantalla principal desde 90 días antes del vencimiento.",
 "임기 시작":"Inicio del mandato",
 "임기 만료":"Fin del mandato",
@@ -10668,7 +10808,7 @@ window.APP_EDITION = 'church';
 "수입 항목{0}":"Partidas de ingreso{0}",
 "항목명":"Nombre de la partida",
 "기부금영수증":"Recibo de donación",
-"지출 항목":"Partidas de gasto",
+"지출 항목":"Partida de gastos",
 "관(대분류) / 항목{0}":"Categoría / partida{0}",
 "빈 이름은 사용할 수 없습니다.":"El nombre no puede estar vacío.",
 "'{0}' 항목은 기록에서 사용 중이라 삭제할 수 없습니다.":"La partida '{0}' está en uso y no se puede eliminar.",
@@ -10780,7 +10920,7 @@ window.APP_EDITION = 'church';
 "교인명단":"Lista de miembros",
 "기본정보":"Información básica",
 "가족 ({0})":"Familia ({0})",
-"심방":"Visitas",
+"심방":"Visita",
 "교육·봉사":"Formación y servicio",
 "헌금 🔒":"Ofrendas 🔒",
 "만 {0}세":"{0} años",
@@ -10897,7 +11037,7 @@ window.APP_EDITION = 'church';
 "대상":"Visitado",
 "심방자":"Visitante",
 "본문":"Texto bíblico",
-"내용":"Contenido",
+"내용":"Detalle",
 "심방 대상":"Persona visitada",
 "심방 구분":"Tipo de visita",
 "대심방":"Visita anual",
@@ -11237,7 +11377,7 @@ window.APP_EDITION = 'church';
 "예산 대비 결산":"Presupuesto vs. real",
 "결산보고서":"Informes financieros",
 "집계":"Totales",
-"작정헌금":"Promesas",
+"작정헌금":"Promesa",
 "기부금 영수증":"Recibos de donación",
 "기초항목":"Partidas base",
 "기초항목(수익·비용)":"Partidas base (ingresos y gastos)",
@@ -11926,7 +12066,7 @@ window.APP_EDITION = 'church';
 "가져올 자료":"Datos a importar",
 "이미 있는 교인":"Miembros ya registrados",
 "명은 건너뜀":"omitidos",
-"새신자":"Recién llegados",
+"새신자":"Recién llegado",
 "비어 있는 칸만 채움":"solo rellena celdas vacías",
 "이 프로그램에 이미 입력한 날짜의 헌금·지출은 건너뜀":"Omitir ofrendas y gastos de fechas ya registradas en este programa",
 "자동으로 정리한 것":"Ordenado automáticamente",
@@ -12028,7 +12168,7 @@ window.APP_EDITION = 'church';
 "양식 저장":"Guardar formularios",
 "국가별 양식을 저장했습니다.":"Formularios del país guardados.",
 "국가별 양식을 모두 기본값으로 되돌릴까요?":"¿Restablecer todos los formularios del país?",
-"되돌리기":"Restablecer",
+"되돌리기":"Deshacer",
 "기본값으로 되돌렸습니다.":"Restablecido.",
 "국가별 양식을 내려받았습니다. 같은 나라의 다른 기관(지부)에서 [양식 가져오기]로 쓸 수 있습니다.":"Formularios descargados. Otras organizaciones (sedes) del mismo país pueden usarlos con [Importar formularios].",
 "국가별 양식 파일이 아닙니다.":"No es un archivo de formularios del país.",
@@ -12233,6 +12373,51 @@ window.APP_EDITION = 'church';
 "무명 헌금":"Ofrenda anónima",
 "동명이인 — 목록에서 고르세요":"Nombre repetido: elija de la lista",
 "교적에 없음":"No está en el padrón",
+"같은 이름이 교적에 {0}명 있습니다":"Hay {0} miembro(s) con el mismo nombre",
+"같은 이름이 교적에 이미 있습니다: {0}. 동명이인이면 그대로 저장하세요.":"Ese nombre ya está en el padrón: {0}. Si es otra persona, guarde igualmente.",
+"휴대폰 번호 자릿수를 확인해 주세요 ({0}).":"Revise la cantidad de dígitos del móvil ({0}).",
+"같은 휴대폰 번호를 쓰는 분이 있습니다: {0}":"Otra persona usa el mismo móvil: {0}",
+"생년월일을 확인해 주세요 ({0}).":"Revise la fecha de nacimiento ({0}).",
+"맞으면 [저장]을 한 번 더 누르면 그대로 저장됩니다.":"Si es correcto, pulse [Guardar] otra vez.",
+"{0} 님은 이미 출석으로 표시되어 있습니다.":"{0} ya figura como presente.",
+"같은 이름이 {0}명 있습니다. 아래에서 눌러 표시해 주세요.":"Hay {0} personas con ese nombre. Haga clic abajo en la correcta.",
+"{0} 님은 이 출석 대상(모임)에 없습니다.":"{0} no está en este grupo de asistencia.",
+"이름 입력 → Enter: 출석":"Nombre → Enter: presente",
+"이름을 입력하고 Enter를 누르면 출석으로 표시합니다. 교적에 없는 이름이면 소리로 알려 줍니다.":"Escriba un nombre y pulse Enter para marcar presente. Suena un aviso si no está en el padrón.",
+"전도 대상자":"Persona a evangelizar",
+"구역예배":"Culto de célula",
+"행사·일정":"Eventos",
+"부서":"Departamento",
+"전표":"Comprobante",
+"후원 약정":"Patrocinio",
+"임원":"Directivo",
+"외 {0}건":"y {0} más",
+"삭제되었습니다":"Eliminado",
+"{0}건을 되살렸습니다.":"Se restauraron {0} elemento(s).",
+"(이미 있는 {0}건은 건너뜀)":"({0} ya existentes, omitidos)",
+"지운 자료는 이 PC에 {0}일 동안 보관됩니다. 되살릴 것을 골라 [되살리기]를 누르세요.":"Los elementos eliminados se guardan en este PC {0} días. Elija qué restaurar y pulse [Restaurar].",
+"재정 자료는 재정 잠금을 푼 뒤에 보입니다.":"Los datos financieros aparecen tras desbloquear finanzas.",
+"지운 때":"Eliminado el",
+"종류":"Tipo",
+"되살리기":"Restaurar",
+"↶ 되살리기":"↶ Restaurar",
+"지운 자료가 없습니다.":"No hay elementos eliminados.",
+"🗑 지운 자료 되살리기":"🗑 Restaurar eliminados",
+"지운 자료 되살리기":"Restaurar eliminados",
+"휴지통 비우기":"Vaciar papelera",
+"고른 것 되살리기":"Restaurar selección",
+"보관 중인 지운 자료 {0}건을 완전히 없앨까요? 다시 되살릴 수 없습니다.":"¿Eliminar definitivamente {0} elemento(s)? No se podrán restaurar.",
+"비우기":"Vaciar",
+"휴지통을 비웠습니다.":"Papelera vaciada.",
+"되살릴 자료를 골라 주세요.":"Elija elementos para restaurar.",
+"{0}건 고름":"{0} seleccionados",
+"실수로 지운 교인·헌금·출석 등을 다시 살립니다":"Restaura miembros, ofrendas, asistencia, etc. eliminados por error",
+"지운 자료":"Eliminados",
+"지운 자료 보기":"Ver eliminados",
+"실수로 지운 교인·헌금·지출·출석·심방 등을 30일 동안 이 PC에 보관합니다. 지운 바로 뒤에는 알림의 [↶ 되돌리기]로, 나중에는 여기서 골라 되살립니다.":"Lo eliminado por error (miembros, ofrendas, gastos, asistencia, visitas…) se guarda 30 días en este PC. Justo después use [↶ Deshacer] del aviso; más tarde, restáurelo aquí.",
+"지운 자료(되살리기)":"Eliminados (restaurar)",
+"🗑 열기":"🗑 Abrir",
+"선택한 자료를 삭제할까요? 실수로 지웠으면 [🗑 지운 자료 되살리기]에서 되살릴 수 있습니다.":"¿Eliminar el elemento seleccionado? Si fue un error, puede restaurarlo en [🗑 Restaurar eliminados].",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -12609,7 +12794,6 @@ window.APP_EDITION = 'church';
 "이 이름을 목록에서 뺄까요? 이미 입력한 기록의 이름은 그대로 남습니다.":"¿Quitar este nombre de la lista? Los registros ya ingresados lo conservan.",
 "빼기":"Quitar",
 "이미 있습니다.":"Ya está en la lista.",
-"부서":"Departamento",
 "전체 예배":"Todos los cultos",
 "전체 부서":"Todos los departamentos",
 "예배·부서별 집계":"Por culto / departamento",
@@ -13294,15 +13478,15 @@ function bindMoney(root) {
   });
 }
 /** 공통 편집 모달 */
-function editModal({ title, fields, data = {}, wide = true, onSave, extraTop = '' }) {
+function editModal({ title, fields, data = {}, wide = true, onSave, extraTop = '', check }) {
   modal({
     title, wide,
     body: extraTop + formHtml(fields, data),
     buttons: [
       { label: '취소' },
-      { label: '저장', cls: 'primary', onClick: (close, ov) => { const v = readForm(ov, fields); if (!v) return; if (onSave(v, ov) !== false) close(); } },
+      { label: '저장', cls: 'primary', onClick: (close, ov) => { const v = readForm(ov, fields); if (!v) { if (typeof EntryCheck !== 'undefined') EntryCheck.beep('warn'); return; } if (typeof EntryCheck !== 'undefined' && !EntryCheck.modalPass(ov, fields, v, data, check)) return; if (onSave(v, ov) !== false) close(); } },
     ],
-    onOpen: ov => { ov.addEventListener('keydown', e => { if (e.key === 'Enter' && e.ctrlKey) $('.modal-f .primary', ov).click(); }); if (typeof Voice !== 'undefined') Voice.attachModal(ov, fields); },
+    onOpen: ov => { ov.addEventListener('keydown', e => { if (e.key === 'Enter' && e.ctrlKey) $('.modal-f .primary', ov).click(); }); if (typeof Voice !== 'undefined') Voice.attachModal(ov, fields); if (typeof EntryCheck !== 'undefined') EntryCheck.modal(ov, fields, data); },
   });
 }
 
@@ -13504,11 +13688,12 @@ function crudView(cfg) {
       edit: id => edit(list().find(r => r.id === id)),
       del: async id => {
         const rec = list().find(r => r.id === id);
-        if (!rec || !(await confirmBox('선택한 자료를 삭제할까요? 삭제한 자료는 되돌릴 수 없습니다.'))) return;
+        if (!rec || !(await confirmBox('선택한 자료를 삭제할까요? 실수로 지웠으면 [🗑 지운 자료 되살리기]에서 되살릴 수 있습니다.'))) return;
+        if (cfg.coll === 'members' && typeof Trash !== 'undefined') Trash.noteMember(rec);
         cfg.onDelete && cfg.onDelete(rec);
         S()[cfg.coll] = list().filter(r => r.id !== id);
         if (st.sel === id) st.sel = null;
-        Store.save(); toast('삭제되었습니다.'); redraw();
+        Store.save(); redraw();
       },
       extra: (xi, id) => cfg.extra[xi].run(list().find(r => r.id === id), redraw),
     });
@@ -13874,6 +14059,7 @@ function consentMenu(people, who) {
 
 /** 교인 삭제 시 연결 자료 정리 */
 function removeMember(m) {
+  if (typeof Trash !== 'undefined') Trash.noteMember(m);
   const s = S();
   s.members = s.members.filter(x => x.id !== m.id);
   s.members.forEach(x => { if (x.headId === m.id) x.headId = x.id; });
@@ -14038,11 +14224,11 @@ function memberListTab(body, st, pageEl) {
       <select id="mStatus">${[['active', '재적 (등록+미등록)'], ['등록', '등록'], ['미등록', '미등록'], ['전출', '전출'], ['소천', '소천'], ['all', '전체']].map(([v, l]) => opt(v, l, st.status)).join('')}</select>
       <select id="mSort">${[['name', '이름순'], ['no', '교적번호순'], ['reg', '최근 등록순'], ['family', '가족순']].map(([v, l]) => opt(v, l, st.sort)).join('')}</select>
       <span class="count" id="mCount"></span><span class="grow"></span>
-      ${(!Cloud.on || Cloud.canWrite('members')) ? MemMerge.btn() : ''}<button class="btn" id="mConsentAll">📄 동의서</button><button class="btn" id="mPrint">🖨 인쇄</button><button class="btn" id="mPick" title="인쇄·엑셀로 내보낼 항목을 고릅니다">☑ 항목 골라 인쇄</button><button class="btn" id="mCsv">⤓ 엑셀(CSV)</button>
+      ${(!Cloud.on || Cloud.canWrite('members')) ? MemMerge.btn() : ''}${Trash.btn('mTrash')}<button class="btn" id="mConsentAll">📄 동의서</button><button class="btn" id="mPrint">🖨 인쇄</button><button class="btn" id="mPick" title="인쇄·엑셀로 내보낼 항목을 고릅니다">☑ 항목 골라 인쇄</button><button class="btn" id="mCsv">⤓ 엑셀(CSV)</button>
     </div>
     <div class="split"><div class="card tbl-wrap tbl-scroll" id="mTbl" style="max-height:72vh"></div><div id="mDetail" class="sticky"></div></div>`;
   const cols = memberCols();
-  { const mm = $('#mMerge', body); if (mm) mm.onclick = () => MemMerge.open(() => Views.members(pageEl, {})); }
+  { const mm = $('#mMerge', body); if (mm) mm.onclick = () => MemMerge.open(() => Views.members(pageEl, {})); } { const tb = $('#mTrash', body); if (tb) tb.onclick = () => Trash.open(); }
   const redraw = () => {
     const rows = memberFilter(st);
     $('#mCount').textContent = `${rows.length}명`;
@@ -14060,7 +14246,7 @@ function memberListTab(body, st, pageEl) {
     $('[data-m=card]', d).onclick = () => printMemberCard(m);
     $('[data-m=consent]', d).onclick = () => Consent.print(m);
     $('[data-m=del]', d).onclick = async () => {
-      if (!(await confirmBox(`'${m.name}' 님의 교적을 삭제할까요?\n전출·소천의 경우 삭제 대신 '교인구분'을 변경하시면 기록이 보존됩니다.\n헌금 기록은 이름만 남고 유지됩니다.`))) return;
+      if (!(await confirmBox(`'${m.name}' 님의 교적을 삭제할까요?\n전출·소천의 경우 삭제 대신 '교인구분'을 변경하시면 기록이 보존됩니다.\n헌금 기록은 이름만 남고 유지됩니다.\n실수로 지웠으면 [🗑 지운 자료]에서 되살릴 수 있습니다.`))) return;
       removeMember(m); st.sel = null; toast('삭제되었습니다.'); redraw();
     };
     $$('[data-goto]', d).forEach(a => a.onclick = () => { st.sel = a.dataset.goto; redraw(); });
@@ -14518,10 +14704,10 @@ Views.attendance = el => {
   };
   if (st.tab === 'check') {
     body.innerHTML = `<div class="toolbar"><label>날짜 <input type="date" id="aD" value="${st.date}"></label><select id="aS">${SERVICES.map(s => opt(s, s, st.service)).join('')}</select><select id="aG">${groupOpts()}</select>
-      <input type="search" id="aQ" placeholder="이름 검색" value="${esc(st.q)}"><span class="grow"></span>
+      <input type="search" id="aQ" class="ec-big" placeholder="이름 입력 → Enter: 출석" title="${esc(I18N.t('이름을 입력하고 Enter를 누르면 출석으로 표시합니다. 교적에 없는 이름이면 소리로 알려 줍니다.'))}" value="${esc(st.q)}"><span class="grow"></span>
       <label>교인 외 출석 <input type="number" id="aX" min="0" style="width:80px"></label>
       <button class="btn sm" id="aAll">전체 출석</button><button class="btn sm" id="aNone">전체 해제</button></div>
-      <div class="chips" id="aSum"></div><div class="att-grid" id="aGrid"></div>`;
+      <div class="ec-msg" id="aMsg" role="alert" hidden></div><div class="chips" id="aSum"></div><div class="att-grid" id="aGrid"></div>`;
     const draw = () => {
       const r = rec(false);
       const present = new Set(r ? r.present : []);
@@ -14541,6 +14727,14 @@ Views.attendance = el => {
     $('#aS').onchange = e => { st.service = e.target.value; draw(); };
     $('#aG').onchange = e => { st.group = e.target.value; draw(); };
     $('#aQ').oninput = e => { st.q = e.target.value; draw(); };
+    EntryCheck.attQuick($('#aQ'), {
+      list: groupMembers,
+      mark: m => { const r = rec(true); if (r.present.includes(m.id)) return 'already'; r.present.push(m.id); attSave(r, [m.id], []); st.q = ''; draw(); const c = $(`#aGrid [data-id="${m.id}"]`); if (c) { c.classList.add('ec-flash'); c.scrollIntoView({ block: 'nearest' }); } return 'ok'; },
+      msg: (t, kind, sims = []) => { const b = $('#aMsg'); if (!t) { b.hidden = true; b.innerHTML = ''; return; } b.hidden = false; b.className = 'ec-msg' + (kind === 'soft' ? ' soft' : '');
+        b.innerHTML = `<b>🔔 ${esc(t)}</b> ${sims.map(n => `<button type="button" class="btn sm" data-sim="${esc(n)}">${esc(n)}</button>`).join(' ')}`;
+        $$('[data-sim]', b).forEach(x => x.onclick = () => { const q = $('#aQ'); q.value = x.dataset.sim; q.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); }); },
+    });
+    $('#aD').addEventListener('change', e => { if (e.target.value > today()) { EntryCheck.beep('warn'); const b = $('#aMsg'); b.hidden = false; b.className = 'ec-msg'; b.innerHTML = `<b>🔔 ${esc(I18N.t('오늘 이후 날짜입니다 ({0}).').replace('{0}', fmtD(e.target.value)))}</b>`; } });
     $('#aX').onchange = e => { const r = rec(true); r.extra = Number(e.target.value) || 0; attSave(r, [], [], r.extra); draw(); };
     $('#aAll').onclick = () => { const r = rec(true); const ids = groupMembers().map(m => m.id); ids.forEach(id => { if (!r.present.includes(id)) r.present.push(id); }); attSave(r, ids, []); draw(); };
     $('#aNone').onclick = () => { const r = rec(false); if (!r) return; const ids = groupMembers().map(m => m.id); r.present = r.present.filter(x => !ids.includes(x)); attSave(r, [], ids); draw(); };
@@ -17291,7 +17485,7 @@ const Cloud = {
       if (!coll || !s[coll]) return;
       const i = s[coll].findIndex(r => r.id === id);
       if (i < 0) return;
-      s[coll].splice(i, 1); this.snap.delete(coll + '|' + id);
+      s[coll].splice(i, 1); this.snap.delete(coll + '|' + id); if (typeof Trash !== 'undefined' && Trash.snap && Trash.snap.get(coll)) Trash.snap.get(coll).delete(id); // 다른 사람이 지운 것은 여기 휴지통에 담지 않음
     } else {
       const n = p.new || {}; coll = n.coll;
       if (!s[coll] || n.updated_by === this.user.id) return;
@@ -17796,6 +17990,7 @@ const DataCheck = {
       ${row('끊어진 가족(세대주) 연결', r.badHead.length ? `<b>${r.badHead.length}명</b> <button class="btn sm" id="dcHead">본인을 세대주로 고치기</button>` : ok)}
       ${(() => { const n = MemMerge.count(); return row(corp ? '같은 이름 회원' : '같은 이름 교인', n ? `<b>${n}개 이름</b> <button class="btn sm" id="dcMerge">합치기·고치기</button>` : ok); })()}
       ${corp ? '' : (() => { const n = DonorFix.count(); return row('교적에 없는 헌금자', n ? `<b>${n}명</b> <button class="btn sm" id="dcDonor">정리하기</button>` : ok); })()}
+      ${(() => { const n = Trash.all().length; return row('지운 자료(되살리기)', `${n ? `<span>${n}건</span> ` : ''}<button class="btn sm" id="dcTrash">🗑 열기</button>`); })()}
       ${row('이름 없는 기록', r.noName.length ? `<b>${r.noName.length}건</b>` : ok)}
       ${row('지워진 교인과 연결된 기록', r.orphan ? `<span>${r.orphan}건</span> <span class="muted">(기록은 그대로 두며 '(삭제된 교인)'으로 보입니다)</span>` : ok)}
       </tbody></table>
@@ -17806,6 +18001,7 @@ const DataCheck = {
       title: '자료 점검 결과', wide: true, body, buttons: [{ label: '💾 백업 저장하기', onClick: () => App.backup() }, { label: '닫기', cls: 'primary' }],
       onOpen: (ov, close) => {
         $$('[data-go]', ov).forEach(a => a.addEventListener('click', () => close()));
+        const dt = $('#dcTrash', ov); if (dt) dt.onclick = () => { close(); Trash.open(); };
         const dm = $('#dcMerge', ov); if (dm) dm.onclick = () => { close(); MemMerge.open(); };
         const dd = $('#dcDonor', ov); if (dd) dd.onclick = () => { close(); DonorFix.open(); };
         const h = $('#dcHead', ov); if (h) h.onclick = async () => {
@@ -18373,13 +18569,13 @@ const EntryCheck = {
   on: () => localStorage.getItem(EntryCheck.KEY) !== '0',
   set(v) { localStorage.setItem(EntryCheck.KEY, v ? '1' : '0'); },
   ac: null,
-  /** kind: 'warn'(삐-삐, 확인 필요) | 'soft'(짧게 한 번, 참고) */
+  /** kind: 'warn'(띵-동, 확인 필요) | 'soft'(짧게 한 번, 참고) | 'del'(내려가는 세 음, 삭제됨) */
   beep(kind = 'warn') {
     if (!EntryCheck.on()) return;
     try {
       const ac = EntryCheck.ac ||= new (window.AudioContext || window.webkitAudioContext)();
       if (ac.state === 'suspended') ac.resume();
-      const tones = kind === 'warn' ? [[784, 0, 0.09], [587, 0.12, 0.12]] : [[700, 0, 0.07]], vol = 0.07; // 가볍고 짧은 소리
+      const tones = kind === 'warn' ? [[784, 0, 0.09], [587, 0.12, 0.12]] : kind === 'del' ? [[523, 0, 0.08], [392, 0.09, 0.08], [262, 0.18, 0.16]] : [[700, 0, 0.07]], vol = 0.07; // 가볍고 짧은 소리
       tones.forEach(([f, at, len]) => {
         const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
         o.type = 'sine'; o.frequency.value = f;
@@ -18506,6 +18702,224 @@ const EntryCheck = {
   },
   toggleHtml() { return `<label class="chk ec-tog" title="${esc(I18N.t('교적에 없는 이름이나 이상한 금액을 입력하면 소리로 알려 줍니다'))}"><input type="checkbox" class="ec-on" ${EntryCheck.on() ? 'checked' : ''}> 🔔 확인 알림음</label>`; },
   bindToggle(root) { $$('.ec-on', root).forEach(c => c.onchange = () => { EntryCheck.set(c.checked); if (c.checked) EntryCheck.beep('soft'); }); },
+};
+
+/* ---------- 입력 창(교적 등록·새신자·법인 회원·후원 약정 등) 공통 ---------- */
+Object.assign(EntryCheck, {
+  /** 사람 정보 창인지 (이름·휴대폰 칸이 함께 있음) */
+  isPerson: fields => fields.some(f => f.k === 'name') && fields.some(f => f.k === 'mobile'),
+  sameName(name, selfId) { const k = DonorFix.key(name); return k.length < 2 ? [] : S().members.filter(m => m.id !== selfId && DonorFix.key(m.name) === k); },
+  /** 창을 열 때: 칸 강조, 금액 한글 읽기, 교인 칸 확인 색, 이름 중복 표시 */
+  modal(ov, fields, data = {}) {
+    const grid = $('.form-grid', ov); if (!grid) return;
+    grid.classList.add('ec-form');
+    const setSt = (inp, cls, txt) => { const lab = inp.closest('label'); lab.classList.remove('ec-good', 'ec-warn'); if (cls) lab.classList.add(cls); EntryCheck.under(inp).textContent = txt || ''; };
+    fields.forEach(f => {
+      const inp = $(`[name="${f.k}"]`, grid); if (!inp) return;
+      if (f.type === 'money') { const go = () => { EntryCheck.under(inp).textContent = isKR() ? EntryCheck.readKo(num(inp.value)) : ''; }; inp.addEventListener('input', go); go(); }
+      if (f.type === 'member') {
+        const go = () => { const t = inp.value.trim(); if (!t) return setSt(inp, '', ''); const r = Members.resolve(t);
+          if (r.memberId) setSt(inp, 'ec-good', '✓ ' + I18N.t('교적'));
+          else setSt(inp, 'ec-warn', '⚠ ' + I18N.t(r.error ? '동명이인 — 목록에서 고르세요' : '교적에 없음')); };
+        let tm; inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(go, 120); }); go();
+      }
+    });
+    if (EntryCheck.isPerson(fields)) {
+      const nm = $('[name="name"]', grid);
+      const go = () => { const same = EntryCheck.sameName(nm.value, data.id); setSt(nm, same.length ? 'ec-warn' : '', same.length ? '⚠ ' + I18N.t('같은 이름이 교적에 {0}명 있습니다').replace('{0}', same.length) : ''); };
+      let tm; nm.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(go, 150); }); if (nm.value) go();
+      const mb = $('[name="mobile"]', grid);
+      if (mb && isKR()) mb.addEventListener('blur', () => { const d = mb.value.replace(/\D/g, ''); if (/^01\d{8,9}$/.test(d)) mb.value = d.length === 11 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`; });
+    }
+    ov.addEventListener('input', () => { ov._ecOk = ''; });
+  },
+  /** 저장 전 확인: 문제없으면 true, 이상하면 소리+알림 후 false (한 번 더 저장하면 진행) */
+  modalPass(ov, fields, v, data = {}, extra) {
+    const w = [], t = today();
+    fields.forEach(f => {
+      if (f.type === 'member' && !v[f.k]) { const n = v[f.nameKey || f.k + 'Name']; if (n) { const sims = EntryCheck.similar(n); if (sims.length) w.push([f.k, `${I18N.t(f.label)}: ${I18N.t('교적에 없는 이름입니다: {0}').replace('{0}', n)} — ${I18N.t('혹시 이 분인가요?')} ${sims.join(', ')}`]); } }
+      if (f.type === 'date' && /birth|reg|bapt|wed|join|start/i.test(f.k) && v[f.k] && v[f.k] > t) w.push([f.k, `${I18N.t(f.label)}: ${I18N.t('오늘 이후 날짜입니다 ({0}).').replace('{0}', fmtD(v[f.k]))}`]);
+    });
+    if (EntryCheck.isPerson(fields)) {
+      if (v.name && (!data.id || DonorFix.key(v.name) !== DonorFix.key(data.name))) {
+        const same = EntryCheck.sameName(v.name, data.id);
+        if (same.length) w.push(['name', I18N.t('같은 이름이 교적에 이미 있습니다: {0}. 동명이인이면 그대로 저장하세요.').replace('{0}', same.slice(0, 3).map(m => `${m.name}${m.no ? ' (' + Number(m.no) + ')' : ''}${m.title ? ' ' + m.title : ''}`).join(', '))]);
+      }
+      const d = String(v.mobile || '').replace(/\D/g, '');
+      if (d && isKR() && !/^01\d{8,9}$/.test(d)) w.push(['mobile', I18N.t('휴대폰 번호 자릿수를 확인해 주세요 ({0}).').replace('{0}', v.mobile)]);
+      if (d.length >= 9 && d !== String(data.mobile || '').replace(/\D/g, '')) { const o = S().members.filter(m => m.id !== data.id && String(m.mobile || '').replace(/\D/g, '') === d); if (o.length) w.push(['mobile', I18N.t('같은 휴대폰 번호를 쓰는 분이 있습니다: {0}').replace('{0}', o.slice(0, 3).map(m => m.name).join(', '))]); }
+      if (v.birth && v.birth < '1900-01-01') w.push(['birth', I18N.t('생년월일을 확인해 주세요 ({0}).').replace('{0}', fmtD(v.birth))]);
+    }
+    if (extra) w.push(...(extra(v) || []));
+    const box = () => { let b = $('.ec-msg', ov); if (!b) { b = document.createElement('div'); b.className = 'ec-msg'; b.setAttribute('role', 'alert'); b.style.margin = '0 16px 8px'; $('.modal', ov).insertBefore(b, $('.modal-f', ov)); } return b; };
+    if (!w.length) return true;
+    const s = JSON.stringify(v);
+    if (ov._ecOk === s) { ov._ecOk = ''; return true; }
+    ov._ecOk = s; EntryCheck.beep('warn');
+    const b = box(); b.hidden = false;
+    b.innerHTML = `<b>🔔 ${esc(I18N.t('확인해 주세요'))}</b><ul>${w.map(([, m]) => `<li>${esc(m)}</li>`).join('')}</ul><span class="hint">${esc(I18N.t('맞으면 [저장]을 한 번 더 누르면 그대로 저장됩니다.'))}</span>`;
+    b.scrollIntoView({ block: 'nearest' });
+    const f = $(`[name="${w[0][0]}"]`, ov); if (f) f.focus();
+    return false;
+  },
+  /** 출석: 이름 입력 + Enter로 출석 표시. 맞으면 조용히, 없거나 여러 명이면 소리로 */
+  attQuick(input, { list, mark, msg }) {
+    input.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || e.isComposing) return;
+      e.preventDefault();
+      const t = input.value.trim(); if (!t) return;
+      const k = DonorFix.key(t), L = list(), hit = L.filter(m => m.name === t || DonorFix.key(m.name) === k);
+      if (hit.length === 1) { const r = mark(hit[0]); input.value = ''; input.dispatchEvent(new Event('input')); if (r === 'already') { EntryCheck.beep('soft'); msg(I18N.t('{0} 님은 이미 출석으로 표시되어 있습니다.').replace('{0}', hit[0].name), 'soft'); } else msg(''); return; }
+      if (hit.length > 1) { EntryCheck.beep('soft'); msg(I18N.t('같은 이름이 {0}명 있습니다. 아래에서 눌러 표시해 주세요.').replace('{0}', hit.length), 'soft'); return; }
+      const all = S().members.filter(m => DonorFix.key(m.name) === k);
+      const sims = EntryCheck.similar(t).filter(n => L.some(m => m.name === n));
+      EntryCheck.beep('warn');
+      msg(all.length ? I18N.t('{0} 님은 이 출석 대상(모임)에 없습니다.').replace('{0}', t) : I18N.t('교적에 없는 이름입니다: {0}').replace('{0}', t) + (sims.length ? ' — ' + I18N.t('혹시 이 분인가요?') : ''), 'warn', sims);
+    });
+  },
+});
+
+</script>
+<script>
+/* ==========================================================
+ * 지운 자료 되살리기 (휴지통)
+ * - 교인·헌금·지출·출석·심방·전표… 무엇을 지우든, 지운 자료를 이 PC에 따로 보관합니다
+ *   (저장할 때 무엇이 없어졌는지 비교하므로 화면마다 따로 만들 필요가 없음)
+ * - 지우면 "삭제되었습니다 [↶ 되돌리기]" 알림과 함께 삭제음이 납니다
+ * - [🗑 지운 자료 되살리기]에서 30일 동안 언제든 골라 되살릴 수 있습니다
+ * - 교인을 되살리면 그분과 연결되어 있던 헌금·작정·심방·출석·가족·부서 기록도 다시 연결합니다
+ * - 가져오기 취소, 중복 합치기, 샘플 넣기처럼 한꺼번에 바뀌는 작업은 각자의 되돌리기가 있어 여기 담지 않습니다
+ * - 보관은 이 PC 안에만 합니다(서버·외부로 보내지 않음)
+ * ========================================================== */
+const Trash = {
+  DAYS: 30, MAX: 300, BULK: 200,
+  NAMES: { members: '교인', incomes: '수입(헌금)', expenses: '지출', pledges: '작정헌금', attendance: '출석', visits: '심방', newcomers: '새신자', prospects: '전도 대상자', courses: '교육과정', cellWorship: '구역예배', events: '행사·일정', depts: '부서', choirs: '찬양대', incomeItems: '수입 항목', expenseItems: '지출 항목', vouchers: '전표', projects: '사업', branches: '지부', sponsorships: '후원 약정', meetings: '회의록', officers: '임원', accounts: '계정' },
+  FIN: new Set(['incomes', 'expenses', 'pledges', 'vouchers', 'sponsorships', 'accounts', 'incomeItems', 'expenseItems']),
+  pause: 0, ref: null, snap: null, links: {},
+  key: () => LSK('cs-trash') + orgKey(),
+  all() { try { return JSON.parse(localStorage.getItem(Trash.key()) || '[]'); } catch (_) { return []; } },
+  put(list) {
+    const lim = Date.now() - Trash.DAYS * 864e5;
+    list = list.filter(e => e.t >= lim).slice(-Trash.MAX);
+    for (;;) { try { localStorage.setItem(Trash.key(), JSON.stringify(list)); return; } catch (_) { if (!list.length) return; list = list.slice(Math.ceil(list.length / 4)); } }
+  },
+  /** 지금 자료의 id 목록 찍어 두기 */
+  take() {
+    const s = Store.state, m = new Map();
+    if (s) for (const [k, arr] of Object.entries(s)) if (Array.isArray(arr) && Trash.NAMES[k]) { const im = new Map(); arr.forEach(r => { if (r && r.id) im.set(r.id, r); }); m.set(k, im); }
+    Trash.ref = s; Trash.snap = m;
+  },
+  /** 저장할 때마다: 없어진 자료를 휴지통에 */
+  track() {
+    const s = Store.state;
+    if (!s || Trash.ref !== s || !Trash.snap || Trash.pause > 0 || Store.mode === 'demo') return Trash.take();
+    const gone = [];
+    for (const [k, im] of Trash.snap) {
+      const arr = s[k]; if (!Array.isArray(arr)) continue;
+      if (arr.length >= im.size) { let all = true; for (const r of arr) if (!r || !im.has(r.id)) { all = false; break; } if (all && arr.length === im.size) continue; }
+      const now = new Set(arr.map(r => r && r.id));
+      for (const [id, r] of im) if (!now.has(id)) gone.push([k, r]);
+    }
+    Trash.take();
+    if (!gone.length || gone.length > Trash.BULK) { Trash.links = {}; return; }
+    const e = { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: Date.now(), recs: gone.map(([k, r]) => ({ c: k, r: JSON.parse(JSON.stringify(r)), l: Trash.links[r.id] || null })) };
+    Trash.links = {};
+    const list = Trash.all(); list.push(e); Trash.put(list);
+    Trash.notify(e);
+  },
+  label(c, r) {
+    const won2 = v => (typeof won === 'function' ? won(v) : v) + (isKR() ? '원' : '');
+    if (c === 'members') return `${r.name || ''}${r.no ? ' (' + Number(r.no) + ')' : ''}${r.title ? ' ' + r.title : ''}`;
+    if (c === 'incomes') return `${fmtD(r.date)} · ${Fin.inName(r.itemId)} · ${Members.display(r) || '무명'} · ${won2(r.amount)}`;
+    if (c === 'expenses') return `${fmtD(r.date)} · ${Fin.outName(r.itemId)} · ${r.payee || r.memo || ''} · ${won2(r.amount)}`;
+    if (c === 'attendance') return `${fmtD(r.date)} ${r.service || ''} · ${(r.present || []).length}명`;
+    if (c === 'vouchers') return `${fmtD(r.date)} · ${r.memo || r.title || ''}`;
+    const v = r.name || r.title || r.subject || r.memo || '';
+    return [r.date ? fmtD(r.date) : '', Members.display(r) || '', v].filter(Boolean).join(' · ');
+  },
+  summary(e) { const r = e.recs[0]; return I18N.t(Trash.NAMES[r.c] || r.c) + ' · ' + Trash.label(r.c, r.r) + (e.recs.length > 1 ? ' ' + I18N.t('외 {0}건').replace('{0}', e.recs.length - 1) : ''); },
+  notify(e) {
+    if (typeof EntryCheck !== 'undefined') EntryCheck.beep('del');
+    const t = document.createElement('div'); t.className = 'toast trash-t';
+    t.innerHTML = `<span>🗑 ${esc(I18N.t('삭제되었습니다'))}: <span class="nt">${esc(Trash.summary(e))}</span></span> <button class="btn sm">↶ ${esc(I18N.t('되돌리기'))}</button>`;
+    const box = $('#toasts'); if (!box) return; box.appendChild(t);
+    $('button', t).onclick = async () => { t.remove(); await Trash.restore([e.id]); };
+    setTimeout(() => t.classList.add('out'), 9000); setTimeout(() => t.remove(), 9500);
+  },
+  /** 교인을 지우기 전에 연결 기록을 적어 둠 (removeMember에서 부름) */
+  noteMember(m) {
+    const s = S(), id = m.id, ids = (arr, f) => arr.filter(f).map(r => r.id);
+    const groups = [];
+    for (const [k, list] of [['depts', s.depts], ['choirs', s.choirs], ['courses', s.courses]]) for (const g of list) for (const sub of ['students', 'teachers', 'members']) (g[sub] || []).forEach(x => { if (x.memberId === id) groups.push([k, g.id, sub, JSON.parse(JSON.stringify(x))]); });
+    Trash.links[id] = { inc: ids(s.incomes, r => r.memberId === id), pl: ids(s.pledges, r => r.memberId === id), vs: ids(s.visits, r => r.memberId === id), att: ids(s.attendance, a => (a.present || []).includes(id)),
+      head: ids(s.members, x => x.headId === id && x.id !== id), ev: ids(s.prospects, p => p.evangelistId === id), groups };
+  },
+  relink(m, L) {
+    const s = S(), set = (arr, list, f) => { const ids = new Set(list || []); arr.forEach(r => { if (ids.has(r.id)) f(r); }); };
+    set(s.incomes, L.inc, r => { if (!r.memberId) r.memberId = m.id; });
+    set(s.pledges, L.pl, r => { if (!r.memberId) r.memberId = m.id; });
+    set(s.visits, L.vs, r => { if (!r.memberId) r.memberId = m.id; });
+    set(s.attendance, L.att, a => { if (!a.present.includes(m.id)) a.present.push(m.id); });
+    set(s.members, L.head, x => { if (x.headId === x.id) x.headId = m.id; });
+    set(s.prospects, L.ev, p => { if (!p.evangelistId) { p.evangelistId = m.id; delete p.evangelistIdName; } });
+    (L.groups || []).forEach(([k, gid, sub, x]) => { const g = (s[k] || []).find(v => v.id === gid); if (g) { g[sub] ||= []; if (!g[sub].some(y => y.memberId === m.id)) g[sub].push(x); } });
+  },
+  async restore(ids) {
+    const list = Trash.all(), pick = list.filter(e => ids.includes(e.id)); if (!pick.length) return 0;
+    const s = S(); let n = 0, skip = 0;
+    await App.bulk(() => {
+      Trash.pause++;
+      try {
+        for (const e of pick) for (const x of e.recs) {
+          const arr = s[x.c]; if (!Array.isArray(arr)) { skip++; continue; }
+          if (arr.some(r => r && r.id === x.r.id)) { skip++; continue; }
+          arr.push(x.r); n++;
+          if (x.c === 'members' && x.l) Trash.relink(x.r, x.l);
+        }
+        Store.save();
+      } finally { Trash.pause--; Trash.take(); }
+    });
+    Trash.put(list.filter(e => !ids.includes(e.id)));
+    if (typeof refreshDatalist === 'function') refreshDatalist();
+    toast(I18N.t('{0}건을 되살렸습니다.').replace('{0}', n) + (skip ? ' ' + I18N.t('(이미 있는 {0}건은 건너뜀)').replace('{0}', skip) : ''));
+    if (App.route) App.route();
+    return n;
+  },
+  /** 되살리기 화면 */
+  open() {
+    const fin = !App.finUnlocked || App.finUnlocked();
+    const list = Trash.all().reverse().filter(e => fin || !e.recs.every(x => Trash.FIN.has(x.c)));
+    const when = t => { const d = new Date(t); return `${fmtD(ymd(d))} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+    const body = list.length ? `<p class="hint">${esc(I18N.t('지운 자료는 이 PC에 {0}일 동안 보관됩니다. 되살릴 것을 골라 [되살리기]를 누르세요.').replace('{0}', Trash.DAYS))}${fin ? '' : ' ' + esc(I18N.t('재정 자료는 재정 잠금을 푼 뒤에 보입니다.'))}</p>
+      <div class="toolbar"><label class="chk"><input type="checkbox" id="trAll"> ${esc(I18N.t('모두 고르기'))}</label><span class="grow"></span><span class="hint" id="trCnt"></span></div>
+      <div style="max-height:56vh;overflow:auto"><table class="tbl"><thead><tr><th></th><th>${esc(I18N.t('지운 때'))}</th><th>${esc(I18N.t('종류'))}</th><th>${esc(I18N.t('내용'))}</th><th></th></tr></thead><tbody>
+      ${list.map(e => `<tr><td><input type="checkbox" data-tr="${e.id}"></td><td class="nv" style="white-space:nowrap">${when(e.t)}</td><td>${esc(I18N.t(Trash.NAMES[e.recs[0].c] || e.recs[0].c))}</td>
+        <td class="nt">${e.recs.slice(0, 3).map(x => esc(Trash.label(x.c, x.r))).join('<br>')}${e.recs.length > 3 ? `<br><span class="muted">${esc(I18N.t('외 {0}건').replace('{0}', e.recs.length - 3))}</span>` : ''}</td>
+        <td><button class="btn sm" data-tr1="${e.id}">↶ ${esc(I18N.t('되살리기'))}</button></td></tr>`).join('')}</tbody></table></div>`
+      : `<p>${esc(I18N.t('지운 자료가 없습니다.'))}</p>`;
+    modal({
+      title: '🗑 지운 자료 되살리기', wide: true, body,
+      buttons: [...(list.length ? [{ label: '휴지통 비우기', onClick: async c => { if (await confirmBox(I18N.t('보관 중인 지운 자료 {0}건을 완전히 없앨까요? 다시 되살릴 수 없습니다.').replace('{0}', list.length), '비우기')) { Trash.put(Trash.all().filter(e => !list.some(x => x.id === e.id))); c(); toast(I18N.t('휴지통을 비웠습니다.')); } } },
+        { label: '고른 것 되살리기', cls: 'primary', onClick: async (c, ov) => { const ids = $$('[data-tr]', ov).filter(b => b.checked).map(b => b.dataset.tr); if (!ids.length) return toast(I18N.t('되살릴 자료를 골라 주세요.'), 'err'); c(); await Trash.restore(ids); } }] : []), { label: '닫기' }],
+      onOpen: (ov, close) => {
+        const cnt = () => { const e = $('#trCnt', ov); if (e) e.textContent = I18N.t('{0}건 고름').replace('{0}', $$('[data-tr]', ov).filter(b => b.checked).length); };
+        $$('[data-tr]', ov).forEach(b => b.onchange = cnt);
+        const a = $('#trAll', ov); if (a) a.onchange = () => { $$('[data-tr]', ov).forEach(b => { b.checked = a.checked; }); cnt(); };
+        $$('[data-tr1]', ov).forEach(b => b.onclick = async () => { close(); await Trash.restore([b.dataset.tr1]); });
+        cnt();
+      },
+    });
+  },
+  btn: (id = 'trOpen') => `<button class="btn" id="${id}" title="${esc(I18N.t('실수로 지운 교인·헌금·출석 등을 다시 살립니다'))}">🗑 <span>지운 자료</span></button>`,
+  init() {
+    if (Trash._on) return; Trash._on = true;
+    let st = Store.state;
+    Object.defineProperty(Store, 'state', { configurable: true, enumerable: true, get: () => st, set: v => { st = v; Trash.ref = null; setTimeout(() => { if (Trash.ref !== st) Trash.take(); }, 0); } });
+    const save = Store.save;
+    Store.save = function () { try { Trash.track(); } catch (e) { console.warn('trash', e); } return save.apply(this, arguments); };
+    const bulk = App.bulk;
+    App.bulk = async function (fn) { Trash.pause++; try { return await bulk.call(this, fn); } finally { Trash.pause--; Trash.take(); } };
+  },
 };
 
 </script>
@@ -21348,7 +21762,7 @@ Views.settings = el => {
         <button class="btn primary" id="dBackup">⤓ 백업 저장하기</button><button class="btn" id="dRestore">⤒ 백업 복원하기</button>
         <button class="btn" id="dTpl">교적 엑셀(CSV) 양식 받기</button><button class="btn" id="dImport">교적 엑셀(CSV) 가져오기</button><button class="btn" id="dJabez">📥 야베스 자료 가져오기</button>
         <button class="btn" id="dSample">샘플 데이터 넣기</button><button class="btn danger" id="dReset">전체 초기화</button></div></div>
-    ${DataCheck.card()}
+    ${DataCheck.card()}<div class="card"><h3>🗑 지운 자료 되살리기</h3><p class="hint" style="margin:0 0 10px">실수로 지운 교인·헌금·지출·출석·심방 등을 30일 동안 이 PC에 보관합니다. 지운 바로 뒤에는 알림의 [↶ 되돌리기]로, 나중에는 여기서 골라 되살립니다.</p><div class="actions" style="justify-content:flex-end"><button class="btn primary" id="trOpenS">지운 자료 보기</button></div></div>
     <div class="card"><h3>ℹ️ 프로그램 정보</h3><p class="muted" style="margin:0;line-height:1.7">${corp ? '<span class="nv">' + ED_NAME + '</span> <span class="nv">v1.9 · 법인 모드: 회원·후원자, 정기후원, 지부·사업, 이사회·총회, 임원 명부와 법인 회계(복식 대체전표, 운영성과표·재무상태표, 공익법인 기부금 영수증)가 하나의 회원 데이터로 연동됩니다.</span>' : '<span>' + ED_NAME + '</span> v1.9 · 행정(교적·새신자·태신자·심방·구역·교육·교회학교·찬양대·행사·출석)과 재정(헌금·지출·출납장·예결산·집계·작정헌금·기부금영수증)이 하나의 교적 데이터로 연동됩니다.'}<br>인터넷 연결 없이 동작하며, 크롬·엣지 브라우저 사용을 권장합니다.</p></div>`;
   if (corp) { const pt = $('[name=pboType]', el); if (pt) { const sync = () => ['pboDate', 'pboFrom', 'pboTo'].forEach(k => { const i = $(`[name=${k}]`, el); if (i) { i.disabled = pt.value === 'auto'; if (i.disabled) i.value = ''; } }); pt.addEventListener('change', sync); sync(); } }
   if (corp) { const pd = $('[name=pboDate]', el); if (pd) pd.addEventListener('change', () => {
@@ -21356,7 +21770,7 @@ Views.settings = el => {
     if (!f.value) f.value = `${y}-01-01`; if (!t.value) t.value = `${y + 5}-12-31`;
     toast(`발급기간을 ${y}.01.01 ~ ${y + 5}.12.31(6년)로 채웠습니다. 지정 고시 내용과 같은지 확인하세요.`);
   }); }
-  Appr.bindCard(el); Pwa.bindCard(el); AppLock.bindCard(el); Voice.bindCard(el); DataCheck.bindCard(el); bindRegionCard(el); bindRegionFormCard(el); bindLangPackCard(el);
+  Appr.bindCard(el); Pwa.bindCard(el); AppLock.bindCard(el); Voice.bindCard(el); DataCheck.bindCard(el); { const t = $('#trOpenS', el); if (t) t.onclick = () => Trash.open(); } bindRegionCard(el); bindRegionFormCard(el); bindLangPackCard(el);
   $('#chSave').onclick = async () => {
     const v = readForm($('#chForm'), chFields); if (!v) return;
     const was = FY.sm(), now = Number(v.fyStart) || 1;
@@ -21764,7 +22178,7 @@ const App = {
     });
   },
   async start() {
-    I18N.start();
+    I18N.start(); if (typeof Trash !== 'undefined') Trash.init();
     $('#navBtn').onclick = () => document.body.classList.toggle('nav-open');
     let cloud = false;
     try { cloud = await Cloud.init(); } catch (e) { console.error(e); toast('클라우드 서버에 연결하지 못했습니다: ' + (e.message || e), 'err'); }
