@@ -3152,6 +3152,7 @@ window.APP_EDITION = 'corp';
 "{0}월 누계":"Month {0} to date",
 "{0}월 {1}주":"Month {0}, week {1}",
 "주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"Weeks run Sunday to Saturday. Week 1 runs from the 1st to the first Saturday; the last week ends on the last day of the month.",
+"이 주에는 {0}이 없습니다 (지난달 마지막 주에 들어갑니다)":"This week has no {0} (it falls in last month's final week)",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6269,6 +6270,7 @@ window.APP_EDITION = 'corp';
 "{0}월 누계":"{0}月累计",
 "{0}월 {1}주":"{0}月第{1}周",
 "주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"周的划分：主日（星期日）至星期六。第1周为1日至第一个星期六，最后一周至月末。",
+"이 주에는 {0}이 없습니다 (지난달 마지막 주에 들어갑니다)":"本周没有{0}（属于上月最后一周）",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9386,6 +9388,7 @@ window.APP_EDITION = 'corp';
 "{0}월 누계":"{0}月累計",
 "{0}월 {1}주":"{0}月第{1}週",
 "주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"週の区分：主日（日曜日）〜土曜日。第1週は1日から最初の土曜日まで、最終週は月末までです。",
+"이 주에는 {0}이 없습니다 (지난달 마지막 주에 들어갑니다)":"この週には{0}がありません（前月の最終週に含まれます）",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12503,6 +12506,7 @@ window.APP_EDITION = 'corp';
 "{0}월 누계":"Acumulado del mes {0}",
 "{0}월 {1}주":"Mes {0}, semana {1}",
 "주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"Semanas de domingo a sábado. La semana 1 va del día 1 al primer sábado; la última termina el último día del mes.",
+"이 주에는 {0}이 없습니다 (지난달 마지막 주에 들어갑니다)":"Esta semana no tiene {0} (cae en la última semana del mes anterior)",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -15353,7 +15357,9 @@ Views.settle = el => {
   const [mf, mt] = WK ? wks[st.w - 1] : [mf0, mt0];
   const from = FY.mRange(st.y, st.m1 - 1)[0], to = WK ? mt : FY.mRange(st.y, st.m2 - 1)[1];
   const wkLabel = k => I18N.t('{0}주 ({1}~{2}일)').replace('{0}', k).replace('{1}', Number(wks[k - 1][0].slice(8))).replace('{2}', Number(wks[k - 1][1].slice(8)));
-  const curLabel = WK ? `${FY.mn(st.m2 - 1)}월 ${st.w}주` : `${FY.mn(st.m2 - 1)}월`;
+  const SUN = isCorp() ? '일요일' : '주일', sunOf = r => (r && parseDate(r[0]).getDay() === 0 ? r[0] : null), md = d => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`;
+  const sun = WK ? sunOf([mf, mt]) : null;
+  const curLabel = WK ? `${FY.mn(st.m2 - 1)}월 ${st.w}주${sun ? ` (${md(sun)} ${SUN})` : ''}` : `${FY.mn(st.m2 - 1)}월`;
   const mAcc = (list, id) => Fin.sum(list(mf0, mt).filter(r => r.itemId === id));
   const mon = (list, id) => Fin.sum(list(mf, mt).filter(r => r.itemId === id));
   const b = s.budgets[st.y] || {};
@@ -15374,7 +15380,7 @@ Views.settle = el => {
   el.innerHTML = finHead('결산', '예산 대비 실적(수입 달성률·지출 집행률)과 잔액을 확인합니다.') + `
     <div class="toolbar"><label>회계연도 <select id="sY">${FY.opts(st.y)}</select></label>
       <select id="sMode">${opt('range', '기간 결산', st.mode)}${opt('month', '월 결산 (당월·누계)', st.mode)}${opt('week', '주 결산 (당주·월 누계·누계)', st.mode)}</select>
-      ${MM ? '' : `<select id="sM1">${Array.from({ length: 12 }, (_, i) => opt(i + 1, FY.mn(i) + '월', st.m1)).join('')}</select>~`}<select id="sM2">${Array.from({ length: 12 }, (_, i) => opt(i + 1, FY.mn(i) + '월', st.m2)).join('')}</select>${WK ? `<select id="sW">${wks.map((_, i) => opt(i + 1, wkLabel(i + 1), st.w)).join('')}</select>` : ''}
+      ${MM ? '' : `<select id="sM1">${Array.from({ length: 12 }, (_, i) => opt(i + 1, FY.mn(i) + '월', st.m1)).join('')}</select>~`}<select id="sM2">${Array.from({ length: 12 }, (_, i) => opt(i + 1, FY.mn(i) + '월', st.m2)).join('')}</select>${WK ? `<select id="sW">${wks.map((_, i) => opt(i + 1, wkLabel(i + 1) + (sunOf(wks[i]) ? ` · ${SUN} ${md(sunOf(wks[i]))}` : ''), st.w)).join('')}</select><span class="muted">${sun ? `${SUN}: <b>${esc(fmtDate(sun))}</b>` : esc(I18N.t('이 주에는 {0}이 없습니다 (지난달 마지막 주에 들어갑니다)').replace('{0}', SUN))}</span>` : ''}
       <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sHz" ${st.hz ? 'checked' : ''}> 예산·실적 없는 항목 숨기기</label>
       <span class="grow"></span><button class="btn" id="sP">🖨 결산서 인쇄</button><button class="btn" id="sC">⤓ 엑셀(CSV)</button></div>
     <div class="grid4" style="margin-bottom:14px">
@@ -15389,8 +15395,8 @@ Views.settle = el => {
   if ($('#sM1')) $('#sM1').onchange = e => { st.m1 = Number(e.target.value); if (st.m2 < st.m1) st.m2 = st.m1; Views.settle(el); };
   $('#sM2').onchange = e => { st.m2 = Number(e.target.value); if (st.m2 < st.m1) st.m1 = st.m2; Views.settle(el); };
   if ($('#sW')) $('#sW').onchange = e => { st.w = Number(e.target.value); Views.settle(el); };
-  const sub = `${FY.label(st.y)} ${WK ? `${FY.mn(st.m2 - 1)}월 ${st.w}주 결산 (${fmtD(mf)} ~ ${fmtD(mt)}, 누계 ${FY.mn(0)}월~)` : MM ? FY.mn(st.m2 - 1) + '월 결산 (누계 ' + FY.mn(0) + '월~)' : FY.mn(st.m1 - 1) + '월 ~ ' + FY.mn(st.m2 - 1) + '월'} · ${st.m1 === 1 ? '전년도 이월금' : '기초 잔액'} ${won(open)}원 / 수입 ${won(ia)}원 / 지출 ${won(ea)}원 / 잔액 ${won(open + ia - ea)}원`;
-  $('#sP').onclick = () => printTables(`${FY.label(st.y, '도')} 결산서`, tables, { sub });
+  const sub = `${FY.label(st.y)} ${WK ? `${FY.mn(st.m2 - 1)}월 ${st.w}주 결산 · ${sun ? `${SUN} ${fmtDate(sun)} · ` : ''}기간 ${fmtD(mf)} ~ ${fmtD(mt)} (누계 ${FY.mn(0)}월~)` : MM ? FY.mn(st.m2 - 1) + '월 결산 (누계 ' + FY.mn(0) + '월~)' : FY.mn(st.m1 - 1) + '월 ~ ' + FY.mn(st.m2 - 1) + '월'} · ${st.m1 === 1 ? '전년도 이월금' : '기초 잔액'} ${won(open)}원 / 수입 ${won(ia)}원 / 지출 ${won(ea)}원 / 잔액 ${won(open + ia - ea)}원`;
+  $('#sP').onclick = () => printTables(WK ? `${FY.label(st.y, '도')} ${FY.mn(st.m2 - 1)}월 ${st.w}주 결산서${sun ? ` (${fmtD(sun)} ${SUN})` : ''}` : `${FY.label(st.y, '도')} 결산서`, tables, { sub });
   $('#sC').onclick = () => downloadCSV(`결산_${st.y}`, tables);
 };
 
