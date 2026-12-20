@@ -344,6 +344,8 @@ body.demo #saveInd{display:none}
 .vt-res{margin-top:4px}
 .yr-pick{font-weight:600;margin-left:6px}.yr-pick select{font-weight:600}
 
+.tbl-scroll .tbl tfoot td,.tbl-scroll .tbl tfoot th{position:sticky;bottom:0;z-index:1}
+
 </style>
 </head>
 <body>
@@ -2974,6 +2976,8 @@ window.APP_EDITION = 'church';
 "내려받을 내역이 없습니다.":"Nothing to download.",
 "엑셀 파일을 저장했습니다. 항목마다 시트가 하나씩 들어 있습니다.":"Excel file saved. It has one sheet per item.",
 "내역":"Entries",
+"{0}건 · 합계 {1}원":"{0} entries · total {1}",
+"전체 합계: {0}개 항목 · {1}건 · {2}원":"Grand total: {0} items · {1} entries · {2}",
 "{0}년도":"FY {0}",
 "{0}년도 ({1})":"FY {0} ({1})",
 "{0}년 ({1})":"{0} ({1})",
@@ -5966,6 +5970,8 @@ window.APP_EDITION = 'church';
 "내려받을 내역이 없습니다.":"没有可下载的明细。",
 "엑셀 파일을 저장했습니다. 항목마다 시트가 하나씩 들어 있습니다.":"已保存Excel文件，每个项目一个工作表。",
 "내역":"明细",
+"{0}건 · 합계 {1}원":"{0} 笔 · 合计 {1}",
+"전체 합계: {0}개 항목 · {1}건 · {2}원":"总计：{0} 个项目 · {1} 笔 · {2}",
 "{0}년도":"{0}财年",
 "{0}년도 ({1})":"{0}财年({1})",
 "{0}년 ({1})":"{0}年({1})",
@@ -8958,6 +8964,8 @@ window.APP_EDITION = 'church';
 "내려받을 내역이 없습니다.":"ダウンロードする内容がありません。",
 "엑셀 파일을 저장했습니다. 항목마다 시트가 하나씩 들어 있습니다.":"Excelファイルを保存しました。項目ごとにシートが一つずつ入っています。",
 "내역":"明細",
+"{0}건 · 합계 {1}원":"{0}件 · 合計 {1}",
+"전체 합계: {0}개 항목 · {1}건 · {2}원":"総合計：{0}項目 · {1}件 · {2}円",
 "{0}년도":"{0}年度",
 "{0}년도 ({1})":"{0}年度({1})",
 "{0}년 ({1})":"{0}年({1})",
@@ -11950,6 +11958,8 @@ window.APP_EDITION = 'church';
 "내려받을 내역이 없습니다.":"No hay nada que descargar.",
 "엑셀 파일을 저장했습니다. 항목마다 시트가 하나씩 들어 있습니다.":"Archivo Excel guardado. Tiene una hoja por partida.",
 "내역":"Registros",
+"{0}건 · 합계 {1}원":"{0} registros · total {1}",
+"전체 합계: {0}개 항목 · {1}건 · {2}원":"Total general: {0} partidas · {1} registros · {2}",
 "{0}년도":"Ejercicio {0}",
 "{0}년도 ({1})":"Ejercicio {0} ({1})",
 "{0}년 ({1})":"{0} ({1})",
@@ -14881,9 +14891,10 @@ Views.stats = el => {
       if (!st.ditem) tables.push({ title: '항목별 합계', cols: [...(isIn ? [] : [C('관', 'cat')]), C('항목', 'name'), C('건수', 'n', 'c'), CM('금액', r => r.a), C('비율', r => pct(r.a, total) + '%', 'num')], rows: sum, foot: [...(isIn ? [] : ['']), '합계', list.length, total, ''] });
       used.forEach(it => {
         const rows = list.filter(r => r.itemId === it.id).sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
-        tables.push({ title: `${!isIn && it.cat ? it.cat + ' · ' : ''}${it.name}`, item: it, cols: dcols, rows, foot: ['합계', '', Fin.sum(rows), ...dcols.slice(3).map(() => '')] });
+        tables.push({ title: `${!isIn && it.cat ? it.cat + ' · ' : ''}${it.name}`, sub: I18N.t('{0}건 · 합계 {1}원').replace('{0}', won(rows.length)).replace('{1}', won(Fin.sum(rows))), item: it, cols: dcols, rows, foot: ['합계', '', Fin.sum(rows), ...dcols.slice(3).map(() => '')] });
       });
       title = `${isIn ? '수입' : '지출'} 항목별 내역`;
+      if (list.length) tables.grand = I18N.t('전체 합계: {0}개 항목 · {1}건 · {2}원').replace('{0}', used.length).replace('{1}', won(list.length)).replace('{2}', won(total));
       if (!list.length) note = '이 기간에 해당하는 내역이 없습니다.';
       break;
     }
@@ -14904,7 +14915,7 @@ Views.stats = el => {
     <div class="toolbar">${controls}<span class="grow"></span><button class="btn" id="stP">🖨 인쇄</button><button class="btn" id="stC">⤓ 엑셀(CSV)</button></div>
     ${note ? `<p class="hint" style="margin:0 0 10px">${esc(note)}</p>` : ''}
     ${title ? `<h3 style="margin:4px 0 10px">${esc(title)}</h3>` : ''}
-    ${tables.map(t => `<div class="card tbl-wrap tbl-scroll">${t.title ? `<h3 style="padding:12px 12px 0">${esc(t.title)}</h3>` : ''}${tableHtml(t.cols, t.rows, { rowNo: true, foot: t.foot, empty: '해당 조건의 자료가 없습니다.' })}</div>`).join('')}`;
+    ${tables.grand ? `<div class="card fin-strip" style="margin-bottom:12px"><b>${esc(tables.grand)}</b></div>` : ''}${tables.map(t => `<div class="card tbl-wrap tbl-scroll">${t.title ? `<h3 style="padding:12px 12px 0">${esc(t.title)}${t.sub ? ` <span class="sub nv">${esc(t.sub)}</span>` : ''}</h3>` : ''}${tableHtml(t.cols, t.rows, { rowNo: true, foot: t.foot, empty: '해당 조건의 자료가 없습니다.' })}</div>`).join('')}`;
   $$('.tabs button', el).forEach(b => b.onclick = () => { st.tab = b.dataset.t; Views.stats(el); });
   bindPeriod(el, st, () => Views.stats(el));
   const on = (id, ev, f) => { const x = $('#' + id, el); if (x) x[ev] = f; };
@@ -14928,7 +14939,7 @@ Views.stats = el => {
   on('stPB', 'onchange', e => { st.pb = e.target.checked; });
   on('stX', 'onclick', () => ItemBook.xlsx(title, tables, sub));
   $('#stP').onclick = () => (st.tab === 'itemdetail' ? ItemBook.print(title, tables, sub, st.pb) : printTables(title || '집계', tables, { sub, landscape: st.tab === 'monthly' || st.tab === 'byperson' }));
-  $('#stC').onclick = () => downloadCSV(title || '집계', tables);
+  $('#stC').onclick = () => downloadCSV(title || '집계', st.tab === 'itemdetail' ? [...tables.map(t => Object.assign({}, t, { title: t.sub ? `${I18N.t(t.title)} — ${t.sub}` : t.title })), ...(tables.grand ? [{ title: tables.grand, cols: [], rows: [] }] : [])] : tables);
 };
 function personTables(rows, family) {
   rows = [...rows].sort((a, b) => a.date.localeCompare(b.date));
@@ -15512,11 +15523,13 @@ const ItemBook = {
   xlsx(title, tables, sub) {
     if (!tables.length) return toast(I18N.t('내려받을 내역이 없습니다.'), 'err');
     const sheets = tables.map(t => { const rows = ItemBook.rows(t); return { name: I18N.t(t.title || '내역'), rows, widths: ItemBook.widths(t), bold: t.foot ? [rows.length - 1] : [] }; });
+    tables.forEach((t, i) => { if (!t.sub) return; const sh = sheets[i]; sh.rows = [[I18N.t(t.title) + '  —  ' + t.sub], ...sh.rows]; sh.bold = [1, ...sh.bold.map(x => x + 1)]; });
+    if (tables.grand) sheets[0].rows.push([], [tables.grand]);
     if (sub) sheets[0].rows = [[I18N.t(title) + ' (' + sub + ')'], ...sheets[0].rows]; sheets[0].bold = [1, ...(sheets[0].bold || []).map(i => i + 1)];
     return Xlsx.download(I18N.t(title || '항목별 내역'), sheets, I18N.t('엑셀 파일을 저장했습니다. 항목마다 시트가 하나씩 들어 있습니다.'));
   },
   print(title, tables, sub, pb) {
-    const html = tables.map((t, i) => `<section${pb && i > 0 ? ' style="page-break-before:always;break-before:page"' : ''}>${t.title ? `<h3>${esc(I18N.t(t.title))}</h3>` : ''}${tableHtml(t.cols, t.rows, { rowNo: true, foot: t.foot, empty: '자료 없음' })}</section>`).join('');
+    const html = (tables.grand ? `<p><b>${esc(tables.grand)}</b></p>` : '') + tables.map((t, i) => `<section${pb && i > 0 ? ' style="page-break-before:always;break-before:page"' : ''}>${t.title ? `<h3>${esc(I18N.t(t.title))}${t.sub ? ` <small>${esc(t.sub)}</small>` : ''}</h3>` : ''}${tableHtml(t.cols, t.rows, { rowNo: true, foot: t.foot, empty: '자료 없음' })}</section>`).join('');
     printHtml(title, html, { sub });
   }
 };
