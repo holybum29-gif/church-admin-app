@@ -3151,6 +3151,7 @@ window.APP_EDITION = 'church';
 "주 결산 (당주·월 누계·누계)":"Weekly settlement (week, month to date & YTD)",
 "{0}월 누계":"Month {0} to date",
 "{0}월 {1}주":"Month {0}, week {1}",
+"주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"Weeks run Sunday to Saturday. Week 1 runs from the 1st to the first Saturday; the last week ends on the last day of the month.",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6267,6 +6268,7 @@ window.APP_EDITION = 'church';
 "주 결산 (당주·월 누계·누계)":"周决算(当周·月累计·累计)",
 "{0}월 누계":"{0}月累计",
 "{0}월 {1}주":"{0}月第{1}周",
+"주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"周的划分：主日（星期日）至星期六。第1周为1日至第一个星期六，最后一周至月末。",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9383,6 +9385,7 @@ window.APP_EDITION = 'church';
 "주 결산 (당주·월 누계·누계)":"週次決算(当週・月累計・累計)",
 "{0}월 누계":"{0}月累計",
 "{0}월 {1}주":"{0}月第{1}週",
+"주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"週の区分：主日（日曜日）〜土曜日。第1週は1日から最初の土曜日まで、最終週は月末までです。",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12499,6 +12502,7 @@ window.APP_EDITION = 'church';
 "주 결산 (당주·월 누계·누계)":"Cierre semanal (semana, mes y acumulado)",
 "{0}월 누계":"Acumulado del mes {0}",
 "{0}월 {1}주":"Mes {0}, semana {1}",
+"주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"Semanas de domingo a sábado. La semana 1 va del día 1 al primer sábado; la última termina el último día del mes.",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -13123,7 +13127,10 @@ const curMonth = () => new Date().getMonth() + 1;
 const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : 0);
 function lastSunday(base = new Date()) { const d = new Date(base); d.setDate(d.getDate() - d.getDay()); return ymd(d); }
 function addDays(s, n) { const d = parseDate(s); d.setDate(d.getDate() + n); return ymd(d); }
-function weekOfMonth(s) { return Math.min(5, Math.floor((parseDate(s).getDate() - 1) / 7) + 1); }
+/** 그 달의 몇째 주인지 (주일~토요일 기준, 1일이 든 주가 1주. 최대 6주) */
+function weekOfMonth(s) { const d = parseDate(s), f = new Date(d.getFullYear(), d.getMonth(), 1).getDay(); return Math.floor((d.getDate() - 1 + f) / 7) + 1; }
+/** 그 달의 주 수 (주일~토요일 기준) */
+function weeksInMonth(y, m) { const f = new Date(y, m - 1, 1).getDay(), n = new Date(y, m, 0).getDate(); return Math.ceil((n + f) / 7); }
 function monthRange(y, m) { return [`${y}-${pad(m)}-01`, ymd(new Date(y, m, 0))]; }
 const inRange = (d, from, to) => !!d && (!from || d >= from) && (!to || d <= to);
 function ageOf(birth) {
@@ -14879,10 +14886,11 @@ const METHODS = ['현금', '계좌이체', '카드', '수표', '기타'];
 function finHead(title, desc, actions = '') {
   return `<div class="page-head"><div><h2>${esc(title)}</h2>${desc ? `<p class="muted">${esc(desc)}</p>` : ''}</div><div class="actions">${actions}</div></div>`;
 }
-/** 한 달 안의 k번째 주 (1~7일, 8~14일 …, 5주는 29일~말일). 없으면 null */
+/** 한 달 안의 k번째 주 (주일~토요일. 1주는 1일~첫 토요일, 마지막 주는 말일까지). 없으면 null */
 function weekRange(f, t, k) {
-  const d = parseDate(f); d.setDate(d.getDate() + 7 * (k - 1)); const a = ymd(d); if (a > t) return null;
-  d.setDate(d.getDate() + 6); const b = ymd(d); return [a, b > t ? t : b];
+  const d = parseDate(f), dow = d.getDay(), s = new Date(d), e = new Date(d);
+  s.setDate(d.getDate() + (k === 1 ? 0 : 7 * (k - 1) - dow)); e.setDate(d.getDate() + 7 * k - dow - 1);
+  const a = ymd(s); if (a > t) return null; const b = ymd(e); return [a, b > t ? t : b];
 }
 /** 지금 기간이 어느 해 · 달 · 주인지 (딱 맞을 때만) */
 function periodSel(st) {
@@ -14892,7 +14900,7 @@ function periodSel(st) {
   for (let i = 0; i < 12; i++) {
     const [f, t] = FY.mRange(y, i);
     if (eq([f, t])) return { y, m: i, w: '' };
-    for (let k = 1; k <= 5; k++) if (eq(weekRange(f, t, k))) return { y, m: i, w: k };
+    for (let k = 1; k <= 6; k++) if (eq(weekRange(f, t, k))) return { y, m: i, w: k };
   }
   return { y: '', m: '', w: '' };
 }
@@ -14902,7 +14910,7 @@ function yearStartDate(f) { if (isCorp()) return f; const d = parseDate(f); d.se
 function weekOpts(p) {
   if (p.m === '' || p.y === '') return opt('', '주', '');
   const [f, t] = FY.mRange(p.y, p.m); let h = opt('', '주', p.w);
-  for (let k = 1; k <= 5; k++) { const r = weekRange(f, t, k); if (!r) break; h += opt(k, I18N.t('{0}주 ({1}~{2}일)').replace('{0}', k).replace('{1}', Number(r[0].slice(8))).replace('{2}', Number(r[1].slice(8))), p.w); }
+  for (let k = 1; k <= 6; k++) { const r = weekRange(f, t, k); if (!r) break; h += opt(k, I18N.t('{0}주 ({1}~{2}일)').replace('{0}', k).replace('{1}', Number(r[0].slice(8))).replace('{2}', Number(r[1].slice(8))), p.w); }
   return h;
 }
 function periodBar(st, extra = '') {
@@ -15340,7 +15348,7 @@ Views.settle = el => {
   const WK = st.mode === 'week', MM = st.mode === 'month' || WK;
   if (MM) st.m1 = 1;
   const [mf0, mt0] = FY.mRange(st.y, st.m2 - 1);
-  const wks = []; for (let k = 1; k <= 5; k++) { const r = weekRange(mf0, mt0, k); if (r) wks.push(r); }
+  const wks = []; for (let k = 1; k <= 6; k++) { const r = weekRange(mf0, mt0, k); if (r) wks.push(r); }
   if (!st.w || st.w > wks.length) st.w = 1;
   const [mf, mt] = WK ? wks[st.w - 1] : [mf0, mt0];
   const from = FY.mRange(st.y, st.m1 - 1)[0], to = WK ? mt : FY.mRange(st.y, st.m2 - 1)[1];
@@ -15377,7 +15385,7 @@ Views.settle = el => {
     <div class="${WK ? 'stack' : 'grid2'}">${tables.map(t => `<div class="card tbl-wrap"><h3 style="padding:12px 12px 0">${t.title}</h3>${tableHtml(t.cols, t.rows, { foot: t.foot })}</div>`).join('')}</div>`;
   $('#sY').onchange = e => { st.y = Number(e.target.value); Views.settle(el); };
   $('#sHz').onchange = e => { st.hz = e.target.checked; Views.settle(el); };
-  $('#sMode').onchange = e => { st.mode = e.target.value; if (st.mode !== 'range' && st.y === FY.cur()) { st.m2 = FY.idx(today()); st.w = Math.min(5, Math.ceil(Number(today().slice(8)) / 7)); } Views.settle(el); };
+  $('#sMode').onchange = e => { st.mode = e.target.value; if (st.mode !== 'range' && st.y === FY.cur()) { st.m2 = FY.idx(today()); st.w = weekOfMonth(today()); } Views.settle(el); };
   if ($('#sM1')) $('#sM1').onchange = e => { st.m1 = Number(e.target.value); if (st.m2 < st.m1) st.m2 = st.m1; Views.settle(el); };
   $('#sM2').onchange = e => { st.m2 = Number(e.target.value); if (st.m2 < st.m1) st.m1 = st.m2; Views.settle(el); };
   if ($('#sW')) $('#sW').onchange = e => { st.w = Number(e.target.value); Views.settle(el); };
@@ -15462,13 +15470,14 @@ Views.stats = el => {
     case 'weekly': {
       controls = `<label>회계연도 <select id="stY">${FY.opts(st.y)}</select></label><label>단기 <select id="stM">${Array.from({ length: 12 }, (_, i) => opt(FY.mn(i), FY.mn(i) + '월', st.m)).join('')}</select></label>`;
       const cy = FY.ym(st.y, (st.m - FY.sm() + 12) % 12)[0], [f, t] = monthRange(cy, st.m);
-      const build = (list, items, nameF, catF) => items.map(it => { const v = [0, 0, 0, 0, 0]; list.filter(r => r.itemId === it.id).forEach(r => { v[weekOfMonth(r.date) - 1] += r.amount; }); return { id: it.id, cat: catF ? catF(it) : '', name: nameF(it), v, t: v.reduce((a, b) => a + b, 0) }; }).filter(r => r.t);
-      const wcols = (cat) => [...(cat ? [C('관', 'cat')] : []), C('항목', 'name'), ...[1, 2, 3, 4, 5].map(w => CM(`${w}주`, r => r.v[w - 1])), CM('합계', r => r.t)];
-      const wfoot = (rows, cat) => ['합계', ...(cat ? [''] : []), ...[0, 1, 2, 3, 4].map(i => rows.reduce((a, r) => a + r.v[i], 0)), rows.reduce((a, r) => a + r.t, 0)];
+      const nw = weeksInMonth(cy, st.m), W = Array.from({ length: nw }, (_, i) => i + 1), wr = W.map(k => weekRange(f, t, k));
+      const build = (list, items, nameF, catF) => items.map(it => { const v = W.map(() => 0); list.filter(r => r.itemId === it.id).forEach(r => { v[weekOfMonth(r.date) - 1] += r.amount; }); return { id: it.id, cat: catF ? catF(it) : '', name: nameF(it), v, t: v.reduce((a, b) => a + b, 0) }; }).filter(r => r.t);
+      const wcols = (cat) => [...(cat ? [C('관', 'cat')] : []), C('항목', 'name'), ...W.map(w => CM(`${w}주(${Number(wr[w - 1][0].slice(8))}~${Number(wr[w - 1][1].slice(8))})`, r => r.v[w - 1])), CM('합계', r => r.t)];
+      const wfoot = (rows, cat) => ['합계', ...(cat ? [''] : []), ...W.map((_, i) => rows.reduce((a, r) => a + r.v[i], 0)), rows.reduce((a, r) => a + r.t, 0)];
       const ir = build(Fin.incomes(f, t), s.incomeItems, it => it.name), er = build(Fin.expenses(f, t), s.expenseItems, it => it.name, it => it.cat);
       tables = [{ title: '수입', cols: wcols(false), rows: ir, foot: wfoot(ir) }, { title: '지출', cols: wcols(true), rows: er, foot: wfoot(er, true) }];
       title = `${cy}년 ${st.m}월 주별 집계`;
-      note = '주 구분: 1주 = 1~7일, 2주 = 8~14일, 3주 = 15~21일, 4주 = 22~28일, 5주 = 29일~ (매월 첫째·둘째… 주일과 일치)';
+      note = '주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.';
       break;
     }
     case 'tag': {
