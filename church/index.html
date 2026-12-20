@@ -12373,7 +12373,21 @@ const Lunar = {
     return (Lunar._c[iso] = r);
   },
 };
-function yearList() { const y = curYear(); const a = []; for (let i = y + 1; i >= y - 8; i--) a.push(i); return a; }
+/** 고를 수 있는 연도: 내년 ~ 8년 전, 그보다 오래된 자료(야베스에서 가져온 지난 해 등)가 있으면 그 해까지 (최대 50년 전) */
+function yearList() {
+  const y = curYear(); let lo = y - 8;
+  try {
+    const s = S(), key = (s.incomes || []).length + ':' + (s.expenses || []).length + ':' + Object.keys(s.budgets || {}).length;
+    if (yearList._k !== key) {
+      let m = 9999; const chk = d => { const v = parseInt(String(d || '').slice(0, 4), 10); if (v > 1900 && v < m) m = v; };
+      (s.incomes || []).forEach(r => chk(r.date)); (s.expenses || []).forEach(r => chk(r.date));
+      Object.keys(s.budgets || {}).forEach(chk); Object.keys(s.carry || {}).forEach(chk);
+      yearList._k = key; yearList._m = m;
+    }
+    lo = Math.max(y - 50, Math.min(lo, yearList._m));
+  } catch (_) { /* 자료를 아직 못 읽음 */ }
+  const a = []; for (let i = y + 1; i >= lo; i--) a.push(i); return a;
+}
 function hashPw(s) { let h = 0x811c9dc5; for (const ch of 'cs:' + s) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); }
 const opt = (v, label, sel) => `<option value="${esc(v)}"${String(sel) === String(v) ? ' selected' : ''}>${esc(label ?? v)}</option>`;
 const sortKo = (a, b) => String(a).localeCompare(String(b), 'ko');
