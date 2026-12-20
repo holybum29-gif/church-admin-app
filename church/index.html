@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- 프로그램 자체 번역을 쓰므로 브라우저 자동 번역(구글 번역 등)은 끔: 자동 번역이 화면 글자를 바꾸면 자료가 섞이거나 화면이 깨질 수 있음 -->
 <meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>교회 행정·재정 관리</title>
 <meta name="claude:search" content="교회 행정(교적·출석·심방)과 헌금·재정, 사단법인 후원·회계·기부금영수증을 함께 관리하는 검토용 앱">
 <style>
@@ -386,6 +386,57 @@ body.demo #saveInd{display:none}
 @media print{.ac-list{display:none!important}}
 .stack>.card{margin-bottom:14px}
 
+/* ===== 휴대폰·태블릿 ===== */
+#app{height:100vh;height:100dvh}
+.tabbar{display:none}
+@media (max-width:900px){
+  #app{grid-template-columns:minmax(0,1fr)}
+  #navBtn{display:inline-block}
+  .side{display:none;position:fixed;top:56px;left:0;bottom:0;width:270px;max-width:82vw;z-index:46;box-shadow:4px 0 20px rgba(0,0,0,.25);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  body.nav-open .side{display:block}
+  body.nav-open #app::after{content:'';position:fixed;left:0;right:0;top:56px;bottom:0;background:rgba(15,23,42,.35);z-index:44}
+  .top .gsearch{display:none}
+}
+@media (max-width:760px){
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.06);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar a,.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:56px;font-size:11px;color:#475569;text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer}
+  .tabbar .ic{font-size:20px;line-height:1}
+  .tabbar a.on{color:var(--pri,#1f5fbf);font-weight:700}
+  .tabbar a.on .ic{transform:scale(1.08)}
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+  #reviewBar{bottom:calc(64px + env(safe-area-inset-bottom))!important}
+  #toasts{left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom))}.toast{max-width:none}
+  .asst-btn{bottom:calc(70px + env(safe-area-inset-bottom))}
+  /* 글자 칸을 누를 때 화면이 확대되지 않도록 16px */
+  main input:not([type=checkbox]):not([type=radio]),main select,main textarea,.modal input:not([type=checkbox]):not([type=radio]),.modal select,.modal textarea{font-size:16px}
+  .page-head h2{font-size:19px}.page-head p{font-size:13px}
+  #aQ{flex:1 1 100%}
+  /* 헌금·지출 입력: 두 칸, 이름·금액은 한 줄 전체 */
+  .entry-form{grid-template-columns:1fr 1fr;gap:10px}
+  .entry-form>label:has([name=donor]),.entry-form>label:has([name=payee]),.entry-form>label:has([name=amount]){grid-column:1/-1}
+  .entry-form>button[type=submit]{grid-column:1/-1;padding:12px;font-size:16px}
+  .entry-form input,.entry-form select{padding:10px}
+  /* 숫자 상자는 두 개씩 */
+  .grid2:has(>.stat),.grid3:has(>.stat),.grid4:has(>.stat){grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:12px}.stat .v{font-size:20px}
+  .toolbar{gap:6px}.toolbar .btn{padding:6px 10px;font-size:13px}
+  .tbl th,.tbl td{padding:8px 9px}
+  /* 입력 창은 화면 전체 */
+  .overlay:has(.form-grid){padding:0;place-items:stretch}
+  .modal:has(.form-grid){width:100%;max-width:100%;max-height:100dvh;height:100dvh;border-radius:0}
+  .overlay{padding:12px}
+  .modal-f{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .modal-f .btn{padding:10px 18px;font-size:15px}
+  .form-grid{grid-template-columns:1fr 1fr}
+}
+@media (pointer:coarse){
+  .side a{padding:11px 20px;font-size:15px}
+  .btn{min-height:36px}
+  .ac-i{padding:11px 14px;font-size:16px}
+  .tabs button{padding:10px 14px}
+}
+@media print{.tabbar{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -406,6 +457,7 @@ body.demo #saveInd{display:none}
   </header>
   <nav class="side" id="side" aria-label="메뉴"></nav>
   <main id="main"></main>
+  <nav class="tabbar nv" id="tabbar" aria-label="자주 쓰는 메뉴"></nav>
 </div>
 <div id="toasts"></div>
 <div id="print-area"></div>
@@ -856,7 +908,7 @@ window.APP_EDITION = 'church';
 "회원번호":"Member no.",
 "회원카드":"Member card",
 "회원명부":"Member roster",
-"회원":"Member",
+"회원":"Members",
 "법인 정보":"Organization info",
 "대표자":"Representative",
 "자동이체":"Auto-debit",
@@ -2082,7 +2134,7 @@ window.APP_EDITION = 'church';
 "법인 재정":"Organization finance",
 "재정 현황":"Finance overview",
 "수입 기록 (헌금)":"Income (offerings)",
-"정기후원":"Regular giving",
+"정기후원":"Sponsors",
 "지출 기록":"Expenses",
 "결재함":"Approvals",
 "대체전표":"Transfer vouchers",
@@ -3153,6 +3205,7 @@ window.APP_EDITION = 'church';
 "{0}월 {1}주":"Month {0}, week {1}",
 "주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"Weeks run Sunday to Saturday. Week 1 runs from the 1st to the first Saturday; the last week ends on the last day of the month.",
 "이 주에는 {0}이 없습니다 (지난달 마지막 주에 들어갑니다)":"This week has no {0} (it falls in last month's final week)",
+"자주 쓰는 메뉴":"Frequent menus",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6271,6 +6324,7 @@ window.APP_EDITION = 'church';
 "{0}월 {1}주":"{0}月第{1}周",
 "주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"周的划分：主日（星期日）至星期六。第1周为1日至第一个星期六，最后一周至月末。",
 "이 주에는 {0}이 없습니다 (지난달 마지막 주에 들어갑니다)":"本周没有{0}（属于上月最后一周）",
+"자주 쓰는 메뉴":"常用菜单",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -8306,7 +8360,7 @@ window.APP_EDITION = 'church';
 "이 기기에서 클라우드 연결을 해제하고 이 PC 전용 모드로 돌아갈까요? (서버 자료는 그대로 남습니다)":"この端末でクラウド接続を解除し、このPC専用モードに戻りますか？(サーバーのデータはそのまま残ります)",
 "연결 해제":"接続解除",
 "교회 행정":"教会行政",
-"메인":"メイン",
+"메인":"ホーム",
 "구역 관리":"区域管理",
 "법인 행정":"法人行政",
 "회원·후원자":"会員・後援者",
@@ -9389,6 +9443,7 @@ window.APP_EDITION = 'church';
 "{0}월 {1}주":"{0}月第{1}週",
 "주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"週の区分：主日（日曜日）〜土曜日。第1週は1日から最初の土曜日まで、最終週は月末までです。",
 "이 주에는 {0}이 없습니다 (지난달 마지막 주에 들어갑니다)":"この週には{0}がありません（前月の最終週に含まれます）",
+"자주 쓰는 메뉴":"よく使うメニュー",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -10210,7 +10265,7 @@ window.APP_EDITION = 'church';
 "회원번호":"N.º de miembro",
 "회원카드":"Ficha de miembro",
 "회원명부":"Registro de miembros",
-"회원":"Miembro",
+"회원":"Miembros",
 "법인 정보":"Información de la organización",
 "대표자":"Representante",
 "자동이체":"Domiciliación",
@@ -11436,7 +11491,7 @@ window.APP_EDITION = 'church';
 "법인 재정":"Finanzas",
 "재정 현황":"Resumen financiero",
 "수입 기록 (헌금)":"Ingresos (ofrendas)",
-"정기후원":"Donaciones periódicas",
+"정기후원":"Donantes",
 "지출 기록":"Gastos",
 "결재함":"Aprobaciones",
 "대체전표":"Comprobantes de traspaso",
@@ -11516,7 +11571,7 @@ window.APP_EDITION = 'church';
 "이 프로그램은 {0}인데 {1} 자료가 열렸습니다. 연결한 서버를 확인하세요.":"Este programa es la {0}, pero se abrieron datos de {1}. Revise el servidor conectado.",
 "이 환경에서는 자동 저장이 되지 않습니다. 작업 후 반드시 백업하세요.":"El autoguardado no funciona aquí. Haga una copia al terminar.",
 "서버와 동기화됨":"Sincronizado",
-"수입":"Ingreso",
+"수입":"Ingresos",
 "지출":"Gasto",
 "수입결의서":"Resolución de ingreso",
 "지출결의서":"Resolución de gasto",
@@ -12507,6 +12562,7 @@ window.APP_EDITION = 'church';
 "{0}월 {1}주":"Mes {0}, semana {1}",
 "주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"Semanas de domingo a sábado. La semana 1 va del día 1 al primer sábado; la última termina el último día del mes.",
 "이 주에는 {0}이 없습니다 (지난달 마지막 주에 들어갑니다)":"Esta semana no tiene {0} (cae en la última semana del mes anterior)",
+"자주 쓰는 메뉴":"Menús frecuentes",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -22350,6 +22406,7 @@ const App = {
     if (Cloud.demo) Demo.bindBar();
     const os = $('#orgSel'); if (os) os.onchange = () => Orgs.switchTo(os.value);
     if (Cloud.on) Cloud.bindOrgPicker($('#userBox'));
+    App.tabbar();
     App.markNav();
     const lb = s.settings.lastBackup;
     const days = Cloud.on ? 31 : 7;
@@ -22357,7 +22414,16 @@ const App = {
     $('#backupWarn').style.display = !Cloud.demo && s.members.length && (!Cloud.on || Cloud.role === 'admin') && (Date.now() - new Date(lb || s.settings.firstUse || Date.now()).getTime()) > days * 864e5 ? '' : 'none';
     $('#backupBtn').style.display = !Cloud.demo && (!Cloud.on || Cloud.role === 'admin') ? '' : 'none';
   },
-  markNav() { const p = (location.hash.slice(2).split('?')[0]) || 'home'; $$('#side a').forEach(a => a.classList.toggle('on', a.dataset.p === p)); },
+  markNav() { const p = (location.hash.slice(2).split('?')[0]) || 'home'; $$('#side a, #tabbar a').forEach(a => a.classList.toggle('on', a.dataset.p === p || (p === 'home' && a.dataset.p === 'chome'))); },
+  /** 휴대폰 아래쪽 자주 쓰는 메뉴 (보이는 메뉴만) */
+  tabbar() {
+    const tb = $('#tabbar'); if (!tb) return;
+    const L = isCorp() ? [['chome', '🏠', '메인'], ['cmembers', '👥', '회원'], ['income', '💰', '수입'], ['sponsor', '🤝', '정기후원']]
+      : [['home', '🏠', '메인'], ['members', '📇', '교적'], ['income', '💰', '헌금'], ['attendance', '✅', '출석']];
+    tb.innerHTML = L.filter(([p]) => $(`#side a[data-p="${p}"]`)).map(([p, ic, l]) => `<a href="#/${p}" data-p="${p}"><span class="ic">${ic}</span><span>${esc(I18N.t(l))}</span></a>`).join('')
+      + `<button type="button" id="tbMenu"><span class="ic">☰</span><span>${esc(I18N.t('메뉴'))}</span></button>`;
+    $('#tbMenu').onclick = () => document.body.classList.toggle('nav-open');
+  },
   route() {
     const [path, qs] = location.hash.replace(/^#\/?/, '').split('?');
     let p = path || 'home';
@@ -22423,6 +22489,8 @@ const App = {
   async start() {
     I18N.start(); if (typeof Trash !== 'undefined') Trash.init();
     $('#navBtn').onclick = () => document.body.classList.toggle('nav-open');
+    // 메뉴가 열린 채 바깥을 누르면 닫기 (휴대폰·태블릿)
+    document.addEventListener('click', e => { if (document.body.classList.contains('nav-open') && !e.target.closest('#side,#navBtn,#tbMenu')) document.body.classList.remove('nav-open'); }, true);
     let cloud = false;
     try { cloud = await Cloud.init(); } catch (e) { console.error(e); toast('클라우드 서버에 연결하지 못했습니다: ' + (e.message || e), 'err'); }
     if (cloud) {
