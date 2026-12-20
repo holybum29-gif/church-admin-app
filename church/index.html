@@ -342,6 +342,7 @@ body.demo #saveInd{display:none}
 .vt-row .vt-say{font-size:1.1em;margin-bottom:4px}
 .vt-row .btn.on{background:var(--danger,#c0392b);color:#fff}
 .vt-res{margin-top:4px}
+.yr-pick{font-weight:600;margin-left:6px}.yr-pick select{font-weight:600}
 
 </style>
 </head>
@@ -2927,6 +2928,10 @@ window.APP_EDITION = 'church';
 "가져온 {0}건을 지웠습니다.":"Deleted {0} imported records.",
 "지출 내역 {0}건을 가져왔습니다.":"Imported {0} expense entries.",
 "이미 있는 것과 같은 내역(날짜·항목·지급처·금액) {0}건은 건너뛰기":"Skip {0} entries identical to existing ones (date·item·payee·amount)",
+"작년":"Last year",
+"지난 회계연도":"Last fiscal year",
+"📅 한 해 전체":"📅 Whole year",
+"연도 고르기":"Choose year",
 "{0}년도":"FY {0}",
 "{0}년도 ({1})":"FY {0} ({1})",
 "{0}년 ({1})":"{0} ({1})",
@@ -5873,6 +5878,10 @@ window.APP_EDITION = 'church';
 "가져온 {0}건을 지웠습니다.":"已删除导入的{0}笔记录。",
 "지출 내역 {0}건을 가져왔습니다.":"已导入 {0} 笔支出记录。",
 "이미 있는 것과 같은 내역(날짜·항목·지급처·금액) {0}건은 건너뛰기":"跳过与已有记录相同（日期·项目·收款方·金额）的 {0} 笔",
+"작년":"去年",
+"지난 회계연도":"上一会计年度",
+"📅 한 해 전체":"📅 全年",
+"연도 고르기":"选择年度",
 "{0}년도":"{0}财年",
 "{0}년도 ({1})":"{0}财年({1})",
 "{0}년 ({1})":"{0}年({1})",
@@ -8819,6 +8828,10 @@ window.APP_EDITION = 'church';
 "가져온 {0}건을 지웠습니다.":"取り込んだ{0}件を削除しました。",
 "지출 내역 {0}건을 가져왔습니다.":"支出内容 {0}件を取り込みました。",
 "이미 있는 것과 같은 내역(날짜·항목·지급처·금액) {0}건은 건너뛰기":"既存と同じ内容（日付・項目・支払先・金額）{0}件はスキップ",
+"작년":"昨年",
+"지난 회계연도":"前会計年度",
+"📅 한 해 전체":"📅 1年全体",
+"연도 고르기":"年度を選ぶ",
 "{0}년도":"{0}年度",
 "{0}년도 ({1})":"{0}年度({1})",
 "{0}년 ({1})":"{0}年({1})",
@@ -11765,6 +11778,10 @@ window.APP_EDITION = 'church';
 "가져온 {0}건을 지웠습니다.":"Se eliminaron {0} registros importados.",
 "지출 내역 {0}건을 가져왔습니다.":"Se importaron {0} gastos.",
 "이미 있는 것과 같은 내역(날짜·항목·지급처·금액) {0}건은 건너뛰기":"Omitir {0} registros iguales a los existentes (fecha·partida·beneficiario·importe)",
+"작년":"Año pasado",
+"지난 회계연도":"Ejercicio anterior",
+"📅 한 해 전체":"📅 Año completo",
+"연도 고르기":"Elegir año",
 "{0}년도":"Ejercicio {0}",
 "{0}년도 ({1})":"Ejercicio {0} ({1})",
 "{0}년 ({1})":"{0} ({1})",
@@ -14131,19 +14148,23 @@ function periodYear(st) { return yearList().find(y => { const [f, t] = FY.range(
 function yearStartDate(f) { if (isCorp()) return f; const d = parseDate(f); d.setDate(d.getDate() + ((7 - d.getDay()) % 7)); return ymd(d); }
 function periodBar(st, extra = '') {
   const py = periodYear(st);
-  return `<label>연도 <select data-y title="${esc(I18N.t('한 해 단위로 지난 해 자료를 봅니다'))}">${opt('', '기간 직접', py)}${yearList().map(y => opt(y, FY.label(y), py)).join('')}</select></label><label>기간 <input type="date" data-p="from" value="${st.from}"></label><span>~</span><input type="date" data-p="to" value="${st.to}">
-    <button class="btn sm" data-q="sun">${isCorp() ? '이번 주' : '최근 주일'}</button><button class="btn sm" data-q="month">이번 달</button><button class="btn sm" data-q="pmonth">지난 달</button><button class="btn sm" data-q="year">${FY.sm() === 1 ? '올해' : '이번 회계연도'}</button>${extra}`;
+  return `<label>기간 <input type="date" data-p="from" value="${st.from}"></label><span>~</span><input type="date" data-p="to" value="${st.to}">
+    <button class="btn sm" data-q="sun">${isCorp() ? '이번 주' : '최근 주일'}</button><button class="btn sm" data-q="month">이번 달</button><button class="btn sm" data-q="pmonth">지난 달</button><button class="btn sm" data-q="year">${FY.sm() === 1 ? '올해' : '이번 회계연도'}</button><button class="btn sm" data-q="pyear">${FY.sm() === 1 ? '작년' : '지난 회계연도'}</button>
+    <label class="yr-pick">📅 한 해 전체 <select data-y title="${esc(I18N.t('한 해 단위로 지난 해 자료를 봅니다'))}">${opt('', '연도 고르기', py)}${yearList().map(y => opt(y, FY.label(y), py)).join('')}</select></label>${extra}`;
 }
 function bindPeriod(root, st, redraw) {
   $$('[data-p]', root).forEach(i => i.onchange = () => { st[i.dataset.p] = i.value; const ys = $('[data-y]', root); if (ys) ys.value = periodYear(st); redraw(); });
-  $$('[data-y]', root).forEach(sel => sel.onchange = () => {
-    if (!sel.value) return;
-    [st.from, st.to] = FY.range(Number(sel.value)); if (st.per) st.per = 'custom';
+  const pickYear = y => {
+    [st.from, st.to] = FY.range(y); if (st.per) st.per = 'custom';
     if ('date' in st && !inRange(st.date, st.from, st.to)) { st.date = st.to < today() ? yearStartDate(st.from) : today(); const di = $('#lf [name=date]', root); if (di) di.value = st.date; }
     $$('[data-p]', root).forEach(i => { i.value = st[i.dataset.p]; });
+    $$('[data-y]', root).forEach(i => { i.value = periodYear(st); });
     redraw();
-  });
-  $$('[data-q]', root).forEach(b => b.onclick = () => {
+  };
+  $$('[data-y]', root).forEach(sel => sel.onchange = () => { if (sel.value) pickYear(Number(sel.value)); });
+  $$('[data-q="pyear"]', root).forEach(b => b.onclick = () => pickYear(FY.cur() - 1));
+  $$('[data-q="year"]', root).forEach(b => b.onclick = () => pickYear(FY.cur()));
+  $$('[data-q]:not([data-q="pyear"]):not([data-q="year"])', root).forEach(b => b.onclick = () => {
     const y = curYear(), m = curMonth();
     if (b.dataset.q === 'sun') { if (isCorp()) { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); st.from = ymd(d); st.to = today(); } else st.from = st.to = lastSunday(); }
     if (b.dataset.q === 'month') [st.from, st.to] = monthRange(y, m);
