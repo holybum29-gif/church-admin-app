@@ -361,7 +361,7 @@ body.demo #saveInd{display:none}
 .ec-form label:focus-within{color:var(--pri);font-weight:700}
 .ec-form label:focus-within input,.ec-form label:focus-within select{border:2px solid var(--pri);background:#fffef3;box-shadow:0 0 0 3px rgba(31,95,191,.15);padding:7px 8px;outline:none}
 .ec-form .ec-key{color:var(--ink);font-weight:700;font-size:13px}
-.ec-form .ec-key input{font-size:16px;font-weight:600;border-color:#9fb4d6;background:#f7faff}
+.ec-form .ec-key input,.ec-form .ec-key select{font-size:16px;font-weight:600;border-color:#9fb4d6;background:#f7faff}
 .ec-form .ec-good input{border-color:var(--ok)!important;background:#f0fdf4!important}
 .ec-form .ec-warn input{border-color:#f59e0b!important;background:#fffbeb!important}
 .ec-under{position:absolute;left:2px;top:100%;margin-top:2px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--muted)}
@@ -1872,7 +1872,7 @@ window.APP_EDITION = 'church';
 "출석률":"Attendance rate",
 "{0} 총 출석(교인 외 포함)":"{0} total attendance (incl. non-members)",
 "합계":"Total",
-"월":"Mon.",
+"월":"Month",
 "년":"Yr.",
 "{0}월 출석부 ({1})":"Attendance sheet for month {0} ({1})",
 "출석부_{0}":"Attendance_{0}",
@@ -3124,6 +3124,8 @@ window.APP_EDITION = 'church';
 "지운 자료(되살리기)":"Deleted items (restore)",
 "🗑 열기":"🗑 Open",
 "선택한 자료를 삭제할까요? 실수로 지웠으면 [🗑 지운 자료 되살리기]에서 되살릴 수 있습니다.":"Delete the selected item? If deleted by mistake, you can restore it in [🗑 Restore deleted items].",
+"주":"Week",
+"이름 (비우면 무명)":"Name (blank = anonymous)",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6222,6 +6224,8 @@ window.APP_EDITION = 'church';
 "지운 자료(되살리기)":"已删除资料（恢复）",
 "🗑 열기":"🗑 打开",
 "선택한 자료를 삭제할까요? 실수로 지웠으면 [🗑 지운 자료 되살리기]에서 되살릴 수 있습니다.":"要删除所选资料吗？如果误删，可在[🗑 恢复已删除的资料]中恢复。",
+"주":"周",
+"이름 (비우면 무명)":"姓名（空白为无名）",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9320,6 +9324,8 @@ window.APP_EDITION = 'church';
 "지운 자료(되살리기)":"削除した資料（元に戻す）",
 "🗑 열기":"🗑 開く",
 "선택한 자료를 삭제할까요? 실수로 지웠으면 [🗑 지운 자료 되살리기]에서 되살릴 수 있습니다.":"選んだ資料を削除しますか？誤って削除しても[🗑 削除した資料を元に戻す]で戻せます。",
+"주":"週",
+"이름 (비우면 무명)":"名前（空欄は無記名）",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12418,6 +12424,8 @@ window.APP_EDITION = 'church';
 "지운 자료(되살리기)":"Eliminados (restaurar)",
 "🗑 열기":"🗑 Abrir",
 "선택한 자료를 삭제할까요? 실수로 지웠으면 [🗑 지운 자료 되살리기]에서 되살릴 수 있습니다.":"¿Eliminar el elemento seleccionado? Si fue un error, puede restaurarlo en [🗑 Restaurar eliminados].",
+"주":"Semana",
+"이름 (비우면 무명)":"Nombre (vacío = anónimo)",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -14799,8 +14807,8 @@ function periodYear(st) { const p = periodSel(st); return p.m === '' ? p.y : '';
 /** 지난 해를 고르면 입력 날짜도 그 해로 (교회는 그 해 첫 주일) */
 function yearStartDate(f) { if (isCorp()) return f; const d = parseDate(f); d.setDate(d.getDate() + ((7 - d.getDay()) % 7)); return ymd(d); }
 function weekOpts(p) {
-  if (p.m === '' || p.y === '') return opt('', '주 전체', '');
-  const [f, t] = FY.mRange(p.y, p.m); let h = opt('', '주 전체', p.w);
+  if (p.m === '' || p.y === '') return opt('', '주', '');
+  const [f, t] = FY.mRange(p.y, p.m); let h = opt('', '주', p.w);
   for (let k = 1; k <= 5; k++) { const r = weekRange(f, t, k); if (!r) break; h += opt(k, I18N.t('{0}주 ({1}~{2}일)').replace('{0}', k).replace('{1}', Number(r[0].slice(8))).replace('{2}', Number(r[1].slice(8))), p.w); }
   return h;
 }
@@ -14808,7 +14816,7 @@ function periodBar(st, extra = '') {
   const p = periodSel(st);
   return `<label>기간 <input type="date" data-p="from" value="${st.from}"></label><span>~</span><input type="date" data-p="to" value="${st.to}">
     <button class="btn sm" data-q="sun">${isCorp() ? '이번 주' : '최근 주일'}</button><button class="btn sm" data-q="month">이번 달</button><button class="btn sm" data-q="pmonth">지난 달</button><button class="btn sm" data-q="year">${FY.sm() === 1 ? '올해' : '이번 회계연도'}</button><button class="btn sm" data-q="pyear">${FY.sm() === 1 ? '작년' : '지난 회계연도'}</button>
-    <label class="yr-pick">📅 <select data-y title="${esc(I18N.t('한 해 단위로 지난 해 자료를 봅니다'))}">${opt('', '연도 고르기', p.y)}${yearList().map(y => opt(y, FY.label(y), p.y)).join('')}</select></label><select data-mo title="${esc(I18N.t('그 해의 한 달만 봅니다'))}">${opt('', '월 전체', p.m)}${Array.from({ length: 12 }, (_, i) => opt(i, FY.mn(i) + '월', p.m)).join('')}</select><select data-wk title="${esc(I18N.t('그 달의 한 주만 봅니다'))}" ${p.m === '' ? 'disabled' : ''}>${weekOpts(p)}</select>${extra}`;
+    <label class="yr-pick">📅 <select data-y title="${esc(I18N.t('한 해 단위로 지난 해 자료를 봅니다'))}">${opt('', '연도', p.y)}${yearList().map(y => opt(y, FY.label(y), p.y)).join('')}</select></label><select data-mo title="${esc(I18N.t('그 해의 한 달만 봅니다'))}">${opt('', '월', p.m)}${Array.from({ length: 12 }, (_, i) => opt(i, FY.mn(i) + '월', p.m)).join('')}</select><select data-wk title="${esc(I18N.t('그 달의 한 주만 봅니다'))}" ${p.m === '' ? 'disabled' : ''}>${weekOpts(p)}</select>${extra}`;
 }
 function bindPeriod(root, st, redraw) {
   const sync = () => {
@@ -14905,7 +14913,7 @@ function ledgerView(kind) {
       ${Appr.bar(apK)}<div class="card"><form class="entry-form" id="lf" autocomplete="off">
         <label>날짜<input type="date" name="date" value="${st.date}" required></label>
         <label>항목<select name="itemId">${isIn ? Fin.inOptions(st.item) : Fin.outOptions(st.item)}</select></label>
-        ${isIn ? `<label>헌금자<input name="donor" list="dl-members" placeholder="이름 입력 → 목록 선택 (비우면 무명)"></label>`
+        ${isIn ? `<label>헌금자<input name="donor" list="dl-members" placeholder="이름 (비우면 무명)"></label>`
         : `<label>지급처<input name="payee" list="dl_payees"><datalist id="dl_payees">${payees.map(p => `<option value="${esc(p)}">`).join('')}</datalist></label>`}
         <label>금액<input name="amount" class="money" inputmode="numeric" placeholder="0"></label>
         <label>방법<select name="method">${METHODS.map(m => opt(m, m, st.method)).join('')}</select></label>
@@ -18646,7 +18654,7 @@ const EntryCheck = {
     return u;
   },
   live(form, isIn) {
-    const key = [isIn ? form.donor : form.payee, form.amount].filter(Boolean);
+    const key = [form.date, form.itemId, isIn ? form.donor : form.payee, form.amount].filter(Boolean);
     key.forEach(i => i.closest('label').classList.add('ec-key'));
     const donor = () => {
       const i = form.donor, lab = i.closest('label'), u = EntryCheck.under(i), t = i.value.trim();
