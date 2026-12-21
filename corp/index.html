@@ -610,6 +610,14 @@ body.demo #saveInd{display:none}
   .r-list .tbl.tc td.empty::before{content:none}
 }
 
+.cc h4 .grow{flex:1}
+.cc-b.off{border-color:#e2b4b4;background:#fbf1f1;color:#7f1d1d}
+.cc-b.off .cc-i{background:#b91c1c;border-color:#b91c1c}
+.cc-b.off b{text-decoration:line-through}
+.cc-b small{margin-left:auto}
+.cc h4{flex-wrap:wrap}
+.cc h4>span:first-of-type{white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -3395,6 +3403,12 @@ window.APP_EDITION = 'corp';
 "지난 기록에서 인도자·장소를 채웠습니다.":"Leader and place filled in from the last record.",
 "▸ 펼치기":"▸ Expand",
 "▾ 접기":"▾ Collapse",
+"수료 처리":"Completion",
+"이름을 누를 때마다 수강중 → 수료 → 중도포기로 바뀝니다.":"Each tap changes the status: Enrolled → Completed → Dropped.",
+"수강중인 {0}명을 모두 수료로 바꿀까요?":"Mark all {0} enrolled students as completed?",
+"모두 수료":"Complete all",
+"✔ 모두 수료":"✔ Complete all",
+"진행 상태 전체":"All statuses",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6530,6 +6544,12 @@ window.APP_EDITION = 'corp';
 "지난 기록에서 인도자·장소를 채웠습니다.":"已根据上次记录填写带领人和地点。",
 "▸ 펼치기":"▸ 展开",
 "▾ 접기":"▾ 收起",
+"수료 처리":"结业处理",
+"이름을 누를 때마다 수강중 → 수료 → 중도포기로 바뀝니다.":"每点一次姓名，状态依次变为：在读 → 结业 → 中途放弃。",
+"수강중인 {0}명을 모두 수료로 바꿀까요?":"将在读的{0}人全部改为结业吗？",
+"모두 수료":"全部结业",
+"✔ 모두 수료":"✔ 全部结业",
+"진행 상태 전체":"全部进行状态",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9665,6 +9685,12 @@ window.APP_EDITION = 'corp';
 "지난 기록에서 인도자·장소를 채웠습니다.":"前回の記録からリーダーと場所を入力しました。",
 "▸ 펼치기":"▸ 開く",
 "▾ 접기":"▾ 閉じる",
+"수료 처리":"修了処理",
+"이름을 누를 때마다 수강중 → 수료 → 중도포기로 바뀝니다.":"名前を押すたびに 受講中 → 修了 → 中途退講 と切り替わります。",
+"수강중인 {0}명을 모두 수료로 바꿀까요?":"受講中の{0}名をすべて修了にしますか？",
+"모두 수료":"全員修了",
+"✔ 모두 수료":"✔ 全員修了",
+"진행 상태 전체":"すべての状況",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12800,6 +12826,12 @@ window.APP_EDITION = 'corp';
 "지난 기록에서 인도자·장소를 채웠습니다.":"Se completaron el líder y el lugar del último registro.",
 "▸ 펼치기":"▸ Expandir",
 "▾ 접기":"▾ Contraer",
+"수료 처리":"Finalización",
+"이름을 누를 때마다 수강중 → 수료 → 중도포기로 바뀝니다.":"Cada toque cambia el estado: Inscrito → Completado → Abandonó.",
+"수강중인 {0}명을 모두 수료로 바꿀까요?":"¿Marcar a los {0} inscritos como completados?",
+"모두 수료":"Completar todos",
+"✔ 모두 수료":"✔ Completar todos",
+"진행 상태 전체":"Todos los estados",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -14960,17 +14992,19 @@ function cellCheckHtml(r) {
     <p class="hint" style="margin:6px 0 10px">이름을 누르면 참석·불참이 바뀝니다. 다른 구역 교인은 아래 명단에 추가하세요.</p></div>`;
 }
 /* 구역예배 입력 창: 구역 빠른 선택 + 지난 기록의 인도자·장소·기도자 채우기 */
+/* 목록 입력 칸 아래에 빠른 선택 버튼 (보기가 12개 이하일 때) */
+function listChips(inp, opts) {
+  if (!inp || !opts.length || opts.length > 12) return;
+  const box = document.createElement('div'); box.className = 'cc-chips';
+  box.innerHTML = opts.map(c => `<button type="button" class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  inp.insertAdjacentElement('afterend', box);
+  const mark = () => $$('[data-c]', box).forEach(b => b.classList.toggle('on', b.dataset.c === inp.value.trim()));
+  $$('[data-c]', box).forEach(b => b.onclick = () => { inp.value = b.dataset.c; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); mark(); });
+  inp.addEventListener('input', mark); mark();
+}
 function cellFormHelp(ov, rec) {
   const inp = $('[name=cell]', ov); if (!inp) return;
-  const cells = Members.distinct('cell');
-  if (cells.length && cells.length <= 12) {
-    const box = document.createElement('div'); box.className = 'cc-chips';
-    box.innerHTML = cells.map(c => `<button type="button" class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-    inp.insertAdjacentElement('afterend', box);
-    const mark = () => $$('[data-c]', box).forEach(b => b.classList.toggle('on', b.dataset.c === inp.value.trim()));
-    $$('[data-c]', box).forEach(b => b.onclick = () => { inp.value = b.dataset.c; inp.dispatchEvent(new Event('change', { bubbles: true })); mark(); });
-    inp.addEventListener('input', mark); mark();
-  }
+  listChips(inp, Members.distinct('cell'));
   if (rec) return;
   inp.addEventListener('change', () => {
     const c = inp.value.trim();
@@ -15015,23 +15049,51 @@ const cellLog = crudView({
 
 /* ---------------- 교육 관리 ---------------- */
 const COURSE_ROSTER = [{ key: 'students', title: '수강생 명단', extras: [{ k: 'done', label: '교육상태', options: ['수강중', '수료', '중도포기'] }, { k: 'reg', label: '등록일자', type: 'date' }, { k: 'memo', label: '메모' }] }];
+const COURSE_KINDS = ['새가족교육', '성경공부', '제자훈련', '직분자교육', '세례·학습', '교사교육', '세미나', '기타'];
+const courseState = r => { const t = today(); return r.end && r.end < t ? '종료' : r.start && r.start > t ? '예정' : '진행중'; };
+const STU_NEXT = { 수강중: '수료', 수료: '중도포기', 중도포기: '수강중' };
+/* 수강생 상태: 이름을 누를 때마다 수강중 → 수료 → 중도포기 순으로 바뀝니다 */
+function courseStuHtml(r) {
+  const list = r.students || [];
+  if (!list.length) return '';
+  const cnt = k => list.filter(x => (x.done || '수강중') === k).length;
+  return `<div class="cc"><h4>🎓 <span>수료 처리</span> <span class="badge"><span>수료</span> ${cnt('수료')} / ${list.length}</span>${cnt('중도포기') ? ` <span class="badge b-red"><span>중도포기</span> ${cnt('중도포기')}</span>` : ''}<span class="grow"></span>${cnt('수강중') ? '<button type="button" class="btn sm" data-cs-all>✔ 모두 수료</button>' : ''}</h4>
+    <div class="cc-g">${list.map((x, i) => { const d = x.done || '수강중'; return `<button type="button" class="cc-b${d === '수료' ? ' on' : d === '중도포기' ? ' off' : ''}" data-cs="${i}"><span class="cc-i">${d === '수료' ? '✔' : d === '중도포기' ? '✕' : ''}</span><b class="nt">${esc(NameTag.vis(Members.name(x.memberId) || x.name || ''))}</b><small>${esc(d)}</small></button>`; }).join('')}</div>
+    <p class="hint" style="margin:6px 0 10px">이름을 누를 때마다 수강중 → 수료 → 중도포기로 바뀝니다.</p></div>`;
+}
 Views.courses = crudView({
   coll: 'courses', title: '교육 관리',
   desc: '새가족반, 성경공부, 제자훈련 등 교육과정과 수강생을 관리합니다. 과정을 클릭하면 수강생 명단이 열립니다.',
   sort: (a, b) => (b.start || '').localeCompare(a.start || ''),
-  cols: [C('교육과정', 'name'), C('구분', 'kind'), C('기간', r => `${fmtD(r.start)} ~ ${fmtD(r.end)}`), C('요일·시간', 'schedule'), C('강사', 'teacher'), C('강사 연락처', 'teacherTel'), C('장소', 'place'), CM('교육비', r => (r.fee === '' || r.fee == null ? '' : Number(r.fee))),
+  filterHtml: f => `<select data-f="state">${[['', '진행 상태 전체'], ['진행중', '진행중'], ['예정', '예정'], ['종료', '종료']].map(([v, l]) => opt(v, l, f.state || '')).join('')}</select>`,
+  filter: (r, f) => !f.state || courseState(r) === f.state,
+  bindFilter: (tb, f, redraw) => $$('[data-f]', tb).forEach(s => s.onchange = () => { f[s.dataset.f] = s.value; redraw(); }),
+  cols: [C('교육과정', 'name'), C('상태', courseState, 'c', r => { const s = courseState(r); return `<span class="badge ${s === '진행중' ? 'b-green' : s === '예정' ? 'b-blue' : ''}">${esc(s)}</span>`; }), C('구분', 'kind'), C('기간', r => `${fmtD(r.start)} ~ ${fmtD(r.end)}`), C('요일·시간', 'schedule'), C('강사', 'teacher'), C('강사 연락처', 'teacherTel'), C('장소', 'place'), CM('교육비', r => (r.fee === '' || r.fee == null ? '' : Number(r.fee))),
     C('수강', r => (r.students || []).length + (r.capacity ? ' / ' + r.capacity : ''), 'c'), C('수료', r => (r.students || []).filter(x => x.done === '수료').length, 'c')],
   printLandscape: true,
   defaults: () => ({ start: today() }), init: () => ({ students: [] }),
   fields: [
-    { k: 'name', label: '교육과정명', req: true }, { k: 'kind', label: '구분', type: 'list', options: ['새가족교육', '성경공부', '제자훈련', '직분자교육', '세례·학습', '교사교육', '세미나', '기타'] }, { k: 'teacher', label: '강사' },
+    { k: 'name', label: '교육과정명', req: true }, { k: 'kind', label: '구분', type: 'list', options: COURSE_KINDS }, { k: 'teacher', label: '강사' },
     { k: 'start', label: '시작일', type: 'date' }, { k: 'end', label: '종료일', type: 'date' }, { k: 'schedule', label: '요일·시간', ph: '예) 매주 수 저녁 7:30' },
     { k: 'teacherTel', label: '강사 연락처' }, { k: 'place', label: '장소' }, { k: 'capacity', label: '정원(명)', type: 'number' },
     { k: 'hours', label: '1회 교육시간', ph: '예) 2시간' }, { k: 'times', label: '월 교육횟수', type: 'number' }, { k: 'fee', label: '교육비', type: 'money' },
     { k: 'textbook', label: '교재', span: 3 }, { k: 'desc', label: '내용·메모', type: 'textarea', span: 3 },
   ],
-  detail: r => `<h3>📚 <span class="nt">${esc(r.name)}</span> <span class="sub nt">${esc(r.desc || '')}</span></h3>${rosterHtml(COURSE_ROSTER[0], r)}`,
-  bindDetail: (root, r, redraw) => bindRosters(root, r, COURSE_ROSTER, redraw),
+  detail: r => `<h3>📚 <span class="nt">${esc(r.name)}</span> <span class="sub nt">${esc(r.desc || '')}</span></h3>
+    ${r.schedule || r.place || r.teacherTel ? `<div class="v-contact">${r.teacherTel ? `<button type="button" class="btn sm" data-vtel="${esc(r.teacherTel)}">📞 <span class="nt">${esc(r.teacher || '')}</span> ${esc(r.teacherTel)}</button>` : ''}${r.schedule ? `<span class="muted">🕒 ${esc(r.schedule)}</span>` : ''}${r.place ? `<span class="muted nt">📍 ${esc(r.place)}</span>` : ''}</div>` : ''}
+    ${courseStuHtml(r)}${rosterHtml(COURSE_ROSTER[0], r)}`,
+  onForm: ov => listChips($('[name=kind]', ov), COURSE_KINDS),
+  bindDetail: (root, r, redraw) => {
+    bindRosters(root, r, COURSE_ROSTER, redraw);
+    $$('[data-vtel]', root).forEach(b => b.onclick = () => MobForm.telSheet(b.dataset.vtel, r.teacher || ''));
+    $$('[data-cs]', root).forEach(b => b.onclick = () => { const x = r.students[Number(b.dataset.cs)]; x.done = STU_NEXT[x.done || '수강중'] || '수강중'; Store.save(); redraw(); });
+    const all = $('[data-cs-all]', root);
+    if (all) all.onclick = async () => {
+      const n = r.students.filter(x => (x.done || '수강중') === '수강중').length;
+      if (!(await confirmBox(I18N.t('수강중인 {0}명을 모두 수료로 바꿀까요?').replace('{0}', n), I18N.t('모두 수료'), false))) return;
+      r.students.forEach(x => { if ((x.done || '수강중') === '수강중') x.done = '수료'; }); Store.save(); redraw();
+    };
+  },
 });
 
 /* ---------------- 교회학교 ---------------- */
