@@ -497,6 +497,30 @@ body.demo #saveInd{display:none}
   #aD{flex:1 1 140px}#aS,#aG{flex:1 1 140px}
 }
 
+/* ===== 헌금·지출 입력: 휴대폰 ===== */
+.m-only{display:none!important}
+@media screen and (max-width:760px){
+  .m-only{display:flex!important}
+  .entry-form{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .entry-form>*{order:8}
+  .entry-form>label:has([name=date]){order:1;grid-column:span 3}
+  .entry-form>label:has([name=itemId]){order:2;grid-column:span 3}
+  .entry-form>label:has([name=donor]),.entry-form>label:has([name=payee]){order:3;grid-column:1/-1}
+  .entry-form>label:has([name=amount]){order:4;grid-column:span 4}
+  .entry-form>button[type=submit]{order:5;grid-column:span 2;align-self:end;height:46px;padding:0 6px}
+  .entry-form>.q-amt{order:6;grid-column:1/-1;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .q-amt .btn{flex:1 1 0;min-height:38px;padding:4px 0;font-size:14px}
+  .entry-form>.l-more{order:7;grid-column:1/-1;justify-content:flex-start;text-align:left;color:#475569;min-height:38px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important}
+  .entry-form:not(.more-open)>label:not(:has([name=date],[name=itemId],[name=donor],[name=payee],[name=amount])){display:none}
+  .entry-form>label:not(:has([name=date],[name=itemId],[name=donor],[name=payee],[name=amount])){grid-column:span 3}
+  .entry-form>label:has([name=memo]){grid-column:span 3}
+  #lf~.hint>span:first-child{display:none}
+  .entry-form>.voice-entry{order:8;grid-column:1/-1}
+  .entry-form input[name=amount]{font-size:20px!important;font-weight:700}
+  .l-tools-btn{width:100%;justify-content:center;margin:0 0 12px;min-height:42px}
+  main:not(.tools-open) .l-tools{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -3285,6 +3309,12 @@ window.CLOUD_CONFIG = {
 "주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"Weeks run Sunday to Saturday. Week 1 runs from the 1st to the first Saturday; the last week ends on the last day of the month.",
 "이 주에는 {0}이 없습니다 (지난달 마지막 주에 들어갑니다)":"This week has no {0} (it falls in last month's final week)",
 "자주 쓰는 메뉴":"Frequent menus",
+"방법·비고·예배":"Method, note, service",
+"방법·적요·부서":"Method, description, dept.",
+"방법·비고·계좌·사업":"Method, note, account, project",
+"기간·검색·인쇄 도구":"Period, search & print tools",
+"지움":"Clear",
+"금액 빠르게 넣기":"Quick amounts",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6404,6 +6434,12 @@ window.CLOUD_CONFIG = {
 "주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"周的划分：主日（星期日）至星期六。第1周为1日至第一个星期六，最后一周至月末。",
 "이 주에는 {0}이 없습니다 (지난달 마지막 주에 들어갑니다)":"本周没有{0}（属于上月最后一周）",
 "자주 쓰는 메뉴":"常用菜单",
+"방법·비고·예배":"方式·备注·礼拜",
+"방법·적요·부서":"方式·摘要·部门",
+"방법·비고·계좌·사업":"方式·备注·账户·项目",
+"기간·검색·인쇄 도구":"期间·搜索·打印工具",
+"지움":"清除",
+"금액 빠르게 넣기":"快速输入金额",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9523,6 +9559,12 @@ window.CLOUD_CONFIG = {
 "주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"週の区分：主日（日曜日）〜土曜日。第1週は1日から最初の土曜日まで、最終週は月末までです。",
 "이 주에는 {0}이 없습니다 (지난달 마지막 주에 들어갑니다)":"この週には{0}がありません（前月の最終週に含まれます）",
 "자주 쓰는 메뉴":"よく使うメニュー",
+"방법·비고·예배":"方法・備考・礼拝",
+"방법·적요·부서":"方法・摘要・部署",
+"방법·비고·계좌·사업":"方法・備考・口座・事業",
+"기간·검색·인쇄 도구":"期間・検索・印刷ツール",
+"지움":"クリア",
+"금액 빠르게 넣기":"金額をすばやく入力",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12642,6 +12684,12 @@ window.CLOUD_CONFIG = {
 "주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.":"Semanas de domingo a sábado. La semana 1 va del día 1 al primer sábado; la última termina el último día del mes.",
 "이 주에는 {0}이 없습니다 (지난달 마지막 주에 들어갑니다)":"Esta semana no tiene {0} (cae en la última semana del mes anterior)",
 "자주 쓰는 메뉴":"Menús frecuentes",
+"방법·비고·예배":"Método, nota, culto",
+"방법·적요·부서":"Método, concepto, depto.",
+"방법·비고·계좌·사업":"Método, nota, cuenta, proyecto",
+"기간·검색·인쇄 도구":"Periodo, búsqueda e impresión",
+"지움":"Borrar",
+"금액 빠르게 넣기":"Montos rápidos",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -15159,19 +15207,22 @@ function ledgerView(kind) {
       ${Appr.bar(apK)}<div class="card"><form class="entry-form" id="lf" autocomplete="off">
         <label>날짜<input type="date" name="date" value="${st.date}" required></label>
         <label>항목<select name="itemId">${isIn ? Fin.inOptions(st.item) : Fin.outOptions(st.item)}</select></label>
-        ${isIn ? `<label>헌금자<input name="donor" list="dl-members" placeholder="이름 (비우면 무명)"></label>`
-        : `<label>지급처<input name="payee" list="dl_payees"><datalist id="dl_payees">${payees.map(p => `<option value="${esc(p)}">`).join('')}</datalist></label>`}
-        <label>금액<input name="amount" class="money" inputmode="numeric" placeholder="0"></label>
+        ${isIn ? `<label>헌금자<input name="donor" list="dl-members" placeholder="이름 (비우면 무명)" enterkeyhint="next"></label>`
+        : `<label>지급처<input name="payee" list="dl_payees" enterkeyhint="next"><datalist id="dl_payees">${payees.map(p => `<option value="${esc(p)}">`).join('')}</datalist></label>`}
+        <label>금액<input name="amount" class="money" inputmode="numeric" placeholder="0" enterkeyhint="done"></label>
         <label>방법<select name="method">${METHODS.map(m => opt(m, m, st.method)).join('')}</select></label>
         <label>${isIn ? '비고' : '적요'}<input name="memo"></label>
         ${corp ? '' : `<label>${tLabel}<select name="${tk}">${opt('', '-', st.tag)}${tagList().map(n => opt(n, n, st.tag)).join('')}</select></label>`}
         ${corp ? `<label>${isIn ? '입금' : '출금'} 계좌<select name="fund">${Corp.fundOptions(st.fund)}</select></label>
           <label>회계 구분<select name="unit">${opt('', '항목 기본값', st.unit)}${Object.entries(UNITS).map(([k, v]) => opt(k, v, st.unit)).join('')}</select></label>
           <label>사업<select name="proj">${Corp.projOptions(st.proj)}</select></label><label>지부<select name="branch">${Corp.branchOptions(st.branch)}</select></label>` : ''}
+        <div class="m-only q-amt" role="group" aria-label="금액 빠르게 넣기">${(isKR() ? [[1000, '+1천'], [10000, '+1만'], [50000, '+5만'], [100000, '+10만']] : [[1, '+1'], [10, '+10'], [50, '+50'], [100, '+100']]).map(([v, l]) => `<button type="button" class="btn sm" data-qa="${v}">${l}</button>`).join('')}<button type="button" class="btn sm ghost" data-qa="0">지움</button></div>
+        <button type="button" class="m-only btn sm ghost l-more" aria-expanded="false"></button>
         <button class="btn ${isIn ? 'fin' : 'primary'}" type="submit">추가 ↵</button>
         ${Voice.on() ? `<span class="voice-entry"><button class="btn" type="button" id="lVoice" title="F8">🎤 말로 입력</button><label class="chk" title="알아들으면 바로 저장하고 다음 분을 계속 듣습니다. '그만'이라고 말하면 멈춥니다."><input type="checkbox" id="lVAuto" ${localStorage.getItem('cs-vauto') === '1' ? 'checked' : ''}> 바로 저장·계속 듣기</label></span>` : ''}</form>
         <p class="hint" style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap"><span style="flex:1 1 400px">${isIn ? '금액 입력 후 <b>Enter</b>를 누르면 바로 저장되고 헌금자 칸으로 돌아갑니다. 날짜·항목은 유지되므로 같은 항목을 연속 입력할 수 있습니다. 교적에 없는 분은 이름만 입력하면 \'교적외\'로 저장됩니다.' : '금액 입력 후 <b>Enter</b>를 누르면 저장됩니다.'}</span>${EntryCheck.toggleHtml()}</p></div>
-      <div class="toolbar">${periodBar(st)}
+      <button type="button" class="m-only btn l-tools-btn" aria-expanded="false">🔎 기간·검색·인쇄 도구 ▾</button>
+      <div class="toolbar l-tools">${periodBar(st)}
         <select id="lfItem">${isIn ? Fin.inOptions(st.fitem, true) : Fin.outOptions(st.fitem, true)}</select>
         ${corp ? '' : `<select id="lfTag">${opt('', isIn ? '전체 예배' : '전체 부서', st.ftag)}${tagList().map(n => opt(n, n, st.ftag)).join('')}</select>`}
         <select id="lView" title="${esc(I18N.t('항목별 소계를 넣어 묶어 보거나, 날짜순으로 봅니다'))}">${opt('date', '날짜순 보기', st.view)}${opt('item', '항목별 소계 보기', st.view)}</select>
@@ -15183,6 +15234,17 @@ function ledgerView(kind) {
       <div class="card fin-strip" id="lStat"></div>`;
     const form = $('#lf', el);
     bindMoney(form);
+    // 휴대폰: 금액 빠르게 넣기 · 덜 쓰는 칸 접기 · 도구 접기
+    $$('[data-qa]', form).forEach(b => b.onclick = () => { const v = Number(b.dataset.qa); form.amount.value = v ? num(form.amount.value) + v : ''; form.amount.dispatchEvent(new Event('input', { bubbles: true })); });
+    const moreBtn = $('.l-more', form), moreTxt = () => {
+      const pick = n => { const x = form[n]; return x && x.value ? (x.selectedOptions ? x.selectedOptions[0].text : x.value) : ''; };
+      const parts = [pick('method'), pick('memo'), corp ? Corp.acctName(form.fund.value) : pick(tk)].filter(v => v && v !== '-');
+      moreBtn.textContent = (form.classList.contains('more-open') ? '▴ ' : '▾ ') + I18N.t(corp ? '방법·비고·계좌·사업' : isIn ? '방법·비고·예배' : '방법·적요·부서') + (parts.length ? ': ' + parts.join(' · ') : '');
+    };
+    moreBtn.onclick = () => { const o = form.classList.toggle('more-open'); moreBtn.setAttribute('aria-expanded', o); moreTxt(); };
+    form.addEventListener('change', moreTxt); moreTxt();
+    const toolsBtn = $('.l-tools-btn', el);
+    toolsBtn.onclick = () => { const o = el.classList.toggle('tools-open'); toolsBtn.setAttribute('aria-expanded', o); toolsBtn.textContent = '🔎 ' + I18N.t('기간·검색·인쇄 도구') + (o ? ' ▴' : ' ▾'); };
     EntryCheck.attach(form, isIn); EntryCheck.bindToggle(el);
     if ($('#lVoice', el)) {
       $('#lVAuto', el).onchange = e => localStorage.setItem('cs-vauto', e.target.checked ? '1' : '0');
