@@ -748,6 +748,42 @@ body.demo #saveInd{display:none}
 }
 @media print{.pbar,.bg-bar,.bm-m{display:none!important}}
 
+/* 기부금 영수증: 휴대폰 */
+.rc-bar{display:none}
+@media screen and (max-width:760px){
+  .rmode .rc-gt{margin:6px 0 2px}
+  .rmode:not(.g-open) .steps{display:none}
+  .rmode h3{font-size:15.5px}
+  .rmode label:has(#rMode){display:flex;flex-direction:column;gap:4px;width:100%}
+  .rmode #rMode{width:100%;min-height:40px}
+  .tbl.tc.rc-tbl tbody{display:block;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  .tbl.tc.rc-tbl tbody tr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:'c n t' 'c a k' 'c s s' 'c r r';column-gap:10px;row-gap:2px;align-items:center;margin:0;padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tbl.tc.rc-tbl tbody tr:last-child{border-bottom:0}
+  .tbl.tc.rc-tbl tbody tr.on{background:#eef6ff}
+  .tbl.tc.rc-tbl td{padding:0;margin:0;border:0;grid-column:auto;text-align:left;display:block}
+  .tbl.tc.rc-tbl td::before{content:none}
+  .tbl.tc.rc-tbl td.no{display:none}
+  .tbl.tc.rc-tbl td.rc-k{white-space:nowrap}
+  .tbl.tc.rc-tbl .rc-u{display:inline!important;margin-left:1px}
+  .tbl.tc.rc-tbl td.rc-c{grid-area:c;align-self:start;padding-top:2px}
+  .tbl.tc.rc-tbl td.rc-c input{width:22px;height:22px}
+  .tbl.tc.rc-tbl td.rc-n{grid-area:n;font-size:15.5px;font-weight:700;border:0;padding:0;margin:0}
+  .tbl.tc.rc-tbl td.rc-t{grid-area:t;text-align:right;font-weight:700;font-size:15px}
+  .tbl.tc.rc-tbl td.rc-a{grid-area:a;font-size:12px;color:var(--muted,#6b7280);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tbl.tc.rc-tbl td.rc-a[data-e]{display:block}
+  .tbl.tc.rc-tbl td.rc-k{grid-area:k;text-align:right;font-size:12px;color:var(--muted,#6b7280)}
+  .tbl.tc.rc-tbl td.rc-s{grid-area:s;font-size:12.5px}
+  .tbl.tc.rc-tbl td.rc-r{grid-area:r;display:none}
+  .tbl.tc.rc-tbl tr.on td.rc-r{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .tbl.tc.rc-tbl tr.on td.rc-r::before{content:attr(data-l);display:inline;font-size:11.5px;color:var(--muted,#6b7280);flex:0 0 auto;max-width:45%}
+  .tbl.tc.rc-tbl td.rc-r input{flex:1;width:auto!important;min-width:0;font-size:16px;padding:8px 10px!important}
+  .rc-has .rc-bar{display:flex!important;position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:30;align-items:center;gap:8px;margin:12px -4px 0;padding:8px 10px;background:#fff;border:1px solid var(--pri,#1f5fbf);border-radius:12px;box-shadow:0 -2px 12px rgba(15,23,42,.14)}
+  .rc-bar #rcSel{flex:1;font-size:13px;color:#475569}
+  .rc-bar #rcSel b{color:var(--ink,#111827)}
+  .rc-bar .btn{min-height:44px;padding:0 16px}
+}
+@media print{.rc-bar{display:none!important}}
+
 /* 재정 현황: 휴대폰 */
 @media screen and (max-width:760px){
   .tbl.tc.fn-rec tbody{display:block;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
@@ -3658,6 +3694,12 @@ window.CLOUD_CONFIG = {
 "접기":"Collapse",
 "인쇄":"Print",
 "엑셀(CSV)":"Excel (CSV)",
+"발급 절차 보기":"Show issuing steps",
+"발급 절차 접기":"Hide issuing steps",
+"선택 {0}명 · {1}원":"{0} selected · {1}",
+"전자발급 완료":"Mark e-issued",
+"영수증 인쇄":"Print receipts",
+"안내문 인쇄":"Print statements",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6830,6 +6872,12 @@ window.CLOUD_CONFIG = {
 "접기":"收起",
 "인쇄":"打印",
 "엑셀(CSV)":"Excel (CSV)",
+"발급 절차 보기":"查看开具步骤",
+"발급 절차 접기":"收起开具步骤",
+"선택 {0}명 · {1}원":"已选 {0} 人 · {1}",
+"전자발급 완료":"标记电子开具完成",
+"영수증 인쇄":"打印收据",
+"안내문 인쇄":"打印说明书",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -10002,6 +10050,12 @@ window.CLOUD_CONFIG = {
 "접기":"閉じる",
 "인쇄":"印刷",
 "엑셀(CSV)":"Excel (CSV)",
+"발급 절차 보기":"発行手順を見る",
+"발급 절차 접기":"発行手順を閉じる",
+"선택 {0}명 · {1}원":"{0}名選択 · {1}",
+"전자발급 완료":"電子発行済みにする",
+"영수증 인쇄":"領収書を印刷",
+"안내문 인쇄":"案内文を印刷",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -13174,6 +13228,12 @@ window.CLOUD_CONFIG = {
 "접기":"Contraer",
 "인쇄":"Imprimir",
 "엑셀(CSV)":"Excel (CSV)",
+"발급 절차 보기":"Ver pasos de emisión",
+"발급 절차 접기":"Ocultar pasos de emisión",
+"선택 {0}명 · {1}원":"{0} seleccionados · {1}",
+"전자발급 완료":"Marcar emitido",
+"영수증 인쇄":"Imprimir recibos",
+"안내문 인쇄":"Imprimir avisos",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -16623,7 +16683,7 @@ Views.receipt = el => {
         <span class="grow"></span><label>방식 정하기 <select id="rMode">${Object.entries(RCPT_MODES).map(([k, v]) => opt(k, v, dec.mode)).join('')}</select></label></div>
       <p class="hint" style="margin:8px 0 4px">직전 연도(${st.y - 1}년) 기부금영수증 발급 합계 <b>${won(dec.prev.t)}원</b> (${dec.prev.src}) → ${st.y < 2025 ? '2024년 이전 귀속분은 전자발급 의무가 없습니다.' : dec.must ? '<b>3억원 이상이므로 전자발급 의무 대상</b>입니다.' : '3억원 미만이므로 의무 대상이 아닙니다.'}
         ${dec.mode !== 'auto' && dec.must && dec.eff !== 'em' ? ' <b style="color:#b42318">⚠ 의무 대상으로 판단되는데 다른 방식을 골랐습니다. 세무사와 확인하세요.</b>' : ''}</p>
-      ${guide}</div>
+      <button type="button" class="btn sm m-only rc-gt">📋 <span>${esc(I18N.t('발급 절차 보기'))}</span></button>${guide}</div>
     <div class="toolbar"><label>귀속연도 <select id="rY">${yearList().map(y => opt(y, y + '년', st.y)).join('')}</select></label><input type="search" id="rQ" placeholder="이름 검색" value="${esc(st.q)}">
       <select id="rF">${[['', '전체'], ['none', '미발급'], ['e', '전자발급'], ['p', '종이 발급'], ['chg', '발급 후 금액 변경']].map(([k, v]) => opt(k, v, st.f)).join('')}</select>
       <label><input type="checkbox" id="rAll"> 전체 선택</label><span class="count" id="rCount"></span><span class="grow"></span>
@@ -16631,21 +16691,33 @@ Views.receipt = el => {
       ${P ? '<button class="btn fin" id="rPrint">🖨 선택 영수증 인쇄</button>' : '<button class="btn" id="rNote">🖨 기부 내역 안내문(영수증 아님)</button>'}
       <button class="btn" id="rUndo">발급 표시 취소</button><button class="btn" id="rList">발급대장 인쇄</button><button class="btn" id="rSpec">⤓ 발급명세(CSV)</button></div>
     <div class="card tbl-wrap tbl-scroll" id="rT"></div>
+    <div class="rc-bar"><span id="rcSel"></span><button type="button" class="btn fin" id="rcGo">${E ? '✔ <span>전자발급 완료</span>' : P ? '🖨 <span>영수증 인쇄</span>' : '🖨 <span>안내문 인쇄</span>'}</button></div>
     <p class="hint">주민등록번호는 저장하지 않습니다. 필요한 경우 표의 입력칸에 적은 뒤 인쇄·내려받기 하세요(화면을 닫으면 지워집니다). 교적외(이름만 입력된) 기부자도 이름별로 합산됩니다.</p>`;
   const stat = d => { const x = L[d.id]; if (!x) return '<span class="muted">미발급</span>'; return (x.how === 'e' ? `<span class="badge b-blue">⚡ 전자 ${fmtD(x.date)}</span>` : `<span class="badge b-green">📄 ${esc(x.no)} · ${fmtD(x.date)}</span>`) + (x.t !== d.t ? ` <span class="badge b-amber" title="발급 때 ${won(x.t)}원">금액 변경</span>` : ''); };
-  const cols = [C('', r => '', 'c', r => `<input type="checkbox" class="rc" ${st.sel.has(r.id) ? 'checked' : ''}>`), C('성명', 'name'), C('주소', r => r.m?.addr || ''), C('건수', r => r.list.length, 'c'), CM('기부금액', r => r.t),
-    C('발급 상태', r => (L[r.id] ? (L[r.id].how === 'e' ? '전자' : L[r.id].no) : '미발급'), '', stat),
-    C(corp ? '주민(사업자)등록번호(선택)' : '주민등록번호(선택)', r => '', '', r => `<input class="rrn" placeholder="000000-0000000" value="${esc(st.rrn[r.id] || '')}" style="width:150px;padding:3px 6px;border:1px solid var(--line2);border-radius:5px">`)];
+  const cols = [C('', r => '', 'c rc-c', r => `<input type="checkbox" class="rc" aria-label="${esc(r.name)}" ${st.sel.has(r.id) ? 'checked' : ''}>`), Object.assign(C('성명', 'name', 'rc-n'), { head: true }), C('주소', r => r.m?.addr || '', 'rc-a'), C('건수', r => r.list.length, 'c rc-k', r => `${r.list.length}<span class="m-only rc-u">${esc(I18N.t('건'))}</span>`), C('기부금액', r => r.t, 'num rc-t'),
+    C('발급 상태', r => (L[r.id] ? (L[r.id].how === 'e' ? '전자' : L[r.id].no) : '미발급'), 'rc-s', stat),
+    C(corp ? '주민(사업자)등록번호(선택)' : '주민등록번호(선택)', r => '', 'rc-r', r => `<input class="rrn" placeholder="000000-0000000" inputmode="numeric" value="${esc(st.rrn[r.id] || '')}" style="width:150px;padding:3px 6px;border:1px solid var(--line2);border-radius:5px">`)];
   const redraw = () => {
     const rows = shown(), a = all();
     const nE = a.filter(d => L[d.id] && L[d.id].how === 'e').length, nP = a.filter(d => L[d.id] && L[d.id].how === 'p').length;
     $('#rCount').textContent = `${rows.length}명 · ${won(rows.reduce((x, r) => x + r.t, 0))}원 (전자 ${nE} · 종이 ${nP} · 미발급 ${a.length - nE - nP})`;
-    $('#rT').innerHTML = tableHtml(cols, rows, { rowNo: true, empty: '해당 연도 영수증 대상 기부금이 없습니다.' });
+    $('#rT').innerHTML = tableHtml(cols, rows, { rowNo: true, cls: 'rc-tbl', empty: '해당 연도 영수증 대상 기부금이 없습니다.' });
+    $$('#rT tr[data-id]').forEach(tr => tr.classList.toggle('on', st.sel.has(tr.dataset.id)));
+    selBar();
   };
+  const selBar = () => { const c = chosen(); el.classList.toggle('rc-has', c.length > 0); const b = $('#rcSel', el); if (b) b.innerHTML = I18N.t('선택 {0}명 · {1}원').replace('{0}', `<b>${c.length}</b>`).replace('{1}', `<b>${won(c.reduce((a, d) => a + d.t, 0))}</b>`); };
+  { const g = $('.rc-gt', el); if (g) g.onclick = () => { const o = g.closest('.rmode').classList.toggle('g-open'); g.querySelector('span').textContent = I18N.t(o ? '발급 절차 접기' : '발급 절차 보기'); }; }
+  $('#rcGo', el).onclick = () => { const b = $(E ? '#rEdone' : P ? '#rPrint' : '#rNote', el); if (b) b.click(); };
+  // 휴대폰: 줄을 누르면 선택
+  $('#rT').addEventListener('click', e => {
+    if (!matchMedia('(max-width:760px)').matches || e.target.closest('input,button,a,select')) return;
+    const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+    const cb = tr.querySelector('.rc'); cb.checked = !cb.checked; cb.dispatchEvent(new Event('change', { bubbles: true }));
+  });
   const chosen = () => all().filter(d => st.sel.has(d.id));
   $('#rT').addEventListener('change', e => {
     const tr = e.target.closest('tr[data-id]'); if (!tr) return;
-    if (e.target.classList.contains('rc')) { if (e.target.checked) st.sel.add(tr.dataset.id); else st.sel.delete(tr.dataset.id); }
+    if (e.target.classList.contains('rc')) { if (e.target.checked) st.sel.add(tr.dataset.id); else st.sel.delete(tr.dataset.id); tr.classList.toggle('on', e.target.checked); selBar(); }
     if (e.target.classList.contains('rrn')) st.rrn[tr.dataset.id] = e.target.value.trim();
   });
   $('#rY').onchange = e => { st.y = Number(e.target.value); st.sel.clear(); Views.receipt(el); };
