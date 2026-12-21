@@ -748,6 +748,36 @@ body.demo #saveInd{display:none}
 }
 @media print{.pbar,.bg-bar,.bm-m{display:none!important}}
 
+/* 기초항목: 휴대폰 */
+@media screen and (max-width:760px){
+  .tbl.it-t{min-width:0!important;width:100%;display:block}
+  .tbl.it-t thead{display:none}
+  .tbl.it-t tbody{display:block}
+  .tbl.it-t tbody tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 8px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line)}
+  .tbl.it-t tbody tr:nth-child(odd){background:#fafbfc}
+  .tbl.it-t td{display:block;padding:0;border:0;min-width:0;text-align:left}
+  .tbl.it-t td input:not([type=checkbox]),.tbl.it-t td select{width:100%!important;min-width:0!important;min-height:38px;font-size:15px}
+  .tbl.it-t tbody tr{grid-template-areas:'n n n n r r' 'c k k m m d'}
+  .tbl.it-t tbody tr[data-e]{grid-template-areas:'n n n n n n' 'c k k m m d'}
+  .tbl.it-t tbody tr:has(.it-kind){grid-template-areas:'n n n n r r' 'c c k k u u' '. . . m m d'}
+  .tbl.it-t tbody tr[data-e]:has(.it-kind){grid-template-areas:'n n n n n n' 'c c k k u u' '. . . m m d'}
+  .tbl.it-t td.it-code{grid-area:c;font-size:12px}
+  .tbl.it-t td.it-cat,.tbl.it-t td.it-kind{grid-area:k}
+  .tbl.it-t td.it-unit{grid-area:u}
+  .tbl.it-t td.it-name{grid-area:n}
+  .tbl.it-t td.it-name input{font-weight:600;font-size:16px}
+  .tbl.it-t td.it-rc{grid-area:r}
+  .tbl.it-t td.it-rc label{display:flex;align-items:center;gap:5px;font-size:12px;line-height:1.2;min-height:38px}
+  .tbl.it-t td.it-rc input{width:20px;height:20px;flex:0 0 auto}
+  .tbl.it-t td.it-rc .m-only{display:inline!important}
+  .tbl.it-t td.it-mv{grid-area:m;display:flex;gap:4px;justify-content:flex-end}
+  .tbl.it-t td.it-mv .mini,.tbl.it-t td.it-del .mini{min-height:36px;min-width:38px;font-size:14px;margin:0;padding:0 6px}
+  .tbl.it-t td.it-del{grid-area:d;text-align:right}
+  #itPrint .it-bl,#itCsv .it-bl{display:none}
+  .roster-add:has(#niName),.roster-add:has(#neName){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+  .roster-add #niCat,.roster-add #neCat{grid-column:1/-1}
+}
+
 /* 작정헌금: 휴대폰 */
 @media screen and (max-width:760px){
   .pl-tb select,.pl-tb input[type=search]{flex:1 1 0;min-width:0}
@@ -3709,6 +3739,8 @@ window.APP_EDITION = 'church';
 "영수증 인쇄":"Print receipts",
 "안내문 인쇄":"Print statements",
 "예정일 지남":"Past due",
+"위로":"Move up",
+"아래로":"Move down",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6888,6 +6920,8 @@ window.APP_EDITION = 'church';
 "영수증 인쇄":"打印收据",
 "안내문 인쇄":"打印说明书",
 "예정일 지남":"已过期",
+"위로":"上移",
+"아래로":"下移",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -10067,6 +10101,8 @@ window.APP_EDITION = 'church';
 "영수증 인쇄":"領収書を印刷",
 "안내문 인쇄":"案内文を印刷",
 "예정일 지남":"予定日超過",
+"위로":"上へ",
+"아래로":"下へ",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -13246,6 +13282,8 @@ window.APP_EDITION = 'church';
 "영수증 인쇄":"Imprimir recibos",
 "안내문 인쇄":"Imprimir avisos",
 "예정일 지남":"Vencido",
+"위로":"Subir",
+"아래로":"Bajar",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -16917,23 +16955,23 @@ Views.items = main => {
   const usedIn = id => s.incomes.some(r => r.itemId === id) || s.pledges.some(p => p.itemId === id) || s.sponsorships.some(p => p.itemId === id) || s.vouchers.some(v => (v.lines || []).some(l => l.acct === id));
   const usedOut = id => s.expenses.some(r => r.itemId === id) || s.vouchers.some(v => (v.lines || []).some(l => l.acct === id));
   const corp = isCorp(), sty = 'padding:5px 6px;border:1px solid var(--line2);border-radius:6px';
-  const cx = (it, kinds) => corp ? `<td><input data-f="code" value="${esc(it.code || '')}" style="width:62px;${sty}"></td><td><select data-f="kind" style="${sty}">${kinds.map(k => opt(k, CORP_KIND[k], it.kind)).join('')}</select></td><td><select data-f="unit" style="${sty}">${Object.entries(UNITS).map(([k, v]) => opt(k, v.replace('사업', ''), it.unit || 'g')).join('')}</select></td>` : '';
+  const cx = (it, kinds) => corp ? `<td class="it-code"><input data-f="code" aria-label="${esc(I18N.t('코드'))}" value="${esc(it.code || '')}" style="width:62px;${sty}"></td><td class="it-kind"><select data-f="kind" style="${sty}">${kinds.map(k => opt(k, CORP_KIND[k], it.kind)).join('')}</select></td><td class="it-unit"><select data-f="unit" style="${sty}">${Object.entries(UNITS).map(([k, v]) => opt(k, v.replace('사업', ''), it.unit || 'g')).join('')}</select></td>` : '';
   const ch = corp ? '<th>코드</th><th>운영성과표 구분</th><th>회계</th>' : '<th class="c">코드</th>';
-  const cc = (k, it) => (corp ? '' : `<td class="c muted nv">${Fin.code(k, it)}</td>`);
+  const cc = (k, it) => (corp ? '' : `<td class="c muted nv it-code">${Fin.code(k, it)}</td>`);
   const inp = (f, v, w, list) => `<input value="${esc(v || '')}" data-f="${f}"${list ? ` list="${list}"` : ''} style="width:${w};padding:5px 8px;border:1px solid var(--line2);border-radius:6px">`;
   const tagCard = (k, title, desc) => `<div class="card"><h3>${title} <span class="sub">${desc}</span></h3>
       <div class="chips" data-tags="${k}">${(k === 'svc' ? Fin.svcs() : Fin.depts()).map((n, i) => `<span class="chip nv">${esc(n)} <button class="mini" data-tmv="-1" data-ti="${i}" title="앞으로">◀</button><button class="mini danger" data-tdel="${i}" title="삭제">✕</button></span>`).join('') || '<span class="muted">없음</span>'}</div>
       <div class="roster-add"><input data-tnew="${k}" placeholder="${k === 'svc' ? '예배 이름 (예: 주일 3부)' : '부서 이름 (예: 찬양부)'}"><button class="btn sm" data-tadd="${k}">추가</button></div></div>`;
   el.innerHTML = finHead('기초항목 관리', '수입(헌금)·지출 항목을 추가·수정하고 순서를 정합니다. 사용 중인 항목은 삭제할 수 없고 이름만 바꿀 수 있습니다.') + `
     <div class="toolbar"><span class="muted">${corp ? '' : '코드는 분류와 순서에 따라 자동으로 매겨집니다 (수입 1xxxx, 지출 2xxxx).'}</span><span class="grow"></span>
-      ${corp ? '' : '<button class="btn" id="itDef" title="기본 항목 중 빠진 것만 추가합니다">＋ 기본 항목 채우기</button>'}<button class="btn" id="itPrint">🖨 항목표 인쇄</button><button class="btn" id="itCsv">⤓ 엑셀(CSV)</button></div>
+      ${corp ? '' : '<button class="btn" id="itDef" title="기본 항목 중 빠진 것만 추가합니다">＋ 기본 항목 채우기</button>'}<button class="btn" id="itPrint">🖨 <span class="it-bl">항목표 인쇄</span></button><button class="btn" id="itCsv">⤓ <span class="it-bl">엑셀(CSV)</span></button></div>
     <div class="${corp ? 'stack' : 'grid2'}">
-      <div class="card"><h3>수입 항목 <span class="sub">${corp ? '수익 계정' : '항(분류) / 항목'}</span></h3><table class="tbl"><thead><tr>${ch}${corp ? '' : '<th>항(분류)</th>'}<th>항목명</th><th class="c">기부금영수증</th><th class="c">순서</th><th class="c">관리</th></tr></thead><tbody>
-        ${s.incomeItems.map((it, i) => `<tr data-i="${i}">${cx(it, ['biz', 'non'])}${cc('in', it)}${corp ? '' : `<td>${inp('cat', it.cat, '96px', 'dlInCats')}</td>`}<td>${inp('name', it.name, '100%;min-width:130px')}</td><td class="c"><input type="checkbox" data-f="receipt" ${it.receipt ? 'checked' : ''}></td><td class="c"><button class="mini" data-mv="-1">▲</button><button class="mini" data-mv="1">▼</button></td><td class="c"><button class="mini danger" data-del>삭제</button></td></tr>`).join('')}
+      <div class="card"><h3>수입 항목 <span class="sub">${corp ? '수익 계정' : '항(분류) / 항목'}</span></h3><table class="tbl it-t"><thead><tr>${ch}${corp ? '' : '<th>항(분류)</th>'}<th>항목명</th><th class="c">기부금영수증</th><th class="c">순서</th><th class="c">관리</th></tr></thead><tbody>
+        ${s.incomeItems.map((it, i) => `<tr data-i="${i}">${cx(it, ['biz', 'non'])}${cc('in', it)}${corp ? '' : `<td class="it-cat">${inp('cat', it.cat, '96px', 'dlInCats')}</td>`}<td class="it-name">${inp('name', it.name, '100%;min-width:130px')}</td><td class="c it-rc"><label><input type="checkbox" data-f="receipt" ${it.receipt ? 'checked' : ''}><span class="m-only">${esc(I18N.t('기부금영수증'))}</span></label></td><td class="c it-mv"><button class="mini" data-mv="-1" aria-label="${esc(I18N.t('위로'))}">▲</button><button class="mini" data-mv="1" aria-label="${esc(I18N.t('아래로'))}">▼</button></td><td class="c it-del"><button class="mini danger" data-del>삭제</button></td></tr>`).join('')}
       </tbody></table><datalist id="dlInCats">${Fin.inCats().filter(Boolean).map(c => `<option value="${esc(c)}">`).join('')}</datalist>
       <div class="roster-add">${corp ? '' : '<input id="niCat" list="dlInCats" placeholder="항(예: 일반헌금)">'}<input id="niName" placeholder="새 수입 항목 이름"><button class="btn sm fin" id="niAdd">추가</button></div></div>
-      <div class="card"><h3>지출 항목 <span class="sub">관(대분류) / 항목${corp ? ' · 비용 계정' : ''}</span></h3><table class="tbl"><thead><tr>${ch}<th>관</th><th>항목명</th><th class="c">순서</th><th class="c">관리</th></tr></thead><tbody>
-        ${s.expenseItems.map((it, i) => `<tr data-e="${i}">${cx(it, ['prog', 'adm', 'fund', 'nonx', 'tax'])}${cc('out', it)}<td><input value="${esc(it.cat)}" data-f="cat" list="dlCats" style="width:110px;padding:5px 8px;border:1px solid var(--line2);border-radius:6px"></td><td><input value="${esc(it.name)}" data-f="name" style="width:100%;padding:5px 8px;border:1px solid var(--line2);border-radius:6px"></td><td class="c"><button class="mini" data-mv="-1">▲</button><button class="mini" data-mv="1">▼</button></td><td class="c"><button class="mini danger" data-del>삭제</button></td></tr>`).join('')}
+      <div class="card"><h3>지출 항목 <span class="sub">관(대분류) / 항목${corp ? ' · 비용 계정' : ''}</span></h3><table class="tbl it-t"><thead><tr>${ch}<th>관</th><th>항목명</th><th class="c">순서</th><th class="c">관리</th></tr></thead><tbody>
+        ${s.expenseItems.map((it, i) => `<tr data-e="${i}">${cx(it, ['prog', 'adm', 'fund', 'nonx', 'tax'])}${cc('out', it)}<td class="it-cat"><input value="${esc(it.cat)}" data-f="cat" list="dlCats" style="width:110px;padding:5px 8px;border:1px solid var(--line2);border-radius:6px"></td><td class="it-name"><input value="${esc(it.name)}" data-f="name" style="width:100%;padding:5px 8px;border:1px solid var(--line2);border-radius:6px"></td><td class="c it-mv"><button class="mini" data-mv="-1" aria-label="${esc(I18N.t('위로'))}">▲</button><button class="mini" data-mv="1" aria-label="${esc(I18N.t('아래로'))}">▼</button></td><td class="c it-del"><button class="mini danger" data-del>삭제</button></td></tr>`).join('')}
       </tbody></table><datalist id="dlCats">${Fin.cats().map(c => `<option value="${esc(c)}">`).join('')}</datalist>
       <div class="roster-add"><input id="neCat" list="dlCats" placeholder="관(예: 관리비)"><input id="neName" placeholder="새 지출 항목 이름"><button class="btn sm primary" id="neAdd">추가</button></div></div></div>
     ${corp ? '' : `<div class="grid2" style="margin-top:14px">${tagCard('svc', '예배 설정', '수입 기록에 어느 예배의 헌금인지 붙입니다')}${tagCard('dept', '부서 설정', '지출 기록에 어느 부서의 지출인지 붙입니다')}</div>`}`;
