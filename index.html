@@ -521,6 +521,27 @@ body.demo #saveInd{display:none}
   main:not(.tools-open) .l-tools{display:none}
 }
 
+/* ===== 휴대폰 입력 창 ===== */
+.seg{display:none}
+@media screen and (max-width:760px){
+  .form-grid .sec-c{display:none!important}
+  .form-sec.sec-t{display:flex;align-items:center;gap:8px;cursor:pointer;padding:12px 2px 8px;font-size:15px;user-select:none}
+  .form-sec.sec-t::before{content:'▸';display:inline-block;transition:transform .15s;color:var(--muted)}
+  .form-sec.sec-t.open::before{transform:rotate(90deg)}
+  .form-sec .sec-n{margin-left:auto;font-weight:400;font-size:12px;color:var(--muted)}
+  select.has-seg{display:none}
+  .seg{display:flex;gap:0;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:#fff}
+  .seg button{flex:1;min-height:44px;border:0;border-left:1px solid var(--line2);background:#fff;font:inherit;font-size:15px;color:#334155;cursor:pointer;padding:0 4px}
+  .seg button:first-child{border-left:0}
+  .seg button.on{background:var(--pri,#1f5fbf);color:#fff;font-weight:700}
+  .ec-warn .seg{border-color:#e0a000}
+  .form-grid input,.form-grid select,.form-grid textarea{min-height:44px}
+}
+@media screen and (max-width:760px){
+  .form-grid .fld.seg-wide{grid-column:1/-1}
+  .form-sec.sec-t::before{font-size:13px;width:12px}
+}
+
 </style>
 </head>
 <body>
@@ -3315,6 +3336,7 @@ window.CLOUD_CONFIG = {
 "기간·검색·인쇄 도구":"Period, search & print tools",
 "지움":"Clear",
 "금액 빠르게 넣기":"Quick amounts",
+"{0}칸 입력됨":"{0} filled",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6440,6 +6462,7 @@ window.CLOUD_CONFIG = {
 "기간·검색·인쇄 도구":"期间·搜索·打印工具",
 "지움":"清除",
 "금액 빠르게 넣기":"快速输入金额",
+"{0}칸 입력됨":"已填{0}项",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9565,6 +9588,7 @@ window.CLOUD_CONFIG = {
 "기간·검색·인쇄 도구":"期間・検索・印刷ツール",
 "지움":"クリア",
 "금액 빠르게 넣기":"金額をすばやく入力",
+"{0}칸 입력됨":"{0}項目入力済み",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12690,6 +12714,7 @@ window.CLOUD_CONFIG = {
 "기간·검색·인쇄 도구":"Periodo, búsqueda e impresión",
 "지움":"Borrar",
 "금액 빠르게 넣기":"Montos rápidos",
+"{0}칸 입력됨":"{0} completados",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -13749,13 +13774,13 @@ function readForm(root, fields) {
     let v = el.value.trim();
     if (f.type === 'member') {
       const r = Members.resolve(v);
-      if (r.error) { toast(r.error, 'err'); el.focus(); return null; }
+      if (r.error) { toast(r.error, 'err'); MobForm.reveal(el); el.focus(); return null; }
       out[f.k] = r.memberId; out[f.nameKey || f.k + 'Name'] = r.name;
-      if (f.req && !r.name) { toast(`'${f.label}' 항목은 필수입니다.`, 'err'); el.focus(); return null; }
+      if (f.req && !r.name) { toast(`'${f.label}' 항목은 필수입니다.`, 'err'); MobForm.reveal(el); el.focus(); return null; }
       continue;
     }
     if (f.type === 'money' || f.type === 'number') v = v === '' ? '' : num(v);
-    if (f.req && (v === '' || v == null)) { el.focus(); toast(`'${f.label}' 항목은 필수입니다.`, 'err'); return null; }
+    if (f.req && (v === '' || v == null)) { MobForm.reveal(el); el.focus(); toast(`'${f.label}' 항목은 필수입니다.`, 'err'); return null; }
     out[f.k] = v;
   }
   if ('nameTag' in out) { out.name = NameTag.make(out.name, out.nameTag); delete out.nameTag; }
@@ -19073,6 +19098,7 @@ Object.assign(EntryCheck, {
       if (mb && isKR()) mb.addEventListener('blur', () => { const d = mb.value.replace(/\D/g, ''); if (/^01\d{8,9}$/.test(d)) mb.value = d.length === 11 ? `${d.slice(0, 3)}-${d.slice(3, 7)}-${d.slice(7)}` : `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`; });
     }
     ov.addEventListener('input', () => { ov._ecOk = ''; });
+    MobForm.enhance(ov);
   },
   /** 저장 전 확인: 문제없으면 true, 이상하면 소리+알림 후 false (한 번 더 저장하면 진행) */
   modalPass(ov, fields, v, data = {}, extra) {
@@ -19108,7 +19134,7 @@ Object.assign(EntryCheck, {
     const b = box(); b.hidden = false;
     b.innerHTML = `<b>🔔 ${esc(I18N.t('확인해 주세요'))}</b><ul>${w.map(([, m]) => `<li>${esc(m)}</li>`).join('')}</ul><span class="hint">${esc(I18N.t('맞으면 [저장]을 한 번 더 누르면 그대로 저장됩니다.'))}</span>`;
     b.scrollIntoView({ block: 'nearest' });
-    const f = $(`[name="${w[0][0]}"]`, ov); if (f) f.focus();
+    const f = $(`[name="${w[0][0]}"]`, ov); if (f) { MobForm.reveal(f); f.focus(); }
     return false;
   },
   /** 출석: 이름 입력 + Enter로 출석 표시. 맞으면 조용히, 없거나 여러 명이면 소리로 */
@@ -19222,6 +19248,60 @@ const AutoName = {
     }, true);
     inp.addEventListener('blur', () => setTimeout(() => { if (AutoName.cur && AutoName.cur.inp === inp) AutoName.close(); }, 120));
     window.addEventListener('scroll', () => { if (AutoName.cur && AutoName.cur.inp === inp) AutoName.close(); }, true);
+  },
+};
+
+</script>
+<script>
+/* ==========================================================
+ * 휴대폰 입력 창 다듬기 (교적 등록·새신자·회원 등 모든 입력 창)
+ * - 묶음(기본 정보·연락처 …)을 접었다 펼 수 있게: 처음엔 첫 묶음과 필수 칸이 있는 묶음만 펼침
+ * - 고를 것이 2~4개인 칸(성별·양/음·교인구분 …)은 손가락으로 누르는 단추로
+ * - 전화·우편번호는 숫자 자판
+ * PC·태블릿에서는 모양이 바뀌지 않습니다 (CSS가 휴대폰 폭에서만 적용).
+ * ========================================================== */
+const MobForm = {
+  /** 접힌 묶음 안의 칸이면 그 묶음을 펼침 (필수 칸 안내·입력 확인에서 그 칸으로 갈 때) */
+  reveal(el) {
+    const fld = el && el.closest && el.closest('.fld.sec-c'); if (!fld) return;
+    const g = fld.dataset.sec, grid = fld.parentElement;
+    $$(`[data-sec="${g}"]`, grid).forEach(x => x.classList.remove('sec-c'));
+    const h = $(`.form-sec[data-sec="${g}"]`, grid); if (h) h.classList.add('open');
+  },
+  enhance(ov) {
+    const grid = $('.form-grid', ov); if (!grid || grid._mob) return; grid._mob = true;
+    // 1) 묶음 접기
+    let g = -1; const secs = [];
+    [...grid.children].forEach(el => {
+      if (el.classList.contains('form-sec')) { g++; el.dataset.sec = g; secs.push(el); return; }
+      if (g >= 0) el.dataset.sec = g;
+    });
+    const count = i => $$(`.fld[data-sec="${i}"]`, grid).filter(f => { const x = $('input:not([type=checkbox]):not([type=file]),select,textarea', f); return x && String(x.value || '').trim(); }).length;
+    const label = h => { const i = Number(h.dataset.sec), n = count(i); let c = $('.sec-n', h); if (!c) { c = document.createElement('small'); c.className = 'sec-n'; h.appendChild(c); } c.textContent = n ? I18N.t('{0}칸 입력됨').replace('{0}', n) : ''; };
+    if (secs.length > 1) secs.forEach((h, i) => {
+      const hasReq = $$(`.fld[data-sec="${i}"] .req`, grid).length > 0;
+      const open = i === 0 || hasReq;
+      h.classList.add('sec-t'); if (open) h.classList.add('open');
+      h.setAttribute('role', 'button'); h.tabIndex = -1;
+      if (!open) $$(`[data-sec="${i}"]:not(.form-sec)`, grid).forEach(x => x.classList.add('sec-c'));
+      h.addEventListener('click', () => { const o = h.classList.toggle('open'); $$(`[data-sec="${i}"]:not(.form-sec)`, grid).forEach(x => x.classList.toggle('sec-c', !o)); if (o) { const f = $(`.fld[data-sec="${i}"]`, grid); if (f) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } });
+      label(h);
+    });
+    grid.addEventListener('change', e => { const f = e.target.closest('[data-sec]'); const h = f && $(`.form-sec[data-sec="${f.dataset.sec}"]`, grid); if (h) label(h); });
+    grid.addEventListener('invalid', e => MobForm.reveal(e.target), true);
+    // 2) 고를 것이 적은 칸은 단추로
+    $$('select', grid).forEach(sel => {
+      const opts = [...sel.options].filter(o => o.value !== '');
+      if (opts.length < 2 || opts.length > 4 || opts.some(o => o.text.length > 6)) return;
+      const seg = document.createElement('div'); seg.className = 'seg'; seg.setAttribute('role', 'radiogroup');
+      seg.innerHTML = opts.map(o => `<button type="button" role="radio" data-v="${esc(o.value)}">${esc(o.text)}</button>`).join('');
+      const sync = () => $$('button', seg).forEach(b => { const on = b.dataset.v === sel.value; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+      seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel.value = b.dataset.v; sel.dispatchEvent(new Event('change', { bubbles: true })); sel.dispatchEvent(new Event('input', { bubbles: true })); sync(); });
+      sel.addEventListener('change', sync);
+      sel.after(seg); sel.classList.add('has-seg'); if (opts.length > 2 || opts.some(o => o.text.length > 3)) { const fl = sel.closest('.fld'); if (fl) fl.classList.add('seg-wide'); } sync();
+    });
+    // 3) 숫자 자판
+    $$('input[name=zip],input[name=mobile],input[name=phone],input[name$=Phone],input[type=tel]', grid).forEach(i => i.setAttribute('inputmode', i.name === 'zip' ? 'numeric' : 'tel'));
   },
 };
 
