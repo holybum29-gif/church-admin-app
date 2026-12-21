@@ -748,6 +748,33 @@ body.demo #saveInd{display:none}
 }
 @media print{.pbar,.bg-bar,.bm-m{display:none!important}}
 
+/* 재정 현황: 휴대폰 */
+@media screen and (max-width:760px){
+  .tbl.tc.fn-rec tbody{display:block;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  .tbl.tc.fn-rec tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:'k i a' 'k n d';column-gap:10px;row-gap:1px;align-items:center;margin:0;padding:9px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+  .tbl.tc.fn-rec tbody tr:last-child{border-bottom:0}
+  .tbl.tc.fn-rec td{padding:0;margin:0;border:0;grid-column:auto}
+  .tbl.tc.fn-rec td::before{content:none}
+  .tbl.tc.fn-rec td.fr-k{grid-area:k;align-self:center}
+  .tbl.tc.fn-rec td.fr-i{grid-area:i;font-size:14.5px;font-weight:600;border:0;padding:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tbl.tc.fn-rec td.fr-n{grid-area:n;font-size:12.5px;color:var(--muted,#6b7280);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tbl.tc.fn-rec td.fr-n[data-e]{display:block}
+  .tbl.tc.fn-rec td.fr-a{grid-area:a;text-align:right;font-weight:700;font-size:15px}
+  .tbl.tc.fn-rec td.fr-d{grid-area:d;text-align:right;font-size:12px;color:var(--muted,#6b7280)}
+  .tbl.tc.fn-rec .fr-o{color:#b91c1c}
+  .tbl.tc.fn-mon tbody{display:block;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  .tbl.tc.fn-mon tbody tr,.tbl.tc.fn-mon tfoot tr{display:grid;grid-template-columns:2.6em repeat(3,minmax(0,1fr));column-gap:8px;row-gap:0;align-items:center;margin:0;padding:7px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+  .tbl.tc.fn-mon tfoot tr{margin-top:8px;border:1px solid var(--line2);border-radius:10px}
+  .tbl.tc.fn-mon tr[data-fut]{display:none}
+  .tbl.tc.fn-mon td{padding:0;margin:0;border:0;grid-column:auto;font-size:13.5px;text-align:right;display:block;white-space:nowrap}
+  .tbl.tc.fn-mon td::before{display:block;font-size:11px;margin:0;text-align:right}
+  .tbl.tc.fn-mon td.num:nth-child(4){display:none}
+  .tbl.tc.fn-mon tbody tr:not(:first-child) td::before{display:none}
+  .tbl.tc.fn-mon td.fm-m,.tbl.tc.fn-mon tfoot td.tc-f{grid-column:1;text-align:left;font-size:14px;border:0;padding:0;margin:0}
+  .tbl.tc.fn-mon td.fm-m::before{content:none}
+  .tbl.tc.fn-mon td.fm-b{font-weight:700}
+}
+
 /* 집계(재정 보고서): 휴대폰 */
 .st-per{display:contents}
 @media screen and (max-width:760px){
@@ -15799,7 +15826,8 @@ Views.fin = el => {
   const yIn = Fin.sum(Fin.incomes(yf, yt)), yOut = Fin.sum(Fin.expenses(yf, yt));
   const months = Array.from({ length: 12 }, (_, i) => { const [f, t] = FY.mRange(fy, i); const a = Fin.sum(Fin.incomes(f, t)), b = Fin.sum(Fin.expenses(f, t)); return { id: String(i), m: `${FY.mn(i)}월`, a, b, d: a - b }; });
   let run = carry; months.forEach(r => { run += r.d; r.bal = run; });
-  const mcols = [C('월', 'm', 'c'), CM('수입', r => r.a), CM('지출', r => r.b), CM('차액', r => r.d), CM('잔액(누계)', r => r.bal)];
+  const nowI = past ? 11 : FY.idx(today()) - 1; months.forEach((r, i) => { r.fut = i > nowI && !r.a && !r.b; });
+  const mcols = [C('월', 'm', 'c fm-m', r => `<b>${esc(I18N.t(r.m))}</b>`), CM('수입', r => r.a), CM('지출', r => r.b), CM('차액', r => r.d), C('잔액(누계)', r => r.bal, 'num fm-b')];
   const recent = [...s.incomes.map(r => ({ ...r, k: '수입' })), ...s.expenses.map(r => ({ ...r, k: '지출' }))].filter(r => !past || inRange(r.date, yf, yt)).sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).slice(0, 12);
   el.innerHTML = Appr.notice() + BCtl.notice() + finHead('재정 현황', `${FY.label(fy)} 회계 요약입니다. (전년도 이월금은 '예산' 화면에서 입력)`, `<label>회계연도 <select id="fnY">${FY.opts(fy)}</select></label><button class="btn fin" onclick="location.hash='#/income'">＋ 헌금 입력</button><button class="btn" onclick="location.hash='#/expense'">＋ 지출 입력</button>`) + (past ? `<p class="hint" style="margin:-4px 0 12px">📅 <span class="nv">${FY.label(fy)}</span> <span>자료를 보고 있습니다. 이 해의 헌금·지출을 넣으려면 수입·지출 기록 화면에서 연도를 이 해로 고르세요.</span></p>` : '') + `
     <div class="grid4" style="margin-bottom:14px">
@@ -15809,10 +15837,10 @@ Views.fin = el => {
       <div class="stat fin"><div class="k">${past ? '연말 잔액' : '현재 잔액'}</div><div class="v">${won(carry + yIn - yOut)}<small>원</small></div><div class="d">이월금 ${won(carry)}원 포함</div></div></div>
     <div class="grid2">
       <div class="card"><h3>${past ? `<span class="nv">${FY.label(fy)}</span> <span>항목별 수입</span>` : `${corp ? '이번 달 항목별 수입' : '최근 주일 항목별 헌금'} <span class="sub">${corp ? `${y}년 ${curMonth()}월` : fmtDate(sun)}</span>`}</h3>
-        ${tableHtml([C('항목', r => Fin.inName(r.id)), CM('금액', r => r.v)], Object.entries(by).map(([id, v]) => ({ id, v })), { foot: ['합계', Fin.sum(sunIn)], empty: past ? '이 해의 수입 자료가 없습니다.' : corp ? '이번 달 수입이 없습니다.' : '최근 주일 헌금 입력이 없습니다.' })}
+        ${tableHtml([C('항목', r => Fin.inName(r.id)), CT('금액', r => r.v)], Object.entries(by).map(([id, v]) => ({ id, v })).sort((a, b) => b.v - a.v), { cls: 'st-tbl st-fs', foot: ['합계', Fin.sum(sunIn)], empty: past ? '이 해의 수입 자료가 없습니다.' : corp ? '이번 달 수입이 없습니다.' : '최근 주일 헌금 입력이 없습니다.' })}
         <h3 style="margin-top:16px">${past ? '이 해의 마지막 입력 내역' : '최근 입력 내역'}</h3>
-        ${tableHtml([C('날짜', r => fmtD(r.date)), C('구분', 'k', 'c', r => `<span class="badge ${r.k === '수입' ? 'b-teal' : 'b-red'}">${r.k}</span>`), C('항목', r => r.k === '수입' ? Fin.inName(r.itemId) : Fin.outName(r.itemId)), C('내용', r => r.k === '수입' ? Fin.donor(r) : (r.payee || r.memo || '')), CM('금액', r => r.amount)], recent)}</div>
-      <div class="card"><h3>${FY.label(fy)} 월별 수입·지출${FY.span(fy) ? ` <span class="sub">${FY.span(fy)}</span>` : ''}</h3>${tableHtml(mcols, months, { foot: ['합계', yIn, yOut, yIn - yOut, carry + yIn - yOut] })}</div>
+        ${tableHtml([C('날짜', r => fmtD(r.date), 'fr-d'), C('구분', 'k', 'c fr-k', r => `<span class="badge ${r.k === '수입' ? 'b-teal' : 'b-red'}">${esc(I18N.t(r.k))}</span>`), Object.assign(C('항목', r => r.k === '수입' ? Fin.inName(r.itemId) : Fin.outName(r.itemId), 'fr-i'), { head: true }), C('내용', r => r.k === '수입' ? Fin.donor(r) : (r.payee || r.memo || ''), 'fr-n'), C('금액', r => r.amount, 'num fr-a', r => `<span class="${r.k === '지출' ? 'fr-o' : ''}">${r.k === '지출' ? '−' : ''}${won(r.amount)}</span>`)], recent, { cls: 'fn-rec' })}</div>
+      <div class="card"><h3>${FY.label(fy)} 월별 수입·지출${FY.span(fy) ? ` <span class="sub">${FY.span(fy)}</span>` : ''}</h3>${tableHtml(mcols, months, { cls: 'fn-mon', foot: ['합계', yIn, yOut, yIn - yOut, carry + yIn - yOut] }).replace(/<tr data-id="(\d+)"/g, (m, i) => (months[i].fut ? m + ' data-fut="1"' : m))}</div>
     </div>`;
   $('#fnY', el).onchange = e => { Views.fin.fy = Number(e.target.value); Views.fin(el); };
 };
