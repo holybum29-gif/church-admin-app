@@ -19259,14 +19259,14 @@ const Lan = {
         { label: '⤒ 백업 파일로 시작', cls: 'primary', onClick: c => { c(); App.go('settings'); setTimeout(() => { const b = $('#dRestore'); if (b) b.click(); }, 300); } }],
     });
   },
-  DL: 'https://github.com/holybum29-gif/church-admin-app/releases/latest/download/ChurchSharePC.exe',
+  DL: () => new URL((ED_TYPE ? '../' : '') + 'download/ChurchSharePC.zip', location.href).href,
   card() {
     if (!this.on) {
       if (Cloud.on || IN_APP) return '';
       return `<div class="card"><h3>🖥 휴대폰·다른 PC와 함께 쓰기 <span class="sub">교회(집) 와이파이 안에서만 · 인터넷 서버 없음</span></h3>
       <p class="hint" style="margin:0 0 8px;line-height:1.7">교회 PC 한 대를 <b>공유 PC</b>로 정하면, 같은 와이파이의 내 휴대폰·노트북에서 입력하고 고친 내용이 곧바로 공유 PC와 다른 기기에도 반영됩니다. 자료는 공유 PC에만 저장되고 인터넷으로 나가지 않으며, 연결 번호를 넣은 기기만 쓸 수 있어 다른 교회·단체와는 연결되지 않습니다.</p>
-      <ol class="hint" style="margin:0 0 10px;padding-left:20px;line-height:1.8"><li>이 PC에서 <b>백업 저장하기</b>로 지금 자료를 백업합니다.</li><li>공유할 윈도우 PC에서 <b>공유 PC 프로그램</b>을 내려받아 실행합니다. (처음 실행 때 ‘Windows의 PC 보호’가 뜨면 <b>추가 정보 → 실행</b>, 방화벽 창이 뜨면 <b>개인 네트워크 허용</b>)</li><li>열린 화면에서 <b>교회용(법인용) 열기 → 백업 파일로 시작</b>을 눌러 백업을 복원합니다.</li><li>휴대폰은 같은 와이파이에 연결한 뒤, 공유 PC 화면에 나온 주소(예: 192.168.0.10:7153)를 열고 <b>연결 번호</b>를 넣습니다.</li></ol>
-      <div class="btns">${location.protocol === 'file:' || Pwa.hosted() ? `<a class="btn primary" href="${this.DL}" target="_blank" rel="noopener">⤓ 공유 PC 프로그램 받기 (윈도우)</a>` : ''}</div></div>`;
+      <ol class="hint" style="margin:0 0 10px;padding-left:20px;line-height:1.8"><li>이 PC에서 <b>백업 저장하기</b>로 지금 자료를 백업합니다.</li><li>공유할 윈도우 PC에서 <b>공유 PC 프로그램</b>(압축 파일)을 내려받아 <b>압축을 푼 뒤</b> ChurchSharePC를 실행합니다. (처음 실행 때 ‘Windows의 PC 보호’가 뜨면 <b>추가 정보 → 실행</b>, 방화벽 창이 뜨면 <b>개인 네트워크 허용</b>)</li><li>열린 화면에서 <b>교회용(법인용) 열기 → 백업 파일로 시작</b>을 눌러 백업을 복원합니다.</li><li>휴대폰은 같은 와이파이에 연결한 뒤, 공유 PC 화면에 나온 주소(예: 192.168.0.10:7153)를 열고 <b>연결 번호</b>를 넣습니다.</li></ol>
+      <div class="btns">${Pwa.hosted() ? `<a class="btn primary" href="${this.DL()}" download>⤓ 공유 PC 프로그램 받기 (윈도우)</a>` : '<span class="hint">공유 PC 프로그램은 배포된 웹 주소(https://…)로 접속한 화면의 이 칸에서 받을 수 있습니다.</span>'}</div></div>`;
     }
     return `<div class="card"><h3>🖥 교회 PC와 함께 쓰기 <span class="sub">같은 와이파이 안에서만</span></h3>
       <p class="hint" style="margin:0 0 10px;line-height:1.7">이 기기는 <b>교회 PC(공유 PC)</b>의 자료를 함께 쓰고 있습니다. 자료는 교회 PC에만 저장되고 인터넷으로 나가지 않습니다. 다른 기기가 바꾼 내용은 몇 초 안에 이 화면에도 반영됩니다.<br>
