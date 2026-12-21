@@ -542,6 +542,18 @@ body.demo #saveInd{display:none}
   .form-sec.sec-t::before{font-size:13px;width:12px}
 }
 
+/* ===== 휴대폰: 목록 카드의 단추·전화번호·자세히 보기 ===== */
+@media screen and (max-width:760px){
+  .tbl.tc td.act .mini{min-height:38px;padding:6px 14px;font-size:14px;border-radius:8px;margin:0}
+  .tbl.tc td[data-l="휴대폰"]:not([data-e]),.tbl.tc td[data-l="전화"]:not([data-e]),.tbl.tc td[data-l="연락처"]:not([data-e]),.tbl.tc td[data-l="집전화"]:not([data-e]){color:var(--pri,#1f5fbf);font-weight:600}
+  .tbl.tc td[data-l="휴대폰"]:not([data-e])::after,.tbl.tc td[data-l="연락처"]:not([data-e])::after{content:' 📞';text-decoration:none;display:inline-block;margin-left:4px}
+  .tbl.tc tr.tc-det{display:block;background:none;border:0;box-shadow:none;padding:0;margin:-6px 0 14px}
+  .tbl.tc tr.tc-det>td{display:block;padding:0}
+  .tbl.tc tr.tc-det>td>.card{border-color:var(--pri,#1f5fbf);border-top:3px solid var(--pri,#1f5fbf);border-radius:0 0 10px 10px;margin:0;text-align:left}
+  .tel-sheet{display:flex;flex-direction:column;gap:10px}
+  .tel-sheet .btn{justify-content:center;min-height:50px;font-size:17px;text-decoration:none}
+}
+
 </style>
 </head>
 <body>
@@ -3337,6 +3349,8 @@ window.CLOUD_CONFIG = {
 "지움":"Clear",
 "금액 빠르게 넣기":"Quick amounts",
 "{0}칸 입력됨":"{0} filled",
+"전화 걸기":"Call",
+"문자 보내기":"Send text",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6463,6 +6477,8 @@ window.CLOUD_CONFIG = {
 "지움":"清除",
 "금액 빠르게 넣기":"快速输入金额",
 "{0}칸 입력됨":"已填{0}项",
+"전화 걸기":"拨打电话",
+"문자 보내기":"发送短信",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9589,6 +9605,8 @@ window.CLOUD_CONFIG = {
 "지움":"クリア",
 "금액 빠르게 넣기":"金額をすばやく入力",
 "{0}칸 입력됨":"{0}項目入力済み",
+"전화 걸기":"電話をかける",
+"문자 보내기":"メッセージを送る",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12715,6 +12733,8 @@ window.CLOUD_CONFIG = {
 "지움":"Borrar",
 "금액 빠르게 넣기":"Montos rápidos",
 "{0}칸 입력됨":"{0} completados",
+"전화 걸기":"Llamar",
+"문자 보내기":"Enviar SMS",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -13839,6 +13859,7 @@ function tableHtml(cols, rows, o = {}) {
 /** 표 클릭 이벤트 연결: handlers {select(id), edit(id), del(id), extra(xi,id)} */
 function bindTable(root, h) {
   root.addEventListener('click', e => {
+    if (e.target.closest('.tc-det')) return; // 휴대폰에서 카드 아래 펼친 자세히 보기 안쪽
     const tr = e.target.closest('tr[data-id]');
     if (!tr) return;
     const id = tr.dataset.id;
@@ -13848,7 +13869,7 @@ function bindTable(root, h) {
     if (b && b.dataset.x != null) return h.extra && h.extra(Number(b.dataset.x), id);
     h.select && h.select(id);
   });
-  if (h.edit) root.addEventListener('dblclick', e => { const tr = e.target.closest('tr[data-id]'); if (tr && !e.target.closest('button')) h.edit(tr.dataset.id); });
+  if (h.edit) root.addEventListener('dblclick', e => { if (e.target.closest('.tc-det')) return; const tr = e.target.closest('tr[data-id]'); if (tr && !e.target.closest('button')) h.edit(tr.dataset.id); });
 }
 
 /* ---------------- 인쇄 / 파일 ---------------- */
@@ -13988,7 +14009,13 @@ function crudView(cfg) {
       $('.count', el).textContent = `${rows.length}건`;
       tblEl.innerHTML = tableHtml(cfg.cols, rows, { actions: true, rowNo: true, selId: st.sel, extra: cfg.extra });
       const rec = list().find(r => r.id === st.sel);
-      if (rec && cfg.detail) { detEl.innerHTML = `<div class="card">${cfg.detail(rec)}</div>`; cfg.bindDetail && cfg.bindDetail(detEl, rec, redraw); }
+      // 휴대폰: 고른 카드 바로 아래에 자세히 보기를 펼침 (아래로 찾아 내려가지 않도록)
+      const selTr = rec && cfg.detail && MobForm.phone() ? $(`tr[data-id="${CSS.escape(String(rec.id))}"]`, tblEl) : null;
+      if (selTr) {
+        detEl.innerHTML = '';
+        selTr.insertAdjacentHTML('afterend', `<tr class="tc-det"><td colspan="99"><div class="card">${cfg.detail(rec)}</div></td></tr>`);
+        const box = selTr.nextElementSibling.firstElementChild; cfg.bindDetail && cfg.bindDetail(box, rec, redraw);
+      } else if (rec && cfg.detail) { detEl.innerHTML = `<div class="card">${cfg.detail(rec)}</div>`; cfg.bindDetail && cfg.bindDetail(detEl, rec, redraw); }
       else detEl.innerHTML = '';
     };
     const edit = rec => editModal({
@@ -14009,7 +14036,7 @@ function crudView(cfg) {
     $('.search', el).addEventListener('input', e => { st.q = e.target.value; redraw(); });
     if (cfg.bindFilter) cfg.bindFilter($('.toolbar', el), st.f, redraw);
     bindTable(tblEl, {
-      select: id => { st.sel = st.sel === id ? null : id; redraw(); },
+      select: id => { st.sel = st.sel === id ? null : id; redraw(); if (st.sel && MobForm.phone()) { const t = $(`tr[data-id="${CSS.escape(String(id))}"]`, tblEl); if (t) t.scrollIntoView({ block: 'start', behavior: 'smooth' }); } },
       edit: id => edit(list().find(r => r.id === id)),
       del: async id => {
         const rec = list().find(r => r.id === id);
@@ -19261,12 +19288,30 @@ const AutoName = {
  * PC·태블릿에서는 모양이 바뀌지 않습니다 (CSS가 휴대폰 폭에서만 적용).
  * ========================================================== */
 const MobForm = {
+  phone: () => !!(window.matchMedia && matchMedia('screen and (max-width:760px)').matches),
+  /** 휴대폰 카드의 전화번호를 누르면 전화·문자 고르기 (휴대폰 자체 앱으로 열림, 밖으로 보내는 자료 없음) */
+  telSheet(num, who) {
+    const d = num.replace(/[^\d+]/g, '');
+    const ov = modal({ title: who ? `${who} · ${num}` : num, body: `<div class="tel-sheet"><a class="btn primary" href="tel:${d}">📞 ${esc(I18N.t('전화 걸기'))}</a><a class="btn" href="sms:${d}">💬 ${esc(I18N.t('문자 보내기'))}</a></div>`, buttons: [{ label: '닫기' }] });
+    $$('.tel-sheet a', ov.el).forEach(a => a.addEventListener('click', () => setTimeout(ov.close, 300)));
+  },
   /** 접힌 묶음 안의 칸이면 그 묶음을 펼침 (필수 칸 안내·입력 확인에서 그 칸으로 갈 때) */
   reveal(el) {
     const fld = el && el.closest && el.closest('.fld.sec-c'); if (!fld) return;
     const g = fld.dataset.sec, grid = fld.parentElement;
     $$(`[data-sec="${g}"]`, grid).forEach(x => x.classList.remove('sec-c'));
     const h = $(`.form-sec[data-sec="${g}"]`, grid); if (h) h.classList.add('open');
+  },
+  initTel() {
+    document.addEventListener('click', e => {
+      if (!MobForm.phone()) return;
+      const td = e.target.closest('.tbl.tc td[data-l]'); if (!td || e.target.closest('a,button,input,select')) return;
+      if (!/휴대폰|전화|연락처|Mobile|Phone|手机|電話|Tel/i.test(td.dataset.l)) return;
+      const t = td.textContent.trim(); if (t.replace(/\D/g, '').length < 8) return;
+      e.preventDefault(); e.stopPropagation();
+      const h = td.closest('tr') && $('.tc-h', td.closest('tr'));
+      MobForm.telSheet(t, h ? h.textContent.trim() : '');
+    }, true);
   },
   enhance(ov) {
     const grid = $('.form-grid', ov); if (!grid || grid._mob) return; grid._mob = true;
@@ -22634,6 +22679,7 @@ const App = {
     const os = $('#orgSel'); if (os) os.onchange = () => Orgs.switchTo(os.value);
     if (Cloud.on) Cloud.bindOrgPicker($('#userBox'));
     App.tabbar();
+    if (!App._tel) { App._tel = 1; MobForm.initTel(); }
     App.markNav();
     const lb = s.settings.lastBackup;
     const days = Cloud.on ? 31 : 7;
