@@ -681,6 +681,19 @@ body.demo #saveInd{display:none}
 }
 .a-date{display:inline-flex;align-items:center;gap:4px}
 
+/* 태신자 */
+.pr-late{color:#b45309;font-weight:600}
+.pr-quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 4px}
+.pr-st{margin:0 0 4px}
+@media screen and (max-width:760px){
+  .tbl.tc td.pr-w{order:-1;grid-column:1/-1;padding:0 0 4px}
+  .tbl.tc td.pr-w::before{content:none}
+  .tbl.tc td.pr-w[data-e]{display:none}
+  .pr-quick{display:grid;grid-template-columns:repeat(3,1fr)}
+  .pr-quick>.muted{grid-column:1/-1}
+  .pr-quick .btn{min-height:44px;justify-content:center;font-size:14.5px}
+}
+
 </style>
 </head>
 <body>
@@ -3507,6 +3520,12 @@ window.CLOUD_CONFIG = {
 "🏠 심방 예정":"🏠 Plan visit",
 "장기 결석 ({0})":"Long absence ({0})",
 "심방 관리에 예정으로 넣었습니다. 날짜는 심방 관리에서 고쳐 주세요.":"Added to Visits as scheduled. Adjust the date in Visits.",
+"{0}일 전":"{0} days ago",
+"마지막 접촉":"Last contact",
+"우선순위 전체":"All priorities",
+"등록 전 (기도·접촉 중)":"Not yet registered (praying·in contact)",
+"오늘 접촉 기록":"Log today's contact",
+"{0} 기록을 남겼습니다. 내용·반응은 기록을 눌러 적어 주세요.":"Logged: {0}. Tap the entry to add notes and response.",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6664,6 +6683,12 @@ window.CLOUD_CONFIG = {
 "🏠 심방 예정":"🏠 安排探访",
 "장기 결석 ({0})":"长期缺席（{0}）",
 "심방 관리에 예정으로 넣었습니다. 날짜는 심방 관리에서 고쳐 주세요.":"已作为“预定”加入探访管理。请在探访管理中修改日期。",
+"{0}일 전":"{0}天前",
+"마지막 접촉":"最近联系",
+"우선순위 전체":"全部优先级",
+"등록 전 (기도·접촉 중)":"尚未登记（代祷·接触中）",
+"오늘 접촉 기록":"记录今天的联系",
+"{0} 기록을 남겼습니다. 내용·반응은 기록을 눌러 적어 주세요.":"已记录：{0}。请点击记录填写内容与反应。",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9821,6 +9846,12 @@ window.CLOUD_CONFIG = {
 "🏠 심방 예정":"🏠 訪問予定",
 "장기 결석 ({0})":"長期欠席（{0}）",
 "심방 관리에 예정으로 넣었습니다. 날짜는 심방 관리에서 고쳐 주세요.":"訪問管理に予定として追加しました。日付は訪問管理で修正してください。",
+"{0}일 전":"{0}日前",
+"마지막 접촉":"最終接触",
+"우선순위 전체":"すべての優先度",
+"등록 전 (기도·접촉 중)":"未登録（祈り・接触中）",
+"오늘 접촉 기록":"今日の接触を記録",
+"{0} 기록을 남겼습니다. 내용·반응은 기록을 눌러 적어 주세요.":"{0}を記録しました。内容・反応は記録を押して入力してください。",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12978,6 +13009,12 @@ window.CLOUD_CONFIG = {
 "🏠 심방 예정":"🏠 Programar visita",
 "장기 결석 ({0})":"Ausencia prolongada ({0})",
 "심방 관리에 예정으로 넣었습니다. 날짜는 심방 관리에서 고쳐 주세요.":"Se agregó a Visitas como programada. Ajuste la fecha en Visitas.",
+"{0}일 전":"hace {0} días",
+"마지막 접촉":"Último contacto",
+"우선순위 전체":"Todas las prioridades",
+"등록 전 (기도·접촉 중)":"Sin registrar (oración·en contacto)",
+"오늘 접촉 기록":"Registrar contacto de hoy",
+"{0} 기록을 남겼습니다. 내용·반응은 기록을 눌러 적어 주세요.":"Registrado: {0}. Toque el registro para añadir notas.",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -15057,7 +15094,10 @@ Views.newcomers = crudView({
 });
 
 /* ---------------- 태신자(전도대상자) ---------------- */
-const PROS_LOG = { key: 'log', title: '접촉·전도 기록', icon: '📝', sort: (a, b) => (a.date || '').localeCompare(b.date || ''), defaults: () => ({ date: today() }),
+const PROS_WAYS = [['전화', '📞'], ['문자', '💬'], ['만남', '🤝'], ['선물', '🎁'], ['초청', '✉️'], ['교회방문', '⛪']];
+const PROS_STATES = ['기도중', '접촉중', '교회방문', '보류'];
+const prosLast = r => (r.log || []).reduce((a, x) => (x.date && x.date > a ? x.date : a), '');
+const PROS_LOG = { key: 'log', title: '접촉·전도 기록', icon: '📝', compact: true, sort: (a, b) => (a.date || '').localeCompare(b.date || ''), defaults: () => ({ date: today() }),
   fields: [{ k: 'date', label: '날짜', type: 'date', req: true }, { k: 'way', label: '방법', type: 'list', options: ['만남', '전화', '문자', '선물', '초청', '교회방문', '기타'] }, { k: 'who', label: '접촉한 사람' },
     { k: 'memo', label: '내용·반응', type: 'textarea', span: 3, rows: 2 }] };
 Views.prospects = crudView({
@@ -15065,8 +15105,13 @@ Views.prospects = crudView({
   desc: '전도 대상자를 품고 기도하며 관리합니다. 교회에 등록하면 [새신자로] 버튼으로 새신자 관리로 넘깁니다.',
   sort: (a, b) => ['가장우선', '단기적', '계속관심', '장기적'].indexOf(a.priority) - ['가장우선', '단기적', '계속관심', '장기적'].indexOf(b.priority) || sortKo(a.name, b.name),
   cols: [C('작정일', r => fmtD(r.date)), C('이름', 'name'), C('성별', 'gender', 'c'), C('나이', 'age', 'c'), C('연락처', 'phone'), C('전도자', r => Members.display(r, 'evangelistId', 'evangelistIdName')), C('관계', 'relation'),
-    C('가능성', 'chance', 'c'), C('접촉', r => (r.log || []).length || '', 'c'), C('우선순위', 'priority', 'c', r => `<span class="badge ${r.priority === '가장우선' ? 'b-red' : r.priority === '단기적' ? 'b-amber' : 'b-blue'}">${esc(r.priority || '')}</span>`),
+    C('가능성', 'chance', 'c'), C('접촉', r => (r.log || []).length || '', 'c'), C('마지막 접촉', r => { const d = prosLast(r); return d ? I18N.t('{0}일 전').replace('{0}', Math.max(0, dayDiff(today(), d))) : ''; }, 'c', r => { const d = prosLast(r); if (!d) return ''; const n = Math.max(0, dayDiff(today(), d)); return `<span class="${n > 30 && r.status !== '등록완료' ? 'pr-late' : ''}">${esc(n ? I18N.t('{0}일 전').replace('{0}', n) : I18N.t('오늘'))}</span>`; }), C('우선순위', 'priority', 'c pr-w', r => `<span class="badge ${r.priority === '가장우선' ? 'b-red' : r.priority === '단기적' ? 'b-amber' : 'b-blue'}">${esc(r.priority || '')}</span>`),
     C('상태', 'status', 'c')],
+  filterHtml: f => `<select data-f="priority">${[['', '우선순위 전체'], ...['가장우선', '단기적', '계속관심', '장기적'].map(x => [x, x])].map(([v, l]) => opt(v, l, f.priority || '')).join('')}</select>
+    <select data-f="status">${[['', '상태 전체'], ['ing', '등록 전 (기도·접촉 중)'], ...['기도중', '접촉중', '교회방문', '등록완료', '보류'].map(x => [x, x])].map(([v, l]) => opt(v, l, f.status || '')).join('')}</select>`,
+  filter: (r, f) => (!f.priority || r.priority === f.priority) && (!f.status || (f.status === 'ing' ? !['등록완료', '보류'].includes(r.status) : r.status === f.status)),
+  bindFilter: (tb, f, redraw) => $$('[data-f]', tb).forEach(s => s.onchange = () => { f[s.dataset.f] = s.value; redraw(); }),
+  onForm: ov => listChips($('[name=relation]', ov), ['가족', '친척', '친구', '이웃', '직장동료', '학교', '기타']),
   defaults: () => ({ date: today(), priority: '계속관심', status: '기도중' }),
   fields: [
     { k: 'date', label: '작정일', type: 'date' }, { k: 'name', label: '이름', req: true }, { k: 'gender', label: '성별', type: 'select', options: ['남', '여'] },
@@ -15078,8 +15123,27 @@ Views.prospects = crudView({
     { k: 'tel2', label: '집전화', type: 'tel' }, { k: 'email', label: '이메일', type: 'email' }, { k: 'blank', label: ' ', type: 'html', html: () => '' },
     { k: 'addr', label: '주소', span: 3 }, { k: 'memo', label: '기도제목·과정 및 결과', type: 'textarea', span: 3 },
   ],
-  detail: r => `<h3>💌 <span class="nt">${esc(r.name)}</span></h3>${itemsHtml(PROS_LOG, r)}`,
-  bindDetail: (root, r, redraw) => bindItems(root, r, [PROS_LOG], redraw),
+  detail: r => {
+    const ev = Members.display(r, 'evangelistId', 'evangelistIdName');
+    const tels = [r.phone && ['📞', r.phone], r.tel2 && ['☎', r.tel2]].filter(Boolean);
+    return `<h3>💌 <span class="nt">${esc(r.name)}</span> <span class="sub">${[r.age, r.relation, ev && I18N.t('전도자') + ' ' + ev].filter(Boolean).map(x => `<span class="nt">${esc(x)}</span>`).join(' · ')}</span></h3>
+    ${tels.length || r.addr ? `<div class="v-contact">${tels.map(([i, t]) => `<button type="button" class="btn sm" data-vtel="${esc(t)}">${i} ${esc(t)}</button>`).join('')}${r.addr ? `<span class="muted nt">📍 ${esc(r.addr)}</span>` : ''}</div>` : ''}
+    ${r.memo ? `<p class="ev-note nt">🙏 ${esc(r.memo)}</p>` : ''}
+    ${r.status !== '등록완료' ? `<div class="cc-chips pr-st"><span class="muted"><span>상태</span>:</span>${PROS_STATES.map(s => `<button type="button" class="chip${r.status === s ? ' on' : ''}" data-ps="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+    <div class="pr-quick"><span class="muted"><span>오늘 접촉 기록</span>:</span>${PROS_WAYS.map(([w, i]) => `<button type="button" class="btn sm" data-pw="${esc(w)}">${i} <span>${esc(w)}</span></button>`).join('')}</div>` : ''}
+    ${itemsHtml(PROS_LOG, r)}`;
+  },
+  bindDetail: (root, r, redraw) => {
+    bindItems(root, r, [PROS_LOG], redraw);
+    $$('[data-vtel]', root).forEach(b => b.onclick = () => MobForm.telSheet(b.dataset.vtel, r.name));
+    $$('[data-ps]', root).forEach(b => b.onclick = () => { r.status = b.dataset.ps; Store.save(); redraw(); });
+    $$('[data-pw]', root).forEach(b => b.onclick = () => {
+      const w = b.dataset.pw; r.log = r.log || [];
+      r.log.push({ date: today(), way: w, who: Members.display(r, 'evangelistId', 'evangelistIdName') || '', memo: '' });
+      if (w === '교회방문') r.status = '교회방문'; else if (r.status === '기도중') r.status = '접촉중';
+      Store.save(); toast(I18N.t('{0} 기록을 남겼습니다. 내용·반응은 기록을 눌러 적어 주세요.').replace('{0}', I18N.t(w))); redraw();
+    });
+  },
   extra: [{
     label: '새신자로', show: r => r.status !== '등록완료', run: async (r, redraw) => {
       if (!(await confirmBox(`'${r.name}' 님을 새신자로 등록할까요?`, '새신자 등록', false))) return;
