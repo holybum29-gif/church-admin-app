@@ -19060,9 +19060,14 @@ Views.users = async el => {
     const upd = corp ? { role: $('[data-f=role]', tr).value, scope_branches: $$('[data-br]:checked', tr).map(i => i.value) }
       : { role: $('[data-f=role]', tr).value, scope_cells: $$('[data-cell]:checked', tr).map(i => i.value), scope_depts: $$('[data-dept]:checked', tr).map(i => i.value) };
     if (corp && upd.role === 'leader' && !upd.scope_branches.length) return toast('지부장에게 맡길 지부를 하나 이상 골라 주세요.', 'err');
-    const { error } = await Cloud.sb.from('profiles').update(upd).eq('id', tr.dataset.u);
-    if (error) return toast(/scope_branches/.test(error.message) ? '서버 설정이 예전 것입니다. Supabase SQL Editor에서 schema.sql을 한 번 더 실행한 뒤 다시 저장하세요.' : '저장 실패: ' + error.message, 'err');
+    const b = e.target; b.disabled = true;
+    const { data: saved, error } = await Cloud.sb.from('profiles').update(upd).eq('id', tr.dataset.u).select('id, role');
+    b.disabled = false;
+    if (error) return toast(/scope_(branches|cells|depts)/.test(error.message) ? '서버 설정이 예전 것입니다. Supabase SQL Editor에서 schema.sql을 한 번 더 실행한 뒤 다시 저장하세요.' : /JWT|expired|session/i.test(error.message) ? '로그인이 만료되었습니다. 로그아웃 후 다시 로그인해 저장해 주세요.' : '저장 실패: ' + error.message, 'err');
+    // 서버가 조용히 거절한 경우(바뀐 줄 0개)도 알려 줌
+    if (!saved || !saved.length || saved[0].role !== upd.role) return toast('서버가 권한 변경을 받아들이지 않았습니다. 이 계정이 서버에서 담임목사(관리자)인지 확인하고, 로그아웃 후 다시 로그인해 저장해 주세요.', 'err');
     toast('권한이 저장되었습니다. 해당 사용자가 다시 로그인(새로고침)하면 적용됩니다.');
+    Views.users(el);
   });
 };
 
