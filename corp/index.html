@@ -437,6 +437,47 @@ body.demo #saveInd{display:none}
 }
 @media print{.tabbar{display:none!important}}
 
+/* ===== 휴대폰: 표를 카드로 ===== */
+.banner{flex-wrap:wrap}
+#hNameBox>span{flex:1 1 280px;min-width:0}
+@media screen and (max-width:760px){
+  #hNameBox input{max-width:none!important;flex:1 1 140px}
+  .tbl-wrap:has(>.tbl.tc),.tbl-scroll:has(>.tbl.tc){background:transparent;border:0;padding:0;box-shadow:none;max-height:none;overflow:visible}
+  .tbl.tc,.tbl.tc tbody,.tbl.tc tfoot,.tbl.tc tr,.tbl.tc td{display:block;width:auto}
+  .tbl.tc{min-width:0!important}
+  .tbl.tc thead{display:none}
+  .tbl.tc tr{background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:8px 14px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+  .tbl.tc tbody tr:hover{background:#fff}
+  .tbl.tc tr.sel{border-color:var(--pri,#1f5fbf);box-shadow:0 0 0 2px var(--pri-w,#dbe7fb)}
+  .tbl.tc td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:5px 0;border:0;text-align:right;white-space:normal;word-break:break-word;position:static}
+  .tbl.tc td::before{content:attr(data-l);color:var(--muted);font-size:12.5px;font-weight:400;text-align:left;flex:0 0 auto;max-width:45%}
+  .tbl.tc td[data-e]{display:none}
+  .tbl.tc td.no{display:none}
+  .tbl.tc td.tc-h{font-size:16px;font-weight:700;justify-content:flex-start;padding:4px 0 8px;margin-bottom:4px;border-bottom:1px solid var(--line);text-align:left}
+  .tbl.tc td.tc-h::before{content:none}
+  .tbl.tc td.act{justify-content:flex-end;gap:6px;border-top:1px dashed var(--line);margin-top:6px;padding-top:9px}
+  .tbl.tc td.act::before,.tbl.tc td.empty::before,.tbl.tc td[colspan]::before{content:none}
+  .tbl.tc td.act .btn{min-height:36px;padding:6px 14px}
+  .tbl.tc td.empty{display:block;text-align:center;padding:24px 0}
+  .tbl.tc tfoot tr{background:#f1f5f9;border-color:var(--line2)}
+  .tbl.tc tfoot td{background:none;border:0;position:static}
+  .tbl.tc tr.grp-h{background:#eef4fb}.tbl.tc tr.grp-h td,.tbl.tc tr.grp-s td{background:none;border:0}
+}
+@media screen and (max-width:760px){
+  .tbl.tc tr{display:flex;flex-direction:column}.tbl.tc td.tc-h{order:-1}
+  .tbl.tc tfoot td.tc-f{font-weight:700;justify-content:flex-start}.tbl.tc tfoot td.tc-f::before{content:none}
+}
+#hNameBox input{padding:8px 10px;border:1px solid var(--line2);border-radius:7px;background:#fff}
+@media screen and (max-width:760px){
+  /* 카드 안은 두 칸으로 촘촘하게: 칸 이름은 작게 위에 */
+  .tbl.tc tbody tr,.tbl.tc tfoot tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;row-gap:2px}
+  .tbl.tc td{display:block;text-align:left;padding:4px 0}
+  .tbl.tc td::before{display:block;max-width:none;font-size:11.5px;margin-bottom:1px}
+  .tbl.tc td.tc-h,.tbl.tc td.act,.tbl.tc td.empty,.tbl.tc td[colspan],.tbl.tc tfoot td.tc-f{grid-column:1/-1}
+  .tbl.tc td.act{display:flex}
+  .tbl.tc td.num{font-weight:600}
+}
+
 </style>
 </head>
 <body>
@@ -13671,12 +13712,18 @@ function tableHtml(cols, rows, o = {}) {
   const extra = o.extra || [];
   const head = `<tr>${o.rowNo ? '<th class="c no">번호</th>' : ''}${cols.map(c => `<th class="${c.cls || ''}">${esc(c.label)}</th>`).join('')}${o.actions ? '<th class="c act">관리</th>' : ''}</tr>`;
   const ncol = cols.length + (o.rowNo ? 1 : 0) + (o.actions ? 1 : 0);
+  // 휴대폰에서 카드 모양으로 보일 때 쓰는 칸 이름 (화면 언어·법인 용어에 맞춤)
+  const L = cols.map(c => { let t = String(c.label ?? ''); try { t = I18N.t(t); if (isCorp()) t = Vocab.conv(t); } catch (_) {} return esc(t); });
+  let H = cols.findIndex(c => c.head);
+  if (H < 0) for (const n of ['이름', '성명', '교인', '헌금자', '후원자', '회원', '지급처', '사업', '행사', '과정', '지부', '모임', '제목', '계정과목', '과목', '항목']) { H = cols.findIndex(c => c.label === n); if (H >= 0) break; }
+  if (H < 0) H = 0;
+  const td = (c, i, h) => `<td class="${c.cls || ''}${i === H ? ' tc-h' : ''}" data-l="${L[i]}"${h === '' ? ' data-e="1"' : ''}>${h}</td>`;
   const body = rows.length
-    ? rows.map((r, i) => `<tr${r.id != null ? ` data-id="${esc(r.id)}"` : ''} class="${o.selId && r.id === o.selId ? 'sel' : ''}">${o.rowNo ? `<td class="c no">${i + 1}</td>` : ''}${cols.map(c => `<td class="${c.cls || ''}">${cellHtml(c, r)}</td>`).join('')}${o.actions ? `<td class="c act">${extra.map((x, xi) => (!x.show || x.show(r)) ? `<button class="mini" data-x="${xi}">${esc(x.label)}</button>` : '').join('')}<button class="mini" data-act="edit">수정</button><button class="mini danger" data-act="del">삭제</button></td>` : ''}</tr>`).join('')
+    ? rows.map((r, i) => `<tr${r.id != null ? ` data-id="${esc(r.id)}"` : ''} class="${o.selId && r.id === o.selId ? 'sel' : ''}">${o.rowNo ? `<td class="c no">${i + 1}</td>` : ''}${cols.map((c, j) => td(c, j, cellHtml(c, r))).join('')}${o.actions ? `<td class="c act">${extra.map((x, xi) => (!x.show || x.show(r)) ? `<button class="mini" data-x="${xi}">${esc(x.label)}</button>` : '').join('')}<button class="mini" data-act="edit">수정</button><button class="mini danger" data-act="del">삭제</button></td>` : ''}</tr>`).join('')
     : `<tr><td class="empty" colspan="${ncol}">${esc(o.empty || '자료가 없습니다.')}</td></tr>`;
   let foot = '';
-  if (o.foot) foot = `<tfoot><tr>${o.rowNo ? '<td></td>' : ''}${o.foot.map((v, i) => `<td class="${cols[i]?.cls || ''}">${typeof v === 'number' ? won(v) : esc(v ?? '')}</td>`).join('')}${o.actions ? '<td></td>' : ''}</tr></tfoot>`;
-  return `<table class="tbl"><thead>${head}</thead><tbody>${body}</tbody>${foot}</table>`;
+  if (o.foot) foot = `<tfoot><tr>${o.rowNo ? '<td class="no" data-e="1"></td>' : ''}${o.foot.map((v, i) => { const h = typeof v === 'number' ? won(v) : esc(v ?? ''); return `<td class="${cols[i]?.cls || ''}${i === 0 ? ' tc-f' : ''}" data-l="${L[i] || ''}"${h === '' ? ' data-e="1"' : ''}>${h}</td>`; }).join('')}${o.actions ? '<td></td>' : ''}</tr></tfoot>`;
+  return `<table class="tbl tc"><thead>${head}</thead><tbody>${body}</tbody>${foot}</table>`;
 }
 /** 표 클릭 이벤트 연결: handlers {select(id), edit(id), del(id), extra(xi,id)} */
 function bindTable(root, h) {
