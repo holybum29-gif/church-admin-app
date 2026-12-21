@@ -19051,7 +19051,7 @@ Views.users = async el => {
 <script>
 'use strict';
 /* =========================================================
- * 교회 자료 공유 PC (같은 와이파이 안에서만)
+ * 교회 자료 공유 PC (같은 와이파이 · 밖에서는 내 전용 암호화 통로 Tailscale)
  * 교회 PC에서 '공유 PC 프로그램'을 켜면, 같은 와이파이의 내 휴대폰·다른 PC가 그 PC의 자료를 함께 씁니다.
  * - 자료는 공유 PC에만 저장되고, 인터넷(외부 서버)으로는 보내지 않습니다.
  * - 처음 연결할 때 공유 PC 화면의 6자리 연결 번호가 필요합니다.
@@ -19106,7 +19106,7 @@ const Lan = {
           <form id="lnF"><label class="fld"><span>연결 번호</span><input name="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required style="font-size:24px;letter-spacing:6px;text-align:center"></label>
           <label class="fld"><span>이 기기 이름 (공유 PC의 연결 목록에 보임)</span><input name="name" maxlength="40" value="${esc(this.devName())}"></label>
           <p class="auth-msg">${msg}</p><button class="btn primary" style="width:100%">연결</button></form>
-          <p class="hint" style="margin-top:14px">🔒 자료는 교회 PC에만 저장되며 인터넷으로 나가지 않습니다. 같은 와이파이 안에서만 연결됩니다.</p>`);
+          <p class="hint" style="margin-top:14px">🔒 자료는 교회 PC에만 저장되며 인터넷으로 나가지 않습니다. 연결 번호를 넣은 내 기기만 연결됩니다.</p>`);
         const f = $('#lnF', el); $('input[name=pin]', f).focus();
         f.onsubmit = async e => {
           e.preventDefault();
@@ -19120,7 +19120,7 @@ const Lan = {
             this.tok = j.token; this.dev = j.device;
             try { localStorage.setItem(this.lk(), JSON.stringify({ tok: j.token, dev: j.device })); } catch (_) { /* 없음 */ }
             el.remove(); document.body.classList.remove('auth-mode'); resolve();
-          } catch (_) { show('교회 PC에 연결하지 못했습니다. 같은 와이파이인지, 공유 PC 프로그램이 켜져 있는지 확인해 주세요.'); }
+          } catch (_) { show('교회 PC에 연결하지 못했습니다. 같은 와이파이(밖에서는 Tailscale 켜짐)인지, 공유 PC 프로그램이 켜져 있는지 확인해 주세요.'); }
         };
       };
       show();
@@ -19186,7 +19186,7 @@ const Lan = {
       console.error(e);
       if (e.pair) { toast('이 기기의 연결이 끊어졌습니다. 다시 연결해 주세요.', 'err'); setTimeout(() => location.reload(), 1500); return; }
       setSaveInd('⚠ 교회 PC에 저장 못 함 — 다시 시도 중');
-      if (!this.warned) { this.warned = true; toast('교회 PC에 저장하지 못했습니다. 같은 와이파이인지, 공유 PC가 켜져 있는지 확인해 주세요. (자동으로 다시 시도합니다)', 'err'); }
+      if (!this.warned) { this.warned = true; toast('교회 PC에 저장하지 못했습니다. 같은 와이파이(밖에서는 Tailscale 켜짐)인지, 공유 PC가 켜져 있는지 확인해 주세요. (자동으로 다시 시도합니다)', 'err'); }
       this.retryT = setTimeout(() => this.push(), 5000);
     } finally { this.pushing = false; }
   },
@@ -19263,14 +19263,14 @@ const Lan = {
   card() {
     if (!this.on) {
       if (Cloud.on || IN_APP) return '';
-      return `<div class="card"><h3>🖥 휴대폰·다른 PC와 함께 쓰기 <span class="sub">교회(집) 와이파이 안에서만 · 인터넷 서버 없음</span></h3>
-      <p class="hint" style="margin:0 0 8px;line-height:1.7">교회 PC 한 대를 <b>공유 PC</b>로 정하면, 같은 와이파이의 내 휴대폰·노트북에서 입력하고 고친 내용이 곧바로 공유 PC와 다른 기기에도 반영됩니다. 자료는 공유 PC에만 저장되고 인터넷으로 나가지 않으며, 연결 번호를 넣은 기기만 쓸 수 있어 다른 교회·단체와는 연결되지 않습니다.</p>
-      <ol class="hint" style="margin:0 0 10px;padding-left:20px;line-height:1.8"><li>이 PC에서 <b>백업 저장하기</b>로 지금 자료를 백업합니다.</li><li>공유할 윈도우 PC에서 <b>공유 PC 프로그램</b>(압축 파일)을 내려받아 <b>압축을 푼 뒤</b> ChurchSharePC를 실행합니다. (처음 실행 때 ‘Windows의 PC 보호’가 뜨면 <b>추가 정보 → 실행</b>, 방화벽 창이 뜨면 <b>개인 네트워크 허용</b>)</li><li>열린 화면에서 <b>교회용(법인용) 열기 → 백업 파일로 시작</b>을 눌러 백업을 복원합니다.</li><li>휴대폰은 같은 와이파이에 연결한 뒤, 공유 PC 화면에 나온 주소(예: 192.168.0.10:7153)를 열고 <b>연결 번호</b>를 넣습니다.</li></ol>
+      return `<div class="card"><h3>🖥 휴대폰·다른 PC와 함께 쓰기 <span class="sub">교회 와이파이 · 밖에서도 · 외부 서버에 저장 없음</span></h3>
+      <p class="hint" style="margin:0 0 8px;line-height:1.7">교회 PC 한 대를 <b>공유 PC</b>로 정하면, 내 휴대폰·노트북에서 입력하고 고친 내용이 곧바로 공유 PC와 다른 기기에도 반영됩니다. 자료는 공유 PC에만 저장되고 인터넷으로 나가지 않으며, 연결 번호를 넣은 기기만 쓸 수 있어 다른 교회·단체와는 연결되지 않습니다.<br>· 교회 안: 같은 와이파이(와이파이가 없으면 휴대폰 핫스팟)로 연결<br>· 밖에서: 공유 PC와 휴대폰에 무료 <b>Tailscale</b> 앱(내 기기끼리만 잇는 암호화 통로)을 같은 계정으로 켜 두면 데이터망·다른 와이파이에서도 연결</p>
+      <ol class="hint" style="margin:0 0 10px;padding-left:20px;line-height:1.8"><li>이 PC에서 <b>백업 저장하기</b>로 지금 자료를 백업합니다.</li><li>공유할 윈도우 PC에서 <b>공유 PC 프로그램</b>(압축 파일)을 내려받아 <b>압축을 푼 뒤</b> ChurchSharePC를 실행합니다. (처음 실행 때 ‘Windows의 PC 보호’가 뜨면 <b>추가 정보 → 실행</b>, 방화벽 창이 뜨면 <b>개인 네트워크 허용</b>)</li><li>열린 화면에서 <b>교회용(법인용) 열기 → 백업 파일로 시작</b>을 눌러 백업을 복원합니다.</li><li>휴대폰에서 공유 PC 화면에 나온 주소(같은 와이파이: 192.168.…, 밖에서: 100.…)를 열고 <b>연결 번호</b>를 넣습니다.</li></ol>
       <div class="btns">${Pwa.hosted() ? `<a class="btn primary" href="${this.DL()}" download>⤓ 공유 PC 프로그램 받기 (윈도우)</a>` : '<span class="hint">공유 PC 프로그램은 배포된 웹 주소(https://…)로 접속한 화면의 이 칸에서 받을 수 있습니다.</span>'}</div></div>`;
     }
-    return `<div class="card"><h3>🖥 교회 PC와 함께 쓰기 <span class="sub">같은 와이파이 안에서만</span></h3>
+    return `<div class="card"><h3>🖥 교회 PC와 함께 쓰기 <span class="sub">와이파이 · Tailscale</span></h3>
       <p class="hint" style="margin:0 0 10px;line-height:1.7">이 기기는 <b>교회 PC(공유 PC)</b>의 자료를 함께 쓰고 있습니다. 자료는 교회 PC에만 저장되고 인터넷으로 나가지 않습니다. 다른 기기가 바꾼 내용은 몇 초 안에 이 화면에도 반영됩니다.<br>
-      ※ 교회 PC가 꺼져 있거나 다른 와이파이에 있으면 열 수 없습니다. 휴대폰을 잃어버리면 교회 PC 화면에서 그 기기의 <b>연결 끊기</b>를 누르세요.</p>
+      ※ 교회 PC가 꺼져 있으면 열 수 없습니다. 밖에서는 이 기기와 교회 PC 모두 Tailscale이 켜져 있어야 합니다. 휴대폰을 잃어버리면 교회 PC 화면에서 그 기기의 <b>연결 끊기</b>를 누르세요.</p>
       <div class="btns"><button class="btn" id="lanOut">이 기기 연결 해제</button></div></div>`;
   },
   bindCard(el) {
@@ -23627,7 +23627,7 @@ const App = {
     $('#appLockBtn').style.display = AppLock.isOn() ? '' : 'none';
     const orgs = Cloud.on || Lan.on ? [] : Orgs.list;
     $('#userBox').innerHTML = orgs.length > 1 && !Cloud.demo ? `<select id="orgSel" title="기관 전환">${orgs.map(o => opt(o.id, (o.type === 'corp' ? '🏛 ' : '⛪ ') + (o.name || '(이름 없음)'), Orgs.active)).join('')}</select>` : Cloud.demo ? Demo.bar() : Cloud.on ? `${Cloud.orgPicker()}<span class="badge b-blue" title="${esc(Cloud.user.email)}">👤 ${esc(Cloud.profile.name || Cloud.user.email)} · ${esc(roleLabels()[Cloud.role])}</span> <button class="btn sm ghost" onclick="Cloud.logout()">로그아웃</button>` : '';
-    if (Lan.on) $('#userBox').innerHTML = '<span class="badge b-blue" title="같은 와이파이의 교회 PC와 자료를 함께 씁니다">🖥 교회 PC 공유</span>';
+    if (Lan.on) $('#userBox').innerHTML = '<span class="badge b-blue" title="교회 PC와 자료를 함께 씁니다 (외부 서버에 저장 없음)">🖥 교회 PC 공유</span>';
     if (!Cloud.on && !Lan.on && Cloud.orgs().length && location.protocol !== 'file:' && !IN_APP) $('#userBox').insertAdjacentHTML('beforeend', ' <button class="btn sm primary" id="srvLogin" title="서버 계정으로 로그인">🔐 로그인</button>');
     const sl = $('#srvLogin'); if (sl) sl.onclick = () => Cloud.setLocalTrial(false);
     if (Cloud.demo) Demo.bindBar();
