@@ -748,6 +748,33 @@ body.demo #saveInd{display:none}
 }
 @media print{.pbar,.bg-bar,.bm-m{display:none!important}}
 
+/* 작정헌금: 휴대폰 */
+@media screen and (max-width:760px){
+  .pl-tb select,.pl-tb input[type=search]{flex:1 1 0;min-width:0}
+  .pl-tb label:has(#pY){flex:0 0 auto}
+  .pl-tb #pI{flex:1 1 50%}
+  .pl-tb #pF,.pl-tb #pQ{flex:1 1 25%}
+  .pl-tb .grow{display:none}
+  .tbl.tc.pl-tbl tbody tr{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:8px;row-gap:3px;padding:10px 14px}
+  .tbl.tc.pl-tbl td{grid-column:span 2}
+  .tbl.tc.pl-tbl td.pl-n{grid-column:1/5;border:0;margin:0;padding:2px 0 0;font-size:16px}
+  .tbl.tc.pl-tbl td.pl-r{grid-column:5/7;grid-row:1;text-align:right;padding-top:2px}
+  .tbl.tc.pl-tbl td.pl-r::before{content:none}
+  .tbl.tc.pl-tbl td.pl-r .badge{font-size:13px;padding:3px 9px}
+  .tbl.tc.pl-tbl td.pl-i{grid-column:1/-1;font-size:12.5px;color:var(--muted,#6b7280);padding:0 0 4px}
+  .tbl.tc.pl-tbl td.pl-i::before{content:none}
+  .tbl.tc.pl-tbl td.pl-i .pbar{height:8px;margin-top:6px}
+  .tbl.tc.pl-tbl td.pl-a,.tbl.tc.pl-tbl td.pl-p,.tbl.tc.pl-tbl td.pl-x{font-size:14px}
+  .tbl.tc.pl-tbl td.pl-x{text-align:right}.tbl.tc.pl-tbl td.pl-x::before{text-align:right}
+  .tbl.tc.pl-tbl td.pl-p{text-align:center}.tbl.tc.pl-tbl td.pl-p::before{text-align:center}
+  .tbl.tc.pl-tbl td.pl-d{display:none}
+  .tbl.tc.pl-tbl td.act,.tbl.tc.pl-tbl td.empty{grid-column:1/-1}
+  .tbl.tc.pl-tbl td.pl-du,.tbl.tc.pl-tbl td.pl-dn{grid-column:span 3;font-size:12.5px;text-align:left}
+  .tbl.tc.pl-tbl tfoot tr{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:8px}
+  .tbl.tc.pl-tbl tfoot td.tc-f{grid-column:1/5}
+  .tbl.tc.pl-tbl tfoot td.pl-r{grid-column:5/7;grid-row:1;font-weight:800}
+}
+
 /* 기부금 영수증: 휴대폰 */
 .rc-bar{display:none}
 @media screen and (max-width:760px){
@@ -3681,6 +3708,7 @@ window.APP_EDITION = 'church';
 "전자발급 완료":"Mark e-issued",
 "영수증 인쇄":"Print receipts",
 "안내문 인쇄":"Print statements",
+"예정일 지남":"Past due",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6859,6 +6887,7 @@ window.APP_EDITION = 'church';
 "전자발급 완료":"标记电子开具完成",
 "영수증 인쇄":"打印收据",
 "안내문 인쇄":"打印说明书",
+"예정일 지남":"已过期",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -10037,6 +10066,7 @@ window.APP_EDITION = 'church';
 "전자발급 완료":"電子発行済みにする",
 "영수증 인쇄":"領収書を印刷",
 "안내문 인쇄":"案内文を印刷",
+"예정일 지남":"予定日超過",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -13215,6 +13245,7 @@ window.APP_EDITION = 'church';
 "전자발급 완료":"Marcar emitido",
 "영수증 인쇄":"Imprimir recibos",
 "안내문 인쇄":"Imprimir avisos",
+"예정일 지남":"Vencido",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -16549,13 +16580,14 @@ function pledgePaid(p) {
   return { paid: acc, done, n: list.length };
 }
 Views.pledges = el => {
-  const st = Views.pledges.st ||= { y: curYear(), q: '', fitem: '' };
+  const st = Views.pledges.st ||= { y: curYear(), q: '', fitem: '', fs: '' };
   const s = S();
   const rowsNow = () => s.pledges.filter(p => String(p.year) === String(st.y) && (!st.fitem || p.itemId === st.fitem) && (!st.q || Members.display(p).includes(st.q)))
     .map(p => { const r = pledgePaid(p); return Object.assign(Object.create(p), { id: p.id, _p: p, paid: r.paid, rest: Math.max(0, (p.amount || 0) - r.paid), rate: p.amount ? pct(r.paid, p.amount) : 0, doneAuto: p.doneDate || r.done }); })
+    .filter(r => !st.fs || (st.fs === 'done' ? r.rate >= 100 : st.fs === 'late' ? r.rate < 100 && r._p.due && r._p.due < today() : r.rate < 100))
     .sort((a, b) => sortKo(Members.display(a._p), Members.display(b._p)));
-  const cols = [C('이름', r => Members.display(r._p)), C('헌금항목', r => Fin.inName(r._p.itemId)), CM('작정금액', r => r._p.amount || 0), CM('헌금', r => r.paid), CM('잔액', r => r.rest),
-    C('집행률', r => r.rate + '%', 'num', r => `<span class="badge ${r.rate >= 100 ? 'b-green' : r.rate >= 50 ? 'b-teal' : 'b-amber'}">${r.rate}%</span>`), C('작정일자', r => fmtD(r._p.date)), C('완납 예정일', r => fmtD(r._p.due), 'c', r => (r._p.due ? `${esc(fmtD(r._p.due))}${!r.doneAuto && r._p.due < today() ? ' <span class="badge b-red">지남</span>' : ''}` : '')), C('완료일자', r => fmtD(r.doneAuto))];
+  const cols = [Object.assign(C('이름', r => Members.display(r._p), 'pl-n'), { head: true }), C('헌금항목', r => Fin.inName(r._p.itemId), 'pl-i', r => `${esc(Fin.inName(r._p.itemId))}<span class="pbar${r.rate >= 100 ? '' : r._p.due && r._p.due < today() ? ' ov' : ' nr'}"><i style="width:${Math.min(100, r._p.amount ? r.paid / r._p.amount * 100 : 0).toFixed(1)}%"></i></span>`), C('작정금액', r => r._p.amount || 0, 'num pl-a'), C('헌금', r => r.paid, 'num pl-p'), C('잔액', r => r.rest, 'num pl-x'),
+    C('집행률', r => r.rate + '%', 'num pl-r', r => `<span class="badge ${r.rate >= 100 ? 'b-green' : r.rate >= 50 ? 'b-teal' : 'b-amber'}">${r.rate >= 100 ? '✔ ' : ''}${r.rate}%</span>`), C('작정일자', r => fmtD(r._p.date), 'pl-d'), C('완납 예정일', r => fmtD(r._p.due), 'c pl-du', r => (r._p.due ? `${esc(fmtD(r._p.due))}${!r.doneAuto && r._p.due < today() ? ' <span class="badge b-red">지남</span>' : ''}` : '')), C('완료일자', r => fmtD(r.doneAuto), 'pl-dn')];
   const fields = [
     { k: 'year', label: '연도', type: 'select', options: yearList().map(String), blank: false }, { k: 'memberId', label: '작정자', type: 'member', nameKey: 'name', req: true },
     { k: 'itemId', label: '헌금항목', type: 'select', options: () => s.incomeItems.map(i => [i.id, i.name]), blank: false },
@@ -16564,13 +16596,15 @@ Views.pledges = el => {
   ];
   el.innerHTML = finHead('작정헌금', '작정 내역을 등록하면 수입 기록(같은 연도·항목·작정자)에서 납부액을 자동으로 계산합니다.', `<button class="btn fin" id="pAdd">＋ 작정 등록</button>`) + `
     <div class="toolbar"><label>연도 <select id="pY">${yearList().map(y => opt(y, y + '년', st.y)).join('')}</select></label><select id="pI">${Fin.inOptions(st.fitem, true)}</select>
-      <input type="search" id="pQ" placeholder="이름 검색" value="${esc(st.q)}"><span class="grow"></span><button class="btn" id="pP">🖨 인쇄</button><button class="btn" id="pC">⤓ 엑셀(CSV)</button></div>
+      <select id="pF">${[['', '전체'], ['ing', '진행중'], ['done', '완료'], ['late', '예정일 지남']].map(([k, v]) => opt(k, v, st.fs)).join('')}</select>
+      <input type="search" id="pQ" placeholder="이름 검색" value="${esc(st.q)}"><span class="grow"></span><button class="btn st-ic" id="pP" title="${esc(I18N.t('인쇄'))}">🖨 <span class="st-bl">인쇄</span></button><button class="btn st-ic" id="pC" title="${esc(I18N.t('엑셀(CSV)'))}">⤓ <span class="st-bl">엑셀(CSV)</span></button></div>
     <div class="chips" id="pSum"></div><div class="card tbl-wrap tbl-scroll" id="pT"></div>`;
+  el.querySelector('.toolbar').classList.add('st-tb', 'pl-tb');
   const redraw = () => {
     const rows = rowsNow();
     const ta = rows.reduce((a, r) => a + (r._p.amount || 0), 0), tp = rows.reduce((a, r) => a + r.paid, 0);
     $('#pSum').innerHTML = `<span class="chip">작정 ${rows.length}건<b>${won(ta)}</b></span><span class="chip">헌금<b>${won(tp)}</b></span><span class="chip">잔액<b>${won(rows.reduce((a, r) => a + r.rest, 0))}</b></span><span class="chip total">집행률<b>${pct(tp, ta)}%</b></span><span class="chip">완료<b>${rows.filter(r => r.rate >= 100).length}명</b></span>`;
-    $('#pT').innerHTML = tableHtml(cols, rows, { rowNo: true, actions: true, foot: ['합계', '', ta, tp, rows.reduce((a, r) => a + r.rest, 0), pct(tp, ta) + '%', '', '', ''], empty: '등록된 작정헌금이 없습니다.' });
+    $('#pT').innerHTML = tableHtml(cols, rows, { rowNo: true, actions: true, cls: 'pl-tbl', foot: ['합계', '', ta, tp, rows.reduce((a, r) => a + r.rest, 0), pct(tp, ta) + '%', '', '', ''], empty: '등록된 작정헌금이 없습니다.' });
   };
   const edit = p => editModal({
     title: p ? '작정헌금 수정' : '작정헌금 등록', fields, wide: false,
@@ -16580,6 +16614,7 @@ Views.pledges = el => {
   $('#pAdd').onclick = () => edit(null);
   $('#pY').onchange = e => { st.y = Number(e.target.value); redraw(); };
   $('#pI').onchange = e => { st.fitem = e.target.value; redraw(); };
+  $('#pF').onchange = e => { st.fs = e.target.value; redraw(); };
   $('#pQ').oninput = e => { st.q = e.target.value; redraw(); };
   $('#pP').onclick = () => { const rows = rowsNow(); printTables('작정헌금 리스트', [{ cols, rows }], { sub: `연도: ${st.y}년`, landscape: true }); };
   $('#pC').onclick = () => downloadCSV(`작정헌금_${st.y}`, [{ cols, rows: rowsNow() }]);
