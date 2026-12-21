@@ -564,6 +564,32 @@ body.demo #saveInd{display:none}
   .roster-add>.muted{flex:1 1 100%}
 }
 
+/* 구역예배 참석 체크 */
+.cc h4{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
+.cc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.cc-b{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;text-align:left;font:inherit}
+.cc-b small{color:var(--muted,#6b7280);font-size:12px}
+.cc-i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;border-radius:50%;border:1.5px solid #c5cbd3;font-size:13px;color:#fff}
+.cc-b.on{border-color:#1a8a4a;background:#ecf8f0}
+.cc-b.on .cc-i{background:#1a8a4a;border-color:#1a8a4a}
+.cc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cc-chips .chip{cursor:pointer;min-height:34px}
+.cc-chips .chip.on{background:var(--pri,#1f5fbf);border-color:var(--pri,#1f5fbf);color:#fff}
+@media screen and (max-width:760px){
+  .cc-g{grid-template-columns:repeat(2,1fr)}
+  .cc-b{min-height:50px;font-size:16px}
+  .cc-chips .chip{min-height:42px;padding:8px 16px;font-size:15px}
+  .org-g .org-h{cursor:pointer;margin:0;display:flex;align-items:center;gap:8px;min-height:30px}
+  .org-g .org-h .sub{margin-left:0}
+  .org-tg{margin-left:auto;font-size:13px;color:var(--muted,#6b7280)}
+  .org-g .t-c,.org-g.open .t-o{display:none}
+  .org-g.open .t-c{display:inline}
+  .org-g:not(.open)>.tbl-wrap{display:none}
+  .org-g.open>.tbl-wrap{margin-top:10px}
+  .org-gs{gap:10px}
+}
+@media print{.cc,.cc-chips{display:none}}
+
 </style>
 </head>
 <body>
@@ -3344,6 +3370,11 @@ window.APP_EDITION = 'church';
 "문자 보내기":"Send text",
 "완료로 표시했습니다. [수정]에서 심방 내용을 적어 두세요.":"Marked as done. Use [Edit] to record the visit notes.",
 "✔ 완료":"✔ Done",
+"참석 체크":"Attendance check",
+"이름을 누르면 참석·불참이 바뀝니다. 다른 구역 교인은 아래 명단에 추가하세요.":"Tap a name to mark present or absent. Add members from other groups to the list below.",
+"지난 기록에서 인도자·장소를 채웠습니다.":"Leader and place filled in from the last record.",
+"▸ 펼치기":"▸ Expand",
+"▾ 접기":"▾ Collapse",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6474,6 +6505,11 @@ window.APP_EDITION = 'church';
 "문자 보내기":"发送短信",
 "완료로 표시했습니다. [수정]에서 심방 내용을 적어 두세요.":"已标记为完成。请在[修改]中记录探访内容。",
 "✔ 완료":"✔ 完成",
+"참석 체크":"出席勾选",
+"이름을 누르면 참석·불참이 바뀝니다. 다른 구역 교인은 아래 명단에 추가하세요.":"点击姓名可切换出席/缺席。其他小组的会友请添加到下方名单。",
+"지난 기록에서 인도자·장소를 채웠습니다.":"已根据上次记录填写带领人和地点。",
+"▸ 펼치기":"▸ 展开",
+"▾ 접기":"▾ 收起",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9604,6 +9640,11 @@ window.APP_EDITION = 'church';
 "문자 보내기":"メッセージを送る",
 "완료로 표시했습니다. [수정]에서 심방 내용을 적어 두세요.":"完了にしました。[修正]で訪問内容を記録してください。",
 "✔ 완료":"✔ 完了",
+"참석 체크":"出席チェック",
+"이름을 누르면 참석·불참이 바뀝니다. 다른 구역 교인은 아래 명단에 추가하세요.":"名前を押すと出席・欠席が切り替わります。他の区域の教会員は下の名簿に追加してください。",
+"지난 기록에서 인도자·장소를 채웠습니다.":"前回の記録からリーダーと場所を入力しました。",
+"▸ 펼치기":"▸ 開く",
+"▾ 접기":"▾ 閉じる",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12734,6 +12775,11 @@ window.APP_EDITION = 'church';
 "문자 보내기":"Enviar SMS",
 "완료로 표시했습니다. [수정]에서 심방 내용을 적어 두세요.":"Marcado como realizado. Use [Editar] para anotar la visita.",
 "✔ 완료":"✔ Hecho",
+"참석 체크":"Marcar asistencia",
+"이름을 누르면 참석·불참이 바뀝니다. 다른 구역 교인은 아래 명단에 추가하세요.":"Toque un nombre para marcar presente o ausente. Agregue miembros de otros grupos en la lista de abajo.",
+"지난 기록에서 인도자·장소를 채웠습니다.":"Se completaron el líder y el lugar del último registro.",
+"▸ 펼치기":"▸ Expandir",
+"▾ 접기":"▾ Contraer",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -13816,7 +13862,7 @@ function bindMoney(root) {
   });
 }
 /** 공통 편집 모달 */
-function editModal({ title, fields, data = {}, wide = true, onSave, extraTop = '', check }) {
+function editModal({ title, fields, data = {}, wide = true, onSave, extraTop = '', check, onForm }) {
   modal({
     title, wide,
     body: extraTop + formHtml(fields, data),
@@ -13824,7 +13870,7 @@ function editModal({ title, fields, data = {}, wide = true, onSave, extraTop = '
       { label: '취소' },
       { label: '저장', cls: 'primary', onClick: (close, ov) => { const v = readForm(ov, fields); if (!v) { if (typeof EntryCheck !== 'undefined') EntryCheck.beep('warn'); return; } if (typeof EntryCheck !== 'undefined' && !EntryCheck.modalPass(ov, fields, v, data, check)) return; if (onSave(v, ov) !== false) close(); } },
     ],
-    onOpen: ov => { ov.addEventListener('keydown', e => { if (e.key === 'Enter' && e.ctrlKey) $('.modal-f .primary', ov).click(); }); if (typeof Voice !== 'undefined') Voice.attachModal(ov, fields); if (typeof EntryCheck !== 'undefined') EntryCheck.modal(ov, fields, data); },
+    onOpen: ov => { ov.addEventListener('keydown', e => { if (e.key === 'Enter' && e.ctrlKey) $('.modal-f .primary', ov).click(); }); if (typeof Voice !== 'undefined') Voice.attachModal(ov, fields); if (typeof EntryCheck !== 'undefined') EntryCheck.modal(ov, fields, data); if (onForm) onForm(ov, data); },
   });
 }
 
@@ -14021,6 +14067,7 @@ function crudView(cfg) {
       title: `${cfg.title} — ${rec ? '수정' : '추가'}`,
       fields: typeof cfg.fields === 'function' ? cfg.fields() : cfg.fields,
       data: rec || (cfg.defaults ? cfg.defaults() : {}),
+      onForm: cfg.onForm && ((ov, d) => cfg.onForm(ov, rec, d)),
       onSave: v => {
         if (rec) Object.assign(rec, v);
         else { const n = Object.assign({ id: uid() }, cfg.init ? cfg.init() : {}, v); list().push(n); st.sel = n.id; }
@@ -14757,9 +14804,10 @@ function memberOrgTab(body) {
   const groups = [...map.entries()].sort((a, b) => sortKo(a[0], b[0]));
   const cols = [C('이름', 'name'), C('직분', 'title'), C(t.area, 'area'), C('휴대폰', 'mobile'), C('주소', 'addr')];
   body.innerHTML = `<div class="toolbar"><span class="muted">교인 정보의 ${t.parish}·${t.area}·${t.cell} 값으로 자동 편성됩니다. 용어는 환경설정에서 바꿀 수 있습니다.</span><span class="grow"></span><button class="btn" id="oP">🖨 인쇄</button></div>
-  <div class="grid2">${groups.map(([k, list]) => { const [p, c] = k.split('||'); return `<div class="card"><h3>${esc(p)} · ${esc(c)} <span class="sub">${list.length}명</span></h3><div class="tbl-wrap">${tableHtml(cols, Members.sorted(list))}</div></div>`; }).join('') || '<p class="empty-s">자료가 없습니다.</p>'}</div>`;
+  <div class="grid2 org-gs">${groups.map(([k, list]) => { const [p, c] = k.split('||'); return `<div class="card org-g"><h3 class="org-h" role="button" tabindex="0">${esc(p)} · ${esc(c)} <span class="sub">${list.length}명</span><span class="org-tg m-only" aria-hidden="true"><span class="t-o">▸ 펼치기</span><span class="t-c">▾ 접기</span></span></h3><div class="tbl-wrap">${tableHtml(cols, Members.sorted(list))}</div></div>`; }).join('') || '<p class="empty-s">자료가 없습니다.</p>'}</div>`;
   $('#oP').onclick = () => printHtml(`${t.parish}·${t.cell}별 명단`, groups.map(([k, list]) => `<h3>${esc(k.replace('||', ' · '))} (${list.length}명)</h3>` + tableHtml(cols, Members.sorted(list))).join(''));
   bindTable(body, { select: id => { location.hash = '#/members?id=' + id; } });
+  $$('.org-h', body).forEach(h => { const tg = () => h.parentElement.classList.toggle('open'); h.onclick = tg; h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tg(); } }; });
 }
 
 /* ---------------- 새신자 관리 ---------------- */
@@ -14882,11 +14930,42 @@ Views.cells = (el, params) => {
 };
 const cellEnrolled = c => (c ? Members.active().filter(m => m.cell === c).length : '');
 const CELL_ROSTER = [{ key: 'att', title: '예배 참석 교인', extras: [{ k: 'memo', label: '메모' }] }];
+/* 참석 체크: 그 구역 재적 교인 이름을 눌러 참석·불참을 바꿉니다 */
+function cellCheckHtml(r) {
+  const mem = Members.sorted(Members.active().filter(m => m.cell && m.cell === r.cell));
+  if (!mem.length) return '';
+  const on = new Set((r.att || []).map(x => x.memberId)), n = mem.filter(m => on.has(m.id)).length;
+  return `<div class="cc"><h4>✅ <span>참석 체크</span> <span class="badge"><span>출석</span> ${n} / <span>재적</span> ${mem.length}</span></h4>
+    <div class="cc-g">${mem.map(m => `<button type="button" class="cc-b${on.has(m.id) ? ' on' : ''}" data-cc="${esc(m.id)}" aria-pressed="${on.has(m.id)}"><span class="cc-i">${on.has(m.id) ? '✔' : ''}</span><b class="nt">${esc(NameTag.vis(m.name))}</b>${m.title ? `<small>${esc(m.title)}</small>` : ''}</button>`).join('')}</div>
+    <p class="hint" style="margin:6px 0 10px">이름을 누르면 참석·불참이 바뀝니다. 다른 구역 교인은 아래 명단에 추가하세요.</p></div>`;
+}
+/* 구역예배 입력 창: 구역 빠른 선택 + 지난 기록의 인도자·장소·기도자 채우기 */
+function cellFormHelp(ov, rec) {
+  const inp = $('[name=cell]', ov); if (!inp) return;
+  const cells = Members.distinct('cell');
+  if (cells.length && cells.length <= 12) {
+    const box = document.createElement('div'); box.className = 'cc-chips';
+    box.innerHTML = cells.map(c => `<button type="button" class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+    inp.insertAdjacentElement('afterend', box);
+    const mark = () => $$('[data-c]', box).forEach(b => b.classList.toggle('on', b.dataset.c === inp.value.trim()));
+    $$('[data-c]', box).forEach(b => b.onclick = () => { inp.value = b.dataset.c; inp.dispatchEvent(new Event('change', { bubbles: true })); mark(); });
+    inp.addEventListener('input', mark); mark();
+  }
+  if (rec) return;
+  inp.addEventListener('change', () => {
+    const c = inp.value.trim();
+    const last = S().cellWorship.filter(x => x.cell === c).sort((a, b) => (b.date || '').localeCompare(a.date || ''))[0];
+    if (!last) return;
+    let n = 0;
+    for (const k of ['leader', 'place', 'prayerBy']) { const f = $(`[name=${k}]`, ov); if (f && !f.value.trim() && last[k]) { f.value = last[k]; n++; } }
+    if (n) toast(I18N.t('지난 기록에서 인도자·장소를 채웠습니다.'));
+  });
+}
 const cellLog = crudView({
   coll: 'cellWorship', get title() { return `${S().terms.cell}예배 기록`; },
   desc: '구역(속회·목장)별 예배 모임과 출석, 헌금을 기록합니다.',
   sort: (a, b) => b.date.localeCompare(a.date),
-  cols: [C('날짜', r => fmtDate(r.date)), C('구역', 'cell'), C('인도자', 'leader'), C('기도자', 'prayerBy'), C('장소', 'place'), C('재적', r => cellEnrolled(r.cell), 'c'), C('출석', r => r.count || (r.att || []).length || '', 'c'), CM('헌금', r => Number(r.offering) || 0), C('본문', 'scripture'), C('나눔·기도제목', r => (r.content || '').slice(0, 30))],
+  cols: [C('날짜', r => fmtDate(r.date)), Object.assign(C('구역', 'cell'), { head: true }), C('인도자', 'leader'), C('기도자', 'prayerBy'), C('장소', 'place'), C('재적', r => cellEnrolled(r.cell), 'c'), C('출석', r => r.count || (r.att || []).length || '', 'c'), CM('헌금', r => Number(r.offering) || 0), C('본문', 'scripture'), C('나눔·기도제목', r => (r.content || '').slice(0, 30))],
   defaults: () => ({ date: today() }),
   fields: () => [
     { k: 'date', label: '날짜', type: 'date', req: true }, { k: 'cell', label: S().terms.cell, type: 'list', options: () => Members.distinct('cell'), req: true }, { k: 'leader', label: '인도자' },
@@ -14895,9 +14974,17 @@ const cellLog = crudView({
     { k: 'content', label: '나눔·기도제목', type: 'textarea', span: 3 },
   ],
   detail: r => `<h3>🏘 <span class="nt">${esc(r.cell || '')}</span> <span class="sub nv">${esc(fmtDate(r.date))}</span> <span class="sub">재적 ${cellEnrolled(r.cell)}명</span></h3>
-    ${rosterHtml(CELL_ROSTER[0], r)}<div class="actions" style="margin-top:6px"><button class="btn sm" data-cw="fill">👥 재적 교인 모두 넣기</button></div>`,
+    ${cellCheckHtml(r)}${rosterHtml(CELL_ROSTER[0], r)}<div class="actions" style="margin-top:6px"><button class="btn sm" data-cw="fill">👥 재적 교인 모두 넣기</button></div>`,
+  onForm: (ov, rec) => cellFormHelp(ov, rec),
   bindDetail: (root, r, redraw) => {
     bindRosters(root, r, CELL_ROSTER, redraw);
+    $$('[data-cc]', root).forEach(b => b.onclick = () => {
+      r.att = r.att || [];
+      const id = b.dataset.cc, i = r.att.findIndex(x => x.memberId === id);
+      if (i >= 0) r.att.splice(i, 1); else r.att.push({ memberId: id });
+      if (r.count) delete r.count;
+      Store.save(); redraw();
+    });
     $('[data-cw=fill]', root).onclick = () => {
       r.att = r.att || [];
       Members.active().filter(m => m.cell === r.cell).forEach(m => { if (!r.att.some(x => x.memberId === m.id)) r.att.push({ memberId: m.id }); });
