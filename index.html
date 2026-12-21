@@ -590,6 +590,26 @@ body.demo #saveInd{display:none}
 }
 @media print{.cc,.cc-chips{display:none}}
 
+/* 휴대폰: 명단(구역예배 참석·심방·교육·찬양대 등)은 한 줄 짧은 목록 */
+@media screen and (max-width:760px){
+  .r-list .tbl.tc tbody{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  .r-list .tbl.tc tbody tr{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0;padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;cursor:pointer}
+  .r-list .tbl.tc tbody tr:last-child{border-bottom:0}
+  .r-list .tbl.tc tbody tr:active{background:#f1f5f9}
+  .r-list .tbl.tc td{display:inline;grid-column:auto;padding:0;margin:0;border:0;text-align:left;font-size:14px;color:var(--muted,#6b7280)}
+  .r-list .tbl.tc td::before{content:none}
+  .r-list .tbl.tc td[data-e],.r-list .tbl.tc td.r-no{display:none}
+  .r-list .tbl.tc td.no{display:inline;order:-2;min-width:1.6em;font-size:12.5px}
+  .r-list .tbl.tc td.no::after{content:'.'}
+  .r-list .tbl.tc td.tc-h{order:-1;font-size:16px;font-weight:700;color:var(--ink,#111827);padding:0;margin:0;border:0}
+  .r-list .tbl.tc td.r-ti{order:0;font-size:13px}
+  .r-list .tbl.tc tbody tr::after{content:'';order:2;flex-basis:100%;height:0}
+  .r-list .tbl.tc td:not(.no):not(.tc-h):not(.r-ti):not(.r-tel):not(.empty){order:3;font-size:12.5px;background:#f1f5f9;border-radius:6px;padding:1px 8px;margin-top:4px;color:#334155}
+  .r-list .tbl.tc td.r-tel{order:1;margin-left:auto;font-size:14px}
+  .r-list .tbl.tc td.empty{display:block;text-align:center;padding:18px 0;flex:1 1 100%}
+  .r-list .tbl.tc td.empty::before{content:none}
+}
+
 </style>
 </head>
 <body>
@@ -14122,10 +14142,10 @@ function crudView(cfg) {
 // spec: {key,title,extras:[{k,label,options}]}
 function rosterCols(spec) {
   return [
-    C('교적번호', r => Members.byId(r.memberId)?.no || '', 'c'),
-    C('이름', r => Members.name(r.memberId) || r.name || ''),
-    C('직분', r => Members.byId(r.memberId)?.title || ''),
-    C('휴대폰', r => Members.byId(r.memberId)?.mobile || ''),
+    C('교적번호', r => Members.byId(r.memberId)?.no || '', 'c r-no'),
+    Object.assign(C('이름', r => Members.name(r.memberId) || r.name || ''), { head: true }),
+    C('직분', r => Members.byId(r.memberId)?.title || '', 'r-ti'),
+    C('휴대폰', r => Members.byId(r.memberId)?.mobile || '', 'r-tel'),
     ...(spec.org ? [C('집전화', r => Members.byId(r.memberId)?.phone || ''), C(S().terms.parish, r => Members.byId(r.memberId)?.parish || ''), C(S().terms.cell, r => Members.byId(r.memberId)?.cell || '')] : []),
     ...spec.extras.map(x => (x.type === 'date' ? C(x.label, r => fmtD(r[x.k]), 'c') : C(x.label, x.k))),
   ];
@@ -14138,7 +14158,7 @@ function rosterHtml(spec, rec) {
       : `<input class="r-x" data-k="${x.k}" placeholder="${esc(x.label)}">`);
   return `<div class="roster" data-roster="${spec.key}">
     <h4>${esc(spec.title)} <span class="badge">${list.length}명</span><span class="grow"></span>${list.length ? '<button class="btn sm r-print">🖨 인쇄</button><button class="btn sm r-csv">⤓ 엑셀(CSV)</button>' : ''}</h4>
-    <div class="tbl-wrap">${tableHtml(rosterCols(spec), rosterRows(spec, rec), { rowNo: true, empty: '등록된 명단이 없습니다.' })}</div>
+    <div class="tbl-wrap r-list">${tableHtml(rosterCols(spec), rosterRows(spec, rec), { rowNo: true, empty: '등록된 명단이 없습니다.' })}</div>
     <div class="roster-add">
       <input class="r-mem" list="dl-members" placeholder="교인 이름 검색" autocomplete="off">
       ${spec.extras.map(xin).join('')}
