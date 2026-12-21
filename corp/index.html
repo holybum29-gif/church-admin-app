@@ -554,6 +554,16 @@ body.demo #saveInd{display:none}
   .tel-sheet .btn{justify-content:center;min-height:50px;font-size:17px;text-decoration:none}
 }
 
+.v-contact{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 10px}
+@media screen and (max-width:760px){
+  .v-contact .btn{min-height:42px;font-size:15px}
+  .roster-add{display:flex;flex-wrap:wrap;gap:8px}
+  .roster-add .r-mem{flex:1 1 100%}
+  .roster-add .r-x{flex:1 1 60%}
+  .roster-add .r-add{min-height:42px;padding:0 18px}
+  .roster-add>.muted{flex:1 1 100%}
+}
+
 </style>
 </head>
 <body>
@@ -3332,6 +3342,8 @@ window.APP_EDITION = 'corp';
 "{0}칸 입력됨":"{0} filled",
 "전화 걸기":"Call",
 "문자 보내기":"Send text",
+"완료로 표시했습니다. [수정]에서 심방 내용을 적어 두세요.":"Marked as done. Use [Edit] to record the visit notes.",
+"✔ 완료":"✔ Done",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6460,6 +6472,8 @@ window.APP_EDITION = 'corp';
 "{0}칸 입력됨":"已填{0}项",
 "전화 걸기":"拨打电话",
 "문자 보내기":"发送短信",
+"완료로 표시했습니다. [수정]에서 심방 내용을 적어 두세요.":"已标记为完成。请在[修改]中记录探访内容。",
+"✔ 완료":"✔ 完成",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9588,6 +9602,8 @@ window.APP_EDITION = 'corp';
 "{0}칸 입력됨":"{0}項目入力済み",
 "전화 걸기":"電話をかける",
 "문자 보내기":"メッセージを送る",
+"완료로 표시했습니다. [수정]에서 심방 내용을 적어 두세요.":"完了にしました。[修正]で訪問内容を記録してください。",
+"✔ 완료":"✔ 完了",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12716,6 +12732,8 @@ window.APP_EDITION = 'corp';
 "{0}칸 입력됨":"{0} completados",
 "전화 걸기":"Llamar",
 "문자 보내기":"Enviar SMS",
+"완료로 표시했습니다. [수정]에서 심방 내용을 적어 두세요.":"Marcado como realizado. Use [Editar] para anotar la visita.",
+"✔ 완료":"✔ Hecho",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -14066,6 +14084,7 @@ function bindRosters(root, rec, specs, redraw) {
   for (const spec of specs) {
     const box = root.querySelector(`[data-roster="${spec.key}"]`);
     if (!box) continue;
+    AutoName.attach($('.r-mem', box), {});
     $('.r-add', box).onclick = () => {
       const r = Members.resolve($('.r-mem', box).value);
       if (r.error) return toast(r.error, 'err');
@@ -14830,7 +14849,7 @@ Views.visits = crudView({
     <select data-f="month"><option value="">전체 기간</option>${Array.from({ length: 12 }, (_, i) => { const d = new Date(curYear(), curMonth() - 1 - i, 1); const v = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; return opt(v, `${d.getFullYear()}년 ${d.getMonth() + 1}월`, f.month || ''); }).join('')}</select>`,
   filter: (r, f) => (!f.state || r.state === f.state) && (!f.month || (r.date || '').startsWith(f.month)),
   bindFilter: (tb, f, redraw) => $$('[data-f]', tb).forEach(s => s.onchange = () => { f[s.dataset.f] = s.value; redraw(); }),
-  cols: [C('날짜', r => fmtDate(r.date)), C('시간', 'time', 'c'), C('대상', r => Members.display(r) + ((r.with || []).length ? ` 외 ${(r.with || []).length}명` : '')), C('구분', 'type'), C('심방자', 'visitor'), C('기도자', 'prayerBy'), C('본문', 'scripture'), C('내용', r => (r.content || '').slice(0, 40)),
+  cols: [C('날짜', r => fmtDate(r.date)), C('시간', 'time', 'c'), Object.assign(C('대상', r => Members.display(r) + ((r.with || []).length ? ` 외 ${(r.with || []).length}명` : '')), { head: true }), C('구분', 'type'), C('심방자', 'visitor'), C('기도자', 'prayerBy'), C('본문', 'scripture'), C('내용', r => (r.content || '').slice(0, 40)),
     C('상태', 'state', 'c', r => `<span class="badge ${r.state === '완료' ? 'b-green' : 'b-amber'}">${esc(r.state || '')}</span>`)],
   defaults: () => ({ date: today(), state: '예정', visitor: S().church.pastor || '' }),
   fields: [
@@ -14843,8 +14862,12 @@ Views.visits = crudView({
     { k: 'prayerBy', label: '기도자' }, { k: 'offering', label: '심방 헌금', type: 'money' }, { k: 'blank', label: ' ', type: 'html', html: () => '' },
     { k: 'content', label: '심방 내용·설교', type: 'textarea', span: 3 }, { k: 'counsel', label: '상담 내용', type: 'textarea', span: 3, rows: 2 }, { k: 'prayer', label: '기도제목', type: 'textarea', span: 3, rows: 2 },
   ],
-  detail: r => `<h3>🏠 <span class="nt">${esc(Members.display(r))}</span> <span class="sub"><span class="nv">${esc(fmtDate(r.date))}</span> ${esc(r.type || '')}</span></h3>${rosterHtml(VISIT_ROSTER[0], r)}`,
-  bindDetail: (root, r, redraw) => bindRosters(root, r, VISIT_ROSTER, redraw),
+  detail: r => { const m = S().members.find(x => x.id === r.memberId);
+    return `<h3>🏠 <span class="nt">${esc(Members.display(r))}</span> <span class="sub"><span class="nv">${esc(fmtDate(r.date))}${r.time ? ' ' + esc(r.time) : ''}</span> ${esc(r.type || '')}</span></h3>
+    ${m && (m.mobile || m.phone || m.addr) ? `<div class="v-contact">${m.mobile ? `<button type="button" class="btn sm" data-vtel="${esc(m.mobile)}">📞 ${esc(m.mobile)}</button>` : ''}${!m.mobile && m.phone ? `<button type="button" class="btn sm" data-vtel="${esc(m.phone)}">☎ ${esc(m.phone)}</button>` : ''}${m.addr ? `<span class="muted nt">📍 ${esc(m.addr)}</span>` : ''}</div>` : ''}
+    ${r.place ? `<p class="muted" style="margin:4px 0 8px">${esc(I18N.t('장소'))}: <span class="nt">${esc(r.place)}</span></p>` : ''}${rosterHtml(VISIT_ROSTER[0], r)}`; },
+  bindDetail: (root, r, redraw) => { bindRosters(root, r, VISIT_ROSTER, redraw); $$('[data-vtel]', root).forEach(b => b.onclick = () => MobForm.telSheet(b.dataset.vtel, Members.display(r))); },
+  extra: [{ label: '✔ 완료', show: r => r.state !== '완료', run: (r, redraw) => { r.state = '완료'; Store.save(); toast(I18N.t('완료로 표시했습니다. [수정]에서 심방 내용을 적어 두세요.')); redraw(); } }],
 });
 
 /* ---------------- 구역 관리 (편성 + 구역예배 기록) ---------------- */
