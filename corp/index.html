@@ -759,8 +759,10 @@ body.demo #saveInd{display:none}
   .tbl.it-t td input:not([type=checkbox]),.tbl.it-t td select{width:100%!important;min-width:0!important;min-height:38px;font-size:15px}
   .tbl.it-t tbody tr{grid-template-areas:'n n n n r r' 'c k k m m d'}
   .tbl.it-t tbody tr[data-e]{grid-template-areas:'n n n n n n' 'c k k m m d'}
-  .tbl.it-t tbody tr:has(.it-kind){grid-template-areas:'n n n n r r' 'c c k k u u' '. . . m m d'}
-  .tbl.it-t tbody tr[data-e]:has(.it-kind){grid-template-areas:'n n n n n n' 'c c k k u u' '. . . m m d'}
+  .tbl.it-t tbody tr:has(.it-kind){grid-template-areas:'n n n n r r' 'k k k u u u' 'c c m m m d'}
+  .tbl.it-t tbody tr[data-e]:has(.it-kind){grid-template-areas:'n n n n n n' 'k k k u u u' 'c c m m m d'}
+  .tbl.it-t tbody tr:has(.it-kind):has(.it-cat){grid-template-areas:'n n n n n n' 'c c g g g g' 'k k k u u u' '. . . m m d'}
+  .tbl.it-t tbody tr:has(.it-kind) td.it-cat{grid-area:g}
   .tbl.it-t td.it-code{grid-area:c;font-size:12px}
   .tbl.it-t td.it-cat,.tbl.it-t td.it-kind{grid-area:k}
   .tbl.it-t td.it-unit{grid-area:u}
@@ -1024,6 +1026,19 @@ body.demo #saveInd{display:none}
 }
 @media screen and (max-width:360px){
   .stat{padding:10px}.stat .v{font-size:18px}
+}
+/* 휴대폰: 잘리는 칸은 한 줄 전체, 누름칸 키우기 */
+@media screen and (max-width:760px){
+  .form-grid>.fld.fit-w{grid-column:1/-1}
+  input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:0 0 auto}
+  .modal-h .x{min-width:44px;min-height:44px;margin:-8px -10px -8px 0;font-size:26px}
+  .tbl.ac-t .mini{min-height:34px;padding:0 10px}
+}
+.fit-note{display:block;font-size:12.5px;color:var(--muted,#6b7280);line-height:1.4;margin-top:4px}
+@media print{.fit-note{display:none}}
+@media screen and (min-width:761px){
+  .form-grid>.fld.fit-w{grid-column:span 2}
+  .it-t td.it-cat input{min-width:120px}
 }
 
 </style>
@@ -14857,6 +14872,38 @@ const Vocab = {
     if (_t) document.title = this.conv(document.title);
   },
 };
+
+/* 입력 칸(.form-grid 안)의 글이 칸보다 길면 그 칸을 넓힘 (휴대폰: 한 줄 전체, PC: 두 칸 폭) (이름·이메일·긴 선택지가 잘리지 않게) */
+const FitFld = (() => {
+  let raf = 0, cv = null;
+  const run = () => {
+    raf = 0;
+    cv = cv || document.createElement('canvas').getContext('2d');
+    // 한 줄 전체로도 모자라는 긴 선택지는 고른 글 전체를 칸 아래에 작게 보여 줌
+    for (const f of document.querySelectorAll('.form-grid > .fld')) {
+      const c = f.querySelector(':scope > select'); if (!c || !c.offsetWidth) continue;
+      const txt = c.options[c.selectedIndex]?.text || '';
+      const cs = getComputedStyle(c); cv.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const over = (f.classList.contains('span2') || f.classList.contains('fit-w')) && cv.measureText(txt).width > c.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 18;
+      let n = f.querySelector(':scope > .fit-note');
+      if (over) { if (!n) { n = document.createElement('small'); n.className = 'fit-note'; c.after(n); } if (n.textContent !== txt) n.textContent = txt; }
+      else if (n) n.remove();
+    }
+    for (const f of document.querySelectorAll('.form-grid > .fld:not(.span2):not(.fit-w)')) {
+      const c = f.querySelector('select, input:not([type=checkbox]):not([type=radio]):not([type=date]):not([type=file]):not([type=color]):not([type=hidden])');
+      if (!c || !c.offsetWidth) continue;
+      const txt = c.tagName === 'SELECT' ? (c.options[c.selectedIndex]?.text || '') : (c.value || c.placeholder || '');
+      if (!txt) continue;
+      const cs = getComputedStyle(c); cv.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const room = c.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (c.tagName === 'SELECT' ? 18 : 0);
+      if (cv.measureText(txt).width > room) f.classList.add('fit-w');
+    }
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(() => { run(); run(); }); };
+  if (typeof MutationObserver !== 'undefined' && document.body) new MutationObserver(go).observe(document.body, { childList: true, subtree: true });
+  addEventListener('change', go, true); addEventListener('resize', go);
+  return { run };
+})();
 
 </script>
 <script>
