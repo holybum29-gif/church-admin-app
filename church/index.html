@@ -710,6 +710,44 @@ body.demo #saveInd{display:none}
 }
 @media screen and (max-width:760px){#lTbl:has(td.empty) tfoot{display:none}}
 
+/* 예산 편성 · 결산 · 월별 집행: 휴대폰 */
+.pbar{display:none}
+.bg-bar{display:none}
+@media screen and (max-width:760px){
+  .bg-t{min-width:0!important;width:100%}
+  .bg-t thead{display:none}
+  .bg-t tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .bg-t tbody td{border:0;padding:0;text-align:left}
+  .bg-t td.bg-cat{grid-column:1/-1;font-size:12px;color:var(--muted,#6b7280)}
+  .bg-t td.bg-cat:empty{display:none}
+  .bg-t td.bg-nm{grid-column:1/-1;font-weight:700;font-size:15.5px;margin-bottom:2px}
+  .bg-t td.bg-pv{font-size:12.5px}
+  .bg-t td.bg-pv::before{content:attr(data-l) ' ';color:#94a3b8}
+  .bg-t td.bg-in{grid-column:1/-1;margin-top:6px}
+  .bg-t td.bg-in input{width:100%!important;font-size:18px!important;padding:10px 12px!important;text-align:right;font-weight:700}
+  .bg-bar{display:flex!important;position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:30;align-items:center;gap:8px;margin:12px -4px 0;padding:8px 10px;background:#fff;border:1px solid var(--line2);border-radius:12px;box-shadow:0 -2px 12px rgba(15,23,42,.12)}
+  .bg-bar #bBar{flex:1;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12.5px;color:#475569}
+  .bg-bar #bBar b{color:var(--ink,#111827)}
+  .bg-bar .btn{min-height:44px;padding:0 16px}
+  .bg-dirty .bg-bar{border-color:#f59e0b;background:#fffbeb}
+  .pbar{display:block;position:relative;height:6px;border-radius:3px;background:#e5e7eb;margin-top:4px;overflow:visible}
+  .pbar>i{display:block;height:100%;border-radius:3px;background:#16a34a}
+  .pbar.nr>i{background:#d97706}
+  .pbar.ov>i{background:#dc2626}
+  .pbar>em{position:absolute;top:-3px;width:2px;height:12px;background:#1e293b;border-radius:1px}
+  .tbl.tc td .pbar{width:100%}
+  .card.m-only.bm-m{display:block!important}
+  .bm-m h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .bm-mi{padding:10px 2px;border-top:1px solid var(--line);cursor:pointer}
+  .bm-mh{display:flex;align-items:baseline;gap:6px}
+  .bm-mh b{font-size:15px}.bm-mh small{color:var(--muted,#6b7280)}
+  .bm-mr{margin-left:auto;font-weight:700}
+  .bm-md{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#475569;margin-top:4px;flex-wrap:wrap}
+  .bm-wide{display:none}
+  .bm-show .card.bm-wide{display:block}
+}
+@media print{.pbar,.bg-bar,.bm-m{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -3525,6 +3563,9 @@ window.APP_EDITION = 'church';
 "{0} 기록을 남겼습니다. 내용·반응은 기록을 눌러 적어 주세요.":"Logged: {0}. Tap the entry to add notes and response.",
 "자주 쓰는 항목":"Frequent items",
 "지난번처럼":"Same as last time",
+"월별 표 보기":"Show monthly table",
+"월별 표 접기":"Hide monthly table",
+"항목별 집행":"Spending by item",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6443,7 +6484,7 @@ window.APP_EDITION = 'church';
 "자료를 보고 있습니다. 이 해의 헌금·지출을 넣으려면 수입·지출 기록 화면에서 연도를 이 해로 고르세요.":"正在查看该年度资料。要录入该年度的收入·支出，请在收入·支出记录画面的年度中选择该年。",
 "수입 건수":"收入笔数",
 "연말 잔액":"年末余额",
-"항목별 수입":"分项收入",
+"항목별 수입":"按项目收入",
 "이 해의 수입 자료가 없습니다.":"该年度没有收入资料。",
 "이 해의 마지막 입력 내역":"该年度最后录入记录",
 "기간 직접":"自定义期间",
@@ -6690,6 +6731,9 @@ window.APP_EDITION = 'church';
 "{0} 기록을 남겼습니다. 내용·반응은 기록을 눌러 적어 주세요.":"已记录：{0}。请点击记录填写内容与反应。",
 "자주 쓰는 항목":"常用项目",
 "지난번처럼":"同上次",
+"월별 표 보기":"查看月度表",
+"월별 표 접기":"收起月度表",
+"항목별 집행":"按项目支出",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9855,6 +9899,9 @@ window.APP_EDITION = 'church';
 "{0} 기록을 남겼습니다. 내용·반응은 기록을 눌러 적어 주세요.":"{0}を記録しました。内容・反応は記録を押して入力してください。",
 "자주 쓰는 항목":"よく使う項目",
 "지난번처럼":"前回と同じ",
+"월별 표 보기":"月別表を表示",
+"월별 표 접기":"月別表を閉じる",
+"항목별 집행":"項目別執行",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -13020,6 +13067,9 @@ window.APP_EDITION = 'church';
 "{0} 기록을 남겼습니다. 내용·반응은 기록을 눌러 적어 주세요.":"Registrado: {0}. Toque el registro para añadir notas.",
 "자주 쓰는 항목":"Partidas frecuentes",
 "지난번처럼":"Igual que la última vez",
+"월별 표 보기":"Ver tabla mensual",
+"월별 표 접기":"Ocultar tabla mensual",
+"항목별 집행":"Gasto por partida",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -16050,8 +16100,8 @@ Views.budget = main => {
   const b = s.budgets[st.y] || {};
   const prev = s.budgets[st.y - 1] || {};
   const [pf, pt] = FY.range(st.y - 1), prevActual = (k, id) => Fin.sum((k === 'i' ? s.incomes : s.expenses).filter(r => r.itemId === id && inRange(r.date, pf, pt)));
-  const row = (k, it) => `<tr><td>${esc(it.cat || '')}</td><td>${esc(it.name)}</td><td class="num muted">${won(prev[k + ':' + it.id] || 0)}</td><td class="num muted">${won(prevActual(k, it.id))}</td>
-    <td class="num"><input class="money" data-k="${k}:${it.id}" value="${b[k + ':' + it.id] ? won(b[k + ':' + it.id]) : ''}" style="width:150px;padding:5px 8px;border:1px solid var(--line2);border-radius:6px"></td></tr>`;
+  const row = (k, it) => `<tr><td class="bg-cat">${esc(it.cat || '')}</td><td class="bg-nm">${esc(it.name)}</td><td class="num muted bg-pv" data-l="${esc(I18N.t('전년 예산'))}">${won(prev[k + ':' + it.id] || 0)}</td><td class="num muted bg-pv" data-l="${esc(I18N.t('전년 결산'))}">${won(prevActual(k, it.id))}</td>
+    <td class="num bg-in"><input class="money" inputmode="numeric" data-k="${k}:${it.id}" value="${b[k + ':' + it.id] ? won(b[k + ':' + it.id]) : ''}" aria-label="${esc(it.name)}" placeholder="0" style="width:150px;padding:5px 8px;border:1px solid var(--line2);border-radius:6px"></td></tr>`;
   const head = '<thead><tr><th>관</th><th>항목</th><th class="num">전년 예산</th><th class="num">전년 결산</th><th class="num">' + FY.label(st.y) + ' 예산</th></tr></thead>';
   el.innerHTML = finHead('예산 편성', '연도별 항목 예산과 전년도 이월금을 입력합니다. 입력 후 [저장]을 누르세요.', `<button class="btn fin" id="bSave">💾 저장</button>`) + `
     <div class="toolbar"><label>회계연도 <select id="bY">${FY.opts(st.y)}</select></label>
@@ -16059,24 +16109,29 @@ Views.budget = main => {
       <button class="btn sm" id="bCopy">전년 예산 복사</button><button class="btn sm" id="bCopyA">전년 결산액으로 채우기</button>
       <span class="grow"></span><button class="btn" id="bP">🖨 인쇄</button></div>
     <div class="chips" id="bSum"></div>
-    <div class="grid2"><div class="card tbl-wrap"><h3 style="padding:12px 12px 0">수입 예산</h3><table class="tbl">${head}<tbody>${s.incomeItems.map(i => row('i', i)).join('')}</tbody></table></div>
-    <div class="card tbl-wrap"><h3 style="padding:12px 12px 0">지출 예산</h3><table class="tbl">${head}<tbody>${s.expenseItems.map(i => row('e', i)).join('')}</tbody></table></div></div>
-    ${BCtl.card()}`;
+    <div class="grid2"><div class="card tbl-wrap"><h3 style="padding:12px 12px 0">수입 예산</h3><table class="tbl bg-t">${head}<tbody>${s.incomeItems.map(i => row('i', i)).join('')}</tbody></table></div>
+    <div class="card tbl-wrap"><h3 style="padding:12px 12px 0">지출 예산</h3><table class="tbl bg-t">${head}<tbody>${s.expenseItems.map(i => row('e', i)).join('')}</tbody></table></div></div>
+    ${BCtl.card()}
+    <div class="m-only bg-bar"><span id="bBar"></span><button type="button" class="btn fin" id="bSave2">💾 <span>저장</span></button></div>`;
   bindMoney(el); BCtl.bindCard(el);
+  let dirty = false;
   const sum = () => {
     let i = 0, e = 0;
     $$('[data-k]', el).forEach(x => { if (x.dataset.k[0] === 'i') i += num(x.value); else e += num(x.value); });
     const c = num($('#bCarry').value);
+    const bb = $('#bBar'); if (bb) bb.innerHTML = `<span><span>수입</span> <b>${won(i)}</b></span><span><span>지출</span> <b>${won(e)}</b></span><span class="${c + i - e < 0 ? 'neg' : ''}"><span>차</span> <b>${won(c + i - e)}</b></span>`;
     $('#bSum').innerHTML = `<span class="chip">이월금<b>${won(c)}</b></span><span class="chip">수입 예산<b>${won(i)}</b></span><span class="chip">지출 예산<b>${won(e)}</b></span><span class="chip total">수지 차(이월 포함)<b>${won(c + i - e)}원</b></span>`;
   };
-  el.addEventListener('input', sum);
+  el.addEventListener('input', e => { sum(); if (e.target.matches('[data-k],#bCarry')) { dirty = true; el.classList.add('bg-dirty'); } });
   sum();
   $('#bY').onchange = e => { st.y = Number(e.target.value); Views.budget(main); };
   $('#bSave').onclick = () => {
     const nb = {}; $$('[data-k]', el).forEach(x => { if (num(x.value)) nb[x.dataset.k] = num(x.value); });
     s.budgets[st.y] = nb; s.carry[st.y] = num($('#bCarry').value);
     Store.save(); toast(`${FY.label(st.y)} 예산이 저장되었습니다.`);
+    dirty = false; el.classList.remove('bg-dirty');
   };
+  $('#bSave2').onclick = () => $('#bSave').click();
   $('#bCopy').onclick = () => { $$('[data-k]', el).forEach(x => { const v = prev[x.dataset.k]; x.value = v ? won(v) : ''; }); sum(); };
   $('#bCopyA').onclick = () => { $$('[data-k]', el).forEach(x => { const [k, id] = x.dataset.k.split(':'); const v = prevActual(k, id); x.value = v ? won(v) : ''; }); sum(); };
   $('#bP').onclick = () => {
@@ -16114,8 +16169,8 @@ Views.settle = el => {
   const carry = Number(s.carry[st.y]) || 0;
   const open = st.m1 === 1 ? carry : Fin.opening(from);
   const ic = !isCorp() && s.incomeItems.some(i => i.cat);
-  const iCols = [...(ic ? [C('항', 'cat')] : []), C('항목', 'name'), CM('예산', r => r.bg), ...(MM ? [CM(curLabel, r => r.m)] : []), ...(WK ? [CM(`${FY.mn(st.m2 - 1)}월 누계`, r => r.mm)] : []), CM(MM ? '누계' : '결산', r => r.a), CM('증감', r => r.d), C(MM ? '누계 달성률' : '달성률', 'p', 'num')];
-  const eCols = [C('관', 'cat'), C('항목', 'name'), CM('예산', r => r.bg), ...(MM ? [CM(curLabel, r => r.m)] : []), ...(WK ? [CM(`${FY.mn(st.m2 - 1)}월 누계`, r => r.mm)] : []), CM(MM ? '누계' : '집행', r => r.a), CM('잔액', r => r.d), C(MM ? '누계 집행률' : '집행률', 'p', 'num', r => (r.a > r.bg && (r.bg || r.a) ? `<b style="color:#b42318">${r.p || '예산 없음'} ▲</b>` : r.bg && r.a / r.bg * 100 >= BCtl.cfg().pct ? `<b style="color:#b45309">${r.p}</b>` : esc(r.p)))];
+  const iCols = [...(ic ? [C('항', 'cat')] : []), C('항목', 'name'), CM('예산', r => r.bg), ...(MM ? [CM(curLabel, r => r.m)] : []), ...(WK ? [CM(`${FY.mn(st.m2 - 1)}월 누계`, r => r.mm)] : []), CM(MM ? '누계' : '결산', r => r.a), CM('증감', r => r.d), C(MM ? '누계 달성률' : '달성률', 'p', 'num', r => `${esc(r.p)}${r.bg ? `<span class="pbar"><i style="width:${Math.min(100, r.a / r.bg * 100)}%"></i></span>` : ''}`)];
+  const eCols = [C('관', 'cat'), C('항목', 'name'), CM('예산', r => r.bg), ...(MM ? [CM(curLabel, r => r.m)] : []), ...(WK ? [CM(`${FY.mn(st.m2 - 1)}월 누계`, r => r.mm)] : []), CM(MM ? '누계' : '집행', r => r.a), CM('잔액', r => r.d), C(MM ? '누계 집행률' : '집행률', 'p', 'num', r => (r.a > r.bg && (r.bg || r.a) ? `<b style="color:#b42318">${r.p || '예산 없음'} ▲</b>` : r.bg && r.a / r.bg * 100 >= BCtl.cfg().pct ? `<b style="color:#b45309">${r.p}</b>` : esc(r.p)) + (r.bg ? `<span class="pbar ${r.a > r.bg ? 'ov' : r.a / r.bg * 100 >= BCtl.cfg().pct ? 'nr' : ''}"><i style="width:${Math.min(100, r.a / r.bg * 100)}%"></i></span>` : ''))];
   const tables = [
     { title: '수입', cols: iCols, rows: iShow, foot: ['합계', ...(ic ? [''] : []), ib, ...(MM ? [iRows.reduce((x, r) => x + r.m, 0)] : []), ...(WK ? [iRows.reduce((x, r) => x + r.mm, 0)] : []), ia, id, ib ? pct(ia, ib) + '%' : ''] },
     { title: '지출', cols: eCols, rows: eShow, foot: ['합계', '', eb, ...(MM ? [eRows.reduce((x, r) => x + r.m, 0)] : []), ...(WK ? [eRows.reduce((x, r) => x + r.mm, 0)] : []), ea, ed, eb ? pct(ea, eb) + '%' : ''] },
@@ -16849,7 +16904,13 @@ Views.bmonth = el => {
       <div class="stat fin"><div class="k">${FY.mn(upto - 1)}월까지 ${E ? '집행' : '수입'}</div><div class="v">${won(ca)}<small>원</small></div><div class="d">계획 대비 <b class="${E && ca > cp ? 'bm-ov' : ''}">${cp ? pct(ca, cp) + '%' : '-'}</b> · 차이 ${won(cp - ca)}원</div></div>
       <div class="stat"><div class="k">연 ${E ? '집행률' : '달성률'}</div><div class="v">${tb ? pct(ta, tb) : 0}<small>%</small></div><div class="d">${E ? '남은 예산' : '남은 목표'} ${won(tb - ta)}원</div></div></div>
     <div class="card"><h3>${FY.label(st.y)} 월별 ${E ? '집행' : '수입'}과 계획 <span class="sub">${st.cat ? esc(st.cat) + ' · ' : ''}막대는 실제 금액, 선은 월 계획${upto < 12 ? ` · ${FY.mn(upto)}월 이후는 흐리게` : ''}</span></h3>${BM.chart(P, A, upto, { kind: st.kind })}</div>
-    <div class="card tbl-wrap tbl-scroll"><table class="tbl bm-tbl"><thead>${head}</thead><tbody>${rows.map(line).join('') || `<tr><td class="empty" colspan="${E ? 20 : 19}">표시할 항목이 없습니다.</td></tr>`}</tbody><tfoot>${foot}</tfoot></table></div>
+    <div class="card m-only bm-m"><h3>${E ? '항목별 집행' : '항목별 수입'} <span class="sub">${FY.mn(upto - 1)}월까지</span><button type="button" class="btn sm bm-full" style="margin-left:auto">📊 <span>월별 표 보기</span></button></h3>${rows.map(r => {
+      const c1 = cum(r.plan, upto), c2 = cum(r.act, upto), bad = E && c2 > c1 && (c1 || c2), yr = r.bud ? r.tot / r.bud * 100 : 0;
+      return `<div class="bm-mi" data-id="${r.it.id}" role="button" tabindex="0"><div class="bm-mh"><b>${esc(r.it.name)}</b>${E ? `<small>${esc(r.it.cat || '')}</small>` : ''}<span class="bm-mr ${bad || (E && r.tot > r.bud) ? 'bm-ov' : ''}">${r.bud ? pct(r.tot, r.bud) + '%' : ''}</span></div>
+        <span class="pbar ${E && r.tot > r.bud ? 'ov' : bad ? 'nr' : ''}"><i style="width:${Math.min(100, yr)}%"></i>${r.bud && c1 ? `<em style="left:${Math.min(100, c1 / r.bud * 100)}%"></em>` : ''}</span>
+        <div class="bm-md"><span>${E ? '집행' : '수입'} <b>${won(r.tot)}</b> / ${won(r.bud)}</span><span class="${bad ? 'bm-ov' : ''}">${FY.mn(upto - 1)}월까지 계획 ${c1 ? pct(c2, c1) + '%' : '-'}${bad ? ' ▲' : ''}</span></div></div>`;
+    }).join('') || '<p class="empty-s">표시할 항목이 없습니다.</p>'}</div>
+    <div class="card tbl-wrap tbl-scroll bm-wide"><table class="tbl bm-tbl"><thead>${head}</thead><tbody>${rows.map(line).join('') || `<tr><td class="empty" colspan="${E ? 20 : 19}">표시할 항목이 없습니다.</td></tr>`}</tbody><tfoot>${foot}</tfoot></table></div>
     <p class="hint">${E ? '▲ 빨간색: 그 달(또는 누계) 계획보다 많이 집행 · 주황: 계획의 90% 이상' : '✓ 초록색: 그 달 계획 달성'}. 월 계획은 연 예산을 배분한 참고 기준이며, 연 예산 자체는 [예산] 화면에서 바꿉니다.${Appr.on() && Appr.cfg().only ? ' 결재 설정에 따라 최종 승인된 기록만 집계합니다.' : ''}</p>`;
   BM.bindChart(el, P, A, st.kind);
   const re = () => Views.bmonth(el);
@@ -16860,6 +16921,8 @@ Views.bmonth = el => {
   if ($('#bmU', el)) $('#bmU', el).onchange = e => { st.upto = Number(e.target.value); re(); };
   $('#bmV', el).onchange = e => { st.view = e.target.value; re(); };
   $('#bmH', el).onchange = e => { st.hz = e.target.checked; re(); };
+  const fb = $('.bm-full', el); if (fb) fb.onclick = () => { const o = el.classList.toggle('bm-show'); fb.querySelector('span').textContent = I18N.t(o ? '월별 표 접기' : '월별 표 보기'); };
+  $$('.bm-mi', el).forEach(d => { const go = () => { const tr = $(`tr.bm-row[data-id="${d.dataset.id}"]`, el); if (tr) tr.querySelector('td').click(); }; d.onclick = go; d.onkeydown = e => { if (e.key === 'Enter') go(); }; });
   $('tbody', el).addEventListener('click', e => {
     const tr = e.target.closest('tr.bm-row'); if (!tr) return;
     const r = rows.find(x => x.it.id === tr.dataset.id); if (!r) return;
