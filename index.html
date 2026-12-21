@@ -666,6 +666,21 @@ body.demo #saveInd{display:none}
   .tbl.tc td.ev-w[data-e]{display:none}
 }
 
+/* 탭: 휴대폰에서 한 줄로 밀어 보기 */
+@media screen and (max-width:760px){
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;white-space:nowrap;min-height:42px}
+  .a-date{display:flex;align-items:center;gap:6px;flex:1 1 100%}
+  .a-date label{flex:1;display:flex;align-items:center;gap:6px}
+  .a-date label input{flex:1}
+  .a-step{min-width:44px;min-height:42px}
+  .tbl.tc td.a-vis{grid-column:1/-1}
+  .tbl.tc td.a-vis::before{content:none}
+  .tbl.tc td.a-vis .btn{width:100%;min-height:42px;justify-content:center}
+}
+.a-date{display:inline-flex;align-items:center;gap:4px}
+
 </style>
 </head>
 <body>
@@ -2187,7 +2202,7 @@ window.CLOUD_CONFIG = {
 "출석부_{0}":"Attendance_{0}",
 "연속 결석":"Consecutive absences",
 "{0}주 이상":"{0}+ weeks",
-"{0}주":"{0} wks",
+"{0}주":"{0} weeks",
 "마지막 출석":"Last attended",
 "기록 없음":"No record",
 "출석 기록이 3주 이상 쌓이면 표시됩니다.":"Shown once 3+ weeks of attendance are recorded.",
@@ -3485,6 +3500,13 @@ window.CLOUD_CONFIG = {
 "진행중":"In progress",
 "남음":"Left",
 "초과":"Over",
+"지난주":"Last week",
+"다음 주":"Next week",
+"예정됨":"Scheduled",
+"심방 예정":"Plan visit",
+"🏠 심방 예정":"🏠 Plan visit",
+"장기 결석 ({0})":"Long absence ({0})",
+"심방 관리에 예정으로 넣었습니다. 날짜는 심방 관리에서 고쳐 주세요.":"Added to Visits as scheduled. Adjust the date in Visits.",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6635,6 +6657,13 @@ window.CLOUD_CONFIG = {
 "진행중":"进行中",
 "남음":"剩余",
 "초과":"超出",
+"지난주":"上周",
+"다음 주":"下周",
+"예정됨":"已安排",
+"심방 예정":"安排探访",
+"🏠 심방 예정":"🏠 安排探访",
+"장기 결석 ({0})":"长期缺席（{0}）",
+"심방 관리에 예정으로 넣었습니다. 날짜는 심방 관리에서 고쳐 주세요.":"已作为“预定”加入探访管理。请在探访管理中修改日期。",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9785,6 +9814,13 @@ window.CLOUD_CONFIG = {
 "진행중":"進行中",
 "남음":"残り",
 "초과":"超過",
+"지난주":"先週",
+"다음 주":"来週",
+"예정됨":"予定済み",
+"심방 예정":"訪問予定",
+"🏠 심방 예정":"🏠 訪問予定",
+"장기 결석 ({0})":"長期欠席（{0}）",
+"심방 관리에 예정으로 넣었습니다. 날짜는 심방 관리에서 고쳐 주세요.":"訪問管理に予定として追加しました。日付は訪問管理で修正してください。",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -11637,7 +11673,7 @@ window.CLOUD_CONFIG = {
 "출석부_{0}":"Asistencia_{0}",
 "연속 결석":"Ausencias consecutivas",
 "{0}주 이상":"{0}+ semanas",
-"{0}주":"{0} sem.",
+"{0}주":"{0} semanas",
 "마지막 출석":"Última asistencia",
 "기록 없음":"Sin registro",
 "출석 기록이 3주 이상 쌓이면 표시됩니다.":"Se muestra cuando hay 3+ semanas de registros.",
@@ -12935,6 +12971,13 @@ window.CLOUD_CONFIG = {
 "진행중":"En curso",
 "남음":"Restante",
 "초과":"Excedido",
+"지난주":"Semana anterior",
+"다음 주":"Semana siguiente",
+"예정됨":"Programado",
+"심방 예정":"Programar visita",
+"🏠 심방 예정":"🏠 Programar visita",
+"장기 결석 ({0})":"Ausencia prolongada ({0})",
+"심방 관리에 예정으로 넣었습니다. 날짜는 심방 관리에서 고쳐 주세요.":"Se agregó a Visitas como programada. Ajuste la fecha en Visitas.",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -15361,6 +15404,7 @@ const worshipLog = crudView({
   },
 });
 const WS_ABS_COLS = () => [C('이름', 'name'), C('직분', 'title'), C(S().terms.cell, 'cell'), C('휴대폰', 'mobile')];
+const visitPlanned = id => S().visits.some(v => v.memberId === id && v.state === '예정');
 Views.attendance = el => {
   const st = Views.attendance.st ||= { tab: 'check', date: lastSunday(), service: SERVICES[0], group: '', q: '', ym: today().slice(0, 7) };
   el.innerHTML = `<div class="page-head"><div><h2>출석 관리</h2><p class="muted">예배별로 출석을 체크하고, 월별 출석 현황과 장기 결석자를 확인합니다.</p></div></div>
@@ -15391,7 +15435,7 @@ Views.attendance = el => {
     return r;
   };
   if (st.tab === 'check') {
-    body.innerHTML = `<div class="toolbar"><label>날짜 <input type="date" id="aD" value="${st.date}"></label><select id="aS">${SERVICES.map(s => opt(s, s, st.service)).join('')}</select><select id="aG">${groupOpts()}</select>
+    body.innerHTML = `<div class="toolbar"><span class="a-date"><button type="button" class="btn sm a-step" data-step="-7" title="${esc(I18N.t('지난주'))}" aria-label="${esc(I18N.t('지난주'))}">◀</button><label>날짜 <input type="date" id="aD" value="${st.date}"></label><button type="button" class="btn sm a-step" data-step="7" title="${esc(I18N.t('다음 주'))}" aria-label="${esc(I18N.t('다음 주'))}">▶</button></span><select id="aS">${SERVICES.map(s => opt(s, s, st.service)).join('')}</select><select id="aG">${groupOpts()}</select>
       <input type="search" id="aQ" class="ec-big" placeholder="이름 입력 → Enter: 출석" title="${esc(I18N.t('이름을 입력하고 Enter를 누르면 출석으로 표시합니다. 교적에 없는 이름이면 소리로 알려 줍니다.'))}" value="${esc(st.q)}"><span class="grow"></span>
       <label>교인 외 출석 <input type="number" id="aX" min="0" style="width:80px"></label>
       <button class="btn sm" id="aAll">전체 출석</button><button class="btn sm" id="aNone">전체 해제</button></div>
@@ -15412,6 +15456,7 @@ Views.attendance = el => {
       attSave(r, e.target.checked ? [id] : [], e.target.checked ? [] : [id]); draw();
     });
     $('#aD').onchange = e => { st.date = e.target.value; draw(); };
+    $$('.a-step', body).forEach(b => b.onclick = () => { const d = new Date(st.date + 'T00:00:00'); d.setDate(d.getDate() + Number(b.dataset.step)); const v = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; const i = $('#aD'); i.value = v; i.dispatchEvent(new Event('change')); });
     $('#aS').onchange = e => { st.service = e.target.value; draw(); };
     $('#aG').onchange = e => { st.group = e.target.value; draw(); };
     $('#aQ').oninput = e => { st.q = e.target.value; draw(); };
@@ -15449,10 +15494,16 @@ Views.attendance = el => {
       const last = recs.find(a => a.present.includes(m.id));
       return Object.assign({}, m, { absent: n, last: last ? last.date : '' });
     }).filter(m => m.absent >= 3 && recs.length >= 3).sort((a, b) => b.absent - a.absent);
-    const cols = [C('이름', 'name'), C('직분', 'title'), C(t.cell, 'cell'), C('연속 결석', r => r.absent >= recs.length ? `${r.absent}주 이상` : `${r.absent}주`, 'c'), C('마지막 출석', r => fmtD(r.last) || '기록 없음'), C('휴대폰', 'mobile')];
+    const cols = [C('이름', 'name'), C('직분', 'title'), C(t.cell, 'cell'), C('연속 결석', r => r.absent >= recs.length ? `${r.absent}주 이상` : `${r.absent}주`, 'c'), C('마지막 출석', r => fmtD(r.last) || '기록 없음'), C('휴대폰', 'mobile'), Object.assign(C('심방', r => (visitPlanned(r.id) ? '예정됨' : ''), 'c a-vis', r => (visitPlanned(r.id) ? `<span class="badge b-amber">${esc(I18N.t('예정됨'))}</span>` : `<button type="button" class="btn sm" data-av="${esc(r.id)}">🏠 ${esc(I18N.t('심방 예정'))}</button>`)), { noPrint: true })];
     body.innerHTML = `<div class="toolbar"><span class="muted">'${SERVICES[0]}' 출석 기록 기준으로 최근 3주 이상 연속 결석한 교인입니다. 심방·연락 대상으로 살펴 주세요.</span><span class="grow"></span><button class="btn" id="aP">🖨 인쇄</button></div>
       <div class="card tbl-wrap">${tableHtml(cols, rows, { rowNo: true, empty: recs.length < 3 ? '출석 기록이 3주 이상 쌓이면 표시됩니다.' : '장기 결석자가 없습니다. 감사합니다!' })}</div>`;
-    $('#aP').onclick = () => printTables('장기 결석자 명단', [{ cols, rows }]);
+    $('#aP').onclick = () => printTables('장기 결석자 명단', [{ cols: cols.filter(c => !c.noPrint), rows }]);
+    $$('[data-av]', body).forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation();
+      const m = Members.byId(b.dataset.av), r = rows.find(x => x.id === b.dataset.av); if (!m) return;
+      S().visits.push({ id: uid(), date: today(), state: '예정', memberId: m.id, name: m.name, type: '', visitor: S().church.pastor || '', content: I18N.t('장기 결석 ({0})').replace('{0}', r && r.absent >= recs.length ? I18N.t('{0}주 이상').replace('{0}', r.absent) : I18N.t('{0}주').replace('{0}', r ? r.absent : '')) });
+      Store.save(); toast(I18N.t('심방 관리에 예정으로 넣었습니다. 날짜는 심방 관리에서 고쳐 주세요.')); Views.attendance(el);
+    }));
     bindTable(body, { select: id => { location.hash = '#/members?id=' + id; } });
   }
 };
@@ -19639,6 +19690,9 @@ const MobForm = {
     const h = $(`.form-sec[data-sec="${g}"]`, grid); if (h) h.classList.add('open');
   },
   initTel() {
+    // 휴대폰: 탭 줄이 옆으로 밀리므로, 고른 탭이 화면 안에 보이도록 맞춥니다
+    let tq = 0;
+    new MutationObserver(() => { if (tq || !MobForm.phone()) return; tq = requestAnimationFrame(() => { tq = 0; $$('.tabs').forEach(t => { const b = t.querySelector('button.on'); if (b && t.scrollWidth > t.clientWidth && !t._mfSeen) { t._mfSeen = 1; t.scrollLeft = Math.max(0, b.offsetLeft - t.offsetLeft - 24); } }); }); }).observe(document.body, { childList: true, subtree: true });
     document.addEventListener('click', e => {
       if (!MobForm.phone()) return;
       const td = e.target.closest('.tbl.tc td[data-l]'); if (!td || e.target.closest('a,button,input,select')) return;
