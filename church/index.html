@@ -694,6 +694,22 @@ body.demo #saveInd{display:none}
   .pr-quick .btn{min-height:44px;justify-content:center;font-size:14.5px}
 }
 
+/* 지출 입력: 자주 쓰는 항목, 지난번처럼, 아래 합계표 */
+@media screen and (max-width:760px){
+  .entry-form>.l-items{order:2;grid-column:1/-1;display:flex!important;flex-wrap:wrap;gap:6px;margin:-2px 0 2px}
+  .entry-form>.l-items .chip{min-height:36px;cursor:pointer;font-size:14px}
+  .entry-form>.l-items .chip.on{background:var(--pri,#1f5fbf);border-color:var(--pri,#1f5fbf);color:#fff}
+  .entry-form>.l-prev{order:3;grid-column:1/-1;justify-content:flex-start;text-align:left;min-height:40px;background:#eef4fb;border-color:#c7daf3;color:#1e40af;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important}
+  .entry-form>.l-prev[hidden]{display:none!important}
+  .fin-strip{padding:6px 4px}
+  .fin-strip .fs-t{min-width:0!important;width:100%;table-layout:fixed;font-size:13px}
+  .fin-strip .fs-t th,.fin-strip .fs-t td{padding:6px 4px;white-space:normal;word-break:keep-all}
+  .fin-strip .fs-t th:first-child,.fin-strip .fs-t td:first-child{width:28%}
+  .fin-strip .fs-t td.num{font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+  #lSum:has(td.empty){display:none}
+}
+@media screen and (max-width:760px){#lTbl:has(td.empty) tfoot{display:none}}
+
 </style>
 </head>
 <body>
@@ -3507,6 +3523,8 @@ window.APP_EDITION = 'church';
 "등록 전 (기도·접촉 중)":"Not yet registered (praying·in contact)",
 "오늘 접촉 기록":"Log today's contact",
 "{0} 기록을 남겼습니다. 내용·반응은 기록을 눌러 적어 주세요.":"Logged: {0}. Tap the entry to add notes and response.",
+"자주 쓰는 항목":"Frequent items",
+"지난번처럼":"Same as last time",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6670,6 +6688,8 @@ window.APP_EDITION = 'church';
 "등록 전 (기도·접촉 중)":"尚未登记（代祷·接触中）",
 "오늘 접촉 기록":"记录今天的联系",
 "{0} 기록을 남겼습니다. 내용·반응은 기록을 눌러 적어 주세요.":"已记录：{0}。请点击记录填写内容与反应。",
+"자주 쓰는 항목":"常用项目",
+"지난번처럼":"同上次",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9833,6 +9853,8 @@ window.APP_EDITION = 'church';
 "등록 전 (기도·접촉 중)":"未登録（祈り・接触中）",
 "오늘 접촉 기록":"今日の接触を記録",
 "{0} 기록을 남겼습니다. 내용·반응은 기록을 눌러 적어 주세요.":"{0}を記録しました。内容・反応は記録を押して入力してください。",
+"자주 쓰는 항목":"よく使う項目",
+"지난번처럼":"前回と同じ",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12996,6 +13018,8 @@ window.APP_EDITION = 'church';
 "등록 전 (기도·접촉 중)":"Sin registrar (oración·en contacto)",
 "오늘 접촉 기록":"Registrar contacto de hoy",
 "{0} 기록을 남겼습니다. 내용·반응은 기록을 눌러 적어 주세요.":"Registrado: {0}. Toque el registro para añadir notas.",
+"자주 쓰는 항목":"Partidas frecuentes",
+"지난번처럼":"Igual que la última vez",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -15691,8 +15715,9 @@ function ledgerView(kind) {
       ${Appr.bar(apK)}<div class="card"><form class="entry-form" id="lf" autocomplete="off">
         <label>날짜<input type="date" name="date" value="${st.date}" required></label>
         <label>항목<select name="itemId">${isIn ? Fin.inOptions(st.item) : Fin.outOptions(st.item)}</select></label>
+        ${isIn ? '' : (() => { const top = expTopItems(); return top.length > 1 ? `<div class="m-only l-items" role="group" aria-label="${esc(I18N.t('자주 쓰는 항목'))}">${top.map(it => `<button type="button" class="chip" data-li="${esc(it.id)}">${esc(it.name)}</button>`).join('')}</div>` : ''; })()}
         ${isIn ? `<label>헌금자<input name="donor" list="dl-members" placeholder="이름 (비우면 무명)" enterkeyhint="next"></label>`
-        : `<label>지급처<input name="payee" list="dl_payees" enterkeyhint="next"><datalist id="dl_payees">${payees.map(p => `<option value="${esc(p)}">`).join('')}</datalist></label>`}
+        : `<label>지급처<input name="payee" list="dl_payees" enterkeyhint="next"><datalist id="dl_payees">${payees.map(p => `<option value="${esc(p)}">`).join('')}</datalist></label><button type="button" class="m-only btn sm l-prev" hidden></button>`}
         <label>금액<input name="amount" class="money" inputmode="numeric" placeholder="0" enterkeyhint="done"></label>
         <label>방법<select name="method">${METHODS.map(m => opt(m, m, st.method)).join('')}</select></label>
         <label>${isIn ? '비고' : '적요'}<input name="memo"></label>
@@ -15719,6 +15744,31 @@ function ledgerView(kind) {
     const form = $('#lf', el);
     bindMoney(form);
     // 휴대폰: 금액 빠르게 넣기 · 덜 쓰는 칸 접기 · 도구 접기
+    // 지출: 자주 쓰는 항목 버튼, 지급처의 지난 기록대로 채우기
+    const markItems = () => $$('[data-li]', form).forEach(b => b.classList.toggle('on', b.dataset.li === form.itemId.value));
+    $$('[data-li]', form).forEach(b => b.onclick = () => { form.itemId.value = b.dataset.li; form.itemId.dispatchEvent(new Event('change', { bubbles: true })); markItems(); });
+    if (form.itemId) form.itemId.addEventListener('change', markItems); markItems();
+    const prevBtn = $('.l-prev', form);
+    if (prevBtn) {
+      let prev = null;
+      const look = () => {
+        const p = form.payee.value.trim();
+        prev = p ? S().expenses.filter(r => r.payee === p).sort((a, b) => (b.date || '').localeCompare(a.date || ''))[0] : null;
+        const same = prev && prev.itemId === form.itemId.value && prev.method === form.method.value && (corp || (prev[tk] || '') === (form[tk] ? form[tk].value : ''));
+        prevBtn.hidden = !prev || same;
+        if (prev && !same) prevBtn.textContent = '↺ ' + I18N.t('지난번처럼') + ': ' + [Fin.outName(prev.itemId), prev.method, corp ? '' : prev[tk], prev.amount ? won(prev.amount) : ''].filter(Boolean).join(' · ');
+      };
+      form.payee.addEventListener('change', look); form.payee.addEventListener('input', () => { if (!form.payee.value.trim()) look(); });
+      prevBtn.onclick = () => {
+        if (!prev) return;
+        if (Fin.outItem(prev.itemId)) form.itemId.value = prev.itemId;
+        if (prev.method) form.method.value = prev.method;
+        if (!corp && form[tk] && prev[tk] != null) form[tk].value = prev[tk] || '';
+        for (const n of ['itemId', 'method']) form[n].dispatchEvent(new Event('change', { bubbles: true }));
+        prevBtn.hidden = true; form.amount.focus();
+      };
+      form.addEventListener('submit', () => setTimeout(() => { prevBtn.hidden = true; }, 0));
+    }
     $$('[data-qa]', form).forEach(b => b.onclick = () => { const v = Number(b.dataset.qa); form.amount.value = v ? num(form.amount.value) + v : ''; form.amount.dispatchEvent(new Event('input', { bubbles: true })); });
     const moreBtn = $('.l-more', form), moreTxt = () => {
       const pick = n => { const x = form[n]; return x && x.value ? (x.selectedOptions ? x.selectedOptions[0].text : x.value) : ''; };
@@ -15861,6 +15911,12 @@ function ledgerView(kind) {
     redraw();
     (isIn ? form.donor : form.payee).focus();
   };
+}
+/** 최근 180일 동안 자주 쓴 지출 항목 (최대 6개) */
+function expTopItems() {
+  const from = (() => { const d = new Date(); d.setDate(d.getDate() - 180); return d.toISOString().slice(0, 10); })();
+  const c = {}; S().expenses.forEach(r => { if ((r.date || '') >= from && r.itemId) c[r.itemId] = (c[r.itemId] || 0) + 1; });
+  return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([id]) => Fin.outItem(id)).filter(Boolean).slice(0, 6);
 }
 /** 수입·지출 화면 아래 통계: 그날 / 그달 / 회계연도 / 현재 잔액(이월 포함) */
 function finStrip(d) {
