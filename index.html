@@ -618,6 +618,30 @@ body.demo #saveInd{display:none}
 .cc h4{flex-wrap:wrap}
 .cc h4>span:first-of-type{white-space:nowrap}
 
+/* 교회학교: 휴대폰 교사/학생 전환, 반 고르기, 명단 추가 칸 접기 */
+.dept-seg{display:none}
+.dept-cls{align-items:center;margin:0 0 4px}
+.r-xs{display:contents}
+.r-more span{margin:0 1px}
+.tbl.tc tr[hidden],.tbl tr[hidden]{display:none!important}
+@media screen and (max-width:760px){
+  .dept-seg{display:flex!important;gap:0;margin:0 0 10px;border:1px solid var(--line2,#cbd5e1);border-radius:10px;overflow:hidden}
+  .dept-seg button{flex:1;min-height:44px;border:0;background:#fff;font:inherit;font-size:15px;cursor:pointer}
+  .dept-seg button+button{border-left:1px solid var(--line2,#cbd5e1)}
+  .dept-seg button.on{background:var(--pri,#1f5fbf);color:#fff;font-weight:700}
+  .dept-r[data-show=teachers] [data-roster=students],.dept-r[data-show=students] [data-roster=teachers]{display:none}
+  .dept-r>.roster{margin-top:4px}
+  .roster-add .r-more{flex:1 1 100%;justify-content:flex-start;min-height:40px;color:var(--muted,#6b7280)}
+  .roster-add:has(>.r-more):not(.more-open) .r-xs{display:none}
+  .roster-add.more-open .r-more{display:none!important}
+  .roster-add .r-xs>*{flex:1 1 45%;min-width:0}
+}
+@media screen and (max-width:760px){
+  .r-list .tbl.tc td.r-gd:not([data-e]){order:3;color:var(--pri,#1f5fbf)!important;font-weight:600;background:#eef4fb!important}
+  .r-list .tbl.tc td.r-gd:not([data-e])::after{content:' 📞'}
+  .roster-add .r-more{border:1px dashed var(--line2,#cbd5e1);background:#f8fafc;font-size:14px;gap:2px}
+}
+
 </style>
 </head>
 <body>
@@ -3428,6 +3452,8 @@ window.CLOUD_CONFIG = {
 "모두 수료":"Complete all",
 "✔ 모두 수료":"✔ Complete all",
 "진행 상태 전체":"All statuses",
+"더 입력":"More fields",
+"보호자 연락처":"Guardian contact",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6569,6 +6595,8 @@ window.CLOUD_CONFIG = {
 "모두 수료":"全部结业",
 "✔ 모두 수료":"✔ 全部结业",
 "진행 상태 전체":"全部进行状态",
+"더 입력":"更多输入",
+"보호자 연락처":"监护人联系方式",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9710,6 +9738,8 @@ window.CLOUD_CONFIG = {
 "모두 수료":"全員修了",
 "✔ 모두 수료":"✔ 全員修了",
 "진행 상태 전체":"すべての状況",
+"더 입력":"追加入力",
+"보호자 연락처":"保護者連絡先",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12851,6 +12881,8 @@ window.CLOUD_CONFIG = {
 "모두 수료":"Completar todos",
 "✔ 모두 수료":"✔ Completar todos",
 "진행 상태 전체":"Todos los estados",
+"더 입력":"Más campos",
+"보호자 연락처":"Contacto del tutor",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -14178,6 +14210,7 @@ function rosterCols(spec) {
     Object.assign(C('이름', r => Members.name(r.memberId) || r.name || ''), { head: true }),
     C('직분', r => Members.byId(r.memberId)?.title || '', 'r-ti'),
     C('휴대폰', r => Members.byId(r.memberId)?.mobile || '', 'r-tel'),
+    ...(spec.guardian ? [C('보호자 연락처', r => { const m = Members.byId(r.memberId); const h = m && m.headId && m.headId !== m.id ? Members.byId(m.headId) : null; return h && h.mobile ? `${h.name} ${h.mobile}` : ''; }, 'r-gd')] : []),
     ...(spec.org ? [C('집전화', r => Members.byId(r.memberId)?.phone || ''), C(S().terms.parish, r => Members.byId(r.memberId)?.parish || ''), C(S().terms.cell, r => Members.byId(r.memberId)?.cell || '')] : []),
     ...spec.extras.map(x => (x.type === 'date' ? C(x.label, r => fmtD(r[x.k]), 'c') : C(x.label, x.k))),
   ];
@@ -14193,7 +14226,8 @@ function rosterHtml(spec, rec) {
     <div class="tbl-wrap r-list">${tableHtml(rosterCols(spec), rosterRows(spec, rec), { rowNo: true, empty: '등록된 명단이 없습니다.' })}</div>
     <div class="roster-add">
       <input class="r-mem" list="dl-members" placeholder="교인 이름 검색" autocomplete="off">
-      ${spec.extras.map(xin).join('')}
+      ${spec.extras.length > 1 ? `<button type="button" class="btn sm r-more m-only">▾ <span>더 입력</span>: ${spec.extras.map(x => `<span>${esc(x.label)}</span>`).join('·')}</button>` : ''}
+      <span class="r-xs">${spec.extras.map(xin).join('')}</span>
       <button class="btn sm primary r-add">추가</button>
       <span class="muted" style="font-size:12px">행을 클릭하면 내용을 고치거나 명단에서 제외할 수 있습니다.</span>
     </div></div>`;
@@ -14203,6 +14237,7 @@ function bindRosters(root, rec, specs, redraw) {
     const box = root.querySelector(`[data-roster="${spec.key}"]`);
     if (!box) continue;
     AutoName.attach($('.r-mem', box), {});
+    const rm = $('.r-more', box); if (rm) rm.onclick = () => rm.parentElement.classList.toggle('more-open');
     $('.r-add', box).onclick = () => {
       const r = Members.resolve($('.r-mem', box).value);
       if (r.error) return toast(r.error, 'err');
@@ -15118,7 +15153,7 @@ Views.courses = crudView({
 /* ---------------- 교회학교 ---------------- */
 const DEPT_ROSTER = [
   { key: 'teachers', title: '교사 명단', extras: [{ k: 'role', label: '직책', options: ['교사', '부장', '총무', '서기', '회계', '보조교사'] }, { k: 'cls', label: '담당 반' }, { k: 'job', label: '직업·직위' }, { k: 'memo', label: '메모' }] },
-  { key: 'students', title: '학생 명단', extras: [{ k: 'cls', label: '반' }, { k: 'grade', label: '학년' }, { k: 'school', label: '학교' }, { k: 'memo', label: '메모' }] },
+  { key: 'students', title: '학생 명단', guardian: true, extras: [{ k: 'cls', label: '반' }, { k: 'grade', label: '학년' }, { k: 'school', label: '학교' }, { k: 'memo', label: '메모' }] },
 ];
 Views.depts = crudView({
   coll: 'depts', title: '교회학교 관리',
@@ -15130,8 +15165,27 @@ Views.depts = crudView({
     { k: 'advisor', label: '지도교사' }, { k: 'president', label: '회장(학생)' }, { k: 'vice', label: '부회장·임원' },
     { k: 'goal', label: '목표', span: 3 }, { k: 'motto', label: '표어', span: 3 }, { k: 'verse', label: '주제성구', span: 3 }, { k: 'memo', label: '메모', type: 'textarea', span: 3 },
   ],
-  detail: r => `<h3>🏫 ${esc(r.name)} <span class="sub nt">${esc(r.motto || '')}</span></h3><div class="grid2">${DEPT_ROSTER.map(s => rosterHtml(s, r)).join('')}</div>`,
-  bindDetail: (root, r, redraw) => bindRosters(root, r, DEPT_ROSTER, redraw),
+  detail: r => {
+    const st = Views.depts.ui ||= { show: 'students', cls: '' };
+    const clss = [...new Set([...(r.students || []), ...(r.teachers || [])].map(x => (x.cls || '').trim()).filter(Boolean))].sort(sortKo);
+    if (st.cls && !clss.includes(st.cls)) st.cls = '';
+    return `<h3>🏫 ${esc(r.name)} <span class="sub nt">${esc(r.motto || '')}</span></h3>
+    ${r.pastor || r.time ? `<p class="muted" style="margin:0 0 8px">${r.pastor ? `<span>담당교역자</span>: <span class="nt">${esc(r.pastor)}</span>` : ''}${r.pastor && r.time ? ' · ' : ''}${r.time ? `🕒 <span class="nt">${esc(r.time)}</span>` : ''}</p>` : ''}
+    <div class="dept-seg m-only">${DEPT_ROSTER.map(s => `<button type="button" data-ds="${s.key}" class="${st.show === s.key ? 'on' : ''}">${s.key === 'teachers' ? '👩‍🏫' : '🧒'} <span>${esc(s.key === 'teachers' ? '교사' : '학생')}</span> <b>${(r[s.key] || []).length}</b></button>`).join('')}</div>
+    ${clss.length ? `<div class="cc-chips dept-cls"><span class="muted"><span>반</span>:</span>${['', ...clss].map(c => `<button type="button" class="chip${st.cls === c ? ' on' : ''}" data-dc="${esc(c)}">${c ? esc(c) : '<span>전체</span>'}</button>`).join('')}</div>` : ''}
+    <div class="grid2 dept-r" data-show="${st.show}">${DEPT_ROSTER.map(s => rosterHtml(s, r)).join('')}</div>`;
+  },
+  bindDetail: (root, r, redraw) => {
+    const st = Views.depts.ui;
+    bindRosters(root, r, DEPT_ROSTER, redraw);
+    $$('[data-ds]', root).forEach(b => b.onclick = () => { st.show = b.dataset.ds; $('.dept-r', root).dataset.show = st.show; $$('[data-ds]', root).forEach(x => x.classList.toggle('on', x === b)); });
+    $$('[data-dc]', root).forEach(b => b.onclick = () => { st.cls = b.dataset.dc; redraw(); });
+    if (st.cls) for (const s of DEPT_ROSTER) {
+      const box = root.querySelector(`[data-roster="${s.key}"]`); if (!box) continue;
+      $$('tbody tr[data-id]', box).forEach(tr => { const e = (r[s.key] || [])[Number(tr.dataset.id)]; if (e && (e.cls || '').trim() !== st.cls) tr.hidden = true; });
+      const ci = $('.r-x[data-k=cls]', box); if (ci) ci.value = st.cls;
+    }
+  },
 });
 
 /* ---------------- 찬양대 ---------------- */
