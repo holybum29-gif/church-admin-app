@@ -642,6 +642,10 @@ body.demo #saveInd{display:none}
   .roster-add .r-more{border:1px dashed var(--line2,#cbd5e1);background:#f8fafc;font-size:14px;gap:2px}
 }
 
+@media screen and (max-width:760px){
+  .roster-add>.r-x{flex:1 1 100%;min-height:42px}
+}
+
 </style>
 </head>
 <body>
@@ -3435,6 +3439,7 @@ window.APP_EDITION = 'church';
 "진행 상태 전체":"All statuses",
 "더 입력":"More fields",
 "보호자 연락처":"Guardian contact",
+"파트별":"By part",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6578,6 +6583,7 @@ window.APP_EDITION = 'church';
 "진행 상태 전체":"全部进行状态",
 "더 입력":"更多输入",
 "보호자 연락처":"监护人联系方式",
+"파트별":"按声部",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9721,6 +9727,7 @@ window.APP_EDITION = 'church';
 "진행 상태 전체":"すべての状況",
 "더 입력":"追加入力",
 "보호자 연락처":"保護者連絡先",
+"파트별":"パート別",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12864,6 +12871,7 @@ window.APP_EDITION = 'church';
 "진행 상태 전체":"Todos los estados",
 "더 입력":"Más campos",
 "보호자 연락처":"Contacto del tutor",
+"파트별":"Por voz",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -14207,8 +14215,9 @@ function rosterHtml(spec, rec) {
     <div class="tbl-wrap r-list">${tableHtml(rosterCols(spec), rosterRows(spec, rec), { rowNo: true, empty: '등록된 명단이 없습니다.' })}</div>
     <div class="roster-add">
       <input class="r-mem" list="dl-members" placeholder="교인 이름 검색" autocomplete="off">
-      ${spec.extras.length > 1 ? `<button type="button" class="btn sm r-more m-only">▾ <span>더 입력</span>: ${spec.extras.map(x => `<span>${esc(x.label)}</span>`).join('·')}</button>` : ''}
-      <span class="r-xs">${spec.extras.map(xin).join('')}</span>
+      ${spec.extras.filter(x => x.main).map(xin).join('')}
+      ${spec.extras.filter(x => !x.main).length > 1 ? `<button type="button" class="btn sm r-more m-only">▾ <span>더 입력</span>: ${spec.extras.filter(x => !x.main).map(x => `<span>${esc(x.label)}</span>`).join('·')}</button>` : ''}
+      <span class="r-xs">${spec.extras.filter(x => !x.main).map(xin).join('')}</span>
       <button class="btn sm primary r-add">추가</button>
       <span class="muted" style="font-size:12px">행을 클릭하면 내용을 고치거나 명단에서 제외할 수 있습니다.</span>
     </div></div>`;
@@ -15170,11 +15179,13 @@ Views.depts = crudView({
 });
 
 /* ---------------- 찬양대 ---------------- */
-const CHOIR_ROSTER = [{ key: 'members', title: '대원 명단', org: true, extras: [{ k: 'part', label: '파트', options: ['소프라노', '알토', '테너', '베이스', '반주', '기타'] }, { k: 'role', label: '직책' }, { k: 'memo', label: '메모' }] }];
+const CHOIR_ROSTER = [{ key: 'members', title: '대원 명단', org: true, extras: [{ k: 'part', label: '파트', main: true, options: ['소프라노', '알토', '테너', '베이스', '반주', '기타'] }, { k: 'role', label: '직책' }, { k: 'memo', label: '메모' }] }];
+const CHOIR_PARTS = ['소프라노', '알토', '테너', '베이스', '반주', '기타'];
+const choirParts = r => { const c = {}; (r.members || []).forEach(x => { const k = CHOIR_PARTS.includes(x.part) ? x.part : '기타'; c[k] = (c[k] || 0) + 1; }); return CHOIR_PARTS.map(k => [k, c[k] || 0]); };
 Views.choirs = crudView({
   coll: 'choirs', title: '찬양대 관리',
   desc: '찬양대(성가대)와 대원을 관리합니다. 찬양대를 클릭하면 대원 명단이 열립니다.',
-  cols: [C('찬양대', 'name'), C('예배', 'service'), C('대장', 'leader'), C('총무', 'manager'), C('지휘자', 'conductor'), C('반주', r => [r.pianist, r.organist].filter(Boolean).join(', ')), C('대원', r => (r.members || []).length, 'c')],
+  cols: [C('찬양대', 'name'), C('예배', 'service'), C('대장', 'leader'), C('총무', 'manager'), C('지휘자', 'conductor'), C('반주', r => [r.pianist, r.organist].filter(Boolean).join(', ')), C('대원', r => (r.members || []).length, 'c'), C('파트별', r => choirParts(r).filter(([, n]) => n).map(([k, n]) => `${k} ${n}`).join(' · '))],
   init: () => ({ members: [] }),
   fields: [
     { k: 'name', label: '찬양대명', req: true }, { k: 'service', label: '예배', type: 'list', options: ['주일 1부', '주일 2부', '주일 오후', '수요예배', '금요기도회'] }, { k: 'practice', label: '연습 시간' },
@@ -15184,10 +15195,25 @@ Views.choirs = crudView({
     { k: 'memo', label: '메모', type: 'textarea', span: 3 },
   ],
   detail: r => {
-    const parts = {}; (r.members || []).forEach(x => { parts[x.part || '기타'] = (parts[x.part || '기타'] || 0) + 1; });
-    return `<h3>🎵 <span class="nt">${esc(r.name)}</span> <span class="sub">${Object.entries(parts).map(([k, v]) => `${k} ${v}`).join(' · ')}</span></h3>${rosterHtml(CHOIR_ROSTER[0], r)}`;
+    const st = Views.choirs.ui ||= { part: '' };
+    const parts = choirParts(r).filter(([, n]) => n);
+    if (st.part && !parts.some(([k]) => k === st.part)) st.part = '';
+    const info = [r.service && `⛪ ${esc(r.service)}`, r.practice && `🕒 ${esc(r.practice)}`, r.conductor && `🎼 <span>지휘자</span> <span class="nt">${esc(r.conductor)}</span>`, (r.pianist || r.organist) && `🎹 <span>반주</span> <span class="nt">${esc([r.pianist, r.organist].filter(Boolean).join(', '))}</span>`].filter(Boolean);
+    return `<h3>🎵 <span class="nt">${esc(r.name)}</span></h3>
+    ${info.length ? `<p class="muted" style="margin:0 0 8px">${info.join(' · ')}</p>` : ''}
+    ${parts.length ? `<div class="cc-chips dept-cls"><span class="muted"><span>파트</span>:</span>${[['', (r.members || []).length], ...parts].map(([k, n]) => `<button type="button" class="chip${st.part === k ? ' on' : ''}" data-cp="${esc(k)}">${k ? esc(k) : '<span>전체</span>'} <b>${n}</b></button>`).join('')}</div>` : ''}
+    ${rosterHtml(CHOIR_ROSTER[0], r)}`;
   },
-  bindDetail: (root, r, redraw) => bindRosters(root, r, CHOIR_ROSTER, redraw),
+  bindDetail: (root, r, redraw) => {
+    const st = Views.choirs.ui;
+    bindRosters(root, r, CHOIR_ROSTER, redraw);
+    $$('[data-cp]', root).forEach(b => b.onclick = () => { st.part = b.dataset.cp; redraw(); });
+    if (st.part) {
+      const box = root.querySelector('[data-roster=members]');
+      $$('tbody tr[data-id]', box).forEach(tr => { const e = (r.members || [])[Number(tr.dataset.id)]; if (e && (e.part || '기타') !== st.part) tr.hidden = true; });
+      const ps = $('.r-x[data-k=part]', box); if (ps) ps.value = st.part;
+    }
+  },
 });
 
 /* ---------------- 행사 관리 ---------------- */
