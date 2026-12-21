@@ -478,6 +478,25 @@ body.demo #saveInd{display:none}
   .tbl.tc td.num{font-weight:600}
 }
 
+/* ===== 휴대폰: 출석 ===== */
+@media screen and (max-width:760px){
+  /* 날짜별 칸(출석부)은 작은 네모로 한 줄에 여섯 개 */
+  .tbl.tc tbody tr,.tbl.tc tfoot tr{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .tbl.tc td{grid-column:span 3}
+  .tbl.tc td.tc-m{grid-column:span 1;text-align:center;border:1px solid var(--line);border-radius:6px;padding:2px 0 3px;margin:2px 0;min-height:38px;color:var(--muted)}
+  .tbl.tc td.tc-m::before{text-align:center;font-size:10.5px}
+  .tbl.tc td.tc-m:empty::after{content:'–'}
+  .tbl.tc td.tc-m:has(.att-o){background:#e5f6ea;border-color:#86cf9d;color:#166534}
+  .tbl.tc tfoot td.tc-m{color:var(--ink);background:#fff}
+  /* 출석 체크 */
+  #aSum{position:sticky;top:-14px;z-index:5;background:var(--bg);padding:8px 0;margin:0 0 6px}
+  .att-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .att{min-height:48px;font-size:16px;padding:8px 12px}
+  .att input{width:22px;height:22px;flex:0 0 auto}
+  .att small{font-size:11px}
+  #aD{flex:1 1 140px}#aS,#aG{flex:1 1 140px}
+}
+
 </style>
 </head>
 <body>
@@ -13736,12 +13755,12 @@ function tableHtml(cols, rows, o = {}) {
   let H = cols.findIndex(c => c.head);
   if (H < 0) for (const n of ['이름', '성명', '교인', '헌금자', '후원자', '회원', '지급처', '사업', '행사', '과정', '지부', '모임', '제목', '계정과목', '과목', '항목']) { H = cols.findIndex(c => c.label === n); if (H >= 0) break; }
   if (H < 0) H = 0;
-  const td = (c, i, h) => `<td class="${c.cls || ''}${i === H ? ' tc-h' : ''}" data-l="${L[i]}"${h === '' ? ' data-e="1"' : ''}>${h}</td>`;
+  const td = (c, i, h) => `<td class="${c.cls || ''}${i === H ? ' tc-h' : ''}${c.mini ? ' tc-m' : ''}" data-l="${L[i]}"${h === '' && !c.mini ? ' data-e="1"' : ''}>${h}</td>`;
   const body = rows.length
     ? rows.map((r, i) => `<tr${r.id != null ? ` data-id="${esc(r.id)}"` : ''} class="${o.selId && r.id === o.selId ? 'sel' : ''}">${o.rowNo ? `<td class="c no">${i + 1}</td>` : ''}${cols.map((c, j) => td(c, j, cellHtml(c, r))).join('')}${o.actions ? `<td class="c act">${extra.map((x, xi) => (!x.show || x.show(r)) ? `<button class="mini" data-x="${xi}">${esc(x.label)}</button>` : '').join('')}<button class="mini" data-act="edit">수정</button><button class="mini danger" data-act="del">삭제</button></td>` : ''}</tr>`).join('')
     : `<tr><td class="empty" colspan="${ncol}">${esc(o.empty || '자료가 없습니다.')}</td></tr>`;
   let foot = '';
-  if (o.foot) foot = `<tfoot><tr>${o.rowNo ? '<td class="no" data-e="1"></td>' : ''}${o.foot.map((v, i) => { const h = typeof v === 'number' ? won(v) : esc(v ?? ''); return `<td class="${cols[i]?.cls || ''}${i === 0 ? ' tc-f' : ''}" data-l="${L[i] || ''}"${h === '' ? ' data-e="1"' : ''}>${h}</td>`; }).join('')}${o.actions ? '<td></td>' : ''}</tr></tfoot>`;
+  if (o.foot) foot = `<tfoot><tr>${o.rowNo ? '<td class="no" data-e="1"></td>' : ''}${o.foot.map((v, i) => { const h = typeof v === 'number' ? won(v) : esc(v ?? ''); return `<td class="${cols[i]?.cls || ''}${i === 0 ? ' tc-f' : ''}${cols[i]?.mini ? ' tc-m' : ''}" data-l="${L[i] || ''}"${h === '' ? ' data-e="1"' : ''}>${h}</td>`; }).join('')}${o.actions ? '<td></td>' : ''}</tr></tfoot>`;
   return `<table class="tbl tc"><thead>${head}</thead><tbody>${body}</tbody>${foot}</table>`;
 }
 /** 표 클릭 이벤트 연결: handlers {select(id), edit(id), del(id), extra(xi,id)} */
@@ -14978,7 +14997,7 @@ Views.attendance = el => {
   } else if (st.tab === 'stat') {
     const recs = S().attendance.filter(a => a.service === st.service && a.date.startsWith(st.ym)).sort((a, b) => a.date.localeCompare(b.date));
     const list = groupMembers();
-    const cols = [C('이름', 'name'), C('직분', 'title'), ...recs.map(a => C(a.date.slice(5).replace('-', '/'), m => (a.present.includes(m.id) ? '○' : ''), 'c')), C('출석', m => recs.filter(a => a.present.includes(m.id)).length, 'c'), C('출석률', m => recs.length ? pct(recs.filter(a => a.present.includes(m.id)).length, recs.length) + '%' : '', 'c')];
+    const cols = [C('이름', 'name'), C('직분', 'title'), ...recs.map(a => Object.assign(C(a.date.slice(5).replace('-', '/'), m => (a.present.includes(m.id) ? '○' : ''), 'c', m => (a.present.includes(m.id) ? '<b class="att-o">○</b>' : '')), { mini: true })), C('출석', m => recs.filter(a => a.present.includes(m.id)).length, 'c'), C('출석률', m => recs.length ? pct(recs.filter(a => a.present.includes(m.id)).length, recs.length) + '%' : '', 'c')];
     const foot = ['합계', '', ...recs.map(a => String(a.present.filter(id => list.some(m => m.id === id)).length + (st.group ? 0 : Number(a.extra) || 0))), '', ''];
     body.innerHTML = `<div class="toolbar"><label>월 <input type="month" id="aM" value="${st.ym}"></label><select id="aS">${SERVICES.map(s => opt(s, s, st.service)).join('')}</select><select id="aG">${groupOpts()}</select><span class="grow"></span><button class="btn" id="aP">🖨 인쇄</button><button class="btn" id="aC">⤓ 엑셀(CSV)</button></div>
       <div class="card tbl-wrap tbl-scroll">${tableHtml(cols, list, { rowNo: true, foot, empty: '자료가 없습니다.' })}</div>`;
