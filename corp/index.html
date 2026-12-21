@@ -19009,6 +19009,25 @@ const Cloud = {
 };
 
 /* ---------------- 사용자 관리 (관리자) ---------------- */
+/** 사용자 관리: 로그인 계정 삭제 (교회 자료는 그대로) */
+Cloud.DEL_SQL = "create or replace function public.admin_delete_user(p_id uuid) returns void\nlanguage plpgsql security definer set search_path = public, auth as $$\nbegin\n  if public.my_role() <> 'admin' then raise exception '관리자만 계정을 삭제할 수 있습니다.'; end if;\n  if p_id = auth.uid() then raise exception '자기 자신의 계정은 삭제할 수 없습니다.'; end if;\n  delete from auth.users where id = p_id;\nend $$;\nrevoke all on function public.admin_delete_user(uuid) from public, anon;\ngrant execute on function public.admin_delete_user(uuid) to authenticated;\n";
+Cloud.deleteUser = async (tr, list) => {
+  const p = list.find(x => x.id === tr.dataset.u); if (!p) return;
+  const who = `${p.name || ''} (${p.email || ''})`;
+  if (Cloud.demo) return toast('체험 모드에서는 계정이 삭제되지 않습니다.');
+  if (!(await confirmBox(`${who} 님의 로그인 계정을 삭제할까요?\n교적·헌금 등 교회 자료는 지워지지 않고, 이 사람만 더 이상 로그인할 수 없게 됩니다.`, '계정 삭제'))) return;
+  if (!(await confirmBox('정말 삭제할까요? 되돌릴 수 없습니다. (다시 쓰려면 가입 신청부터 새로 해야 합니다)', '삭제'))) return;
+  const { error } = await Cloud.sb.rpc('admin_delete_user', { p_id: p.id });
+  if (error) {
+    if (/admin_delete_user|Could not find the function|PGRST202/i.test(error.message + (error.code || ''))) {
+      return modal({ title: '서버 설정이 한 번 필요합니다', body: `<p class="hint" style="margin:0 0 8px;line-height:1.7">계정 삭제는 서버의 허락이 있어야 합니다. Supabase 대시보드 → <b>SQL Editor</b>에 아래를 붙여 넣고 <b>Run</b>을 한 번 누른 뒤 다시 [계정 삭제]를 누르세요.<br>급하면 지금은 권한을 <b>승인 대기</b>로 바꿔 저장해도 즉시 접근이 막힙니다.</p><textarea readonly rows="10" style="width:100%;font-family:monospace;font-size:11px" id="delSql">${esc(Cloud.DEL_SQL)}</textarea>`,
+        buttons: [{ label: 'SQL 복사', onClick: async () => { try { await navigator.clipboard.writeText(Cloud.DEL_SQL); toast('복사했습니다.'); } catch (_) { $('#delSql').select(); } } }, { label: '닫기', cls: 'primary' }] });
+    }
+    return toast('삭제하지 못했습니다: ' + error.message, 'err');
+  }
+  tr.remove(); list.splice(list.indexOf(p), 1);
+  toast(`${who} 계정을 삭제했습니다.`);
+};
 Views.users = async el => {
   if (!Cloud.on) { // 이 기기 전용 모드: 계정이 없으므로 안내와 권한 체험만
     el.innerHTML = `<div class="page-head"><div><h2>사용자 관리</h2><p class="muted">담당자별 계정과 권한(담임목사·행정·재정·부서 담당)을 관리하는 화면입니다.</p></div></div>
@@ -19030,13 +19049,14 @@ Views.users = async el => {
       <div class="muted" style="font-size:12px;margin-top:4px">교회학교 부서</div>${depts.map(d => `<label style="margin-right:8px;white-space:nowrap"><input type="checkbox" data-dept value="${esc(d.id)}" ${p.scope_depts.includes(d.id) ? 'checked' : ''}> ${esc(d.name)}</label>`).join('') || '<span class="muted">-</span>'}</div>`;
   const pend = data.filter(p => p.role === 'pending').length;
   box.innerHTML = `${pend ? `<div class="banner">🙋 <span class="grow">승인을 기다리는 사용자가 <b>${pend}명</b> 있습니다. 권한을 고르고 [저장]을 누르세요.</span></div>` : ''}
-    <div class="card tbl-wrap"><table class="tbl"><thead><tr><th>이름</th><th>이메일</th><th>권한</th><th>${corp ? '담당 범위 (지부장)' : '담당 범위 (부서 담당자)'}</th><th>가입일</th><th class="c">관리</th></tr></thead><tbody>
+    <div class="card tbl-wrap"><table class="tbl"><thead><tr><th>이름</th><th>이메일</th><th>권한</th><th>${corp ? '담당 범위 (지부장)' : '담당 범위 (부서 담당자)'}</th><th>가입일</th><th class="c act">관리</th></tr></thead><tbody>
     ${data.map(p => `<tr data-u="${p.id}"><td>${esc(p.name || '')}${p.id === Cloud.user.id ? ' <span class="badge b-blue">나</span>' : ''}</td><td>${esc(p.email || '')}</td><td>${roleSel(p)}</td><td class="wrap" style="min-width:260px">${scope(p)}</td><td>${fmtD((p.created_at || '').slice(0, 10))}</td>
-      <td class="c">${p.id === Cloud.user.id ? '' : '<button class="btn sm primary" data-save>저장</button>'}</td></tr>`).join('')}</tbody></table></div>
+      <td class="c act" style="white-space:nowrap">${p.id === Cloud.user.id ? '' : '<button class="btn sm primary" data-save>저장</button> <button class="btn sm danger" data-del>계정 삭제</button>'}</td></tr>`).join('')}</tbody></table></div>
     <div class="card"><h3>권한 안내</h3><ul class="list-plain">${Object.entries({ admin: '모든 메뉴 + 사용자 관리', staff: isCorp() ? '회원·후원자·지부·사업·이사회·총회·임원·행사 (후원금 내역 볼 수 없음)' : '교적·새신자·심방·구역·교육·교회학교·찬양대·행사·출석 (헌금 내역 볼 수 없음)', finance: isCorp() ? '재정 메뉴 전체 + 회원 이름·주소 조회 (상세 정보 볼 수 없음)' : '재정 메뉴 전체 + 교인 이름·주소 조회 (기도제목 등 상세 정보 볼 수 없음)', leader: isCorp() ? '맡은 지부 회원 조회·등록·수정, 그 지부의 정기후원·수입·지출 조회 (입력은 불가)' : '맡은 구역·부서 교인 조회, 구역예배 기록 입력', pending: '접근 불가 (가입 승인 전 / 접근 차단)' }).map(([k, v]) => `<li><b>${roleLabels()[k]}</b><span class="muted">${v}</span></li>`).join('')}</ul>
     <p class="hint">새 사용자는 이 프로그램 주소에서 직접 <b>가입 신청</b>을 하면 이 목록에 나타납니다. 사용을 멈출 사람은 권한을 '승인 대기'로 바꾸면 즉시 접근이 차단됩니다.</p></div>`;
   box.addEventListener('change', e => { if (e.target.dataset.f === 'role') { const s = $('[data-scope]', e.target.closest('tr')); s.style.display = e.target.value === 'leader' ? '' : 'none'; } });
   box.addEventListener('click', async e => {
+    if (e.target.hasAttribute('data-del')) return Cloud.deleteUser(e.target.closest('tr'), data);
     if (!e.target.hasAttribute('data-save')) return;
     const tr = e.target.closest('tr');
     if (Cloud.demo) return toast('체험 모드에서는 권한이 저장되지 않습니다. 실제 서버에서는 이 버튼으로 승인합니다.');
