@@ -14277,11 +14277,12 @@ const Store = {
     if (this.db) await new Promise(res => { const tx = this.db.transaction('kv', 'readwrite'); tx.objectStore('kv').delete('state' + orgKey(id)); tx.oncomplete = tx.onerror = res; });
     try { localStorage.removeItem(LSK('church-suite') + orgKey(id)); } catch (_) { /* 없음 */ }
   },
-  save() { this.ver = (this.ver || 0) + 1; this.dirty = true; clearTimeout(this._t); this._t = setTimeout(() => { if (this.mode !== 'cloud' && window.requestIdleCallback) requestIdleCallback(() => this.flush(), { timeout: 1500 }); else this.flush(); }, this.mode === 'cloud' ? 500 : 250); setSaveInd('저장 중…'); },
+  save() { this.ver = (this.ver || 0) + 1; this.dirty = true; clearTimeout(this._t); this._t = setTimeout(() => { if (this.mode !== 'cloud' && this.mode !== 'lan' && window.requestIdleCallback) requestIdleCallback(() => this.flush(), { timeout: 1500 }); else this.flush(); }, this.mode === 'cloud' || this.mode === 'lan' ? 500 : 250); setSaveInd('저장 중…'); },
   flush() {
     if (!this.dirty) return;
     this.dirty = false;
     if (this.mode === 'cloud') { Cloud.push(); return; }
+    if (this.mode === 'lan') { Lan.push(); return; }
     if (this.mode === 'demo') { setSaveInd('체험 모드 · 저장 안 됨'); return; }
     const s = this.state;
     try {
@@ -14302,6 +14303,7 @@ function setSaveInd(t) { const el = $('#saveInd'); if (el) { el.textContent = t;
 window.addEventListener('beforeunload', e => {
   Store.flush();
   if (Store.mode === 'cloud' && (Cloud.pushing || Cloud.retryT)) { e.preventDefault(); e.returnValue = ''; }
+  if (Store.mode === 'lan' && (Lan.pushing || Lan.retryT)) { e.preventDefault(); e.returnValue = ''; }
 });
 
 /* ---------------- 동명이인 구별 표시 ----------------
@@ -19049,6 +19051,243 @@ Views.users = async el => {
 <script>
 'use strict';
 /* =========================================================
+ * 교회 자료 공유 PC (같은 와이파이 안에서만)
+ * 교회 PC에서 '공유 PC 프로그램'을 켜면, 같은 와이파이의 내 휴대폰·다른 PC가 그 PC의 자료를 함께 씁니다.
+ * - 자료는 공유 PC에만 저장되고, 인터넷(외부 서버)으로는 보내지 않습니다.
+ * - 처음 연결할 때 공유 PC 화면의 6자리 연결 번호가 필요합니다.
+ * - 바뀐 기록만 주고받고, 다른 기기가 바꾼 내용은 몇 초 안에 화면에 반영됩니다.
+ * ========================================================= */
+const Lan = {
+  on: false, hub: '', ed: '', tok: '', dev: '', rev: 0, snap: new Map(),
+  pushing: false, again: false, retryT: null, warned: false, empty: false, down: false,
+  REC: () => [...ADM_COLLS, ...FIN_COLLS, ...SHR_COLLS],
+  cfg() { return window.LAN_HUB && window.LAN_HUB.hub ? window.LAN_HUB : null; },
+  lk() { return 'cs-lan:' + this.hub; },
+
+  async api(act, body, q = '') {
+    const r = await fetch(`/api/${this.ed}/${act}${q}`, {
+      method: body ? 'POST' : 'GET', cache: 'no-store',
+      headers: Object.assign({ 'X-Hub-Token': this.tok, 'X-Hub-Id': this.hub }, body ? { 'Content-Type': 'application/json' } : {}),
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    if (r.status === 401 || r.status === 409) { try { localStorage.removeItem(this.lk()); } catch (_) { /* 없음 */ } const e = new Error('pair'); e.pair = true; throw e; }
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  },
+
+  /* ---------- 시작 ---------- */
+  async init() {
+    const c = this.cfg(); if (!c) return false;
+    this.hub = c.hub; this.ed = c.ed;
+    let saved = null; try { saved = JSON.parse(localStorage.getItem(this.lk()) || 'null'); } catch (_) { saved = null; }
+    if (saved && saved.tok) { this.tok = saved.tok; this.dev = saved.dev; } else await this.pairScreen();
+    this.on = true; document.body.classList.add('lan');
+    return true;
+  },
+  devName() {
+    const u = navigator.userAgent;
+    const os = /iPhone/.test(u) ? '아이폰' : /iPad|Macintosh.*Mobile/.test(u) ? '아이패드' : /Android/.test(u) ? (/Mobile/.test(u) ? '안드로이드 휴대폰' : '안드로이드 태블릿') : /Windows/.test(u) ? '윈도우 PC' : /Mac/.test(u) ? '맥' : '기기';
+    const br = /SamsungBrowser/.test(u) ? '삼성 인터넷' : /Edg\//.test(u) ? '엣지' : /CriOS|Chrome/.test(u) ? '크롬' : /Safari/.test(u) ? '사파리' : /Firefox/.test(u) ? '파이어폭스' : '';
+    return os + (br ? ' · ' + br : '');
+  },
+  shell(inner) {
+    let el = $('#auth');
+    if (!el) { el = document.createElement('div'); el.id = 'auth'; document.body.appendChild(el); }
+    document.body.classList.add('auth-mode');
+    const corp = this.ed === 'corp';
+    el.innerHTML = `<div class="auth-card"><div class="brand" style="justify-content:center;margin-bottom:18px"><div class="logo">${corp ? '🏛' : '✝'}</div><div>${corp ? '법인 행정·회계' : '교회 행정·재정'}<small>교회 PC와 함께 쓰기</small></div></div>${inner}</div>`;
+    return el;
+  },
+  pairScreen() {
+    return new Promise(resolve => {
+      const show = (msg = '') => {
+        const el = this.shell(`<h2>이 기기 연결하기</h2>
+          <p class="hint" style="line-height:1.7">교회 PC(공유 PC) 화면에 보이는 <b>6자리 연결 번호</b>를 넣으세요. 한 번 연결하면 이 기기에서는 다시 묻지 않습니다.</p>
+          <form id="lnF"><label class="fld"><span>연결 번호</span><input name="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required style="font-size:24px;letter-spacing:6px;text-align:center"></label>
+          <label class="fld"><span>이 기기 이름 (공유 PC의 연결 목록에 보임)</span><input name="name" maxlength="40" value="${esc(this.devName())}"></label>
+          <p class="auth-msg">${msg}</p><button class="btn primary" style="width:100%">연결</button></form>
+          <p class="hint" style="margin-top:14px">🔒 자료는 교회 PC에만 저장되며 인터넷으로 나가지 않습니다. 같은 와이파이 안에서만 연결됩니다.</p>`);
+        const f = $('#lnF', el); $('input[name=pin]', f).focus();
+        f.onsubmit = async e => {
+          e.preventDefault();
+          const b = f.querySelector('button'); b.disabled = true;
+          try {
+            const r = await fetch(`/api/${this.ed}/pair`, { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin: f.pin.value.trim(), name: f.name.value.trim() || this.devName() }) });
+            const j = await r.json().catch(() => ({}));
+            if (r.status === 429) return show(`번호를 여러 번 틀려 잠시 막혔습니다. ${Math.ceil((j.wait || 600) / 60)}분 뒤에 다시 해 주세요.`);
+            if (!r.ok || !j.token) return show('연결 번호가 맞지 않습니다. 교회 PC 화면의 번호를 다시 확인해 주세요.');
+            if (j.hub !== this.hub) return show('다른 공유 PC의 응답입니다. 주소를 확인해 주세요.');
+            this.tok = j.token; this.dev = j.device;
+            try { localStorage.setItem(this.lk(), JSON.stringify({ tok: j.token, dev: j.device })); } catch (_) { /* 없음 */ }
+            el.remove(); document.body.classList.remove('auth-mode'); resolve();
+          } catch (_) { show('교회 PC에 연결하지 못했습니다. 같은 와이파이인지, 공유 PC 프로그램이 켜져 있는지 확인해 주세요.'); }
+        };
+      };
+      show();
+    });
+  },
+  async loadState() {
+    setSaveInd('교회 PC에서 불러오는 중…');
+    const r = await this.api('pull', null, '?since=0');
+    this.rev = r.rev;
+    const s = {}, rec = this.REC();
+    for (const c of rec) s[c] = [];
+    for (const [k, v] of r.ch) {
+      if (v == null) continue;
+      this.snap.set(k, v);
+      if (k[0] === 'c') { const c = k.split('|')[1]; if (s[c]) s[c].push(JSON.parse(v)); }
+      else s[k.slice(2)] = JSON.parse(v);
+    }
+    this.empty = !r.ch.some(x => x[1] != null);
+    if (this.empty) return defaultState(this.ed === 'corp' ? 'corp' : 'church');
+    for (const c of ORDERED_COLLS) s[c].sort((a, b) => (a._o ?? 0) - (b._o ?? 0));
+    return migrate(s);
+  },
+
+  /* ---------- 보내기: 바뀐 기록만 ---------- */
+  diff() {
+    const s = Store.state, ch = [], rec = this.REC(), seen = new Set();
+    for (const c of rec) {
+      const arr = s[c] || [];
+      if (ORDERED_COLLS.includes(c)) arr.forEach((r, i) => { r._o = i; });
+      for (const r of arr) {
+        if (!r || typeof r !== 'object') continue;
+        if (r.id == null) r.id = uid();
+        const k = 'c|' + c + '|' + r.id, j = JSON.stringify(r); seen.add(k);
+        if (this.snap.get(k) !== j) ch.push([k, j]);
+      }
+    }
+    for (const key of Object.keys(s)) {
+      if (rec.includes(key)) continue;
+      const k = 'v|' + key, j = JSON.stringify(s[key] ?? null); seen.add(k);
+      if (this.snap.get(k) !== j) ch.push([k, j]);
+    }
+    for (const k of this.snap.keys()) if (!seen.has(k)) ch.push([k, null]);
+    return ch;
+  },
+  async push() {
+    if (this.pushing) { this.again = true; return; }
+    this.pushing = true; clearTimeout(this.retryT); this.retryT = null;
+    try {
+      do {
+        this.again = false;
+        const ch = this.diff();
+        if (!ch.length) continue;
+        setSaveInd('교회 PC에 저장 중…');
+        for (let i = 0; i < ch.length; i += 3000) {
+          const part = ch.slice(i, i + 3000);
+          await this.api('push', { ch: part });
+          for (const [k, v] of part) { if (v == null) this.snap.delete(k); else this.snap.set(k, v); }
+        }
+      } while (this.again);
+      this.warned = false;
+      setSaveInd('교회 PC에 저장됨 ' + new Date().toTimeString().slice(0, 5));
+    } catch (e) {
+      console.error(e);
+      if (e.pair) { toast('이 기기의 연결이 끊어졌습니다. 다시 연결해 주세요.', 'err'); setTimeout(() => location.reload(), 1500); return; }
+      setSaveInd('⚠ 교회 PC에 저장 못 함 — 다시 시도 중');
+      if (!this.warned) { this.warned = true; toast('교회 PC에 저장하지 못했습니다. 같은 와이파이인지, 공유 PC가 켜져 있는지 확인해 주세요. (자동으로 다시 시도합니다)', 'err'); }
+      this.retryT = setTimeout(() => this.push(), 5000);
+    } finally { this.pushing = false; }
+  },
+
+  /* ---------- 받기: 다른 기기가 바꾼 것 ---------- */
+  async listen() {
+    for (;;) {
+      try {
+        const r = await this.api('wait', null, '?since=' + this.rev);
+        if (this.down) { this.down = false; setSaveInd('교회 PC와 다시 연결됨'); if (Store.dirty || this.retryT) this.push(); }
+        this.apply(r);
+      } catch (e) {
+        if (e.pair) { toast('이 기기의 연결이 끊어졌습니다. 다시 연결해 주세요.', 'err'); setTimeout(() => location.reload(), 1500); return; }
+        if (!this.down) { this.down = true; setSaveInd('⚠ 교회 PC와 연결 끊김 — 다시 연결 중'); }
+        await new Promise(res => setTimeout(res, 4000));
+      }
+    }
+  },
+  apply(r) {
+    if (r.reset) { location.reload(); return; } // 공유 PC 자료가 통째로 바뀜
+    const s = Store.state, ix = {};
+    let n = 0, mem = false, shell = false;
+    const find = (c, id) => {
+      if (!ix[c]) { ix[c] = new Map(); (s[c] || []).forEach((x, i) => ix[c].set(String(x.id), i)); }
+      return ix[c].get(String(id));
+    };
+    for (const [k, v, dev] of r.ch || []) {
+      if (dev === this.dev) continue; // 내가 보낸 것
+      if (this.snap.get(k) === (v ?? undefined)) continue;
+      const parts = k.split('|');
+      if (k[0] === 'c') {
+        const c = parts[1], id = parts.slice(2).join('|'); if (!s[c]) continue;
+        const i = find(c, id), cur = i != null ? s[c][i] : null;
+        if (cur && this.snap.has(k) && JSON.stringify(cur) !== this.snap.get(k)) continue; // 이 기기에서 고치고 아직 안 보낸 것은 이 기기 것을 남김
+        if (v == null) { if (cur) { s[c].splice(i, 1); delete ix[c]; if (typeof Trash !== 'undefined' && Trash.snap && Trash.snap.get(c)) Trash.snap.get(c).delete(cur.id); } this.snap.delete(k); }
+        else {
+          const d = JSON.parse(v);
+          if (cur) { for (const p of Object.keys(cur)) if (!(p in d)) delete cur[p]; Object.assign(cur, d); }
+          else { s[c].push(d); if (ix[c]) ix[c].set(String(d.id), s[c].length - 1); }
+          this.snap.set(k, v);
+        }
+        if (c === 'members') mem = true;
+        if (ORDERED_COLLS.includes(c)) { s[c].sort((a, b) => (a._o ?? 0) - (b._o ?? 0)); delete ix[c]; }
+      } else {
+        const key = k.slice(2);
+        if (this.snap.has(k) && JSON.stringify(s[key] ?? null) !== this.snap.get(k)) continue;
+        if (v == null) { delete s[key]; this.snap.delete(k); } else { s[key] = JSON.parse(v); this.snap.set(k, v); }
+        if (key === 'church' || key === 'settings' || key === 'terms') shell = true;
+      }
+      n++;
+    }
+    this.rev = r.rev;
+    if (!n) return;
+    Store.state = migrate(s); Store.ver = (Store.ver || 0) + 1;
+    if (mem) refreshDatalist();
+    if (shell) App.renderShell();
+    App.softRefresh();
+  },
+
+  /** 공유 PC가 비어 있을 때: 백업 파일로 시작 / 샘플 / 빈 상태 */
+  firstRun() {
+    if (!this.empty) return;
+    const corp = this.ed === 'corp';
+    modal({
+      title: '교회 PC에 아직 자료가 없습니다',
+      body: `<p style="line-height:1.8;margin:0 0 8px">지금까지 쓰던 자료가 있으면 <b>백업 파일</b>을 복원해 교회 PC로 옮기세요. 복원한 자료는 연결된 모든 기기(휴대폰·다른 PC)에서 함께 보입니다.</p>
+        <p class="hint" style="margin:0">백업 파일은 원래 쓰던 프로그램의 <b>환경설정 → 데이터 관리 → 백업 저장하기</b>로 만듭니다.</p>`,
+      buttons: [{ label: '빈 상태로 시작', onClick: c => { c(); Store.save(); } },
+        { label: corp ? '🏛 샘플로 둘러보기' : '⛪ 샘플로 둘러보기', onClick: async c => { c(); if (corp) loadCorpSample(); else loadSample(); Store.save(); refreshDatalist(); App.renderShell(); App.go(corp ? 'chome' : 'home'); toast('샘플을 넣었습니다. 실제 자료를 쓰기 전에 백업 복원으로 바꾸세요.'); } },
+        { label: '⤒ 백업 파일로 시작', cls: 'primary', onClick: c => { c(); App.go('settings'); setTimeout(() => { const b = $('#dRestore'); if (b) b.click(); }, 300); } }],
+    });
+  },
+  DL: 'https://github.com/holybum29-gif/church-admin-app/releases/latest/download/ChurchSharePC.exe',
+  card() {
+    if (!this.on) {
+      if (Cloud.on || IN_APP) return '';
+      return `<div class="card"><h3>🖥 휴대폰·다른 PC와 함께 쓰기 <span class="sub">교회(집) 와이파이 안에서만 · 인터넷 서버 없음</span></h3>
+      <p class="hint" style="margin:0 0 8px;line-height:1.7">교회 PC 한 대를 <b>공유 PC</b>로 정하면, 같은 와이파이의 내 휴대폰·노트북에서 입력하고 고친 내용이 곧바로 공유 PC와 다른 기기에도 반영됩니다. 자료는 공유 PC에만 저장되고 인터넷으로 나가지 않으며, 연결 번호를 넣은 기기만 쓸 수 있어 다른 교회·단체와는 연결되지 않습니다.</p>
+      <ol class="hint" style="margin:0 0 10px;padding-left:20px;line-height:1.8"><li>이 PC에서 <b>백업 저장하기</b>로 지금 자료를 백업합니다.</li><li>공유할 윈도우 PC에서 <b>공유 PC 프로그램</b>을 내려받아 실행합니다. (처음 실행 때 ‘Windows의 PC 보호’가 뜨면 <b>추가 정보 → 실행</b>, 방화벽 창이 뜨면 <b>개인 네트워크 허용</b>)</li><li>열린 화면에서 <b>교회용(법인용) 열기 → 백업 파일로 시작</b>을 눌러 백업을 복원합니다.</li><li>휴대폰은 같은 와이파이에 연결한 뒤, 공유 PC 화면에 나온 주소(예: 192.168.0.10:7153)를 열고 <b>연결 번호</b>를 넣습니다.</li></ol>
+      <div class="btns">${location.protocol === 'file:' || Pwa.hosted() ? `<a class="btn primary" href="${this.DL}" target="_blank" rel="noopener">⤓ 공유 PC 프로그램 받기 (윈도우)</a>` : ''}</div></div>`;
+    }
+    return `<div class="card"><h3>🖥 교회 PC와 함께 쓰기 <span class="sub">같은 와이파이 안에서만</span></h3>
+      <p class="hint" style="margin:0 0 10px;line-height:1.7">이 기기는 <b>교회 PC(공유 PC)</b>의 자료를 함께 쓰고 있습니다. 자료는 교회 PC에만 저장되고 인터넷으로 나가지 않습니다. 다른 기기가 바꾼 내용은 몇 초 안에 이 화면에도 반영됩니다.<br>
+      ※ 교회 PC가 꺼져 있거나 다른 와이파이에 있으면 열 수 없습니다. 휴대폰을 잃어버리면 교회 PC 화면에서 그 기기의 <b>연결 끊기</b>를 누르세요.</p>
+      <div class="btns"><button class="btn" id="lanOut">이 기기 연결 해제</button></div></div>`;
+  },
+  bindCard(el) {
+    const b = $('#lanOut', el); if (!b) return;
+    b.onclick = async () => {
+      if (!(await confirmBox('이 기기의 연결을 해제할까요? 다시 쓰려면 교회 PC의 연결 번호를 넣어야 합니다.', '연결 해제'))) return;
+      try { localStorage.removeItem(this.lk()); } catch (_) { /* 없음 */ }
+      location.reload();
+    };
+  },
+};
+window.Lan = Lan;
+
+</script>
+<script>
+'use strict';
+/* =========================================================
  * 권한별 화면 체험 모드 (서버 없이)
  *  - 이 PC의 자료를 복사해 서버와 같은 권한 규칙(supabase/schema.sql)으로 걸러 보여 줍니다.
  *  - 체험 중에 바꾼 내용은 저장되지 않습니다. (원래 자료는 그대로)
@@ -20534,7 +20773,7 @@ const Trash = {
 const Voice = {
   SR: () => window.SpeechRecognition || window.webkitSpeechRecognition || null,
   // 민감정보 보호: 기기 안 처리는 끌 수 없음 (local 은 항상 true)
-  cfg: () => Object.assign({}, (S().church && S().church.voice) || {}, { local: true }),
+  cfg: () => Object.assign({}, (S() && S().church && S().church.voice) || {}, { local: true }),
   /** 기기 안 음성 인식 기능이 있는 브라우저만 (없으면 말소리가 외부 서버로 가므로 쓰지 않음) */
   supported: () => { const SR = Voice.SR(); return !!(SR && typeof SR.available === 'function') || (typeof Whisper !== 'undefined' && Whisper.cfg().on); },
   /** 이 기기에서 기기 안 인식 상태: available · downloadable · downloading · unavailable */
@@ -23041,9 +23280,9 @@ Views.settings = el => {
           <div class="form-grid">${fieldHtml({ k: 'pwCur', label: '현재 비밀번호', type: 'password' }, '')}${fieldHtml({ k: 'pw1', label: '새 비밀번호', type: 'password' }, '')}${fieldHtml({ k: 'pw2', label: '새 비밀번호 확인', type: 'password' }, '')}</div>
           <div class="actions" style="justify-content:flex-end;margin-top:12px"><button class="btn fin" id="pwSave">비밀번호 저장</button></div></div>
       </div></div>
-    ${AppLock.card()}${Voice.card()}${regionCard()}${regionFormCard()}${langPackCard()}${Appr.card()}${Cloud.on ? '' : orgCard()}${cloudCard()}${Pwa.card()}${Cloud.on ? '' : Demo.card()}
-    <div class="card"><h3>💾 데이터 관리 <span class="sub">마지막 백업: ${lb ? lb.replace('T', ' ').slice(0, 16) : '없음'} · 저장 방식: ${{ indexeddb: '브라우저 저장소(IndexedDB)', localstorage: '브라우저 저장소(localStorage)', memory: '임시 메모리 — 꼭 백업하세요', cloud: '클라우드 서버', demo: '체험 모드 (저장 안 됨)' }[Store.mode]}</span></h3>
-      <p class="hint" style="margin:0 0 12px">모든 자료는 <b>이 컴퓨터의 이 브라우저</b>에만 저장되며 인터넷으로 전송되지 않습니다. 컴퓨터 고장·브라우저 초기화에 대비해 <b>매주 백업 파일을 USB나 클라우드에 보관</b>하세요. 다른 컴퓨터로 옮길 때도 백업 파일을 복원하면 됩니다.</p>
+    ${AppLock.card()}${Voice.card()}${regionCard()}${regionFormCard()}${langPackCard()}${Appr.card()}${Lan.card()}${Cloud.on || Lan.on ? '' : orgCard()}${Lan.on ? '' : cloudCard()}${Lan.on ? '' : Pwa.card()}${Cloud.on || Lan.on ? '' : Demo.card()}
+    <div class="card"><h3>💾 데이터 관리 <span class="sub">마지막 백업: ${lb ? lb.replace('T', ' ').slice(0, 16) : '없음'} · 저장 방식: ${{ indexeddb: '브라우저 저장소(IndexedDB)', localstorage: '브라우저 저장소(localStorage)', memory: '임시 메모리 — 꼭 백업하세요', cloud: '클라우드 서버', lan: '교회 PC(같은 와이파이 공유)', demo: '체험 모드 (저장 안 됨)' }[Store.mode]}</span></h3>
+      <p class="hint" style="margin:0 0 12px">${Lan.on ? '자료는 <b>교회 PC(공유 PC)</b>에 저장되어 연결된 기기가 함께 쓰며 인터넷으로 전송되지 않습니다. 교회 PC 고장에 대비해 <b>매주 백업 파일을 USB에 보관</b>하세요.' : '모든 자료는 <b>이 컴퓨터의 이 브라우저</b>에만 저장되며 인터넷으로 전송되지 않습니다. 컴퓨터 고장·브라우저 초기화에 대비해 <b>매주 백업 파일을 USB나 클라우드에 보관</b>하세요. 다른 컴퓨터로 옮길 때도 백업 파일을 복원하면 됩니다.'}</p>
       <div class="actions">
         <button class="btn primary" id="dBackup">⤓ 백업 저장하기</button><button class="btn" id="dRestore">⤒ 백업 복원하기</button>
         <button class="btn" id="dTpl">교적 엑셀(CSV) 양식 받기</button><button class="btn" id="dImport">교적 엑셀(CSV) 가져오기</button><button class="btn" id="dJabez">📥 야베스 자료 가져오기</button>
@@ -23056,7 +23295,7 @@ Views.settings = el => {
     if (!f.value) f.value = `${y}-01-01`; if (!t.value) t.value = `${y + 5}-12-31`;
     toast(`발급기간을 ${y}.01.01 ~ ${y + 5}.12.31(6년)로 채웠습니다. 지정 고시 내용과 같은지 확인하세요.`);
   }); }
-  Appr.bindCard(el); Pwa.bindCard(el); AppLock.bindCard(el); Voice.bindCard(el); DataCheck.bindCard(el); { const t = $('#trOpenS', el); if (t) t.onclick = () => Trash.open(); } bindRegionCard(el); bindRegionFormCard(el); bindLangPackCard(el);
+  Appr.bindCard(el); Pwa.bindCard(el); Lan.bindCard(el); AppLock.bindCard(el); Voice.bindCard(el); DataCheck.bindCard(el); { const t = $('#trOpenS', el); if (t) t.onclick = () => Trash.open(); } bindRegionCard(el); bindRegionFormCard(el); bindLangPackCard(el);
   $('#chSave').onclick = async () => {
     const v = readForm($('#chForm'), chFields); if (!v) return;
     const was = FY.sm(), now = Number(v.fyStart) || 1;
@@ -23345,7 +23584,7 @@ const App = {
       const a = document.activeElement;
       if ($('.overlay') || (a && a.closest && a.closest('#main') && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) return App.softRefresh();
       const sc = $('#main').scrollTop; App.route(); $('#main').scrollTop = sc;
-      setSaveInd('다른 사용자 변경 반영 ' + new Date().toTimeString().slice(0, 5));
+      setSaveInd((Lan.on ? '다른 기기 변경 반영 ' : '다른 사용자 변경 반영 ') + new Date().toTimeString().slice(0, 5));
     }, 800);
   },
   lock() { sessionStorage.removeItem('cs-fin'); App.renderShell(); App.route(); toast('재정 메뉴를 잠갔습니다.'); },
@@ -23386,9 +23625,10 @@ const App = {
     $('#lockBtn').textContent = un ? '🔓 재정 잠그기' : '🔒 재정 열기';
     $('#lockBtn').style.display = s.settings.finPwOn && !Cloud.on ? '' : 'none';
     $('#appLockBtn').style.display = AppLock.isOn() ? '' : 'none';
-    const orgs = Cloud.on ? [] : Orgs.list;
+    const orgs = Cloud.on || Lan.on ? [] : Orgs.list;
     $('#userBox').innerHTML = orgs.length > 1 && !Cloud.demo ? `<select id="orgSel" title="기관 전환">${orgs.map(o => opt(o.id, (o.type === 'corp' ? '🏛 ' : '⛪ ') + (o.name || '(이름 없음)'), Orgs.active)).join('')}</select>` : Cloud.demo ? Demo.bar() : Cloud.on ? `${Cloud.orgPicker()}<span class="badge b-blue" title="${esc(Cloud.user.email)}">👤 ${esc(Cloud.profile.name || Cloud.user.email)} · ${esc(roleLabels()[Cloud.role])}</span> <button class="btn sm ghost" onclick="Cloud.logout()">로그아웃</button>` : '';
-    if (!Cloud.on && Cloud.orgs().length && location.protocol !== 'file:' && !IN_APP) $('#userBox').insertAdjacentHTML('beforeend', ' <button class="btn sm primary" id="srvLogin" title="서버 계정으로 로그인">🔐 로그인</button>');
+    if (Lan.on) $('#userBox').innerHTML = '<span class="badge b-blue" title="같은 와이파이의 교회 PC와 자료를 함께 씁니다">🖥 교회 PC 공유</span>';
+    if (!Cloud.on && !Lan.on && Cloud.orgs().length && location.protocol !== 'file:' && !IN_APP) $('#userBox').insertAdjacentHTML('beforeend', ' <button class="btn sm primary" id="srvLogin" title="서버 계정으로 로그인">🔐 로그인</button>');
     const sl = $('#srvLogin'); if (sl) sl.onclick = () => Cloud.setLocalTrial(false);
     if (Cloud.demo) Demo.bindBar();
     const os = $('#orgSel'); if (os) os.onchange = () => Orgs.switchTo(os.value);
@@ -23440,6 +23680,7 @@ const App = {
   },
   /** 새로고침 없이 다시 시작 (기관 전환·체험 모드) */
   async reboot(hash) {
+    if (Lan.on) { Store.flush(); await new Promise(res => setTimeout(res, 800)); if (hash != null) location.hash = hash; location.reload(); return; }
     Store.flush(); await new Promise(res => setTimeout(res, 250));
     Object.assign(Cloud, { on: false, demo: false, user: null, profile: null });
     document.body.className = '';
@@ -23479,8 +23720,17 @@ const App = {
     $('#navBtn').onclick = () => document.body.classList.toggle('nav-open');
     // 메뉴가 열린 채 바깥을 누르면 닫기 (휴대폰·태블릿)
     document.addEventListener('click', e => { if (document.body.classList.contains('nav-open') && !e.target.closest('#side,#navBtn,#tbMenu')) document.body.classList.remove('nav-open'); }, true);
-    let cloud = false;
-    try { cloud = await Cloud.init(); } catch (e) { console.error(e); toast('클라우드 서버에 연결하지 못했습니다: ' + (e.message || e), 'err'); }
+    let cloud = false, lan = false;
+    try { lan = await Lan.init(); } catch (e) { console.error(e); }
+    if (lan) {
+      try { Store.state = await Lan.loadState(); Store.mode = 'lan'; Lan.listen(); }
+      catch (e) {
+        console.error(e);
+        if (e.pair) { location.reload(); return; }
+        $('#main').innerHTML = `<div class="lock card"><div class="ic">⚠️</div><h2>교회 PC에서 자료를 불러오지 못했습니다</h2><p class="muted">같은 와이파이에 연결되어 있는지, 교회 PC의 공유 프로그램이 켜져 있는지 확인해 주세요.</p><button class="btn primary" onclick="location.reload()">다시 시도</button></div>`;
+        return;
+      }
+    } else try { cloud = await Cloud.init(); } catch (e) { console.error(e); toast('클라우드 서버에 연결하지 못했습니다: ' + (e.message || e), 'err'); }
     if (cloud) {
       try { Store.state = await Cloud.loadState(); Store.mode = 'cloud'; Cloud.subscribe(); if (!Cloud.snap.has('kv|church') && Cloud.canWriteKV('church')) Store.save(); /* 새 서버: 기관 기본 정보 저장 */ }
       catch (e) {
@@ -23488,7 +23738,7 @@ const App = {
         $('#main').innerHTML = `<div class="lock card"><div class="ic">⚠️</div><h2>서버에서 자료를 불러오지 못했습니다</h2><p class="muted">${esc(e.message || e)}</p><button class="btn primary" onclick="location.reload()">다시 시도</button></div>`;
         return;
       }
-    } else { await Store.load(); if (Demo.apply()) toast('체험 모드입니다. 바꾼 내용은 저장되지 않습니다.'); }
+    } else if (!lan) { await Store.load(); if (Demo.apply()) toast('체험 모드입니다. 바꾼 내용은 저장되지 않습니다.'); }
     refreshDatalist();
     if (ED_TYPE && S().church.orgType !== ED_TYPE) toast(`이 프로그램은 ${ED_TYPE === 'corp' ? '법인용' : '교회용'}인데 ${isCorp() ? '사단법인' : '교회'} 자료가 열렸습니다. 연결한 서버를 확인하세요.`, 'err');
     if (isCorp()) Vocab.start();
@@ -23503,9 +23753,10 @@ const App = {
     $('#gq').addEventListener('keydown', e => { if (e.key === 'Enter') { Views.members.st = Object.assign(Views.members.st || {}, { status: 'all', field: 'all' }); location.hash = (isCorp() ? '#/cmembers' : '#/members') + '?q=' + encodeURIComponent(e.target.value.trim()); e.target.select(); } });
     if (Store.mode === 'memory') toast('이 환경에서는 자동 저장이 되지 않습니다. 작업 후 반드시 백업하세요.', 'err');
     App.route();
-    Pwa.init();
-    if (IN_APP || (Pwa.hosted() && Store.mode !== 'cloud')) App.appIntro();
-    setSaveInd(Store.mode === 'memory' ? '자동저장 불가' : Store.mode === 'cloud' ? '서버와 동기화됨' : Store.mode === 'demo' ? '체험 모드 · 저장 안 됨' : '자동 저장됨');
+    if (!Lan.on) Pwa.init();
+    if (Lan.on) Lan.firstRun();
+    else if (IN_APP || (Pwa.hosted() && Store.mode !== 'cloud')) App.appIntro();
+    setSaveInd(Store.mode === 'memory' ? '자동저장 불가' : Store.mode === 'cloud' ? '서버와 동기화됨' : Store.mode === 'lan' ? '교회 PC와 동기화됨' : Store.mode === 'demo' ? '체험 모드 · 저장 안 됨' : '자동 저장됨');
   },
 };
 window.App = App;
