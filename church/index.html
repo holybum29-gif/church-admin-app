@@ -748,6 +748,48 @@ body.demo #saveInd{display:none}
 }
 @media print{.pbar,.bg-bar,.bm-m{display:none!important}}
 
+/* 집계(재정 보고서): 휴대폰 */
+.st-per{display:contents}
+@media screen and (max-width:760px){
+  .st-tb .st-pt{flex:1 1 100%;justify-content:flex-start;align-items:center;gap:6px;min-height:44px;padding-top:0;padding-bottom:0;text-align:left}
+  .st-tb .st-pt .st-pc{margin-left:auto;color:var(--pri,#1f5fbf);font-size:13px}
+  .st-tb .st-pt .st-pc::after{content:' ▾'}
+  .st-tb.per-open .st-pt .st-pc::after{content:' ▴'}
+  .st-tb:not(.per-open) .st-per{display:none}
+  .st-tb.per-open .st-per{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;padding:8px;background:#f8fafc;border:1px solid var(--line);border-radius:10px}
+  .st-tb #stP,.st-tb #stC,.st-tb .st-ic{min-height:40px;padding:0 12px}
+  .st-tb #stWho{min-width:0!important}
+  .st-tbl td.st-t{grid-column:1/-1;order:-1;display:flex;justify-content:space-between;align-items:baseline;font-size:16px;font-weight:800;background:#f1f5f9;border-radius:8px;padding:6px 10px;margin:2px 0 4px}
+  .st-tbl td.st-t::before{display:inline;font-size:12.5px;font-weight:600;margin:0}
+  .st-tbl td.tc-h{order:-2}
+  .st-tbl tfoot td.tc-f{order:-2}
+  .st-tbl td.st-r .pbar{height:8px;margin-top:6px}
+  .st-tbl td.st-r{grid-column:1/-1}
+  .st-mz td.z{color:#cbd5e1;font-weight:400}
+  .st-mz td.z::before{color:#cbd5e1}
+  .st-hz td.z{display:none}
+  /* 재무제표: 한 줄에 과목 — 금액 */
+  .tbl.tc.st-fs tbody{display:block;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  .tbl.tc.st-fs tbody tr,.tbl.tc.st-fs tfoot tr{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:0;padding:9px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+  .tbl.tc.st-fs tfoot tr{margin-top:8px;border:1px solid var(--line2);border-radius:10px}
+  .tbl.tc.st-fs tbody tr:last-child{border-bottom:0}
+  .tbl.tc.st-fs tbody tr:has(td.tc-h b){background:#f8fafc}
+  .tbl.tc.st-fs td{padding:0;margin:0;border:0}
+  .tbl.tc.st-fs td.tc-h{flex:1 1 0;min-width:0;order:0;font-size:14.5px;font-weight:400;border:0;padding:0;margin:0}
+  .tbl.tc.st-fs td.st-t{flex:0 0 auto;order:0;grid-column:auto;background:none;padding:0;margin:0;font-size:15px;font-weight:700}
+  .tbl.tc.st-fs td.st-t::before{content:none}
+  .tbl.tc.st-fs td.num:not(.st-t){flex:1 1 100%;order:1;display:flex;gap:6px;justify-content:flex-end;font-size:12px;font-weight:400;color:var(--muted,#6b7280)}
+  .tbl.tc.st-fs td.num:not(.st-t)::before{display:inline;font-size:12px;margin:0}
+  .tbl.tc.st-fs td.z:not(.st-t){display:none}
+  .tbl.tc.st-fs tfoot td.tc-f{flex:1 1 0;order:0}
+  .st-m3 tbody tr,.st-m3 tfoot tr{column-gap:8px}
+  .tbl.tc.st-m3 td{grid-column:span 2;font-size:13.5px}
+  .tbl.tc.st-m3 td.st-t,.tbl.tc.st-m3 td.tc-h,.tbl.tc.st-m3 tfoot td.tc-f,.tbl.tc.st-m3 td[colspan]{grid-column:1/-1}
+  .st-tb #stWho{flex:1 1 55%}
+  .st-tb .st-bl{display:none}
+  .st-tb #stP,.st-tb #stC,.st-tb .st-ic{min-width:44px;justify-content:center}
+}
+
 </style>
 </head>
 <body>
@@ -3566,6 +3608,10 @@ window.APP_EDITION = 'church';
 "월별 표 보기":"Show monthly table",
 "월별 표 접기":"Hide monthly table",
 "항목별 집행":"Spending by item",
+"기간 바꾸기":"Change period",
+"접기":"Collapse",
+"인쇄":"Print",
+"엑셀(CSV)":"Excel (CSV)",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -6734,6 +6780,10 @@ window.APP_EDITION = 'church';
 "월별 표 보기":"查看月度表",
 "월별 표 접기":"收起月度表",
 "항목별 집행":"按项目支出",
+"기간 바꾸기":"更改期间",
+"접기":"收起",
+"인쇄":"打印",
+"엑셀(CSV)":"Excel (CSV)",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9902,6 +9952,10 @@ window.APP_EDITION = 'church';
 "월별 표 보기":"月別表を表示",
 "월별 표 접기":"月別表を閉じる",
 "항목별 집행":"項目別執行",
+"기간 바꾸기":"期間を変更",
+"접기":"閉じる",
+"인쇄":"印刷",
+"엑셀(CSV)":"Excel (CSV)",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -13070,6 +13124,10 @@ window.APP_EDITION = 'church';
 "월별 표 보기":"Ver tabla mensual",
 "월별 표 접기":"Ocultar tabla mensual",
 "항목별 집행":"Gasto por partida",
+"기간 바꾸기":"Cambiar periodo",
+"접기":"Contraer",
+"인쇄":"Imprimir",
+"엑셀(CSV)":"Excel (CSV)",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -14183,13 +14241,14 @@ function tableHtml(cols, rows, o = {}) {
   let H = cols.findIndex(c => c.head);
   if (H < 0) for (const n of ['이름', '성명', '교인', '헌금자', '후원자', '회원', '지급처', '사업', '행사', '과정', '지부', '모임', '제목', '계정과목', '과목', '항목']) { H = cols.findIndex(c => c.label === n); if (H >= 0) break; }
   if (H < 0) H = 0;
-  const td = (c, i, h) => `<td class="${c.cls || ''}${i === H ? ' tc-h' : ''}${c.mini ? ' tc-m' : ''}" data-l="${L[i]}"${h === '' && !c.mini ? ' data-e="1"' : ''}>${h}</td>`;
+  const Z = o.zero ? `<span class="">${won(0)}</span>` : null; // 금액 0 칸 표시 (휴대폰 카드에서 흐리게·숨김)
+  const td = (c, i, h) => `<td class="${c.cls || ''}${i === H ? ' tc-h' : ''}${c.mini ? ' tc-m' : ''}${Z && h === Z ? ' z' : ''}" data-l="${L[i]}"${h === '' && !c.mini ? ' data-e="1"' : ''}>${h}</td>`;
   const body = rows.length
     ? rows.map((r, i) => `<tr${r.id != null ? ` data-id="${esc(r.id)}"` : ''} class="${o.selId && r.id === o.selId ? 'sel' : ''}">${o.rowNo ? `<td class="c no">${i + 1}</td>` : ''}${cols.map((c, j) => td(c, j, cellHtml(c, r))).join('')}${o.actions ? `<td class="c act">${extra.map((x, xi) => (!x.show || x.show(r)) ? `<button class="mini" data-x="${xi}">${esc(x.label)}</button>` : '').join('')}<button class="mini" data-act="edit">수정</button><button class="mini danger" data-act="del">삭제</button></td>` : ''}</tr>`).join('')
     : `<tr><td class="empty" colspan="${ncol}">${esc(o.empty || '자료가 없습니다.')}</td></tr>`;
   let foot = '';
   if (o.foot) foot = `<tfoot><tr>${o.rowNo ? '<td class="no" data-e="1"></td>' : ''}${o.foot.map((v, i) => { const h = typeof v === 'number' ? won(v) : esc(v ?? ''); return `<td class="${cols[i]?.cls || ''}${i === 0 ? ' tc-f' : ''}${cols[i]?.mini ? ' tc-m' : ''}" data-l="${L[i] || ''}"${h === '' ? ' data-e="1"' : ''}>${h}</td>`; }).join('')}${o.actions ? '<td></td>' : ''}</tr></tfoot>`;
-  return `<table class="tbl tc"><thead>${head}</thead><tbody>${body}</tbody>${foot}</table>`;
+  return `<table class="tbl tc${o.cls ? ' ' + o.cls : ''}"><thead>${head}</thead><tbody>${body}</tbody>${foot}</table>`;
 }
 /** 표 클릭 이벤트 연결: handlers {select(id), edit(id), del(id), extra(xi,id)} */
 function bindTable(root, h) {
@@ -15670,6 +15729,9 @@ function periodBar(st, extra = '') {
     <button class="btn sm" data-q="sun">${isCorp() ? '이번 주' : '최근 주일'}</button><button class="btn sm" data-q="month">이번 달</button><button class="btn sm" data-q="pmonth">지난 달</button><button class="btn sm" data-q="year">${FY.sm() === 1 ? '올해' : '이번 회계연도'}</button><button class="btn sm" data-q="pyear">${FY.sm() === 1 ? '작년' : '지난 회계연도'}</button>
     <label class="yr-pick">📅 <select data-y title="${esc(I18N.t('한 해 단위로 지난 해 자료를 봅니다'))}">${opt('', '연도', p.y)}${yearList().map(y => opt(y, FY.label(y), p.y)).join('')}</select></label><select data-mo title="${esc(I18N.t('그 해의 한 달만 봅니다'))}">${opt('', '월', p.m)}${Array.from({ length: 12 }, (_, i) => opt(i, FY.mn(i) + '월', p.m)).join('')}</select><select data-wk title="${esc(I18N.t('그 달의 한 주만 봅니다'))}" ${p.m === '' ? 'disabled' : ''}>${weekOpts(p)}</select>${extra}`;
 }
+/* 휴대폰: 기간 줄을 접어 두고 '기간 바꾸기' 단추로 펼침 (.st-tb 안의 .st-per) */
+function perBtn(st) { return `<button type="button" class="btn m-only st-pt" aria-expanded="${st.perOpen ? 'true' : 'false'}">📅 <b>${esc(fmtD(st.from))} ~ ${esc(fmtD(st.to))}</b> <span class="st-pc">${esc(I18N.t(st.perOpen ? '접기' : '기간 바꾸기'))}</span></button>`; }
+function bindPerBtn(el, st) { const pt = $('.st-pt', el); if (pt) pt.onclick = () => { st.perOpen = !st.perOpen; const tb = pt.closest('.st-tb'); tb.classList.toggle('per-open', st.perOpen); pt.setAttribute('aria-expanded', st.perOpen ? 'true' : 'false'); pt.querySelector('.st-pc').textContent = I18N.t(st.perOpen ? '접기' : '기간 바꾸기'); }; }
 function bindPeriod(root, st, redraw) {
   const sync = () => {
     $$('[data-p]', root).forEach(i => { i.value = st[i.dataset.p]; });
@@ -16206,7 +16268,7 @@ Views.stats = el => {
   let tables = [], title = '', note = '';
   if (isCorp() && st.tab === 'tag') st.tab = 'item';
   const s = S();
-  let controls = periodBar(st);
+  let controls = `<span class="st-per">${periodBar(st)}</span>`;
   const incs = () => Fin.incomes(st.from, st.to);
   const itemCols = (rowsByItem) => s.incomeItems.filter(it => rowsByItem.some(r => r.v[it.id])).map(it => CM(it.name, r => r.v[it.id] || 0));
   switch (st.tab) {
@@ -16240,8 +16302,8 @@ Views.stats = el => {
       });
       const rows = [...map.values()].sort((a, b) => sortKo(a.name, b.name));
       const ic = itemCols(rows);
-      const cols = [C('이름', 'name'), C(isCorp() ? '직함' : '직분', r => r.m?.title || (r.m ? '' : isCorp() ? '명부외' : '교적외')), ...ic, CM('합계', r => r.t)];
-      tables = [{ cols, rows, foot: ['합계', '', ...ic.map(c => rows.reduce((a, r) => a + c.get(r), 0)), rows.reduce((a, r) => a + r.t, 0)] }];
+      const cols = [C('이름', 'name'), C(isCorp() ? '직함' : '직분', r => r.m?.title || (r.m ? '' : isCorp() ? '명부외' : '교적외')), ...ic, CT('합계', r => r.t)];
+      tables = [{ mx: 'hz', cols, rows, foot: ['합계', '', ...ic.map(c => rows.reduce((a, r) => a + c.get(r), 0)), rows.reduce((a, r) => a + r.t, 0)] }];
       title = '개인별 헌금 집계';
       break;
     }
@@ -16255,7 +16317,7 @@ Views.stats = el => {
       const rows = [...map.values()].sort((a, b) => a.id.localeCompare(b.id));
       let bal = Fin.opening(st.from); rows.forEach(r => { bal += r.i - r.o; r.b = bal; });
       const lab = r => st.unit === 'month' ? r.id.replace('-', '년 ') + '월' : st.unit === 'week' ? `${fmtD(r.id)} 주` : fmtDate(r.id);
-      tables = [{ cols: [C('기간', lab), CM('수입', r => r.i), CM('지출', r => r.o), CM('차액', r => r.i - r.o), CM('잔액', r => r.b)], rows, foot: ['합계', rows.reduce((a, r) => a + r.i, 0), rows.reduce((a, r) => a + r.o, 0), rows.reduce((a, r) => a + r.i - r.o, 0), bal] }];
+      tables = [{ cols: [C('기간', lab), CM('수입', r => r.i), CM('지출', r => r.o), CM('차액', r => r.i - r.o), CT('잔액', r => r.b)], rows, foot: ['합계', rows.reduce((a, r) => a + r.i, 0), rows.reduce((a, r) => a + r.o, 0), rows.reduce((a, r) => a + r.i - r.o, 0), bal] }];
       title = '기간별 집계';
       break;
     }
@@ -16264,8 +16326,8 @@ Views.stats = el => {
       const er = s.expenseItems.map(it => { const l = Fin.expenses(st.from, st.to).filter(r => r.itemId === it.id); return { id: it.id, cat: it.cat, name: it.name, n: l.length, a: Fin.sum(l) }; }).filter(r => r.n);
       const ti = Fin.sum(ir.map(r => ({ amount: r.a }))), te = Fin.sum(er.map(r => ({ amount: r.a })));
       tables = [
-        { title: '수입', drill: 1, cols: [C('항목', 'name'), C('건수', 'n', 'c'), CM('금액', r => r.a), C('비율', r => pct(r.a, ti) + '%', 'num')], rows: ir, foot: ['합계', ir.reduce((a, r) => a + r.n, 0), ti, '100%'] },
-        { title: '지출', cols: [C('관', 'cat'), C('항목', 'name'), C('건수', 'n', 'c'), CM('금액', r => r.a), C('비율', r => pct(r.a, te) + '%', 'num')], rows: er, foot: ['합계', '', er.reduce((a, r) => a + r.n, 0), te, '100%'] },
+        { title: '수입', drill: 1, cols: [C('항목', 'name'), C('건수', 'n', 'c'), CT('금액', r => r.a), C('비율', r => pct(r.a, ti) + '%', 'num st-r', r => statBar(r.a, ti))], rows: ir, foot: ['합계', ir.reduce((a, r) => a + r.n, 0), ti, '100%'] },
+        { title: '지출', cols: [C('관', 'cat'), C('항목', 'name'), C('건수', 'n', 'c'), CT('금액', r => r.a), C('비율', r => pct(r.a, te) + '%', 'num st-r', r => statBar(r.a, te))], rows: er, foot: ['합계', '', er.reduce((a, r) => a + r.n, 0), te, '100%'] },
       ];
       title = '항목별 집계';
       note = '수입 항목을 누르면 그 항목을 낸 사람별 합계가 열립니다.';
@@ -16278,10 +16340,10 @@ Views.stats = el => {
       const SUN = isCorp() ? '일요일' : '주일', sunOf = k => (parseDate(wr[k - 1][0]).getDay() === 0 ? wr[k - 1][0] : null), md = d => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`;
       const hd = k => (sunOf(k) ? `${k}주 (${md(sunOf(k))} ${SUN})` : `${k}주 (${Number(wr[k - 1][0].slice(8))}~${Number(wr[k - 1][1].slice(8))}일)`);
       const build = (list, items, nameF, catF) => items.map(it => { const v = W.map(() => 0); list.filter(r => r.itemId === it.id).forEach(r => { v[weekOfMonth(r.date) - 1] += r.amount; }); return { id: it.id, cat: catF ? catF(it) : '', name: nameF(it), v, t: v.reduce((a, b) => a + b, 0) }; }).filter(r => r.t);
-      const wcols = (cat) => [...(cat ? [C('관', 'cat')] : []), C('항목', 'name'), ...W.map(w => CM(hd(w), r => r.v[w - 1])), CM('합계', r => r.t)];
+      const wcols = (cat) => [...(cat ? [C('관', 'cat')] : []), C('항목', 'name'), ...W.map(w => CM(hd(w), r => r.v[w - 1])), CT('합계', r => r.t)];
       const wfoot = (rows, cat) => ['합계', ...(cat ? [''] : []), ...W.map((_, i) => rows.reduce((a, r) => a + r.v[i], 0)), rows.reduce((a, r) => a + r.t, 0)];
       const ir = build(Fin.incomes(f, t), s.incomeItems, it => it.name), er = build(Fin.expenses(f, t), s.expenseItems, it => it.name, it => it.cat);
-      tables = [{ title: '수입', cols: wcols(false), rows: ir, foot: wfoot(ir) }, { title: '지출', cols: wcols(true), rows: er, foot: wfoot(er, true) }];
+      tables = [{ title: '수입', mx: 'mz', cols: wcols(false), rows: ir, foot: wfoot(ir) }, { title: '지출', mx: 'mz', cols: wcols(true), rows: er, foot: wfoot(er, true) }];
       title = `${cy}년 ${st.m}월 주별 집계`;
       tables.wsub = W.map(k => `${k}주 ${md(wr[k - 1][0])}~${md(wr[k - 1][1])}${sunOf(k) ? ` (${SUN} ${fmtD(sunOf(k))})` : ''}`).join(' · ');
       note = '주 구분: 주일(일요일)~토요일. 1주는 1일부터 첫 토요일까지, 마지막 주는 말일까지입니다.';
@@ -16292,8 +16354,8 @@ Views.stats = el => {
         const names = [...new Set(list.map(r => r[key] || ''))].sort((a, b) => (a ? 0 : 1) - (b ? 0 : 1));
         const used = items.filter(it => list.some(r => r.itemId === it.id));
         const rows = names.map(n => { const l = list.filter(r => (r[key] || '') === n); const v = {}; l.forEach(r => { v[r.itemId] = (v[r.itemId] || 0) + r.amount; }); return { id: n || '-', name: n || '(구분 없음)', v, n: l.length, t: Fin.sum(l) }; });
-        const cols = [C(key === 'svc' ? '예배' : '부서', 'name'), C('건수', 'n', 'c'), ...used.map(it => CM(nameF(it), r => r.v[it.id] || 0)), CM('합계', r => r.t)];
-        return { cols, rows, foot: ['합계', rows.reduce((a, r) => a + r.n, 0), ...used.map(it => rows.reduce((a, r) => a + (r.v[it.id] || 0), 0)), rows.reduce((a, r) => a + r.t, 0)] };
+        const cols = [C(key === 'svc' ? '예배' : '부서', 'name'), C('건수', 'n', 'c'), ...used.map(it => CM(nameF(it), r => r.v[it.id] || 0)), CT('합계', r => r.t)];
+        return { mx: 'hz', cols, rows, foot: ['합계', rows.reduce((a, r) => a + r.n, 0), ...used.map(it => rows.reduce((a, r) => a + (r.v[it.id] || 0), 0)), rows.reduce((a, r) => a + r.t, 0)] };
       };
       tables = [Object.assign({ title: '예배별 수입' }, grp(incs(), 'svc', s.incomeItems, it => it.name)), Object.assign({ title: '부서별 지출' }, grp(Fin.expenses(st.from, st.to), 'dept', s.expenseItems, it => it.name))];
       title = '예배·부서별 집계';
@@ -16327,21 +16389,23 @@ Views.stats = el => {
       controls = `<label>회계연도 <select id="stY">${FY.opts(st.y)}</select></label>`;
       const yl = Fin.incomes(...FY.range(st.y)), yo = Fin.expenses(...FY.range(st.y));
       const build = (list, items, catF) => items.map(it => { const v = Array(12).fill(0); list.filter(r => r.itemId === it.id).forEach(r => { v[FY.idx(r.date) - 1] += r.amount; }); return { id: it.id, cat: catF ? catF(it) : '', name: it.name, v, t: v.reduce((a, b) => a + b, 0) }; }).filter(r => r.t);
-      const mcols = cat => [...(cat ? [C('관', 'cat')] : []), C('항목', 'name'), ...Array.from({ length: 12 }, (_, i) => CM(`${FY.mn(i)}월`, r => r.v[i])), CM('합계', r => r.t)];
+      const mcols = cat => [...(cat ? [C('관', 'cat')] : []), C('항목', 'name'), ...Array.from({ length: 12 }, (_, i) => CM(`${FY.mn(i)}월`, r => r.v[i])), CT('합계', r => r.t)];
       const mfoot = (rows, cat) => ['합계', ...(cat ? [''] : []), ...Array.from({ length: 12 }, (_, i) => rows.reduce((a, r) => a + r.v[i], 0)), rows.reduce((a, r) => a + r.t, 0)];
       const ir = build(yl, s.incomeItems), er = build(yo, s.expenseItems, it => it.cat);
-      tables = [{ title: '수입', cols: mcols(false), rows: ir, foot: mfoot(ir) }, { title: '지출', cols: mcols(true), rows: er, foot: mfoot(er, true) }];
+      tables = [{ title: '수입', mx: 'mz m3', cols: mcols(false), rows: ir, foot: mfoot(ir) }, { title: '지출', mx: 'mz m3', cols: mcols(true), rows: er, foot: mfoot(er, true) }];
       title = `${FY.label(st.y)} 월별 집계`;
       break;
     }
   }
+  const hasPer = controls.includes('st-per');
   el.innerHTML = finHead('집계', '헌금과 재정을 여러 기준으로 모아 봅니다. 모든 표는 인쇄와 엑셀 내보내기가 됩니다.') + `
     <div class="tabs">${STAT_TABS.filter(t => !(isCorp() && t[0] === 'tag')).map(([k, l]) => `<button data-t="${k}" class="${st.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
-    <div class="toolbar">${controls}<span class="grow"></span><button class="btn" id="stP">🖨 인쇄</button><button class="btn" id="stC">⤓ 엑셀(CSV)</button></div>
+    <div class="toolbar st-tb${st.perOpen ? ' per-open' : ''}">${hasPer ? perBtn(st) : ''}${controls}<span class="grow"></span><button class="btn" id="stP" title="${esc(I18N.t('인쇄'))}">🖨 <span class="st-bl">인쇄</span></button><button class="btn" id="stC" title="${esc(I18N.t('엑셀(CSV)'))}">⤓ <span class="st-bl">엑셀(CSV)</span></button></div>
     ${note ? `<p class="hint" style="margin:0 0 10px">${esc(note)}</p>` : ''}
     ${title ? `<h3 style="margin:4px 0 10px">${esc(title)}</h3>` : ''}
-    ${tables.grand ? `<div class="card fin-strip" style="margin-bottom:12px"><b>${esc(tables.grand)}</b></div>` : ''}${tables.map(t => `<div class="card tbl-wrap tbl-scroll">${t.title ? `<h3 style="padding:12px 12px 0">${esc(t.title)}${t.sub ? ` <span class="sub nv">${esc(t.sub)}</span>` : ''}</h3>` : ''}${tableHtml(t.cols, t.rows, { rowNo: true, foot: t.foot, empty: '해당 조건의 자료가 없습니다.' })}</div>`).join('')}`;
+    ${tables.grand ? `<div class="card fin-strip" style="margin-bottom:12px"><b>${esc(tables.grand)}</b></div>` : ''}${tables.map(t => `<div class="card tbl-wrap tbl-scroll">${t.title ? `<h3 style="padding:12px 12px 0">${esc(t.title)}${t.sub ? ` <span class="sub nv">${esc(t.sub)}</span>` : ''}</h3>` : ''}${tableHtml(t.cols, t.rows, { rowNo: true, foot: t.foot, empty: '해당 조건의 자료가 없습니다.', zero: !!t.mx, cls: 'st-tbl' + (t.mx ? ' st-' + t.mx.split(' ').join(' st-') : '') })}</div>`).join('')}`;
   $$('.tabs button', el).forEach(b => b.onclick = () => { st.tab = b.dataset.t; Views.stats(el); });
+  bindPerBtn(el, st);
   bindPeriod(el, st, () => Views.stats(el));
   const on = (id, ev, f) => { const x = $('#' + id, el); if (x) x[ev] = f; };
   on('stGo', 'onclick', () => { st.who = $('#stWho').value; Views.stats(el); });
@@ -16366,11 +16430,13 @@ Views.stats = el => {
   $('#stP').onclick = () => (st.tab === 'itemdetail' ? ItemBook.print(title, tables, sub, st.pb) : printTables(title || '집계', tables, { sub, landscape: ['monthly', 'byperson', 'weekly'].includes(st.tab) }));
   $('#stC').onclick = () => downloadCSV(title || '집계', st.tab === 'itemdetail' ? [...tables.map(t => Object.assign({}, t, { title: t.sub ? `${I18N.t(t.title)} — ${t.sub}` : t.title })), ...(tables.grand ? [{ title: tables.grand, cols: [], rows: [] }] : [])] : tables);
 };
+const CT = (label, get) => C(label, get, 'num st-t'); // 집계표의 합계 열 (휴대폰 카드 맨 위에 크게)
+function statBar(a, t) { const p = t ? Math.min(100, a / t * 100) : 0; return `${pct(a, t)}%<span class="pbar"><i style="width:${p.toFixed(1)}%"></i></span>`; }
 function personTables(rows, family) {
   rows = [...rows].sort((a, b) => a.date.localeCompare(b.date));
   const by = {}; rows.forEach(r => { by[r.itemId] = (by[r.itemId] || 0) + r.amount; });
   const sumRows = Object.entries(by).map(([id, a]) => ({ id, a, n: rows.filter(r => r.itemId === id).length }));
-  const t = [{ title: '항목별 합계', cols: [C('항목', r => Fin.inName(r.id)), C('건수', 'n', 'c'), CM('금액', r => r.a)], rows: sumRows, foot: ['합계', rows.length, Fin.sum(rows)] }];
+  const t = [{ title: '항목별 합계', cols: [C('항목', r => Fin.inName(r.id)), C('건수', 'n', 'c'), CT('금액', r => r.a)], rows: sumRows, foot: ['합계', rows.length, Fin.sum(rows)] }];
   if (family) {
     const pm = {}; rows.forEach(r => { pm[r.memberId] = (pm[r.memberId] || 0) + r.amount; });
     t.push({ title: '가족 구성원별 합계', cols: [C('이름', r => Members.name(r.id)), CM('금액', r => r.a)], rows: Object.entries(pm).map(([id, a]) => ({ id, a })), foot: ['합계', Fin.sum(rows)] });
@@ -16379,7 +16445,7 @@ function personTables(rows, family) {
   if (ms.length > 1) {
     const its = [...new Set(rows.map(r => r.itemId))];
     const mrows = ms.map(m => { const l = rows.filter(r => r.date.startsWith(m)); const v = {}; l.forEach(r => { v[r.itemId] = (v[r.itemId] || 0) + r.amount; }); return { id: m, m, v, t: Fin.sum(l) }; });
-    t.push({ title: '월별 헌금 내역', cols: [C('월', r => r.m.replace('-', '.')), ...its.map(id => CM(Fin.inName(id), r => r.v[id] || 0)), CM('합계', r => r.t)], rows: mrows, foot: ['합계', ...its.map(id => mrows.reduce((a, r) => a + (r.v[id] || 0), 0)), Fin.sum(rows)] });
+    t.push({ title: '월별 헌금 내역', mx: 'hz', cols: [C('월', r => r.m.replace('-', '.'), '', r => `<b>${esc(r.m.replace('-', '.'))}</b>`), ...its.map(id => CM(Fin.inName(id), r => r.v[id] || 0)), CT('합계', r => r.t)], rows: mrows, foot: ['합계', ...its.map(id => mrows.reduce((a, r) => a + (r.v[id] || 0), 0)), Fin.sum(rows)] });
   }
   t.push({ title: '상세 내역', cols: [C('날짜', r => fmtDate(r.date)), ...(family ? [C('이름', r => Fin.donor(r))] : []), C('항목', r => Fin.inName(r.itemId)), CM('금액', r => r.amount), C('방법', 'method', 'c'), C('비고', 'memo')], rows, foot: ['합계', ...(family ? [''] : []), '', Fin.sum(rows), '', ''] });
   return t;
@@ -17527,9 +17593,10 @@ Views.reports = el => {
   const st = Views.reports.st ||= { tab: 'ops', from: FY.from(FY.cur()), to: FY.to(FY.cur()), branch: '*', acct: '' };
   const s = S(), ch = s.church;
   el.innerHTML = finHead('결산보고서', '공익법인 회계기준의 구분에 따라 운영성과표·재무상태표 등을 만듭니다. 수입·지출 기록과 대체전표에서 자동으로 계산됩니다.') + tabsHtml(REP_TABS, st.tab) + `
-    <div class="toolbar">${periodBar(st)}${['ops', 'proj'].includes(st.tab) ? `<label>지부 <select id="rB">${Corp.branchOptions(st.branch, true)}</select></label>` : ''}
-      ${st.tab === 'ledger' ? `<label>계정 <select id="rA">${Corp.acctOptions(st.acct)}</select></label>` : ''}<span class="grow"></span><button class="btn" id="rP">🖨 인쇄</button><button class="btn" id="rC">⤓ 엑셀(CSV)</button></div>
+    <div class="toolbar st-tb${st.perOpen ? ' per-open' : ''}">${perBtn(st)}<span class="st-per">${periodBar(st)}</span>${['ops', 'proj'].includes(st.tab) ? `<label>지부 <select id="rB">${Corp.branchOptions(st.branch, true)}</select></label>` : ''}
+      ${st.tab === 'ledger' ? `<label>계정 <select id="rA">${Corp.acctOptions(st.acct)}</select></label>` : ''}<span class="grow"></span><button class="btn st-ic" id="rP" title="${esc(I18N.t('인쇄'))}">🖨 <span class="st-bl">인쇄</span></button><button class="btn st-ic" id="rC" title="${esc(I18N.t('엑셀(CSV)'))}">⤓ <span class="st-bl">엑셀(CSV)</span></button></div>
     <div id="rBody"></div>`;
+  bindPerBtn(el, st);
   bindTabs(el, st, () => Views.reports(el));
   bindPeriod(el, st, () => Views.reports(el));
   const rB = $('#rB', el); if (rB) rB.onchange = e => { st.branch = e.target.value; Views.reports(el); };
@@ -17561,7 +17628,7 @@ Views.reports = el => {
     const pre = { id: 'p2', label: 'Ⅵ. 법인세비용차감전 운영이익', b: 1, g: bizP.g + R2.g - E2.g, s: bizP.s + R2.s - E2.s }; pre.t = pre.g + pre.s; rows.push(pre);
     const E3 = grp('Ⅶ. 법인세비용', ['tax'], 'E');
     const net = { id: 'p3', label: 'Ⅷ. 당기운영이익(손실)', b: 1, g: pre.g - E3.g, s: pre.s - E3.s }; net.t = net.g + net.s; rows.push(net);
-    tables = [{ cols: [bold('과목'), CM('공익목적사업', r => r.g), CM('기타사업(수익사업)', r => r.s), CM('합계', r => r.t)], rows, rowNo: false }];
+    tables = [{ fs: 1, cols: [bold('과목'), CM('공익목적사업', r => r.g), CM('기타사업(수익사업)', r => r.s), CT('합계', r => r.t)], rows, rowNo: false }];
     note = '※ 수입·지출 항목의 구분(사업수익/사업외수익, 사업수행·일반관리·모금비용 등)은 [기초항목]에서 정합니다. 수익사업 표시는 항목의 기본 회계구분 또는 각 기록에서 지정한 값을 따릅니다.';
   } else if (st.tab === 'bs') {
     const b = Corp.balances(st.to), rows = [];
@@ -17577,7 +17644,7 @@ Views.reports = el => {
     const Nt = nLines.reduce((a, x) => a + x.v, 0);
     rows.push({ id: 'A', label: 'Ⅰ. 자산', b: 1, v: A.t }, ...A.ls, { id: 'L', label: 'Ⅱ. 부채', b: 1, v: L.t }, ...L.ls, { id: 'N', label: 'Ⅲ. 순자산', b: 1, v: Nt }, ...nLines, { id: 'LN', label: '부채와 순자산 총계', b: 1, v: L.t + Nt });
     const ok = A.t === L.t + Nt;
-    tables = [{ cols: [bold('과목'), CM(`${fmtD(st.to)} 현재`, r => r.v)], rows, rowNo: false }];
+    tables = [{ fs: 1, cols: [bold('과목'), CT(`${fmtD(st.to)} 현재`, r => r.v)], rows, rowNo: false }];
     note = `${ok ? '✅ 자산 총계와 부채·순자산 총계가 일치합니다.' : `⚠️ 대차가 ${won(A.t - L.t - Nt)}원 맞지 않습니다. 대체전표를 확인하세요.`} ${b.by ? `기초잔액 기준연도: ${b.by}년` : '⚠️ 기초잔액이 입력되지 않았습니다. [계정과목·기초잔액]에서 시작 연도 잔액을 입력하세요.'}`;
   } else if (st.tab === 'tb') {
     const b0 = Corp.balances(addDays(st.from, -1)), pp = Corp.postings(st.from, st.to), rows = [];
@@ -17588,7 +17655,7 @@ Views.reports = el => {
       rows.push({ id: a.id, code: a.code, name: a.name, o, dr, cr, e: o + dr - cr });
     }
     const D = rows.reduce((t, r) => t + r.dr, 0), Cc = rows.reduce((t, r) => t + r.cr, 0);
-    tables = [{ cols: [C('코드', 'code'), C('계정과목', 'name'), CM('기초(차-대)', r => r.o), CM('차변', r => r.dr), CM('대변', r => r.cr), CM('잔액(차-대)', r => r.e)], rows, foot: ['합계', '', '', D, Cc, ''] }];
+    tables = [{ cols: [C('코드', 'code'), C('계정과목', 'name'), CM('기초(차-대)', r => r.o), CM('차변', r => r.dr), CM('대변', r => r.cr), CT('잔액(차-대)', r => r.e)], rows, foot: ['합계', '', '', D, Cc, ''] }];
     note = D === Cc ? '✅ 차변 합계와 대변 합계가 일치합니다.' : `⚠️ 차변·대변 합계가 ${won(D - Cc)}원 다릅니다.`;
   } else if (st.tab === 'ledger') {
     if (!st.acct) st.acct = Corp.defFund();
@@ -17596,7 +17663,7 @@ Views.reports = el => {
     let run = isBal ? (Corp.balances(addDays(st.from, -1)).bal[a.id] || 0) : 0;
     const rows = [{ id: 'o', date: '', memo: '전기이월', dr: 0, cr: 0, bal: run }];
     Corp.postings(st.from, st.to).filter(p => p.acct === st.acct).sort((x, z) => x.date.localeCompare(z.date)).forEach((p, i) => { run += p.dr - p.cr; rows.push({ id: 'p' + i, date: p.date, memo: p.memo, src: { in: '수입', out: '지출', vc: '대체' }[p.src], proj: Corp.projName(p.proj), dr: p.dr, cr: p.cr, bal: run }); });
-    tables = [{ title: `${a.code || ''} ${a.name || ''}`, cols: [C('일자', r => fmtD(r.date)), C('구분', 'src', 'c'), C('적요', 'memo'), C('사업', 'proj'), CM('차변', r => r.dr), CM('대변', r => r.cr), CM('잔액(차-대)', r => r.bal)], rows, foot: ['합계', '', '', '', rows.reduce((t, r) => t + r.dr, 0), rows.reduce((t, r) => t + r.cr, 0), run] }];
+    tables = [{ title: `${a.code || ''} ${a.name || ''}`, cols: [C('일자', r => fmtD(r.date)), C('구분', 'src', 'c'), C('적요', 'memo'), C('사업', 'proj'), CM('차변', r => r.dr), CM('대변', r => r.cr), CT('잔액(차-대)', r => r.bal)], rows, foot: ['합계', '', '', '', rows.reduce((t, r) => t + r.dr, 0), rows.reduce((t, r) => t + r.cr, 0), run] }];
   } else if (st.tab === 'proj') {
     const list = [{ id: '', name: '(사업 지정 없음)' }, ...s.projects];
     const pp = Corp.postings(st.from, st.to).filter(p => Corp.match(p, f));
@@ -17606,7 +17673,7 @@ Views.reports = el => {
       return { id: pj.id || 'none', name: pj.name, unit: UNITS[pj.unit] || '', inc: v('R'), don, out: v('E'), bud: Number(pj.budget) || 0 };
     }).filter(r => r.inc || r.out || r.bud);
     rows.forEach(r => { r.bal = r.inc - r.out; });
-    tables = [{ cols: [C('사업', 'name'), C('회계', 'unit', 'c'), CM('수입', r => r.inc), CM('(그중 기부금)', r => r.don), CM('지출', r => r.out), CM('차액', r => r.bal), CM('예산', r => r.bud), C('집행률', r => (r.bud ? pct(r.out, r.bud) + '%' : ''), 'num')], rows,
+    tables = [{ cols: [C('사업', 'name'), C('회계', 'unit', 'c'), CM('수입', r => r.inc), CM('(그중 기부금)', r => r.don), CM('지출', r => r.out), CT('차액', r => r.bal), CM('예산', r => r.bud), C('집행률', r => (r.bud ? pct(r.out, r.bud) + '%' : ''), 'num st-r', r => (r.bud ? `${pct(r.out, r.bud)}%<span class="pbar${r.out > r.bud ? ' ov' : r.out >= r.bud * 0.9 ? ' nr' : ''}"><i style="width:${Math.min(100, r.out / r.bud * 100).toFixed(1)}%"></i></span>` : ''))], rows,
       foot: ['합계', '', rows.reduce((a, r) => a + r.inc, 0), rows.reduce((a, r) => a + r.don, 0), rows.reduce((a, r) => a + r.out, 0), rows.reduce((a, r) => a + r.bal, 0), rows.reduce((a, r) => a + r.bud, 0), ''] }];
     note = '지정후원금은 해당 사업에 쓰이도록 관리해야 합니다. 차액이 남은 지정후원금은 다음 해로 이월하여 같은 목적에 사용하세요.';
   } else if (st.tab === 'branch') {
@@ -17614,7 +17681,7 @@ Views.reports = el => {
     const pp = Corp.postings(st.from, st.to);
     const rows = list.map(b => { const ps = pp.filter(p => p.branch === b.id), v = t => ps.filter(p => Corp.acct(p.acct)?.type === t).reduce((a, p) => a + (t === 'R' ? p.cr - p.dr : p.dr - p.cr), 0); return { id: b.id || 'hq', name: b.name, type: b.type || '본부', cur: b.currency || 'KRW', inc: v('R'), out: v('E') }; });
     rows.forEach(r => { r.bal = r.inc - r.out; });
-    tables = [{ cols: [C('지부', 'name'), C('구분', 'type', 'c'), C('통화', 'cur', 'c'), CM('수입', r => r.inc), CM('지출', r => r.out), CM('차액', r => r.bal)], rows, foot: ['합계', '', '', rows.reduce((a, r) => a + r.inc, 0), rows.reduce((a, r) => a + r.out, 0), rows.reduce((a, r) => a + r.bal, 0)] }];
+    tables = [{ cols: [C('지부', 'name'), C('구분', 'type', 'c'), C('통화', 'cur', 'c'), CM('수입', r => r.inc), CM('지출', r => r.out), CT('차액', r => r.bal)], rows, foot: ['합계', '', '', rows.reduce((a, r) => a + r.inc, 0), rows.reduce((a, r) => a + r.out, 0), rows.reduce((a, r) => a + r.bal, 0)] }];
     note = '해외 지부의 금액은 원화 환산액 기준입니다. 외화 금액은 각 지출 기록의 외화 칸에 함께 적어 두세요.';
   } else if (st.tab === 'don') {
     const ins = s.incomes.filter(r => inRange(r.date, st.from, st.to) && Fin.inItem(r.itemId)?.receipt);
@@ -17624,14 +17691,14 @@ Views.reports = el => {
     const use = ['prog', 'adm', 'fund'].map(k => ({ id: k, label: CORP_KIND[k], v: Corp.all().filter(a => a.type === 'E' && a.kind === k).reduce((a, x) => a + ((r[x.id] || { g: 0 }).g), 0) }));
     const donors = new Set(ins.map(Fin.donorKey)).size;
     tables = [
-      { title: '1. 기부금 모금액', cols: [C('구분', 'label'), CM('금액', r2 => r2.v)], rows: [...Object.entries(byItem).map(([id, v]) => ({ id, label: Fin.inName(id), v })), { id: 'n', label: `기부자 수: ${donors}명 · 건수: ${ins.length}건`, v: '' }], foot: ['합계', donT] },
-      { title: '2. 공익목적사업 지출(활용 실적)', cols: [C('구분', 'label'), CM('금액', r2 => r2.v)], rows: use, foot: ['합계', use.reduce((a, x) => a + x.v, 0)] },
-      { title: '3. 사업별 지출(고유목적사업)', cols: [C('사업', 'label'), CM('금액', r2 => r2.v)], rows: s.projects.filter(p => p.unit !== 's').map(p => ({ id: p.id, label: p.name, v: Corp.postings(st.from, st.to).filter(x => x.proj === p.id && Corp.acct(x.acct)?.type === 'E').reduce((a, x) => a + x.dr - x.cr, 0) })).filter(x => x.v) },
+      { title: '1. 기부금 모금액', fs: 1, cols: [C('구분', 'label'), CT('금액', r2 => r2.v)], rows: [...Object.entries(byItem).map(([id, v]) => ({ id, label: Fin.inName(id), v })), { id: 'n', label: `기부자 수: ${donors}명 · 건수: ${ins.length}건`, v: '' }], foot: ['합계', donT] },
+      { title: '2. 공익목적사업 지출(활용 실적)', fs: 1, cols: [C('구분', 'label'), CT('금액', r2 => r2.v)], rows: use, foot: ['합계', use.reduce((a, x) => a + x.v, 0)] },
+      { title: '3. 사업별 지출(고유목적사업)', fs: 1, cols: [C('사업', 'label'), CT('금액', r2 => r2.v)], rows: s.projects.filter(p => p.unit !== 's').map(p => ({ id: p.id, label: p.name, v: Corp.postings(st.from, st.to).filter(x => x.proj === p.id && Corp.acct(x.acct)?.type === 'E').reduce((a, x) => a + x.dr - x.cr, 0) })).filter(x => x.v) },
     ];
     note = isKR() ? '국세청 홈택스의 「기부금 모금액 및 활용실적 명세서」 작성 때 참고 자료로 쓰세요. 공시 서식의 세부 구분은 해마다 확인이 필요합니다.' : '현지 법령이 정한 공시·보고 양식을 작성할 때 참고 자료로 쓰세요.';
   }
   const body = $('#rBody', el);
-  body.innerHTML = tables.map(t => `<div class="card tbl-wrap">${t.title ? `<h3>${esc(t.title)}</h3>` : ''}${tableHtml(t.cols, t.rows, { rowNo: t.rowNo === true, foot: t.foot, empty: '해당 기간에 자료가 없습니다.' })}</div>`).join('') + (note ? `<p class="hint">${esc(note)}</p>` : '');
+  body.innerHTML = tables.map(t => `<div class="card tbl-wrap">${t.title ? `<h3>${esc(t.title)}</h3>` : ''}${tableHtml(t.cols, t.rows, { rowNo: t.rowNo === true, foot: t.foot, empty: '해당 기간에 자료가 없습니다.', zero: !!t.fs, cls: 'st-tbl' + (t.fs ? ' st-fs' : '') })}</div>`).join('') + (note ? `<p class="hint">${esc(note)}</p>` : '');
   $('#rP', el).onclick = () => printHtml(title, tables.map(t => (t.title ? `<h3>${esc(t.title)}</h3>` : '') + tableHtml(t.cols, t.rows, { foot: t.foot, empty: '자료 없음' })).join('') + (note ? `<p style="font-size:9pt">${esc(note)}</p>` : ''), { sub });
   $('#rC', el).onclick = () => downloadCSV(title, tables);
 };
