@@ -14308,7 +14308,7 @@ const Store = {
       if (this.db) {
         const tx = this.db.transaction('kv', 'readwrite');
         tx.objectStore('kv').put(JSON.stringify(s), 'state' + orgKey()); // 글(JSON)로 저장: 객체로 되읽고 다시 복사하는 일을 줄여 큰 자료도 빨리 저장
-        tx.oncomplete = () => setSaveInd('저장됨 ' + new Date().toTimeString().slice(0, 5));
+        tx.oncomplete = () => { setSaveInd('저장됨 ' + new Date().toTimeString().slice(0, 5)); if (typeof E2E !== 'undefined' && E2E.on) E2E.kick(); };
         tx.onerror = () => { setSaveInd('저장 실패'); toast('저장에 실패했습니다. 백업 파일을 내려받아 주세요.', 'err'); };
       } else if (this.mode === 'localstorage') {
         localStorage.setItem(LSK('church-suite') + orgKey(), JSON.stringify(s));
@@ -19307,6 +19307,337 @@ window.Lan = Lan;
 <script>
 'use strict';
 /* =========================================================
+ * 암호화 클라우드 동기화 (종단간 암호화)
+ * - 자료를 이 기기 안에서 '교회만 아는 비밀 문구'로 잠근 뒤 인터넷 보관소(Supabase)에 보냅니다.
+ *   서버·서버 회사·다른 교회는 내용을 읽을 수 없습니다. 기록 이름(무슨 자료인지)도 감춥니다.
+ * - 각 기기는 자기 안에 자료를 그대로 가지고 있어 인터넷이 끊겨도 계속 쓰고, 연결되면 바뀐 것만 주고받습니다.
+ * - 교회 PC가 꺼져 있어도 휴대폰·노트북끼리 맞춰집니다.
+ * - 비밀 문구는 어디에도 저장하지 않습니다. 기기에는 비밀 문구에서 만든 '꺼낼 수 없는 열쇠'만 둡니다.
+ * ========================================================= */
+const E2E_SQL = "-- =========================================================\n-- 교회 행정·재정 — 암호화 클라우드 동기화 보관소 (Supabase SQL Editor에 붙여 넣고 Run)\n--  · 휴대폰·PC가 자료를 '먼저 잠근 뒤' 보내므로, 이 서버에는 읽을 수 없는 암호문만 저장됩니다.\n--  · 보관소마다 비밀 문구에서 만든 열쇠(auth)가 있어야 읽고 쓸 수 있습니다. (서버에는 열쇠의 지문만 저장)\n--  · 표(table)는 직접 읽고 쓸 수 없고, 아래 세 함수로만 접근합니다.\n--  · 여러 번 실행해도 안전합니다.\n-- =========================================================\ncreate table if not exists public.e2e_space (\n  id text primary key,\n  auth text not null,\n  created_at timestamptz not null default now()\n);\ncreate sequence if not exists public.e2e_rev;\ncreate table if not exists public.e2e_vault (\n  space text not null references public.e2e_space(id) on delete cascade,\n  k text not null,          -- 기록 이름도 잠금 열쇠로 바꾼 값(무엇인지 알 수 없음)\n  v text,                   -- 암호문 (null = 지움)\n  dev text,\n  rev bigint not null,\n  updated_at timestamptz not null default now(),\n  primary key (space, k)\n);\ncreate index if not exists e2e_vault_rev on public.e2e_vault (space, rev);\nalter table public.e2e_space enable row level security;\nalter table public.e2e_vault enable row level security;\nrevoke all on public.e2e_space, public.e2e_vault from anon, authenticated;\nrevoke all on sequence public.e2e_rev from anon, authenticated;\n\ncreate or replace function public.e2e_check(p_space text, p_auth text) returns void\nlanguage plpgsql security definer set search_path = public as $$\ndeclare a text;\nbegin\n  select auth into a from e2e_space where id = p_space;\n  if a is null or a <> encode(sha256(convert_to(coalesce(p_auth, ''), 'UTF8')), 'hex') then\n    raise exception 'e2e_auth' using errcode = '28000';\n  end if;\nend $$;\n\ncreate or replace function public.e2e_open(p_space text, p_auth text, p_create boolean default false) returns bigint\nlanguage plpgsql security definer set search_path = public as $$\nbegin\n  if p_create then\n    if length(coalesce(p_space, '')) < 16 or length(coalesce(p_auth, '')) < 32 then raise exception 'e2e_bad'; end if;\n    insert into e2e_space(id, auth) values (p_space, encode(sha256(convert_to(p_auth, 'UTF8')), 'hex')) on conflict (id) do nothing;\n  end if;\n  perform e2e_check(p_space, p_auth);\n  return coalesce((select max(rev) from e2e_vault where space = p_space), 0);\nend $$;\n\ncreate or replace function public.e2e_pull(p_space text, p_auth text, p_since bigint, p_limit int default 1000)\nreturns table (k text, v text, dev text, rev bigint)\nlanguage plpgsql security definer set search_path = public as $$\nbegin\n  perform e2e_check(p_space, p_auth);\n  return query select t.k, t.v, t.dev, t.rev from e2e_vault t\n    where t.space = p_space and t.rev > coalesce(p_since, 0)\n    order by t.rev limit least(greatest(coalesce(p_limit, 1000), 1), 2000);\nend $$;\n\ncreate or replace function public.e2e_push(p_space text, p_auth text, p_dev text, p_rows jsonb) returns bigint\nlanguage plpgsql security definer set search_path = public as $$\ndeclare r jsonb; m bigint := 0; n bigint;\nbegin\n  perform e2e_check(p_space, p_auth);\n  if jsonb_typeof(p_rows) <> 'array' or jsonb_array_length(p_rows) > 2000 then raise exception 'e2e_bad'; end if;\n  perform pg_advisory_xact_lock(hashtext('e2e:' || p_space)); -- 같은 보관소의 저장은 차례로 (변경 번호 순서 보장)\n  for r in select * from jsonb_array_elements(p_rows) loop\n    if length(coalesce(r->>'k', '')) < 8 or length(coalesce(r->>'v', '')) > 2000000 then raise exception 'e2e_bad'; end if;\n    n := nextval('e2e_rev');\n    insert into e2e_vault(space, k, v, dev, rev, updated_at) values (p_space, r->>'k', r->>'v', left(p_dev, 40), n, now())\n      on conflict (space, k) do update set v = excluded.v, dev = excluded.dev, rev = excluded.rev, updated_at = now();\n    m := n;\n  end loop;\n  return m;\nend $$;\n\nrevoke all on function public.e2e_check(text, text) from public, anon, authenticated;\nrevoke all on function public.e2e_open(text, text, boolean) from public;\nrevoke all on function public.e2e_pull(text, text, bigint, int) from public;\nrevoke all on function public.e2e_push(text, text, text, jsonb) from public;\ngrant execute on function public.e2e_open(text, text, boolean) to anon, authenticated;\ngrant execute on function public.e2e_pull(text, text, bigint, int) to anon, authenticated;\ngrant execute on function public.e2e_push(text, text, text, jsonb) to anon, authenticated;\n";
+const E2E = {
+  on: false, cfg: null, keys: null, meta: null, busy: false, again: false, timer: null, err: '', last: null, warned: false,
+  REC: () => [...ADM_COLLS, ...FIN_COLLS, ...SHR_COLLS],
+  ok: () => !!(window.crypto && crypto.subtle && window.indexedDB),
+  ck: () => LSK('cs-e2e') + orgKey(),
+  idbKey: n => 'e2e' + n + orgKey(),
+  dev() { let d = null; try { d = localStorage.getItem('cs-e2e-dev'); if (!d) { d = rnd(12); localStorage.setItem('cs-e2e-dev', d); } } catch (_) { d = d || rnd(12); } return d; },
+
+  /* ---------- 암호 도구 ---------- */
+  b64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
+  unb64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); const b = atob(s + '==='.slice((s.length + 3) % 4)); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; },
+  async derive(pass, space) {
+    const te = new TextEncoder();
+    const base = await crypto.subtle.importKey('raw', te.encode(pass.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode('cs-e2e|' + space), iterations: 600000 }, base, 256);
+    const hk = await crypto.subtle.importKey('raw', bits, 'HKDF', false, ['deriveKey', 'deriveBits']);
+    const info = s => ({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: te.encode(s) });
+    const enc = await crypto.subtle.deriveKey(info('enc'), hk, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    const mac = await crypto.subtle.deriveKey(info('name'), hk, { name: 'HMAC', hash: 'SHA-256', length: 256 }, false, ['sign']);
+    const auth = this.b64(new Uint8Array(await crypto.subtle.deriveBits(info('auth'), hk, 256)));
+    return { enc, mac, auth };
+  },
+  async name(k) { return this.b64(new Uint8Array(await crypto.subtle.sign('HMAC', this.keys.mac, new TextEncoder().encode(k))).subarray(0, 18)); },
+  async seal(k, j) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, this.keys.enc, new TextEncoder().encode(JSON.stringify([k, j]))));
+    const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return this.b64(out);
+  },
+  async open(v) {
+    const u = this.unb64(v);
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.subarray(0, 12) }, this.keys.enc, u.subarray(12));
+    return JSON.parse(new TextDecoder().decode(pt)); // [k, json]
+  },
+  // 빠른 지문 (바뀌었는지 비교용, 53비트)
+  h(str) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); },
+
+  /* ---------- 서버 ---------- */
+  async rpc(fn, body, cfg = this.cfg) {
+    const hd = { apikey: cfg.anonKey, 'Content-Type': 'application/json' };
+    if (cfg.anonKey.split('.').length === 3) hd.Authorization = 'Bearer ' + cfg.anonKey; // 예전 형식(JWT) 키
+    let r;
+    try { r = await fetch(cfg.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: hd, body: JSON.stringify(body), cache: 'no-store' }); }
+    catch (e) { const x = new Error('인터넷에 연결되지 않았습니다.'); x.net = true; throw x; }
+    if (!r.ok) {
+      const t = await r.text(); const x = new Error(t.slice(0, 200)); x.status = r.status;
+      x.auth = /e2e_auth/.test(t); x.nofn = r.status === 404 || /Could not find the function|does not exist/i.test(t);
+      throw x;
+    }
+    return r.json();
+  },
+
+  /* ---------- 기기 저장 (열쇠·동기화 기록) ---------- */
+  idb(op, key, val) {
+    return new Promise(res => {
+      try {
+        const tx = Store.db.transaction('kv', op === 'get' ? 'readonly' : 'readwrite'), os = tx.objectStore('kv');
+        if (op === 'get') { const q = os.get(key); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }
+        else { if (op === 'put') os.put(val, key); else os.delete(key); tx.oncomplete = () => res(true); tx.onerror = () => res(false); }
+      } catch (_) { res(null); }
+    });
+  },
+  saveMeta() { clearTimeout(this._mt); this._mt = setTimeout(() => this.idb('put', this.idbKey('meta'), JSON.stringify(this.meta)), 400); },
+
+  /* ---------- 시작·중지 ---------- */
+  async start() {
+    this.stop();
+    if (!this.ok() || !Store.db || Store.mode !== 'indexeddb' || Cloud.on || (typeof Lan !== 'undefined' && Lan.on) || IN_APP) return;
+    let c = null; try { c = JSON.parse(localStorage.getItem(this.ck()) || 'null'); } catch (_) { c = null; }
+    if (!c || !c.space) return;
+    const k = await this.idb('get', this.idbKey('keys'));
+    if (!k || !k.enc) return;
+    let m = await this.idb('get', this.idbKey('meta'));
+    try { m = typeof m === 'string' ? JSON.parse(m) : m; } catch (_) { m = null; }
+    this.cfg = c; this.keys = k; this.meta = m && m.h ? m : { rev: 0, h: {} }; this.on = true;
+    document.body.classList.add('e2e');
+    this.loop();
+  },
+  stop() { this.on = false; clearTimeout(this.timer); this.cfg = this.keys = this.meta = null; document.body.classList.remove('e2e'); },
+  loop() {
+    clearTimeout(this.timer);
+    if (!this.on) return;
+    const wait = document.visibilityState === 'hidden' ? 60000 : (this.err ? 15000 : 5000);
+    this.timer = setTimeout(async () => { await this.sync(); this.loop(); }, wait);
+  },
+  kick() { if (this.on) { clearTimeout(this._kt); this._kt = setTimeout(() => this.sync().then(() => this.loop()), 800); } },
+
+  /* ---------- 동기화: 받기 → 보내기 ---------- */
+  async sync() {
+    if (!this.on) return;
+    if (this.busy) { this.again = true; return; }
+    this.busy = true;
+    try {
+      do { this.again = false; await this.pull(); await this.push(); } while (this.again);
+      this.err = ''; this.warned = false; this.last = new Date();
+      if (!Store.dirty) setSaveInd('저장됨 · 🔐 동기화 ' + this.last.toTimeString().slice(0, 5));
+    } catch (e) {
+      console.warn(e);
+      this.err = e.net ? '인터넷 연결 대기 중' : e.auth ? '비밀 문구(열쇠)가 맞지 않습니다' : '동기화 오류';
+      setSaveInd('저장됨(이 기기) · 🔐 ' + this.err);
+      if (e.auth && !this.warned) { this.warned = true; toast('암호화 보관소의 열쇠가 맞지 않습니다. 환경설정에서 다시 연결해 주세요.', 'err'); }
+    } finally { this.busy = false; }
+  },
+  diff() {
+    const s = Store.state, ch = [], rec = this.REC(), seen = new Set(), H = this.meta.h;
+    const one = (k, j) => { seen.add(k); const hv = this.h(j), cur = H[k]; if (!cur || cur[0] !== hv) ch.push([k, j, hv]); };
+    for (const c of rec) {
+      const arr = s[c] || [];
+      if (ORDERED_COLLS.includes(c)) arr.forEach((r, i) => { r._o = i; });
+      for (const r of arr) { if (!r || typeof r !== 'object') continue; if (r.id == null) r.id = uid(); one('c|' + c + '|' + r.id, JSON.stringify(r)); }
+    }
+    for (const key of Object.keys(s)) if (!rec.includes(key)) one('v|' + key, JSON.stringify(s[key] ?? null));
+    for (const k of Object.keys(H)) if (!seen.has(k)) ch.push([k, null, null]);
+    return ch;
+  },
+  async push() {
+    const v0 = Store.ver; if (v0 === this._dv && this._dv != null) return; // 바뀐 것이 없으면 비교도 하지 않음 (저사양 PC)
+    const ch = this.diff(); if (!ch.length) { this._dv = v0; return; }
+    setSaveInd('🔐 암호화해 올리는 중…');
+    const H = this.meta.h;
+    for (let i = 0; i < ch.length; i += 400) {
+      const part = ch.slice(i, i + 400);
+      const rows = await Promise.all(part.map(async ([k, j]) => ({ k: (H[k] && H[k][1]) || await this.name(k), v: j == null ? null : await this.seal(k, j) })));
+      await this.rpc('e2e_push', { p_space: this.cfg.space, p_auth: this.keys.auth, p_dev: this.dev(), p_rows: rows });
+      part.forEach(([k, j, hv], n) => { if (j == null) delete H[k]; else H[k] = [hv, rows[n].k]; });
+      this.saveMeta();
+      if (ch.length > 2000) setSaveInd(`🔐 올리는 중… ${Math.min(i + 400, ch.length)} / ${ch.length}`);
+    }
+    this._dv = v0;
+  },
+  async pull(full) {
+    const s = Store.state, H = this.meta.h, me = this.dev();
+    let byName = null, n = 0, mem = false, shell = false;
+    const ix = {};
+    const find = (c, id) => { if (!ix[c]) { ix[c] = new Map(); (s[c] || []).forEach((x, i) => ix[c].set(String(x.id), i)); } return ix[c].get(String(id)); };
+    for (;;) {
+      const rows = await this.rpc('e2e_pull', { p_space: this.cfg.space, p_auth: this.keys.auth, p_since: this.meta.rev, p_limit: 1000 });
+      if (!rows.length) break;
+      const opened = await Promise.all(rows.map(r => (r.v == null || (r.dev === me && !full) ? null : this.open(r.v).catch(() => null))));
+      rows.forEach((r, i) => {
+        if (r.dev === me && !full) return; // 내가 올린 것
+        let k, j = null;
+        if (r.v == null) { if (!byName) { byName = new Map(); for (const [kk, v] of Object.entries(H)) byName.set(v[1], kk); } k = byName.get(r.k); if (!k) return; }
+        else { const o = opened[i]; if (!o) return; [k, j] = o; }
+        const cur = H[k], hv = j == null ? null : this.h(j);
+        if (cur && hv === cur[0]) return;
+        const parts = k.split('|');
+        if (k[0] === 'c') {
+          const c = parts[1], id = parts.slice(2).join('|'); if (!s[c]) s[c] = [];
+          const at = find(c, id), obj = at != null ? s[c][at] : null;
+          if (obj && cur && this.h(JSON.stringify(obj)) !== cur[0]) return; // 이 기기에서 고치고 아직 안 올린 것은 이 기기 것을 남김
+          if (j == null) { if (obj) { s[c].splice(at, 1); delete ix[c]; } delete H[k]; }
+          else {
+            const d = JSON.parse(j);
+            if (obj) { for (const p of Object.keys(obj)) if (!(p in d)) delete obj[p]; Object.assign(obj, d); }
+            else { s[c].push(d); if (ix[c]) ix[c].set(String(d.id), s[c].length - 1); }
+            H[k] = [hv, r.k];
+          }
+          if (c === 'members') mem = true;
+          if (ORDERED_COLLS.includes(c)) delete ix[c];
+        } else {
+          const key = k.slice(2);
+          if (cur && this.h(JSON.stringify(s[key] ?? null)) !== cur[0]) return;
+          if (j == null) { delete s[key]; delete H[k]; } else { s[key] = JSON.parse(j); H[k] = [hv, r.k]; }
+          if (key === 'church' || key === 'settings' || key === 'terms') shell = true;
+        }
+        n++;
+      });
+      this.meta.rev = rows[rows.length - 1].rev;
+      this.saveMeta();
+      if (rows.length < 1000) break;
+      if (full) setSaveInd('🔐 받는 중… ' + Object.keys(H).length + '건');
+    }
+    if (!n) return 0;
+    for (const c of ORDERED_COLLS) if (s[c]) s[c].sort((a, b) => (a._o ?? 0) - (b._o ?? 0));
+    Store.state = migrate(s); Store.ver = (Store.ver || 0) + 1;
+    Store.save(); // 이 기기에 저장 (바뀐 것이 없으므로 다시 올라가지는 않음)
+    if (mem) refreshDatalist();
+    if (shell) App.renderShell();
+    if (!full) { App.softRefresh(); }
+    return n;
+  },
+
+  /* ---------- 설정: 새 보관소 / 연결 / 해제 ---------- */
+  code(c = this.cfg) { return 'CS1.' + this.b64(new TextEncoder().encode(JSON.stringify({ u: c.url, a: c.anonKey, s: c.space }))); },
+  parseCode(t) {
+    try { const m = String(t).trim().match(/CS1\.([A-Za-z0-9_-]+)/); const o = JSON.parse(new TextDecoder().decode(this.unb64(m[1]))); if (o.u && o.a && o.s) return { url: o.u, anonKey: o.a, space: o.s }; } catch (_) { /* 없음 */ }
+    return null;
+  },
+  suggest() { const A = 'abcdefghjkmnpqrstuvwxyz23456789', r = crypto.getRandomValues(new Uint8Array(20)); return [0, 1, 2, 3, 4].map(g => [0, 1, 2, 3].map(i => A[r[g * 4 + i] % A.length]).join('')).join('-'); },
+  validUrl: u => /^https:\/\/[^\s/]+/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(u),
+  async activate(cfg, pass, create) {
+    const keys = await this.derive(pass, cfg.space);
+    await this.rpc('e2e_open', { p_space: cfg.space, p_auth: keys.auth, p_create: !!create }, cfg);
+    await this.idb('put', this.idbKey('keys'), keys);
+    localStorage.setItem(this.ck(), JSON.stringify(cfg));
+    this.cfg = cfg; this.keys = keys; this.meta = { rev: 0, h: {} }; this.on = true;
+    document.body.classList.add('e2e');
+  },
+  sqlText: () => (typeof E2E_SQL === 'string' ? E2E_SQL : ''),
+  serverFields(pre) {
+    const orgs = (Cloud.orgs ? Cloud.orgs() : []).filter(o => o.url && o.anonKey);
+    return `${orgs.length ? `<label class="fld span3"><span>등록된 서버 고르기 (선택)</span><select id="e2Pick"><option value="">직접 입력</option>${orgs.map(o => `<option value="${esc(o.id)}">${esc(o.name || o.id)}</option>`).join('')}</select></label>` : ''}
+      ${fieldHtml({ k: 'e2Url', label: '보관소 서버 주소 (Supabase Project URL)', ph: 'https://xxxx.supabase.co', span: 3 }, pre.url || '')}${fieldHtml({ k: 'e2Key', label: '공개 키 (anon / publishable key)', span: 3 }, pre.anonKey || '')}`;
+  },
+  bindServer(ov) {
+    const p = $('#e2Pick', ov); if (!p) return;
+    p.onchange = () => { const o = Cloud.orgs().find(x => x.id === p.value); if (o) { $('[name=e2Url]', ov).value = o.url; $('[name=e2Key]', ov).value = o.anonKey; } };
+  },
+  readServer(ov) {
+    const url = $('[name=e2Url]', ov).value.trim().replace(/\/+$/, ''), anonKey = $('[name=e2Key]', ov).value.trim();
+    if (!this.validUrl(url) || anonKey.length < 20) { toast('서버 주소와 공개 키를 정확히 넣어 주세요.', 'err'); return null; }
+    try { if (/service_role/.test(atob((anonKey.split('.')[1] || '').replace(/-/g, '+').replace(/_/g, '/')) || '') || /^sb_secret_/.test(anonKey)) { toast('비밀(service_role / secret) 키는 쓰면 안 됩니다. 공개 키를 넣어 주세요.', 'err'); return null; } } catch (_) { /* 없음 */ }
+    return { url, anonKey };
+  },
+  errMsg(e) { return e.net ? '서버에 연결하지 못했습니다. 인터넷과 서버 주소를 확인해 주세요.' : e.nofn ? '서버에 보관소 설정(SQL)이 아직 없습니다. [서버 처음 설정 SQL]을 Supabase SQL Editor에서 한 번 실행해 주세요.' : e.auth ? '비밀 문구가 맞지 않습니다.' : '연결하지 못했습니다: ' + (e.message || e); },
+  createModal() {
+    modal({
+      title: '🔐 새 암호화 보관소 만들기 (첫 기기)',
+      body: `<p class="hint" style="margin:0 0 10px;line-height:1.7">이 기기의 지금 자료를 잠가서 보관소에 올립니다. 다른 기기는 다음 화면에 나오는 <b>연결 코드</b>와 <b>비밀 문구</b>로 연결합니다.</p>
+        <div class="form-grid">${this.serverFields({})}
+        ${fieldHtml({ k: 'e2P1', label: '비밀 문구 (10자 이상)', type: 'password', span: 3 }, '')}${fieldHtml({ k: 'e2P2', label: '비밀 문구 확인', type: 'password', span: 3 }, '')}</div>
+        <div class="actions" style="margin-top:8px"><button class="btn sm" id="e2Sug" type="button">🎲 추천 비밀 문구 만들기</button><button class="btn sm" id="e2Sql" type="button">서버 처음 설정 SQL</button></div>
+        <p class="hint" style="margin:10px 0 0;color:var(--red,#b91c1c)">⚠ 비밀 문구를 잃어버리면 누구도(개발자 포함) 보관소 자료를 풀 수 없습니다. 종이에 적어 안전한 곳에 두고, 백업 파일도 계속 받아 두세요.</p>`,
+      onOpen: ov => {
+        this.bindServer(ov);
+        $('#e2Sug', ov).onclick = () => { const s = this.suggest(); ['e2P1', 'e2P2'].forEach(n => { const i = $(`[name=${n}]`, ov); i.value = s; i.type = 'text'; }); toast('추천 문구를 넣었습니다. 꼭 종이에 적어 두세요.'); };
+        $('#e2Sql', ov).onclick = () => this.sqlModal();
+      },
+      buttons: [{ label: '취소' }, { label: '만들고 올리기', cls: 'primary', onClick: async (c, ov) => {
+        const sv = this.readServer(ov); if (!sv) return;
+        const p1 = $('[name=e2P1]', ov).value, p2 = $('[name=e2P2]', ov).value;
+        if (p1.length < 10) return toast('비밀 문구는 10자 이상으로 해 주세요.', 'err');
+        if (p1 !== p2) return toast('비밀 문구 확인이 다릅니다.', 'err');
+        const b = $('.modal-f .primary', ov); b.disabled = true; b.textContent = '열쇠 만드는 중…';
+        try { await this.activate(Object.assign(sv, { space: this.b64(crypto.getRandomValues(new Uint8Array(15))) }), p1, true); }
+        catch (e) { b.disabled = false; b.textContent = '만들고 올리기'; return toast(this.errMsg(e), 'err'); }
+        c(); await this.sync(); this.loop(); this.showCode(); Views.settings && App.route();
+      } }],
+    });
+  },
+  joinModal() {
+    modal({
+      title: '🔐 암호화 보관소에 연결',
+      body: `<p class="hint" style="margin:0 0 10px;line-height:1.7">첫 기기의 환경설정에 있는 <b>연결 코드</b>(CS1.…로 시작)를 붙여 넣고 <b>비밀 문구</b>를 입력하세요.</p>
+        <div class="form-grid"><label class="fld span3"><span>연결 코드</span><textarea name="e2Code" rows="3" placeholder="CS1.…" style="font-family:monospace;font-size:12px"></textarea></label>${fieldHtml({ k: 'e2P', label: '비밀 문구', type: 'password', span: 3 }, '')}</div>
+        <p class="hint" style="margin:10px 0 0">⚠ 연결하면 <b>이 기기의 지금 자료는 보관소의 자료로 바뀝니다.</b> 이 기기에만 있는 자료가 있으면 먼저 백업하세요.</p>`,
+      buttons: [{ label: '취소' }, { label: '연결하고 받기', cls: 'primary', onClick: async (c, ov) => {
+        const cfg = this.parseCode($('[name=e2Code]', ov).value); if (!cfg) return toast('연결 코드가 올바르지 않습니다.', 'err');
+        const p = $('[name=e2P]', ov).value; if (!p) return toast('비밀 문구를 넣어 주세요.', 'err');
+        const b = $('.modal-f .primary', ov); b.disabled = true; b.textContent = '열쇠 확인 중…';
+        try { await this.activate(cfg, p, false); }
+        catch (e) { b.disabled = false; b.textContent = '연결하고 받기'; return toast(this.errMsg(e), 'err'); }
+        c(); await this.joinPull();
+      } }],
+    });
+  },
+  /** 연결한 기기: 보관소 자료로 이 기기 자료를 바꿈 */
+  async joinPull() {
+    this.busy = true; try { await this._joinPull(); } finally { this.busy = false; }
+    await this.sync(); this.loop();
+    refreshDatalist(); App.renderShell(); App.go(isCorp() ? 'chome' : 'home');
+  },
+  async _joinPull() {
+    const keep = Store.state;
+    const s = {}; for (const c of this.REC()) s[c] = [];
+    Store.state = s;
+    try { await this.pull(true); }
+    catch (e) { Store.state = keep; this.disconnect(true); return toast(this.errMsg(e), 'err'); }
+    if (!Object.keys(this.meta.h).length) { Store.state = keep; toast('보관소가 비어 있어 이 기기 자료를 올립니다.'); }
+    Store.state = migrate(Store.state); Store.ver = (Store.ver || 0) + 1; Store.save();
+    toast('보관소와 연결했습니다. 이제 이 기기의 변경도 자동으로 맞춰집니다.');
+  },
+  showCode() {
+    modal({
+      title: '🔐 다른 기기 연결 정보',
+      body: `<p style="margin:0 0 8px;line-height:1.7">다른 휴대폰·PC의 <b>환경설정 → 암호화 클라우드 동기화 → 보관소에 연결</b>에서 아래 코드와 <b>비밀 문구</b>를 넣으세요.</p>
+        <textarea readonly rows="4" style="width:100%;font-family:monospace;font-size:12px" id="e2C">${esc(this.code())}</textarea>
+        <p class="hint" style="margin:8px 0 0">연결 코드만으로는 자료를 볼 수 없습니다(비밀 문구가 있어야 풀림). 비밀 문구는 문자·메신저로 보내지 말고 직접 알려 주세요.</p>`,
+      onOpen: ov => { const t = $('#e2C', ov); t.onclick = () => t.select(); },
+      buttons: [{ label: '코드 복사', onClick: async () => { try { await navigator.clipboard.writeText(this.code()); toast('복사했습니다.'); } catch (_) { $('#e2C').select(); } } }, { label: '확인', cls: 'primary' }],
+    });
+  },
+  sqlModal() {
+    modal({
+      title: '서버 처음 설정 (한 번만)',
+      body: `<p class="hint" style="margin:0 0 8px;line-height:1.7">Supabase 대시보드 → <b>SQL Editor</b> → 새 쿼리에 아래 내용을 붙여 넣고 <b>Run</b>을 누르세요. 여러 번 실행해도 안전합니다. 이 설정으로 서버는 암호문만 보관하고, 열쇠가 있는 기기만 읽고 쓸 수 있습니다.</p>
+        <textarea readonly rows="12" style="width:100%;font-family:monospace;font-size:11px" id="e2S">${esc(this.sqlText())}</textarea>`,
+      buttons: [{ label: 'SQL 복사', onClick: async () => { try { await navigator.clipboard.writeText(this.sqlText()); toast('복사했습니다.'); } catch (_) { $('#e2S').select(); } } }, { label: '닫기', cls: 'primary' }],
+    });
+  },
+  async disconnect(quiet) {
+    if (!quiet && !(await confirmBox('이 기기에서 암호화 동기화를 끌까요? 이 기기의 자료는 그대로 남고, 보관소와 다른 기기의 자료도 그대로입니다.', '끄기', false))) return;
+    await this.idb('del', this.idbKey('keys')); await this.idb('del', this.idbKey('meta'));
+    try { localStorage.removeItem(this.ck()); } catch (_) { /* 없음 */ }
+    this.stop(); if (!quiet) { toast('암호화 동기화를 껐습니다.'); App.route(); }
+  },
+  card() {
+    if (Cloud.on || (typeof Lan !== 'undefined' && Lan.on) || IN_APP) return '';
+    if (!this.ok() || !Store.db) return `<div class="card"><h3>🔐 암호화 클라우드 동기화</h3><p class="hint" style="margin:0">이 브라우저(또는 http 주소)에서는 암호화 기능을 쓸 수 없습니다. 크롬·엣지·사파리 최신판에서 https 주소나 PC 파일로 여세요.</p></div>`;
+    if (!this.on) return `<div class="card"><h3>🔐 암호화 클라우드 동기화 <span class="sub">교회 PC가 꺼져 있어도 · 어디서나</span></h3>
+      <p class="hint" style="margin:0 0 10px;line-height:1.7">자료를 이 기기 안에서 <b>교회만 아는 비밀 문구</b>로 잠근 뒤 인터넷 보관소에 올립니다. 서버·서버 회사·다른 교회는 내용을 읽을 수 없습니다. 휴대폰·노트북·PC가 어디서든 서로 맞춰지고, 인터넷이 끊겨도 이 기기에서 계속 쓰다가 연결되면 자동으로 맞춥니다.</p>
+      <div class="actions"><button class="btn primary" id="e2New">새 보관소 만들기 (첫 기기)</button><button class="btn" id="e2Join">보관소에 연결 (다른 기기)</button><button class="btn ghost" id="e2Sql2">서버 처음 설정 SQL</button></div></div>`;
+    return `<div class="card"><h3>🔐 암호화 클라우드 동기화 <span class="sub">켜짐</span></h3>
+      <p style="margin:0 0 8px;line-height:1.8">상태: <b>${this.err ? '⚠ ' + esc(this.err) : this.last ? '동기화됨 ' + this.last.toTimeString().slice(0, 5) : '연결됨'}</b> · 보관소: <code>${esc(this.cfg.url.replace(/^https?:\/\//, ''))}</code></p>
+      <p class="hint" style="margin:0 0 10px">이 기기에서 바꾼 내용은 잠겨서 올라가고, 다른 기기에서 바꾼 내용은 몇 초 안에 이 기기에 반영됩니다. 비밀 문구는 이 기기에 저장되지 않습니다.</p>
+      <div class="actions"><button class="btn primary" id="e2Now">지금 동기화</button><button class="btn" id="e2Code">다른 기기 연결 정보</button><button class="btn ghost" id="e2Off">이 기기에서 끄기</button></div></div>`;
+  },
+  bindCard(el) {
+    const on = (id, f) => { const b = $('#' + id, el); if (b) b.onclick = f; };
+    on('e2New', () => this.createModal()); on('e2Join', () => this.joinModal()); on('e2Sql2', () => this.sqlModal());
+    on('e2Now', async () => { await this.sync(); App.route(); toast(this.err ? this.err : '동기화했습니다.', this.err ? 'err' : undefined); });
+    on('e2Code', () => this.showCode()); on('e2Off', () => this.disconnect());
+  },
+};
+function rnd(n) { const A = 'abcdefghijklmnopqrstuvwxyz0123456789', r = crypto.getRandomValues(new Uint8Array(n)); return Array.from(r, x => A[x % 36]).join(''); }
+window.E2E = E2E;
+window.addEventListener('online', () => E2E.kick());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') E2E.kick(); });
+
+</script>
+<script>
+'use strict';
+/* =========================================================
  * 권한별 화면 체험 모드 (서버 없이)
  *  - 이 PC의 자료를 복사해 서버와 같은 권한 규칙(supabase/schema.sql)으로 걸러 보여 줍니다.
  *  - 체험 중에 바꾼 내용은 저장되지 않습니다. (원래 자료는 그대로)
@@ -23611,7 +23942,7 @@ Views.settings = el => {
           <div class="form-grid">${fieldHtml({ k: 'pwCur', label: '현재 비밀번호', type: 'password' }, '')}${fieldHtml({ k: 'pw1', label: '새 비밀번호', type: 'password' }, '')}${fieldHtml({ k: 'pw2', label: '새 비밀번호 확인', type: 'password' }, '')}</div>
           <div class="actions" style="justify-content:flex-end;margin-top:12px"><button class="btn fin" id="pwSave">비밀번호 저장</button></div></div>
       </div></div>
-    ${AppLock.card()}${Voice.card()}${regionCard()}${regionFormCard()}${langPackCard()}${Appr.card()}${Lan.card()}${Cloud.on || Lan.on ? '' : orgCard()}${Lan.on ? '' : cloudCard()}${Lan.on ? '' : Pwa.card()}${Cloud.on || Lan.on ? '' : Demo.card()}
+    ${AppLock.card()}${Voice.card()}${regionCard()}${regionFormCard()}${langPackCard()}${Appr.card()}${Lan.card()}${E2E.card()}${Cloud.on || Lan.on ? '' : orgCard()}${Lan.on ? '' : cloudCard()}${Lan.on ? '' : Pwa.card()}${Cloud.on || Lan.on ? '' : Demo.card()}
     <div class="card"><h3>💾 데이터 관리 <span class="sub">마지막 백업: ${lb ? lb.replace('T', ' ').slice(0, 16) : '없음'} · 저장 방식: ${{ indexeddb: '브라우저 저장소(IndexedDB)', localstorage: '브라우저 저장소(localStorage)', memory: '임시 메모리 — 꼭 백업하세요', cloud: '클라우드 서버', lan: '교회 PC(같은 와이파이 공유)', demo: '체험 모드 (저장 안 됨)' }[Store.mode]}</span></h3>
       <p class="hint" style="margin:0 0 12px">${Lan.on ? '자료는 <b>교회 PC(공유 PC)</b>에 저장되어 연결된 기기가 함께 쓰며 인터넷으로 전송되지 않습니다. 교회 PC 고장에 대비해 <b>매주 백업 파일을 USB에 보관</b>하세요.' : '모든 자료는 <b>이 컴퓨터의 이 브라우저</b>에만 저장되며 인터넷으로 전송되지 않습니다. 컴퓨터 고장·브라우저 초기화에 대비해 <b>매주 백업 파일을 USB나 클라우드에 보관</b>하세요. 다른 컴퓨터로 옮길 때도 백업 파일을 복원하면 됩니다.'}</p>
       <div class="actions">
@@ -23626,7 +23957,7 @@ Views.settings = el => {
     if (!f.value) f.value = `${y}-01-01`; if (!t.value) t.value = `${y + 5}-12-31`;
     toast(`발급기간을 ${y}.01.01 ~ ${y + 5}.12.31(6년)로 채웠습니다. 지정 고시 내용과 같은지 확인하세요.`);
   }); }
-  Appr.bindCard(el); Pwa.bindCard(el); Lan.bindCard(el); AppLock.bindCard(el); Voice.bindCard(el); DataCheck.bindCard(el); { const t = $('#trOpenS', el); if (t) t.onclick = () => Trash.open(); } bindRegionCard(el); bindRegionFormCard(el); bindLangPackCard(el);
+  Appr.bindCard(el); Pwa.bindCard(el); Lan.bindCard(el); E2E.bindCard(el); AppLock.bindCard(el); Voice.bindCard(el); DataCheck.bindCard(el); { const t = $('#trOpenS', el); if (t) t.onclick = () => Trash.open(); } bindRegionCard(el); bindRegionFormCard(el); bindLangPackCard(el);
   $('#chSave').onclick = async () => {
     const v = readForm($('#chForm'), chFields); if (!v) return;
     const was = FY.sm(), now = Number(v.fyStart) || 1;
@@ -24012,6 +24343,8 @@ const App = {
   /** 새로고침 없이 다시 시작 (기관 전환·체험 모드) */
   async reboot(hash) {
     if (Lan.on) { Store.flush(); await new Promise(res => setTimeout(res, 800)); if (hash != null) location.hash = hash; location.reload(); return; }
+    if (E2E.on) { Store.flush(); await new Promise(res => setTimeout(res, 300)); await E2E.sync(); }
+    E2E.stop();
     Store.flush(); await new Promise(res => setTimeout(res, 250));
     Object.assign(Cloud, { on: false, demo: false, user: null, profile: null });
     document.body.className = '';
@@ -24022,6 +24355,7 @@ const App = {
     if (isCorp()) Vocab.start(); else Vocab.stop();
     I18N.start(); I18N.refresh(); LangPacks.sync();
     await AppLock.gate();
+    await E2E.start();
     App.renderShell();
     if (hash != null && location.hash !== hash) { location.hash = hash; } else App.route();
     setSaveInd(Store.mode === 'demo' ? '체험 모드 · 저장 안 됨' : Store.mode === 'memory' ? '자동저장 불가' : '자동 저장됨');
@@ -24085,8 +24419,9 @@ const App = {
     if (Store.mode === 'memory') toast('이 환경에서는 자동 저장이 되지 않습니다. 작업 후 반드시 백업하세요.', 'err');
     App.route();
     if (!Lan.on) Pwa.init();
+    await E2E.start(); if (E2E.on) setTimeout(() => E2E.sync(), 300);
     if (Lan.on) Lan.firstRun();
-    else if (IN_APP || (Pwa.hosted() && Store.mode !== 'cloud')) App.appIntro();
+    else if (IN_APP || (Pwa.hosted() && Store.mode !== 'cloud' && !E2E.on)) App.appIntro();
     setSaveInd(Store.mode === 'memory' ? '자동저장 불가' : Store.mode === 'cloud' ? '서버와 동기화됨' : Store.mode === 'lan' ? '교회 PC와 동기화됨' : Store.mode === 'demo' ? '체험 모드 · 저장 안 됨' : '자동 저장됨');
   },
 };
