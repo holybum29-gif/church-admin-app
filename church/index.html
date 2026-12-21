@@ -646,6 +646,26 @@ body.demo #saveInd{display:none}
   .roster-add>.r-x{flex:1 1 100%;min-height:42px}
 }
 
+/* 행사: 일정 배지, 상세 요약 */
+.badge.ev-now{background:#dcfce7;color:#166534}
+.badge.ev-soon{background:#fee2e2;color:#991b1b}
+.badge.ev-up{background:#dbeafe;color:#1e40af}
+.badge.ev-past{background:#f1f5f9;color:#64748b}
+.ev-facts{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted,#6b7280);font-size:13.5px}
+.ev-note{margin:0 0 10px;padding:8px 10px;background:#f8fafc;border-radius:8px;white-space:pre-wrap;font-size:14px}
+@media screen and (max-width:760px){
+  .ev-facts{flex-direction:column;font-size:14.5px}
+  .tbl.tc td .badge.ev-now,.tbl.tc td .badge.ev-soon,.tbl.tc td .badge.ev-up,.tbl.tc td .badge.ev-past{font-size:13px}
+}
+
+.r-tt{white-space:nowrap}
+@media screen and (max-width:760px){
+  .roster h4{flex-wrap:wrap;row-gap:6px}
+  .tbl.tc td.ev-w{order:-1;grid-column:1/-1;padding:0 0 4px}
+  .tbl.tc td.ev-w::before{content:none}
+  .tbl.tc td.ev-w[data-e]{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -2722,7 +2742,7 @@ window.APP_EDITION = 'church';
 "누계 달성률":"YTD achievement",
 "누계 집행률":"YTD spending rate",
 "완납 예정일":"Expected completion",
-"지남":"Overdue",
+"지남":"Past",
 "월별 헌금 내역":"Monthly offering details",
 "수입 항목을 누르면 그 항목을 낸 사람별 합계가 열립니다.":"Click an income item to see totals by giver for that item.",
 "이름별 합계":"Totals by name",
@@ -3440,6 +3460,12 @@ window.APP_EDITION = 'church';
 "더 입력":"More fields",
 "보호자 연락처":"Guardian contact",
 "파트별":"By part",
+"전체 행사":"All events",
+"다가오는 행사":"Upcoming events",
+"지난 행사":"Past events",
+"진행중":"In progress",
+"남음":"Left",
+"초과":"Over",
 "오늘부터 7일 · 음력 생일 포함":"Next 7 days · incl. lunar birthdays",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Lock the program and ask for the start password",
@@ -5866,7 +5892,7 @@ window.APP_EDITION = 'church';
 "누계 달성률":"累计达成率",
 "누계 집행률":"累计执行率",
 "완납 예정일":"预计缴清日",
-"지남":"已过期",
+"지남":"已过",
 "월별 헌금 내역":"按月奉献明细",
 "수입 항목을 누르면 그 항목을 낸 사람별 합계가 열립니다.":"点击收入项目,可查看该项目按奉献者的合计。",
 "이름별 합계":"按姓名合计",
@@ -6584,6 +6610,12 @@ window.APP_EDITION = 'church';
 "더 입력":"更多输入",
 "보호자 연락처":"监护人联系方式",
 "파트별":"按声部",
+"전체 행사":"全部活动",
+"다가오는 행사":"即将举行的活动",
+"지난 행사":"已结束的活动",
+"진행중":"进行中",
+"남음":"剩余",
+"초과":"超出",
 "오늘부터 7일 · 음력 생일 포함":"今后7天 · 含农历生日",
 "(음 {0})":"(农历 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"锁定程序并要求输入启动密码",
@@ -9010,7 +9042,7 @@ window.APP_EDITION = 'church';
 "누계 달성률":"累計達成率",
 "누계 집행률":"累計執行率",
 "완납 예정일":"完納予定日",
-"지남":"期限超過",
+"지남":"終了",
 "월별 헌금 내역":"月別献金明細",
 "수입 항목을 누르면 그 항목을 낸 사람별 합계가 열립니다.":"収入項目をクリックすると、その項目を献げた人別の合計が開きます。",
 "이름별 합계":"名前別合計",
@@ -9728,6 +9760,12 @@ window.APP_EDITION = 'church';
 "더 입력":"追加入力",
 "보호자 연락처":"保護者連絡先",
 "파트별":"パート別",
+"전체 행사":"すべての行事",
+"다가오는 행사":"今後の行事",
+"지난 행사":"過去の行事",
+"진행중":"進行中",
+"남음":"残り",
+"초과":"超過",
 "오늘부터 7일 · 음력 생일 포함":"今日から7日 · 旧暦の誕生日を含む",
 "(음 {0})":"(旧暦 {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"プログラムをロックし、起動パスワードを求めます",
@@ -12154,7 +12192,7 @@ window.APP_EDITION = 'church';
 "누계 달성률":"Logro acumulado",
 "누계 집행률":"Ejecución acumulada",
 "완납 예정일":"Fecha prevista de pago total",
-"지남":"Vencido",
+"지남":"Pasado",
 "월별 헌금 내역":"Ofrendas por mes",
 "수입 항목을 누르면 그 항목을 낸 사람별 합계가 열립니다.":"Pulse una partida de ingreso para ver los totales por donante.",
 "이름별 합계":"Totales por nombre",
@@ -12872,6 +12910,12 @@ window.APP_EDITION = 'church';
 "더 입력":"Más campos",
 "보호자 연락처":"Contacto del tutor",
 "파트별":"Por voz",
+"전체 행사":"Todos los eventos",
+"다가오는 행사":"Próximos eventos",
+"지난 행사":"Eventos pasados",
+"진행중":"En curso",
+"남음":"Restante",
+"초과":"Excedido",
 "오늘부터 7일 · 음력 생일 포함":"Próximos 7 días · incl. cumpleaños lunares",
 "(음 {0})":"(lunar {0})",
 "프로그램을 잠그고 시작 암호를 묻습니다":"Bloquear el programa y pedir la contraseña de inicio",
@@ -14211,7 +14255,7 @@ function rosterHtml(spec, rec) {
     : x.type === 'date' ? `<input class="r-x" data-k="${x.k}" type="date" value="${today()}" title="${esc(x.label)}">`
       : `<input class="r-x" data-k="${x.k}" placeholder="${esc(x.label)}">`);
   return `<div class="roster" data-roster="${spec.key}">
-    <h4>${esc(spec.title)} <span class="badge">${list.length}명</span><span class="grow"></span>${list.length ? '<button class="btn sm r-print">🖨 인쇄</button><button class="btn sm r-csv">⤓ 엑셀(CSV)</button>' : ''}</h4>
+    <h4><span class="r-tt">${esc(spec.title)}</span> <span class="badge">${list.length}명</span><span class="grow"></span>${list.length ? '<button class="btn sm r-print">🖨 인쇄</button><button class="btn sm r-csv">⤓ 엑셀(CSV)</button>' : ''}</h4>
     <div class="tbl-wrap r-list">${tableHtml(rosterCols(spec), rosterRows(spec, rec), { rowNo: true, empty: '등록된 명단이 없습니다.' })}</div>
     <div class="roster-add">
       <input class="r-mem" list="dl-members" placeholder="교인 이름 검색" autocomplete="off">
@@ -14263,13 +14307,13 @@ function bindRosters(root, rec, specs, redraw) {
 
 /* ---------------- 하위 목록 (교인 이력·행사 세부일정 등) ----------------
  * spec = { key, title, fields:[formHtml 필드], icon? }  — rec[key] 배열에 저장합니다. */
-const itemCols = spec => spec.fields.filter(f => !f.noCol).map(f => (f.type === 'date' ? C(f.label, r => fmtD(r[f.k]), 'c') : f.type === 'money' ? CM(f.label, r => (r[f.k] === '' || r[f.k] == null ? '' : Number(r[f.k]))) : f.type === 'member' ? C(f.label, r => Members.display(r, f.k, f.nameKey || f.k + 'Name')) : C(f.label, r => (f.type === 'textarea' ? String(r[f.k] || '').slice(0, 40) : r[f.k]))));
+const itemCols = spec => spec.fields.filter(f => !f.noCol).map(f => Object.assign(f.type === 'date' ? C(f.label, r => fmtD(r[f.k]), 'c') : f.type === 'money' ? CM(f.label, r => (r[f.k] === '' || r[f.k] == null ? '' : Number(r[f.k]))) : f.type === 'member' ? C(f.label, r => Members.display(r, f.k, f.nameKey || f.k + 'Name')) : C(f.label, r => (f.type === 'textarea' ? String(r[f.k] || '').slice(0, 40) : r[f.k])), f.head ? { head: true } : {}));
 const itemRows = (spec, rec) => (rec[spec.key] || []).map((r, i) => Object.assign({ id: String(i) }, r));
 function itemsHtml(spec, rec, opts = {}) {
   const list = rec[spec.key] || [];
   return `<div class="roster" data-items="${spec.key}">
-    <h4>${spec.icon ? spec.icon + ' ' : ''}${esc(spec.title)} <span class="badge">${list.length}건</span><span class="grow"></span>${list.length && !opts.noPrint ? '<button class="btn sm i-print">🖨 인쇄</button><button class="btn sm i-csv">⤓ 엑셀(CSV)</button>' : ''}${opts.readOnly ? '' : '<button class="btn sm primary i-add">＋ 추가</button>'}</h4>
-    <div class="tbl-wrap">${tableHtml(itemCols(spec), itemRows(spec, rec), { rowNo: true, empty: spec.empty || '등록된 내용이 없습니다.' })}</div></div>`;
+    <h4><span class="r-tt">${spec.icon ? spec.icon + ' ' : ''}${esc(spec.title)}</span> <span class="badge">${list.length}건</span><span class="grow"></span>${list.length && !opts.noPrint ? '<button class="btn sm i-print">🖨 인쇄</button><button class="btn sm i-csv">⤓ 엑셀(CSV)</button>' : ''}${opts.readOnly ? '' : '<button class="btn sm primary i-add">＋ 추가</button>'}</h4>
+    <div class="tbl-wrap${spec.compact ? ' r-list' : ''}">${tableHtml(itemCols(spec), itemRows(spec, rec), { rowNo: true, empty: spec.empty || '등록된 내용이 없습니다.' })}</div></div>`;
 }
 function bindItems(root, rec, specs, redraw, opts = {}) {
   const save = opts.save || (() => Store.save());
@@ -15217,27 +15261,47 @@ Views.choirs = crudView({
 });
 
 /* ---------------- 행사 관리 ---------------- */
-const EVENT_PLAN = { key: 'plan', title: '세부 일정', icon: '🗓', defaults: () => ({ date: today() }), sort: (a, b) => ((a.date || '') + (a.time || '')).localeCompare((b.date || '') + (b.time || '')),
+const EVENT_KINDS = ['절기', '예배', '수련회', '전도', '친교', '교육', '봉사', '기타'], EVENT_ORGS = ['당회', '교육부', '선교부', '남선교회', '여선교회', '청년부', '교회학교', '기타'];
+const dayDiff = (a, b) => Math.round((new Date(a + 'T00:00:00') - new Date(b + 'T00:00:00')) / 864e5);
+/* 행사 일정 상태: D-n / 오늘 / 진행중 / 지남 */
+const eventWhen = r => { const t = today(); if (!r.date) return ['', '']; const end = r.endDate && r.endDate >= r.date ? r.endDate : r.date;
+  if (end < t) return ['지남', 'past']; if (r.date > t) { const n = dayDiff(r.date, t); return [`D-${n}`, n <= 7 ? 'soon' : 'up']; } return [r.date === t && end === t ? '오늘' : '진행중', 'now']; };
+const EVENT_PLAN = { key: 'plan', title: '세부 일정', icon: '🗓', compact: true, defaults: () => ({ date: today() }), sort: (a, b) => ((a.date || '') + (a.time || '')).localeCompare((b.date || '') + (b.time || '')),
   fields: [{ k: 'date', label: '일자', type: 'date', req: true }, { k: 'time', label: '시간', ph: '예) 10:00~12:00' }, { k: 'speaker', label: '강사·담당' },
-    { k: 'content', label: '내용', span: 3, req: true }, { k: 'memo', label: '메모', span: 3 }] };
+    { k: 'content', label: '내용', span: 3, req: true, head: true }, { k: 'memo', label: '메모', span: 3 }] };
 Views.events = crudView({
   coll: 'events', title: '행사 관리',
   desc: () => (isCorp() ? '총회, 세미나, 선교 여행, 후원의 밤 등 법인 행사 일정을 관리합니다.' : '절기 행사, 수련회, 바자회 등 교회 행사 일정을 관리합니다.'),
   sort: (a, b) => (b.date || '').localeCompare(a.date || ''),
-  printLandscape: true, filter: r => !r.svc,
-  cols: [C('시작일', r => fmtDate(r.date)), C('종료일', r => fmtD(r.endDate)), C('행사명', 'name'), C('구분', 'kind'), C('주관', 'org'), C('장소', 'place'), C('담당', 'manager'), C('대상', 'target'),
-    C('인원(예상/참여)', r => (r.expect || r.joined ? `${r.expect || '-'} / ${r.joined || '-'}` : ''), 'c'), CM('예산', r => Number(r.budget) || 0), CM('사용경비', r => (r.spent === '' || r.spent == null ? '' : Number(r.spent))), C('세부일정', r => (r.plan || []).length || '', 'c')],
+  printLandscape: true,
+  filterHtml: f => `<select data-f="when">${[['', '전체 행사'], ['up', '다가오는 행사'], ['past', '지난 행사']].map(([v, l]) => opt(v, l, f.when || '')).join('')}</select>`,
+  filter: (r, f) => !r.svc && (!f || !f.when || (f.when === 'past') === (eventWhen(r)[1] === 'past')),
+  bindFilter: (tb, f, redraw) => $$('[data-f]', tb).forEach(s => s.onchange = () => { f[s.dataset.f] = s.value; redraw(); }),
+  cols: [C('시작일', r => fmtDate(r.date)), C('종료일', r => fmtD(r.endDate)), Object.assign(C('행사명', 'name'), { head: true }), C('일정', r => eventWhen(r)[0], 'c ev-w', r => { const [l, k] = eventWhen(r); return l ? `<span class="badge ev-${k}">${esc(l)}</span>` : ''; }), C('구분', 'kind'), C('주관', 'org'), C('장소', 'place'), C('담당', 'manager'), C('대상', 'target'),
+    C('인원(예상/참여)', r => (r.expect || r.joined ? `${r.expect || '-'} / ${r.joined || '-'}` : ''), 'c'), CM('예산', r => (r.budget === '' || r.budget == null ? '' : Number(r.budget))), CM('사용경비', r => (r.spent === '' || r.spent == null ? '' : Number(r.spent))), C('세부일정', r => (r.plan || []).length || '', 'c')],
   defaults: () => ({ date: today() }),
   fields: [
-    { k: 'name', label: '행사명', req: true }, { k: 'kind', label: '구분', type: 'list', options: ['절기', '예배', '수련회', '전도', '친교', '교육', '봉사', '기타'] }, { k: 'target', label: '대상' },
+    { k: 'name', label: '행사명', req: true }, { k: 'kind', label: '구분', type: 'list', options: EVENT_KINDS }, { k: 'target', label: '대상' },
     { k: 'date', label: '시작일', type: 'date', req: true }, { k: 'endDate', label: '종료일', type: 'date' }, { k: 'place', label: '장소' },
-    { k: 'manager', label: '담당자' }, { k: 'org', label: '주관 기관', type: 'list', options: ['당회', '교육부', '선교부', '남선교회', '여선교회', '청년부', '교회학교', '기타'] }, { k: 'blank', label: ' ', type: 'html', html: () => '' },
+    { k: 'manager', label: '담당자' }, { k: 'org', label: '주관 기관', type: 'list', options: EVENT_ORGS }, { k: 'blank', label: ' ', type: 'html', html: () => '' },
     { k: 'expect', label: '예상 인원', type: 'number' }, { k: 'joined', label: '참여 인원', type: 'number' }, { k: 'blank2', label: ' ', type: 'html', html: () => '' },
     { k: 'budget', label: '예산(예상 경비)', type: 'money' }, { k: 'spent', label: '사용 경비', type: 'money' }, { k: 'blank3', label: ' ', type: 'html', html: () => '' },
     { k: 'content', label: '내용', type: 'textarea', span: 3 },
   ],
-  detail: r => `<h3>🎉 <span class="nt">${esc(r.name)}</span> <span class="sub">${esc(fmtD(r.date))}${r.endDate ? ' ~ ' + esc(fmtD(r.endDate)) : ''}</span></h3>${itemsHtml(EVENT_PLAN, r)}`,
-  bindDetail: (root, r, redraw) => bindItems(root, r, [EVENT_PLAN], redraw),
+  detail: r => {
+    const [wl, wk] = eventWhen(r), mg = r.manager ? S().members.find(m => m.name === r.manager.trim() && (m.mobile || m.phone)) : null;
+    const num = v => (v === '' || v == null ? null : Number(v));
+    const bud = num(r.budget), sp = num(r.spent);
+    const facts = [r.place && `📍 <span class="nt">${esc(r.place)}</span>`, r.target && `👥 <span>대상</span> <span class="nt">${esc(r.target)}</span>`, r.org && `🏛 <span class="nt">${esc(r.org)}</span>`,
+      (r.expect || r.joined) && `🙋 <span>인원(예상/참여)</span> ${esc(r.expect || '-')} / ${esc(r.joined || '-')}`,
+      (bud != null || sp != null) && `💰 <span>예산</span> ${bud != null ? won(bud) : '-'} · <span>사용경비</span> ${sp != null ? won(sp) : '-'}${bud != null && sp != null ? ` <b class="${bud - sp < 0 ? 'neg' : ''}">(${bud - sp < 0 ? '<span>초과</span> ' + won(sp - bud) : '<span>남음</span> ' + won(bud - sp)})</b>` : ''}`].filter(Boolean);
+    return `<h3>🎉 <span class="nt">${esc(r.name)}</span> <span class="sub">${esc(fmtD(r.date))}${r.endDate ? ' ~ ' + esc(fmtD(r.endDate)) : ''}</span>${wl ? ` <span class="badge ev-${wk}">${esc(wl)}</span>` : ''}</h3>
+    ${r.manager ? `<div class="v-contact">${mg ? `<button type="button" class="btn sm" data-vtel="${esc(mg.mobile || mg.phone)}">📞 <span>담당</span> <span class="nt">${esc(r.manager)}</span> ${esc(mg.mobile || mg.phone)}</button>` : `<span class="muted"><span>담당</span>: <span class="nt">${esc(r.manager)}</span></span>`}</div>` : ''}
+    ${facts.length ? `<ul class="ev-facts">${facts.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
+    ${r.content ? `<p class="ev-note nt">${esc(r.content)}</p>` : ''}${itemsHtml(EVENT_PLAN, r)}`;
+  },
+  onForm: ov => { listChips($('[name=kind]', ov), EVENT_KINDS); if (!isCorp()) listChips($('[name=org]', ov), EVENT_ORGS); },
+  bindDetail: (root, r, redraw) => { bindItems(root, r, [EVENT_PLAN], redraw); $$('[data-vtel]', root).forEach(b => b.onclick = () => MobForm.telSheet(b.dataset.vtel, r.manager || '')); },
 });
 
 /* ---------------- 출석 관리 ---------------- */
