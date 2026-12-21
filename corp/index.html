@@ -23613,7 +23613,7 @@ Views.settings = el => {
       </div></div>
     ${AppLock.card()}${Voice.card()}${regionCard()}${regionFormCard()}${langPackCard()}${Appr.card()}${Lan.card()}${E2E.card()}${Cloud.on || Lan.on ? '' : orgCard()}${Lan.on ? '' : cloudCard()}${Lan.on ? '' : Pwa.card()}${Cloud.on || Lan.on ? '' : Demo.card()}
     <div class="card"><h3>💾 데이터 관리 <span class="sub">마지막 백업: ${lb ? lb.replace('T', ' ').slice(0, 16) : '없음'} · 저장 방식: ${{ indexeddb: '브라우저 저장소(IndexedDB)', localstorage: '브라우저 저장소(localStorage)', memory: '임시 메모리 — 꼭 백업하세요', cloud: '클라우드 서버', lan: '교회 PC(같은 와이파이 공유)', demo: '체험 모드 (저장 안 됨)' }[Store.mode]}</span></h3>
-      <p class="hint" style="margin:0 0 12px">${Lan.on ? '자료는 <b>교회 PC(공유 PC)</b>에 저장되어 연결된 기기가 함께 쓰며 인터넷으로 전송되지 않습니다. 교회 PC 고장에 대비해 <b>매주 백업 파일을 USB에 보관</b>하세요.' : '모든 자료는 <b>이 컴퓨터의 이 브라우저</b>에만 저장되며 인터넷으로 전송되지 않습니다. 컴퓨터 고장·브라우저 초기화에 대비해 <b>매주 백업 파일을 USB나 클라우드에 보관</b>하세요. 다른 컴퓨터로 옮길 때도 백업 파일을 복원하면 됩니다.'}</p>
+      <p class="hint" style="margin:0 0 12px">${Cloud.on && !Cloud.demo ? '자료는 <b>클라우드 서버</b>에 저장되어, 이 서버에 로그인한 PC·휴대폰이 함께 씁니다(권한에 따라 보이는 메뉴가 다름). 만일에 대비해 <b>매주 백업 파일을 USB에 보관</b>하세요.' : Lan.on ? '자료는 <b>교회 PC(공유 PC)</b>에 저장되어 연결된 기기가 함께 쓰며 인터넷으로 전송되지 않습니다. 교회 PC 고장에 대비해 <b>매주 백업 파일을 USB에 보관</b>하세요.' : '모든 자료는 <b>이 컴퓨터의 이 브라우저</b>에만 저장되며 인터넷으로 전송되지 않습니다. 컴퓨터 고장·브라우저 초기화에 대비해 <b>매주 백업 파일을 USB나 클라우드에 보관</b>하세요. 다른 컴퓨터로 옮길 때도 백업 파일을 복원하면 됩니다.'}</p>
       <div class="actions">
         <button class="btn primary" id="dBackup">⤓ 백업 저장하기</button><button class="btn" id="dRestore">⤒ 백업 복원하기</button>
         <button class="btn" id="dTpl">교적 엑셀(CSV) 양식 받기</button><button class="btn" id="dImport">교적 엑셀(CSV) 가져오기</button><button class="btn" id="dJabez">📥 야베스 자료 가져오기</button>
