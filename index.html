@@ -910,6 +910,69 @@ body.demo #saveInd{display:none}
   .st-tb #stP,.st-tb #stC,.st-tb .st-ic{min-width:44px;justify-content:center}
 }
 
+/* 현금출납장·대체전표·계정과목·도움말·결재 설정: 휴대폰 */
+@media screen and (max-width:760px){
+  .tbl.tc.jr-t tbody{display:block;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  .tbl.tc.jr-t tbody tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:'k i a' 'd n b';column-gap:10px;row-gap:1px;align-items:center;margin:0;padding:9px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+  .tbl.tc.jr-t tbody tr:last-child{border-bottom:0}
+  .tbl.tc.jr-t tbody tr:first-child{background:#f8fafc}
+  .tbl.tc.jr-t td{padding:0;margin:0;border:0;grid-column:auto}
+  .tbl.tc.jr-t tbody td::before{content:none}
+  .tbl.tc.jr-t td.jr-k{grid-area:k}
+  .tbl.tc.jr-t td.jr-d{grid-area:d;font-size:12px;color:var(--muted,#6b7280);text-align:left}
+  .tbl.tc.jr-t td.jr-i{grid-area:i;font-size:14.5px;font-weight:600;border:0;padding:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tbl.tc.jr-t td.jr-n{grid-area:n;font-size:12.5px;color:var(--muted,#6b7280);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;display:block}
+  .tbl.tc.jr-t td.jr-in,.tbl.tc.jr-t td.jr-out{grid-area:a;font-weight:700;font-size:15px}
+  .tbl.tc.jr-t td.jr-out{color:#b91c1c}
+  .tbl.tc.jr-t td.jr-out::after{content:none}
+  .tbl.tc.jr-t tbody td.jr-out::before{content:'−';display:inline;color:#b91c1c;font-size:15px;margin:0}
+  .tbl.tc.jr-t td.jr-b{grid-area:b;font-size:12px;color:var(--muted,#6b7280)}
+  .tbl.tc.jr-t tbody td.jr-b::before{content:attr(data-l);display:inline;font-size:11.5px;margin-right:4px}
+  .tbl.tc.jr-t tbody tr:first-child td.jr-b{grid-area:a;font-size:15px;font-weight:700;color:inherit}
+  .tbl.tc.jr-t tfoot tr{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px;margin-top:10px}
+  .tbl.tc.jr-t tfoot td.tc-f{grid-column:1/-1;font-weight:700;text-align:left}
+  .tbl.tc.jr-t tfoot td.tc-f::before{content:none}
+  .tbl.tc.jr-t tfoot td.num{flex-direction:column;align-items:flex-end;gap:0;font-weight:700}
+  .tbl.tc.jr-t tfoot td.num::before{max-width:none}
+  .st-tb .vc-q{flex:1 1 140px;min-width:0}
+  .tbl.ac-t thead{display:none}
+  .tbl.ac-t,.tbl.ac-t tbody{display:block}
+  .tbl.ac-t tr{display:grid;grid-template-columns:64px minmax(0,1fr) 44px 22px 52px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+  .tbl.ac-t td{padding:0;border:0;white-space:nowrap}
+  .tbl.ac-t td input[data-f=code]{width:100%!important}
+  .roster-add #naName{flex:1 1 120px;min-width:0}
+  .tbl.hp-menu thead{display:none}
+  .tbl.hp-menu,.tbl.hp-menu tbody,.tbl.hp-menu tr,.tbl.hp-menu td{display:block;width:auto}
+  .tbl.hp-menu tr{padding:9px 2px;border-bottom:1px solid var(--line)}
+  .tbl.hp-menu td{padding:0;border:0;white-space:normal}
+  .tbl.hp-menu td:first-child a{font-weight:700;font-size:15px}
+  .tbl.hp-menu td:last-child{font-size:13px;color:var(--muted,#6b7280);margin-top:2px}
+  .tbl.ap-t thead{display:none}
+  .tbl.ap-t,.tbl.ap-t tbody{display:block}
+  .tbl.ap-t tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .tbl.ap-t td{padding:0;border:0;white-space:normal}
+  .tbl.ap-t td:first-child{grid-column:1/-1;font-weight:700;text-align:left}
+  .tbl.ap-t td[colspan],.tbl.ap-t td:nth-child(4),.tbl.ap-t td:nth-child(5){grid-column:1/-1}
+}
+
+/* ===== 노트북·데스크톱·태블릿 ===== */
+@media screen and (min-width:761px){
+  /* 목록 표가 넓어 옆으로 밀려도 [수정·삭제]는 늘 오른쪽에 보이게 */
+  .tbl td.act,.tbl th.act{position:sticky;right:0;z-index:1}
+  .tbl td.act{background:#fff;box-shadow:-8px 0 8px -8px rgba(15,23,42,.25)}
+  .tbl th.act{background:#f5f7fb;z-index:3;box-shadow:-8px 0 8px -8px rgba(15,23,42,.25)}
+  .tbl tr.sel td.act,.tbl tbody tr:hover td.act{background:inherit}
+  .it-t td.it-name input,.ac-t td input[data-f=name]{min-width:150px}
+  /* 월별 예산 대비 표: 항목 이름 칸 고정 */
+  .bm-tbl td:first-child,.bm-tbl th:first-child{position:sticky;left:0;background:#fff;z-index:1;box-shadow:8px 0 8px -8px rgba(15,23,42,.2)}
+  .bm-tbl thead th:first-child{background:#f5f7fb;z-index:3}
+  .bm-tbl tfoot td:first-child{background:#f8fafc}
+}
+@media screen and (min-width:761px) and (max-width:1500px){.grid2.it-g{grid-template-columns:1fr}}
+@media screen and (min-width:761px) and (max-width:1300px){.grid2.bg-g{grid-template-columns:1fr}}
+@media screen and (min-width:761px) and (max-width:1150px){.grid2.ac-g{grid-template-columns:1fr}}
+@media print{.tbl td.act,.tbl th.act,.bm-tbl td,.bm-tbl th{position:static!important;box-shadow:none!important}}
+
 </style>
 </head>
 <body>
@@ -16294,7 +16357,7 @@ Views.expense = ledgerView('out');
 Views.journal = el => {
   const st = Views.journal.st ||= (() => { const [f, t] = monthRange(curYear(), curMonth()); return { from: f, to: t, group: 'none' }; })();
   el.innerHTML = finHead('현금출납장 (분개장)', '수입과 지출을 날짜순으로 기록하고 잔액을 계산합니다. 기초잔액 = 해당 연도 이월금 + 조회 시작일 이전 거래.') +
-    `<div class="toolbar">${periodBar(st)}<select id="jG">${[['none', '건별로 보기'], ['day', '일자별 합산'], ['item', '날짜·항목별 합산']].map(([v, l]) => opt(v, l, st.group)).join('')}</select><span class="grow"></span><button class="btn" id="jP">🖨 인쇄</button><button class="btn" id="jC">⤓ 엑셀(CSV)</button></div>
+    `<div class="toolbar st-tb${st.perOpen ? ' per-open' : ''}">${perBtn(st)}<span class="st-per">${periodBar(st)}</span><select id="jG">${[['none', '건별로 보기'], ['day', '일자별 합산'], ['item', '날짜·항목별 합산']].map(([v, l]) => opt(v, l, st.group)).join('')}</select><span class="grow"></span><button class="btn st-ic" id="jP" title="${esc(I18N.t('인쇄'))}">🖨 <span class="st-bl">인쇄</span></button><button class="btn st-ic" id="jC" title="${esc(I18N.t('엑셀(CSV)'))}">⤓ <span class="st-bl">엑셀(CSV)</span></button></div>
     <div class="chips" id="jSum"></div><div class="card tbl-wrap tbl-scroll" id="jT"></div>`;
   const build = () => {
     let rows = [
@@ -16316,14 +16379,17 @@ Views.journal = el => {
     return { rows: [{ id: 'open', date: st.from, k: '', item: '기초잔액', desc: '이월', inc: 0, out: 0, bal: open }, ...rows], open, bal };
   };
   const cols = [C('날짜', r => fmtD(r.date)), C('구분', 'k', 'c'), C('항목', 'item'), C('적요', 'desc'), CM('수입', r => r.inc || ''), CM('지출', r => r.out || ''), CM('잔액', r => r.bal)];
+  // 화면용(휴대폰 카드에서 한 줄 목록으로 보이도록 칸 이름을 붙임)
+  const vcols = [C('날짜', r => fmtD(r.date), 'jr-d'), C('구분', 'k', 'c jr-k', r => r.k ? `<span class="badge ${r.k === '수입' ? 'b-teal' : 'b-red'}">${esc(I18N.t(r.k))}</span>` : ''), Object.assign(C('항목', 'item', 'jr-i'), { head: true }), C('적요', 'desc', 'jr-n'), C('수입', r => r.inc || '', 'num jr-in'), C('지출', r => r.out || '', 'num jr-out'), C('잔액', r => r.bal, 'num jr-b')];
   const redraw = () => {
     const { rows, open, bal } = build();
     const ti = rows.reduce((a, r) => a + r.inc, 0), to = rows.reduce((a, r) => a + r.out, 0);
     $('#jSum').innerHTML = `<span class="chip">기초잔액<b>${won(open)}</b></span><span class="chip">수입<b>${won(ti)}</b></span><span class="chip">지출<b>${won(to)}</b></span><span class="chip total">기말잔액<b>${won(bal)}원</b></span>`;
-    $('#jT').innerHTML = tableHtml(cols, rows, { rowNo: false, foot: ['합계', '', '', '', ti, to, bal] });
+    $('#jT').innerHTML = tableHtml(vcols, rows, { rowNo: false, cls: 'jr-t', foot: ['합계', '', '', '', ti, to, bal] });
     $$('[data-p]', el).forEach(i => { i.value = st[i.dataset.p]; });
+    const pt = $('.st-pt b', el); if (pt) pt.textContent = `${fmtD(st.from)} ~ ${fmtD(st.to)}`;
   };
-  bindPeriod(el, st, redraw);
+  bindPeriod(el, st, redraw); bindPerBtn(el, st);
   $('#jG').onchange = e => { st.group = e.target.value; redraw(); };
   $('#jP').onclick = () => { const { rows, bal } = build(); printTables('현 금 출 납 장', [{ cols, rows, rowNo: false, foot: ['합계', '', '', '', rows.reduce((a, r) => a + r.inc, 0), rows.reduce((a, r) => a + r.out, 0), bal] }], { sub: `${fmtD(st.from)} ~ ${fmtD(st.to)}` }); };
   $('#jC').onclick = () => downloadCSV('현금출납장', [{ cols, rows: build().rows }]);
@@ -16347,7 +16413,7 @@ Views.budget = main => {
       <button class="btn sm" id="bCopy">전년 예산 복사</button><button class="btn sm" id="bCopyA">전년 결산액으로 채우기</button>
       <span class="grow"></span><button class="btn" id="bP">🖨 인쇄</button></div>
     <div class="chips" id="bSum"></div>
-    <div class="grid2"><div class="card tbl-wrap"><h3 style="padding:12px 12px 0">수입 예산</h3><table class="tbl bg-t">${head}<tbody>${s.incomeItems.map(i => row('i', i)).join('')}</tbody></table></div>
+    <div class="grid2 bg-g"><div class="card tbl-wrap"><h3 style="padding:12px 12px 0">수입 예산</h3><table class="tbl bg-t">${head}<tbody>${s.incomeItems.map(i => row('i', i)).join('')}</tbody></table></div>
     <div class="card tbl-wrap"><h3 style="padding:12px 12px 0">지출 예산</h3><table class="tbl bg-t">${head}<tbody>${s.expenseItems.map(i => row('e', i)).join('')}</tbody></table></div></div>
     ${BCtl.card()}
     <div class="m-only bg-bar"><span id="bBar"></span><button type="button" class="btn fin" id="bSave2">💾 <span>저장</span></button></div>`;
@@ -16984,7 +17050,7 @@ Views.items = main => {
   el.innerHTML = finHead('기초항목 관리', '수입(헌금)·지출 항목을 추가·수정하고 순서를 정합니다. 사용 중인 항목은 삭제할 수 없고 이름만 바꿀 수 있습니다.') + `
     <div class="toolbar"><span class="muted">${corp ? '' : '코드는 분류와 순서에 따라 자동으로 매겨집니다 (수입 1xxxx, 지출 2xxxx).'}</span><span class="grow"></span>
       ${corp ? '' : '<button class="btn" id="itDef" title="기본 항목 중 빠진 것만 추가합니다">＋ 기본 항목 채우기</button>'}<button class="btn" id="itPrint">🖨 <span class="it-bl">항목표 인쇄</span></button><button class="btn" id="itCsv">⤓ <span class="it-bl">엑셀(CSV)</span></button></div>
-    <div class="${corp ? 'stack' : 'grid2'}">
+    <div class="${corp ? 'stack' : 'grid2 it-g'}">
       <div class="card"><h3>수입 항목 <span class="sub">${corp ? '수익 계정' : '항(분류) / 항목'}</span></h3><table class="tbl it-t"><thead><tr>${ch}${corp ? '' : '<th>항(분류)</th>'}<th>항목명</th><th class="c">기부금영수증</th><th class="c">순서</th><th class="c">관리</th></tr></thead><tbody>
         ${s.incomeItems.map((it, i) => `<tr data-i="${i}">${cx(it, ['biz', 'non'])}${cc('in', it)}${corp ? '' : `<td class="it-cat">${inp('cat', it.cat, '96px', 'dlInCats')}</td>`}<td class="it-name">${inp('name', it.name, '100%;min-width:130px')}</td><td class="c it-rc"><label><input type="checkbox" data-f="receipt" ${it.receipt ? 'checked' : ''}><span class="m-only">${esc(I18N.t('기부금영수증'))}</span></label></td><td class="c it-mv"><button class="mini" data-mv="-1" aria-label="${esc(I18N.t('위로'))}">▲</button><button class="mini" data-mv="1" aria-label="${esc(I18N.t('아래로'))}">▼</button></td><td class="c it-del"><button class="mini danger" data-del>삭제</button></td></tr>`).join('')}
       </tbody></table><datalist id="dlInCats">${Fin.inCats().filter(Boolean).map(c => `<option value="${esc(c)}">`).join('')}</datalist>
@@ -17660,13 +17726,13 @@ Views.voucher = el => {
   const s = S();
   const rowsNow = () => s.vouchers.filter(v => inRange(v.date, st.from, st.to) && (!st.q || [v.memo, ...(v.lines || []).map(l => Corp.acctName(l.acct) + ' ' + (l.memo || ''))].join(' ').includes(st.q))).sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
   const tot = v => (v.lines || []).reduce((a, l) => a + (Number(l.dr) || 0), 0);
-  const cols = [C('일자', r => fmtD(r.date)), C('번호', r => r.no || '', 'c'), C('적요', 'memo'), C('분개', r => (r.lines || []).map(l => `${l.dr ? '(차)' : '(대)'} ${Corp.acctName(l.acct)}`).join(' / '), 'wrap'), C('회계', r => UNITS[r.unit] || '', 'c'), C('사업', r => Corp.projName(r.proj)), C('지부', r => Corp.branchName(r.branch)), CM('금액', r => tot(r))];
+  const cols = [C('일자', r => fmtD(r.date)), C('번호', r => r.no || '', 'c'), Object.assign(C('적요', 'memo'), { head: true }), C('분개', r => (r.lines || []).map(l => `${l.dr ? '(차)' : '(대)'} ${Corp.acctName(l.acct)}`).join(' / '), 'wrap'), C('회계', r => UNITS[r.unit] || '', 'c'), C('사업', r => Corp.projName(r.proj)), C('지부', r => Corp.branchName(r.branch)), C('금액', r => tot(r), 'num st-t')];
   if (Appr.applies('vch') || s.vouchers.some(v => v.ap)) cols.splice(cols.length - 1, 0, C('결재', r => (r.ap ? r.ap.st : ''), 'c', r => Appr.badge(r)));
   el.innerHTML = finHead('대체전표', '현금 수입·지출이 아닌 거래(계좌 간 이체, 감가상각, 미지급금, 차입·상환, 비품 구입 등)를 복식부기로 입력합니다. 차변 합계와 대변 합계가 같아야 저장됩니다.',
     '<button class="btn" id="vT1">⇄ 계좌 이체</button><button class="btn" id="vT2">감가상각</button><button class="btn fin" id="vAdd">＋ 전표 입력</button>') + `
-    ${Appr.bar('vch')}<div class="toolbar">${periodBar(st)}<input type="search" id="vQ" placeholder="적요·계정 검색" value="${esc(st.q)}"><span class="grow"></span><button class="btn" id="vP">🖨 인쇄</button><button class="btn" id="vC">⤓ 엑셀(CSV)</button></div>
+    ${Appr.bar('vch')}<div class="toolbar st-tb${st.perOpen ? ' per-open' : ''}">${perBtn(st)}<span class="st-per">${periodBar(st)}</span><input type="search" id="vQ" class="vc-q" placeholder="적요·계정 검색" value="${esc(st.q)}"><span class="grow"></span><button class="btn st-ic" id="vP" title="${esc(I18N.t('인쇄'))}">🖨 <span class="st-bl">인쇄</span></button><button class="btn st-ic" id="vC" title="${esc(I18N.t('엑셀(CSV)'))}">⤓ <span class="st-bl">엑셀(CSV)</span></button></div>
     <div class="card tbl-wrap tbl-scroll" id="vT"></div>`;
-  const redraw = () => { const rows = rowsNow(); $('#vT', el).innerHTML = tableHtml(cols, rows, { rowNo: true, actions: true, foot: cols.map((c, i) => (i === 0 ? '합계' : c.label === '금액' ? rows.reduce((a, r) => a + tot(r), 0) : '')), empty: '해당 기간의 대체전표가 없습니다.' }); };
+  const redraw = () => { const rows = rowsNow(); $('#vT', el).innerHTML = tableHtml(cols, rows, { rowNo: true, actions: true, foot: cols.map((c, i) => (i === 0 ? '합계' : c.label === '금액' ? rows.reduce((a, r) => a + tot(r), 0) : '')), empty: '해당 기간의 대체전표가 없습니다.', cls: 'st-tbl vc-t' }); const pt = $('.st-pt b', el); if (pt) pt.textContent = `${fmtD(st.from)} ~ ${fmtD(st.to)}`; };
   const edit = (v, preset) => {
     const d = v ? JSON.parse(JSON.stringify(v)) : Object.assign({ date: today(), unit: 'g', proj: '', branch: '', memo: '', lines: [{ acct: '', dr: 0, cr: 0 }, { acct: '', dr: 0, cr: 0 }] }, preset || {});
     const lineHtml = (l, i) => `<tr data-l="${i}"><td><select data-k="acct" style="width:100%"><option value=""></option>${Corp.acctOptions(l.acct)}</select></td>
@@ -17724,7 +17790,7 @@ Views.voucher = el => {
   $('#vT2', el).onclick = () => { const dep = s.expenseItems.find(i => i.name.includes('감가상각')), acc = s.accounts.find(a => a.code === '1609'); edit(null, { memo: '감가상각비 계상', lines: [{ acct: dep?.id || '', dr: 0, cr: 0 }, { acct: acc?.id || '', dr: 0, cr: 0 }] }); };
   $('#vQ', el).oninput = e => { st.q = e.target.value; redraw(); };
   Appr.bindBar(el);
-  bindPeriod(el, st, redraw);
+  bindPeriod(el, st, redraw); bindPerBtn(el, st);
   $('#vP', el).onclick = () => printTables('대체전표', [{ cols, rows: rowsNow() }], { landscape: true, sub: `${fmtD(st.from)} ~ ${fmtD(st.to)}` });
   $('#vC', el).onclick = () => downloadCSV('대체전표', [{ cols, rows: rowsNow() }]);
   bindTable($('#vT', el), {
@@ -17744,8 +17810,8 @@ Views.accounts = main => {
   const nb = s.accounts.find(a => a.code === '3201'), N = s.accounts.filter(a => a.type === 'N' && a !== nb).reduce((t, a) => t + (Number(op[a.id]) || 0), 0);
   const T = { A: '자산', L: '부채', N: '순자산' };
   el.innerHTML = finHead('계정과목 · 기초잔액', '자산·부채·순자산 계정과 회계연도 시작 잔액을 관리합니다. 수익·비용 계정은 [기초항목]의 수입·지출 항목이 그대로 쓰입니다.') + `
-    <div class="grid2">
-      <div class="card"><h3>자산·부채·순자산 계정</h3><table class="tbl"><thead><tr><th>코드</th><th>계정명</th><th class="c">유형</th><th class="c">자금계정</th><th class="c">관리</th></tr></thead><tbody>
+    <div class="grid2 ac-g">
+      <div class="card"><h3>자산·부채·순자산 계정</h3><table class="tbl ac-t"><thead><tr><th>코드</th><th>계정명</th><th class="c">유형</th><th class="c">자금계정</th><th class="c">관리</th></tr></thead><tbody>
         ${s.accounts.slice().sort((a, b) => a.code.localeCompare(b.code)).map(a => `<tr data-a="${a.id}"><td><input data-f="code" value="${esc(a.code)}" style="width:70px"></td><td><input data-f="name" value="${esc(a.name)}" style="width:100%"></td><td class="c">${T[a.type]}</td>
           <td class="c">${a.type === 'A' ? `<input type="checkbox" data-f="fund" ${a.fund ? 'checked' : ''}>` : ''}</td><td class="c">${['1101', '3101', '3201'].includes(a.code) ? '' : '<button class="mini danger" data-del>삭제</button>'}</td></tr>`).join('')}
       </tbody></table><div class="roster-add"><input id="naCode" placeholder="코드" style="width:80px"><input id="naName" placeholder="새 계정 이름"><select id="naType">${Object.entries(T).map(([k, v]) => opt(k, v)).join('')}</select><button class="btn sm fin" id="naAdd">추가</button></div>
@@ -18288,7 +18354,7 @@ const Appr = {
         <label><input type="checkbox" name="exp" ${c.exp !== false ? 'checked' : ''}> 지출</label>
         <label><input type="checkbox" name="inc" ${c.inc ? 'checked' : ''}> 수입${corp ? '(후원금)' : '(헌금)'}</label>
         ${corp ? `<label><input type="checkbox" name="vch" ${c.vch !== false ? 'checked' : ''}> 대체전표</label>` : ''}</div>
-      <table class="tbl"><thead><tr><th style="width:70px">순서</th><th>직책</th><th>이름</th><th>${Cloud.on ? '확인 방법' : '결재 비밀번호'}</th><th>전결 한도(원)</th></tr></thead><tbody>
+      <table class="tbl ap-t"><thead><tr><th style="width:70px">순서</th><th>직책</th><th>이름</th><th>${Cloud.on ? '확인 방법' : '결재 비밀번호'}</th><th>전결 한도(원)</th></tr></thead><tbody>
         <tr><td class="c">작성</td><td>${inp('t0', c.t0 || '담당', '담당')}</td><td colspan="3">${inp('writers', c.writers, '작성자 이름 (여러 명은 쉼표로: 김회계, 이회계)')}</td></tr>
         ${steps.map((s, i) => `<tr><td class="c">결재 ${i + 1}</td><td>${inp('st' + i, s.t, ph[i])}</td><td>${inp('sn' + i, s.name, i === 2 ? '(필요할 때만)' : '이름')}</td>
           <td>${Cloud.on ? '<span class="muted">로그인한 이름으로 확인</span>' : inp('sp' + i, '', s.pw ? '설정됨 · 바꿀 때만 입력' : '4자 이상', 'type="password" autocomplete="new-password"')}</td>
@@ -19436,7 +19502,7 @@ Views.help = el => {
         <li>재정 메뉴는 재정 비밀번호(또는 재정 권한)로 따로 보호됩니다.</li>
         <li>주민등록번호는 저장하지 않고, 영수증을 인쇄할 때만 입력합니다.</li></ul></div>
     </div>
-    <div class="card"><h3>📋 메뉴별 안내</h3><table class="tbl"><thead><tr><th style="width:24%">메뉴</th><th>하는 일</th></tr></thead><tbody>
+    <div class="card"><h3>📋 메뉴별 안내</h3><table class="tbl hp-menu"><thead><tr><th style="width:24%">메뉴</th><th>하는 일</th></tr></thead><tbody>
       ${navs.map(n => `<tr><td><a href="#/${n.p}"><span>${n.ic}</span> <span>${esc(lab(n))}</span></a></td><td>${HELP_DESC[n.p]}</td></tr>`).join('')}</tbody></table></div>
     <div class="card"><h3>❓ 자주 묻는 질문</h3>${faq.map(([q, a]) => `<details style="margin:0 0 8px"><summary style="cursor:pointer;font-weight:600">${q}</summary><p style="margin:6px 0 0 16px;line-height:1.7">${a}</p></details>`).join('')}</div>
     <div class="card"><h3>☎ 문의</h3><p class="muted" style="margin:0">사용 중 궁금한 점은 관리자(담당자)에게 먼저 문의해 주세요. 관리자는 환경설정의 [자료 점검·정리]로 자료 상태를 확인할 수 있습니다.</p></div>`;
@@ -22138,7 +22204,7 @@ const Asst = {
       <h4 style="margin:0 0 6px">🖥 이 PC에 설치한 AI (대화형 입력)</h4>
       <p class="hint" style="margin:0 0 8px">고사양 PC에 무료 AI 실행 도구(Ollama)와 한국어 모델을 설치하면 비서와 대화하며 입력할 수 있습니다. 이 설정은 이 PC에만 저장되며, AI가 없는 PC는 지금처럼 동작합니다. 말한 내용은 이 PC 안의 AI에만 전달되고 외부로 나가지 않습니다.</p>
       <div class="toolbar" style="flex-wrap:wrap;gap:8px"><label>주소 <input id="llmUrl" value="${esc(c.url)}" style="width:200px"></label><button class="btn sm" type="button" id="llmTest">연결 확인</button>
-        <label>모델 <select id="llmModel">${c.model ? `<option value="${esc(c.model)}">${esc(c.model)}</option>` : `<option value="">-</option>`}</select></label>
+        <label>모델 <select id="llmModel" style="min-width:160px;max-width:100%">${c.model ? `<option value="${esc(c.model)}">${esc(c.model)}</option>` : `<option value="">-</option>`}</select></label>
         <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="llmOn" ${c.on ? 'checked' : ''}> 이 PC의 AI로 대화형 입력 쓰기</label>
         <button class="btn sm" type="button" id="llmBench">⏱ 속도 측정</button></div>
       <p class="hint" id="llmSt" style="margin:6px 0"></p>
