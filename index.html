@@ -972,6 +972,25 @@ body.demo #saveInd{display:none}
 @media screen and (min-width:761px) and (max-width:1300px){.grid2.bg-g{grid-template-columns:1fr}}
 @media screen and (min-width:761px) and (max-width:1150px){.grid2.ac-g{grid-template-columns:1fr}}
 @media print{.tbl td.act,.tbl th.act,.bm-tbl td,.bm-tbl th{position:static!important;box-shadow:none!important}}
+/* 대체전표 입력 창: 휴대폰에서 분개 줄을 2줄 카드로 */
+@media screen and (max-width:760px){
+  .tbl.vl-t thead{display:none}
+  .tbl.vl-t,.tbl.vl-t tbody,.tbl.vl-t tfoot{display:block;width:100%}
+  .tbl.vl-t tbody tr{display:grid;grid-template-columns:1fr 1fr 44px;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .tbl.vl-t td{padding:0;border:0;white-space:normal}
+  .tbl.vl-t td:first-child{grid-column:1/3}
+  .tbl.vl-t td:nth-child(2) input,.tbl.vl-t td:nth-child(3) input{width:100%!important}
+  .tbl.vl-t td:nth-child(4){grid-column:1/-1;order:5}
+  .tbl.vl-t td:last-child{grid-column:3;grid-row:1}
+  .tbl.vl-t td:last-child .mini{width:100%;min-height:36px}
+  .tbl.vl-t tfoot tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:8px}
+  .tbl.vl-t tfoot td{padding:0;border:0}
+  .tbl.vl-t tfoot td:first-child,.tbl.vl-t tfoot td:last-child{grid-column:1/-1}
+  .tbl.vl-t tbody td:nth-child(3){grid-column:2/4}
+  .tbl.vl-t tfoot td:first-child{order:-1}
+  .tbl.vl-t tfoot td.num{display:flex;justify-content:space-between;align-items:baseline;background:#f1f5f9;border-radius:8px;padding:6px 10px;font-weight:700}
+  .tbl.vl-t tfoot td.num::before{content:attr(data-l);font-size:12.5px;font-weight:400;color:var(--muted,#6b7280)}
+}
 
 </style>
 </head>
@@ -17735,16 +17754,16 @@ Views.voucher = el => {
   const redraw = () => { const rows = rowsNow(); $('#vT', el).innerHTML = tableHtml(cols, rows, { rowNo: true, actions: true, foot: cols.map((c, i) => (i === 0 ? '합계' : c.label === '금액' ? rows.reduce((a, r) => a + tot(r), 0) : '')), empty: '해당 기간의 대체전표가 없습니다.', cls: 'st-tbl vc-t' }); const pt = $('.st-pt b', el); if (pt) pt.textContent = `${fmtD(st.from)} ~ ${fmtD(st.to)}`; };
   const edit = (v, preset) => {
     const d = v ? JSON.parse(JSON.stringify(v)) : Object.assign({ date: today(), unit: 'g', proj: '', branch: '', memo: '', lines: [{ acct: '', dr: 0, cr: 0 }, { acct: '', dr: 0, cr: 0 }] }, preset || {});
-    const lineHtml = (l, i) => `<tr data-l="${i}"><td><select data-k="acct" style="width:100%"><option value=""></option>${Corp.acctOptions(l.acct)}</select></td>
-      <td><input data-k="dr" class="money" inputmode="numeric" value="${l.dr ? won(l.dr) : ''}" style="width:120px;text-align:right"></td><td><input data-k="cr" class="money" inputmode="numeric" value="${l.cr ? won(l.cr) : ''}" style="width:120px;text-align:right"></td>
-      <td><input data-k="memo" value="${esc(l.memo || '')}" style="width:100%"></td><td class="c"><button class="mini danger" data-rm="${i}">✕</button></td></tr>`;
+    const lineHtml = (l, i) => `<tr data-l="${i}"><td><select data-k="acct" style="width:100%"><option value="">${esc(I18N.t('계정과목'))}</option>${Corp.acctOptions(l.acct)}</select></td>
+      <td><input data-k="dr" class="money" inputmode="numeric" placeholder="${esc(I18N.t('차변'))}" value="${l.dr ? won(l.dr) : ''}" style="width:120px;text-align:right"></td><td><input data-k="cr" class="money" inputmode="numeric" placeholder="${esc(I18N.t('대변'))}" value="${l.cr ? won(l.cr) : ''}" style="width:120px;text-align:right"></td>
+      <td><input data-k="memo" value="${esc(l.memo || '')}" placeholder="${esc(I18N.t('적요'))}" style="width:100%"></td><td class="c"><button class="mini danger" data-rm="${i}">✕</button></td></tr>`;
     modal({
       title: v ? '대체전표 수정' : '대체전표 입력', wide: true,
       body: `<div class="form-grid"><label class="fld"><span class="req">일자</span><input type="date" name="date" value="${d.date}"></label><label class="fld"><span>전표번호</span><input name="no" value="${esc(d.no || '')}" placeholder="비우면 자동"></label>
           <label class="fld"><span>회계 구분</span><select name="unit">${Corp.unitOptions(d.unit)}</select></label><label class="fld span2"><span>적요</span><input name="memo" value="${esc(d.memo || '')}"></label>
           <label class="fld"><span>사업</span><select name="proj">${Corp.projOptions(d.proj)}</select></label><label class="fld"><span>지부</span><select name="branch">${Corp.branchOptions(d.branch)}</select></label><label class="fld span2"><span>증빙</span><input name="evid" value="${esc(d.evid || '')}" placeholder="예: 세금계산서, 이체확인증"></label></div>
-        <table class="tbl" style="margin-top:12px"><thead><tr><th>계정과목</th><th class="num">차변</th><th class="num">대변</th><th>적요</th><th></th></tr></thead><tbody id="vl">${d.lines.map(lineHtml).join('')}</tbody>
-          <tfoot><tr><td><button class="btn sm" id="vlAdd">＋ 줄 추가</button></td><td class="num" id="vsD"></td><td class="num" id="vsC"></td><td colspan="2" id="vsM"></td></tr></tfoot></table>`,
+        <table class="tbl vl-t" style="margin-top:12px"><thead><tr><th>계정과목</th><th class="num">차변</th><th class="num">대변</th><th>적요</th><th></th></tr></thead><tbody id="vl">${d.lines.map(lineHtml).join('')}</tbody>
+          <tfoot><tr><td><button class="btn sm" id="vlAdd">＋ 줄 추가</button></td><td class="num" id="vsD" data-l="${esc(I18N.t('차변'))}"></td><td class="num" id="vsC" data-l="${esc(I18N.t('대변'))}"></td><td colspan="2" id="vsM"></td></tr></tfoot></table>`,
       buttons: [{ label: '취소' }, { label: '저장', cls: 'primary', onClick: (close, ov) => {
         read(ov);
         const lines = d.lines.filter(l => l.acct && (l.dr || l.cr));
