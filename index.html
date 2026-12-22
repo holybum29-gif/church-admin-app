@@ -19322,7 +19322,7 @@ const Lan = {
     }
     return `<div class="card"><h3>🖥 교회 PC와 함께 쓰기 <span class="sub">와이파이 · Tailscale</span></h3>
       <p class="hint" style="margin:0 0 10px;line-height:1.7">이 기기는 <b>교회 PC(공유 PC)</b>의 자료를 함께 쓰고 있습니다. 자료는 교회 PC에만 저장되고 인터넷으로 나가지 않습니다. 다른 기기가 바꾼 내용은 몇 초 안에 이 화면에도 반영됩니다.<br>
-      ※ 교회 PC가 꺼져 있으면 열 수 없습니다. 밖에서는 이 기기와 교회 PC 모두 Tailscale이 켜져 있어야 합니다. 휴대폰을 잃어버리면 교회 PC 화면에서 그 기기의 <b>연결 끊기</b>를 누르세요.</p>
+      ${window.LAN_HUB && window.LAN_HUB.upd ? '<b>🆕 교회 PC 프로그램에 새 버전이 있습니다.</b> 교회 PC 화면(공유 PC 창)의 안내대로 새 프로그램으로 바꿔 주세요. 자료는 그대로입니다.<br>' : ''}※ 교회 PC가 꺼져 있으면 열 수 없습니다. 밖에서는 이 기기와 교회 PC 모두 Tailscale이 켜져 있어야 합니다. 휴대폰을 잃어버리면 교회 PC 화면에서 그 기기의 <b>연결 끊기</b>를 누르세요.</p>
       <div class="btns"><button class="btn" id="lanOut">이 기기 연결 해제</button></div></div>`;
   },
   bindCard(el) {
