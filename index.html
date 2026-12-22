@@ -19408,7 +19408,8 @@ const E2E = {
       x.auth = /e2e_auth/.test(t); x.nofn = r.status === 404 || /Could not find the function|does not exist/i.test(t);
       throw x;
     }
-    return r.json();
+    const t = await r.text(); // 돌려주는 값이 없는 함수는 204(빈 응답)
+    return t ? JSON.parse(t) : null;
   },
 
   /* ---------- 기기 저장 (열쇠·동기화 기록) ---------- */
