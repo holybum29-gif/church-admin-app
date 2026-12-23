@@ -20021,6 +20021,8 @@ const DataCheck = {
   size: v => { try { return new Blob([JSON.stringify(v)]).size; } catch (e) { return 0; } },
   kb: n => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'),
   digits: v => String(v || '').replace(/\D/g, ''),
+  SAME: ['newcomers', 'prospects'],
+  SAME_NAME: { newcomers: '새신자', prospects: '전도 대상자' },
   run() {
     const s = S(), ms = s.members, ids = new Set(ms.map(m => m.id));
     const total = DataCheck.size(s);
@@ -20042,7 +20044,14 @@ const DataCheck = {
     let orphan = 0;
     for (const [k, arr] of Object.entries(s)) if (Array.isArray(arr) && k !== 'members') arr.forEach(r => { if (r && r.memberId && !ids.has(r.memberId)) orphan++; });
     const noName = ms.filter(m => !String(m.name || '').trim());
-    return { total, photos: photos.length, photoSize, bigPhotos, groups, badHead, orphan, noName };
+    // 완전히 똑같은 기록(번호만 다름): 새신자·전도 대상자 — 같은 내용을 여러 번 저장·가져온 경우
+    const same = [];
+    for (const c of DataCheck.SAME) {
+      const by = new Map();
+      (s[c] || []).forEach(r => { if (!r || !r.name) return; const o = Object.assign({}, r); delete o.id; delete o.imp; const k = JSON.stringify(Object.keys(o).sort().map(x => [x, o[x]])); (by.get(k) || by.set(k, []).get(k)).push(r); });
+      for (const list of by.values()) if (list.length > 1) same.push({ c, keep: list[0], extra: list.slice(1) });
+    }
+    return { total, photos: photos.length, photoSize, bigPhotos, groups, badHead, orphan, noName, same };
   },
   shrink(dataUrl, max = 240) {
     return new Promise(res => {
@@ -20075,6 +20084,7 @@ const DataCheck = {
       ${(() => { const n = MemMerge.count(); return row(corp ? '같은 이름 회원' : '같은 이름 교인', n ? `<b>${n}개 이름</b> <button class="btn sm" id="dcMerge">합치기·고치기</button>` : ok); })()}
       ${corp ? '' : (() => { const n = DonorFix.count(); return row('교적에 없는 헌금자', n ? `<b>${n}명</b> <button class="btn sm" id="dcDonor">정리하기</button>` : ok); })()}
       ${(() => { const n = Trash.all().length; return row('지운 자료(되살리기)', `${n ? `<span>${n}건</span> ` : ''}<button class="btn sm" id="dcTrash">🗑 열기</button>`); })()}
+      ${corp ? '' : (() => { const n = r.same.reduce((a, g) => a + g.extra.length, 0); return row('똑같이 겹친 기록', n ? `<b>${n}건</b> <span class="muted">(${r.same.slice(0, 4).map(g => `${DataCheck.SAME_NAME[g.c]} ${esc(g.keep.name)} ×${g.extra.length + 1}`).join(', ')}${r.same.length > 4 ? ' 외' : ''})</span> <button class="btn sm" id="dcSame">하나씩만 남기기</button>` : ok); })()}
       ${row('이름 없는 기록', r.noName.length ? `<b>${r.noName.length}건</b>` : ok)}
       ${row('지워진 교인과 연결된 기록', r.orphan ? `<span>${r.orphan}건</span> <span class="muted">(기록은 그대로 두며 '(삭제된 교인)'으로 보입니다)</span>` : ok)}
       </tbody></table>
@@ -20088,6 +20098,13 @@ const DataCheck = {
         const dt = $('#dcTrash', ov); if (dt) dt.onclick = () => { close(); Trash.open(); };
         const dm = $('#dcMerge', ov); if (dm) dm.onclick = () => { close(); MemMerge.open(); };
         const dd = $('#dcDonor', ov); if (dd) dd.onclick = () => { close(); DonorFix.open(); };
+        const ds = $('#dcSame', ov); if (ds) ds.onclick = async () => {
+          const n = r.same.reduce((a, g) => a + g.extra.length, 0);
+          if (!(await confirmBox(`내용이 완전히 똑같은 기록 ${n}건을 지우고 한 건씩만 남길까요?\n(${r.same.map(g => `${DataCheck.SAME_NAME[g.c]} ${g.keep.name} ×${g.extra.length + 1}`).join(', ')})\n지운 기록은 [🗑 지운 자료]에서 되살릴 수 있습니다.`, '정리하기', false))) return;
+          const drop = new Set(r.same.flatMap(g => g.extra));
+          const s = S(); DataCheck.SAME.forEach(c => { if (s[c]) s[c] = s[c].filter(x => !drop.has(x)); }); Store.save(); // 지운 자료(휴지통)에 남도록 일반 저장
+          toast(`겹친 기록 ${n}건을 정리했습니다.`); close(); DataCheck.open();
+        };
         const h = $('#dcHead', ov); if (h) h.onclick = async () => {
           await App.bulk(() => { r.badHead.forEach(m => { m.headId = m.id; }); Store.save(); });
           toast(`가족 연결 ${r.badHead.length}명을 고쳤습니다.`); close(); DataCheck.open();
