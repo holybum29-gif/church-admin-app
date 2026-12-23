@@ -19054,6 +19054,20 @@ Cloud.deleteUser = async (tr, list) => {
   toast(`${who} 계정을 삭제했습니다.`);
 };
 Views.users = async el => {
+  if (!Cloud.on && typeof E2E !== 'undefined' && E2E.on) { // 보관소 방식: 권한은 비밀 문구로 나눔
+    const full = !E2E.admOnly();
+    el.innerHTML = `<div class="page-head"><div><h2>사용자 관리</h2><p class="muted">이 기기는 <b>🔐 암호화 보관소</b>로 함께 쓰고 있어, 로그인 계정 대신 <b>비밀 문구</b>로 권한을 나눕니다.</p></div></div>
+      <div class="card"><h3>권한 나누기</h3><table class="tbl"><thead><tr><th>받는 문구</th><th>볼 수 있는 것</th><th>누구에게</th></tr></thead><tbody>
+        <tr><td><b>전체 문구</b></td><td>행정 + 재정 모두</td><td>담임목사, 재정 담당</td></tr>
+        <tr><td><b>행정 문구</b></td><td>교적·출석·심방·행사 등 행정만 (재정 자료는 그 기기에 아예 내려가지 않음)</td><td>행정 간사, 교역자</td></tr></tbody></table>
+        <ol class="hint" style="margin:12px 0 0;padding-left:20px;line-height:1.8"><li>새 사람의 기기에서 <b>환경설정 → 🔐 암호화 클라우드 동기화 → 보관소에 연결 (다른 기기)</b>를 누릅니다.</li>
+        <li>이 기기의 <b>[다른 기기 연결 정보]</b>에 나오는 연결 코드와, 그 사람에게 맞는 문구를 넣습니다.</li>
+        <li>그 사람이 그만두면 <b>[비밀 문구 바꾸기]</b>를 하세요. 예전 문구로 연결한 기기는 더 이상 자료를 받지 못합니다.</li></ol>
+        <p class="hint" style="margin:8px 0 0">이 기기 권한: <b>${full ? '전체 (행정 + 재정)' : '행정만'}</b> · 문구는 어디에도 저장되지 않으니 종이에 적어 안전한 곳에 보관하세요.</p>
+        <div class="actions" style="justify-content:flex-end;margin-top:10px"><button class="btn primary" id="usrE2">🔐 보관소 화면으로</button></div></div>`;
+    $('#usrE2', el).onclick = () => { App.go('settings'); setTimeout(() => { const c = $('#e2Card'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 300); };
+    return;
+  }
   if (!Cloud.on) { // 이 기기 전용 모드: 계정이 없으므로 안내와 권한 체험만
     el.innerHTML = `<div class="page-head"><div><h2>사용자 관리</h2><p class="muted">담당자별 계정과 권한(담임목사·행정·재정·부서 담당)을 관리하는 화면입니다.</p></div></div>
       <div class="banner">ℹ️ <span class="grow">지금은 <b>이 기기 전용 모드</b>라 로그인 계정이 없습니다. 클라우드 서버를 연결하면 직원들이 가입 신청을 하고, 여기서 승인과 권한 지정을 합니다.</span><button class="btn sm" onclick="location.hash='#/settings'">클라우드 연결 설정</button></div>
@@ -19730,7 +19744,7 @@ const E2E = {
       <p class="hint" style="margin:0 0 10px;line-height:1.7">자료를 이 기기 안에서 <b>우리만 아는 비밀 문구</b>로 잠근 뒤 인터넷 보관소에 올립니다. ${sh ? `<b>${esc(sh.name)}</b>는 여러 교회·단체가 함께 쓰는 서버이지만, 서버 관리자와 다른 기관은 내용을 읽을 수 없습니다. 서버를 따로 만들 필요가 없습니다.` : '서버·서버 회사·다른 교회는 내용을 읽을 수 없습니다.'}<br>
       <b>권한</b>: 전체 문구를 받은 사람은 행정+재정, 행정 문구를 받은 사람은 행정만 씁니다(재정 자료는 그 기기로 아예 오지 않음).<br>휴대폰·노트북·PC가 어디서든 서로 맞춰지고, 인터넷이 끊겨도 이 기기에서 계속 쓰다가 연결되면 자동으로 맞춥니다.</p>
       <div class="actions"><button class="btn primary" id="e2New">새 보관소 만들기 (첫 기기)</button><button class="btn" id="e2Join">보관소에 연결 (다른 기기)</button>${sh ? '' : '<button class="btn ghost" id="e2Sql2">서버 처음 설정 SQL</button>'}</div></div>`;
-    return `<div class="card"><h3>🔐 암호화 클라우드 동기화 <span class="sub">켜짐</span></h3>
+    return `<div class="card" id="e2Card"><h3>🔐 암호화 클라우드 동기화 <span class="sub">켜짐</span></h3>
       <p style="margin:0 0 8px;line-height:1.8">상태: <b>${this.err ? '⚠ ' + esc(this.err) : this.last ? '동기화됨 ' + this.last.toTimeString().slice(0, 5) : '연결됨'}</b> · 보관소: <b>${esc(this.srvName())}</b><br>이 기기 권한: <b>${this.keys.f ? '전체 (행정 + 재정)' : '행정만 (재정 자료 없음)'}</b></p>
       <p class="hint" style="margin:0 0 10px">이 기기에서 바꾼 내용은 잠겨서 올라가고, 다른 기기에서 바꾼 내용은 몇 초 안에 이 기기에 반영됩니다. 비밀 문구는 이 기기에 저장되지 않습니다.</p>
       <div class="actions"><button class="btn primary" id="e2Now">지금 동기화</button><button class="btn" id="e2Code">다른 기기 연결 정보</button>${this.keys.f ? '<button class="btn" id="e2Rot">비밀 문구 바꾸기</button>' : ''}<button class="btn ghost" id="e2Off">이 기기에서 끄기</button></div></div>`;
@@ -19825,6 +19839,7 @@ const Demo = {
 
   /** 환경설정(이 PC 전용 모드)에 표시하는 체험 카드 */
   card() {
+    if (typeof E2E !== 'undefined' && E2E.on) return ''; // 보관소 방식에서는 쓰지 않는 미리 보기라 숨김 (헷갈림 방지)
     const cells = Members.distinct('cell'), depts = S().depts;
     if (!S().members.length) return `<div class="card"><h3>🧪 권한별 화면 체험</h3><p class="hint" style="margin:0">교인 자료가 있어야 체험할 수 있습니다. 먼저 <b>샘플 데이터 넣기</b>를 눌러 주세요.</p></div>`;
     const t = S().terms, corp = isCorp(), brs = S().branches;
@@ -23856,7 +23871,7 @@ const Pwa = {
       <div><b>💻 PC (크롬·엣지)</b><br>화면 위쪽의 <b>📲 앱 설치</b> 버튼을 누르거나, 주소창 오른쪽의 설치 아이콘(⊕ 또는 모니터 모양)을 누르세요. 바탕화면과 시작 메뉴에 아이콘이 생기고 별도 창으로 열립니다.</div>
       <div><b>📱 안드로이드 (크롬·삼성 인터넷)</b><br><b>📲 앱 설치</b> 버튼, 또는 오른쪽 위 메뉴(⋮) → <b>홈 화면에 추가 / 앱 설치</b>.</div>
       <div><b>📱 아이폰·아이패드 (사파리)</b><br>아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → <b>추가</b>. 카카오톡 등 다른 앱 안에서 열었다면 먼저 <b>사파리로 열기</b>를 하세요.</div>
-      <p class="hint" style="margin:0">설치한 앱은 새 버전이 배포되면 자동으로 알려 드립니다. 인터넷이 끊겨도 마지막으로 받은 화면으로 실행됩니다.<br>※ 클라우드 서버를 연결하기 전에는 자료가 <b>각 기기에만</b> 저장되어 서로 공유되지 않습니다. 점검하실 때는 샘플 자료를 쓰고 실제 개인정보는 넣지 마세요.</p></div>`;
+      <p class="hint" style="margin:0">설치한 앱은 새 버전이 배포되면 자동으로 알려 드립니다. 인터넷이 끊겨도 마지막으로 받은 화면으로 실행됩니다.<br>${typeof E2E !== 'undefined' && E2E.on ? '※ 이 기기는 <b>암호화 보관소</b>로 다른 기기와 함께 씁니다. 설치한 앱에서도 같은 자료가 보입니다.' : '※ 보관소나 클라우드 서버를 연결하기 전에는 자료가 <b>각 기기에만</b> 저장되어 서로 공유되지 않습니다. 점검하실 때는 샘플 자료를 쓰고 실제 개인정보는 넣지 마세요.'}</p></div>`;
   },
   guide() { modal({ title: '📲 앱으로 설치하기', body: Pwa.guideHtml(), buttons: [{ label: '확인', cls: 'primary' }] }); },
   registerSW() {
@@ -24075,7 +24090,7 @@ Views.settings = el => {
       </div></div>
     ${AppLock.card()}${Voice.card()}${regionCard()}${regionFormCard()}${langPackCard()}${Appr.card()}${Lan.card()}${E2E.card()}${Cloud.on || Lan.on ? '' : orgCard()}${Lan.on ? '' : cloudCard()}${Lan.on ? '' : Pwa.card()}${Cloud.on || Lan.on ? '' : Demo.card()}
     <div class="card"><h3>💾 데이터 관리 <span class="sub">마지막 백업: ${lb ? lb.replace('T', ' ').slice(0, 16) : '없음'} · 저장 방식: ${{ indexeddb: '브라우저 저장소(IndexedDB)', localstorage: '브라우저 저장소(localStorage)', memory: '임시 메모리 — 꼭 백업하세요', cloud: '클라우드 서버', lan: '교회 PC(같은 와이파이 공유)', demo: '체험 모드 (저장 안 됨)' }[Store.mode]}</span></h3>
-      <p class="hint" style="margin:0 0 12px">${Cloud.on && !Cloud.demo ? '자료는 <b>클라우드 서버</b>에 저장되어, 이 서버에 로그인한 PC·휴대폰이 함께 씁니다(권한에 따라 보이는 메뉴가 다름). 만일에 대비해 <b>매주 백업 파일을 USB에 보관</b>하세요.' : Lan.on ? '자료는 <b>교회 PC(공유 PC)</b>에 저장되어 연결된 기기가 함께 쓰며 인터넷으로 전송되지 않습니다. 교회 PC 고장에 대비해 <b>매주 백업 파일을 USB에 보관</b>하세요.' : '모든 자료는 <b>이 컴퓨터의 이 브라우저</b>에만 저장되며 인터넷으로 전송되지 않습니다. 컴퓨터 고장·브라우저 초기화에 대비해 <b>매주 백업 파일을 USB나 클라우드에 보관</b>하세요. 다른 컴퓨터로 옮길 때도 백업 파일을 복원하면 됩니다.'}</p>
+      <p class="hint" style="margin:0 0 12px">${typeof E2E !== 'undefined' && E2E.on && !Cloud.on ? `자료는 이 기기에 저장되고, <b>비밀 문구로 잠근 뒤</b> ${esc(E2E.srvName ? E2E.srvName() : '보관소')}에 올려 연결된 기기들이 함께 씁니다. 서버에는 잠긴 암호문만 있어 서버 관리자도 내용을 볼 수 없습니다. 만일에 대비해 <b>매주 백업 파일을 USB에 보관</b>하세요.` : Cloud.on && !Cloud.demo ? '자료는 <b>클라우드 서버</b>에 저장되어, 이 서버에 로그인한 PC·휴대폰이 함께 씁니다(권한에 따라 보이는 메뉴가 다름). 만일에 대비해 <b>매주 백업 파일을 USB에 보관</b>하세요.' : Lan.on ? '자료는 <b>교회 PC(공유 PC)</b>에 저장되어 연결된 기기가 함께 쓰며 인터넷으로 전송되지 않습니다. 교회 PC 고장에 대비해 <b>매주 백업 파일을 USB에 보관</b>하세요.' : '모든 자료는 <b>이 컴퓨터의 이 브라우저</b>에만 저장되며 인터넷으로 전송되지 않습니다. 컴퓨터 고장·브라우저 초기화에 대비해 <b>매주 백업 파일을 USB나 클라우드에 보관</b>하세요. 다른 컴퓨터로 옮길 때도 백업 파일을 복원하면 됩니다.'}</p>
       <div class="actions">
         <button class="btn primary" id="dBackup">⤓ 백업 저장하기</button><button class="btn" id="dRestore">⤒ 백업 복원하기</button>
         <button class="btn" id="dTpl">교적 엑셀(CSV) 양식 받기</button><button class="btn" id="dImport">교적 엑셀(CSV) 가져오기</button><button class="btn" id="dJabez">📥 야베스 자료 가져오기</button>
@@ -24216,6 +24231,12 @@ function cloudCard() {
   if (Cloud.on) return `<div class="card"><h3>☁️ 클라우드 연결</h3><p style="margin:0;line-height:1.8">${c.name ? `기관: <b>${c.type === 'corp' ? '🏛' : '⛪'} ${esc(c.name)}</b><br>` : ''}연결된 서버: <code>${esc(c.url)}</code><br>로그인: <b>${esc(Cloud.profile.name || '')}</b> ${esc(Cloud.user.email)} · 권한: <b>${esc(roleLabels()[Cloud.role])}</b></p>
     <div class="actions" style="margin-top:10px"><button class="btn" id="cPw">비밀번호 변경</button><button class="btn" id="cOut">로그아웃</button>${c.baked ? '' : '<button class="btn ghost" id="cOff">이 기기에서 클라우드 연결 해제</button>'}</div>
     ${Cloud.orgs().length > 1 ? `<p class="hint" style="margin:10px 0 0">교회와 법인은 서로 다른 서버에 따로 저장됩니다. 화면 위 기관 선택 상자에서 바꾸면 그 기관의 계정으로 로그인합니다(한 번 로그인하면 기억됩니다).</p>` : ''}</div>`;
+  if (typeof E2E !== 'undefined' && E2E.on) return `<div class="card"><h3>☁️ 클라우드 연결 <span class="sub">쓰지 않음</span></h3>
+    <p class="hint" style="margin:0 0 6px;line-height:1.7">이 기기는 <b>🔐 암호화 클라우드 동기화(보관소)</b>로 다른 기기와 함께 쓰고 있어 이 칸은 <b>필요 없습니다.</b> 다른 기기를 연결할 때는 보관소 카드의 <b>[다른 기기 연결 정보]</b>를 쓰세요.</p>
+    <details><summary class="muted" style="cursor:pointer">교회 전용 서버(이메일 로그인 방식)로 바꾸려면…</summary>
+    <p class="hint" style="margin:8px 0">교회 전용 Supabase 서버에 연결하면 사람마다 이메일로 로그인하고 담임목사·재정·행정·부서 담당 권한을 따로 줄 수 있습니다. <b>연결하면 이 기기의 보관소 동기화는 꺼지고</b> 다른 기기들과 자료가 갈라지니, 꼭 필요할 때만 쓰세요.</p>
+    <div class="form-grid">${fieldHtml({ k: 'cUrl', label: 'Project URL', ph: 'https://xxxx.supabase.co', span: 3 }, '')}${fieldHtml({ k: 'cKey', label: 'anon public key', span: 3 }, '')}</div>
+    <div class="actions" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="cOn">연결하기</button></div></details></div>`;
   return `<div class="card"><h3>☁️ 클라우드 연결 (여러 PC·휴대폰 함께 쓰기)</h3>
     <p class="hint" style="margin:0 0 10px">Supabase 프로젝트를 만든 뒤 <b>Project URL</b>과 <b>anon public key</b>를 넣으면 이 기기가 클라우드 서버에 연결됩니다. 설치 방법은 안내서(docs/클라우드_설치안내.md)를 보세요. 이 PC의 기존 자료는 연결 후 관리자가 [백업 복원하기]로 서버에 올릴 수 있습니다.</p>
     <div class="form-grid">${fieldHtml({ k: 'cUrl', label: 'Project URL', ph: 'https://xxxx.supabase.co', span: 3 }, '')}${fieldHtml({ k: 'cKey', label: 'anon public key', span: 3 }, '')}</div>
