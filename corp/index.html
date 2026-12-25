@@ -247,6 +247,10 @@ html.rb-on .side{padding-bottom:70px}html.rb-on main{padding-bottom:80px}
 #reviewBar button{background:transparent;border:1px solid #6b7280;color:#fff;border-radius:6px;padding:3px 8px;cursor:pointer}
 /* 앱 설치·업데이트 */
 #updBar{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:9999;background:#fff;border:1px solid var(--pri);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:8px 12px;display:flex;gap:10px;align-items:center;font-size:14px;max-width:calc(100vw - 24px)}
+/* 좁은 화면: 가운데 정렬 때문에 폭이 반으로 줄어 글자가 세로로 한 자씩 서던 문제 → 양옆 12px에 꽉 차게, 글은 한 줄 위·버튼은 아래 */
+#updBar{width:max-content}
+#updBar>span{white-space:nowrap}
+@media (max-width:600px){#updBar{left:12px;right:12px;transform:none;width:auto;max-width:none;flex-wrap:wrap;justify-content:flex-end;top:max(12px,env(safe-area-inset-top))}#updBar>span{flex:1 1 100%;white-space:normal;word-break:keep-all}}
 .pwa-g>div{margin-bottom:12px;line-height:1.7}
 html.standalone .top{padding-top:env(safe-area-inset-top)}
 @media (max-width:700px){#installBtn{padding:4px 8px}}
