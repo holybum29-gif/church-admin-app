@@ -16232,11 +16232,22 @@ Views.fin = el => {
 /* ---------------- 수입/지출 기록 ---------------- */
 function ledgerView(kind) {
   const isIn = kind === 'in';
-  const st = { date: lastSunday(), item: '', method: '현금', from: lastSunday(), to: lastSunday(), fitem: '', q: '', fund: '', unit: '', proj: '', branch: '', corp: null, tag: '', ftag: '', view: kind === 'out' ? 'item' : 'date' };
+  // 입력 날짜는 오늘, 목록은 지난 주일~오늘 (날짜가 바뀌면 아래에서 자동으로 오늘로 맞춤)
+  const st = { day: today(), date: today(), item: '', method: '현금', from: lastSunday(), to: today(), fitem: '', q: '', fund: '', unit: '', proj: '', branch: '', corp: null, tag: '', ftag: '', view: kind === 'out' ? 'item' : 'date' };
   const tk = isIn ? 'svc' : 'dept', tLabel = isIn ? '예배' : '부서';
+  // 프로그램을 켜 둔 채 날짜가 바뀌면: 입력 날짜를 오늘로, 목록 끝도 오늘까지 (화면을 다시 그리지 않아도 날짜 칸을 바로 고침)
+  const roll = () => {
+    if (st.day === today()) return;
+    const old = st.day; st.day = today();
+    if (st.date === old || st.date < st.day) { st.date = st.day; const di = document.querySelector('#lf [name=date]'); if (di && document.activeElement !== di) di.value = st.day; }
+    if (st.to === old) st.to = st.day;
+  };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') roll(); });
+  setInterval(roll, 60000);
   return el => {
     const corp = isCorp();
     if (st.corp !== corp) { st.corp = corp; if (corp) { st.date = st.from = st.to = today(); st.method = '계좌이체'; } }
+    roll();
     if (corp && !Corp.funds().some(a => a.id === st.fund)) st.fund = Corp.defFund();
     const items = isIn ? S().incomeItems : S().expenseItems;
     if (!items.some(i => i.id === st.item)) st.item = items[0]?.id || '';
