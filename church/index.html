@@ -15256,7 +15256,7 @@ Views.home = el => {
     const fy = FY.cur(), yIn = Fin.sum(Fin.incomes(...FY.range(fy)));
     const yOut = Fin.sum(Fin.expenses(...FY.range(fy)));
     finHtml = `<div class="grid4" style="margin-bottom:14px">
-      <div class="stat fin"><div class="k">최근 주일(${fmtD(sun)}) 헌금</div><div class="v">${won(Fin.sum(Fin.incomes(sun, sun)))}<small>원</small></div></div>
+      <div class="stat fin"><div class="k">이번 주(${sun === today() ? fmtD(sun) : fmtD(sun) + '~' + fmtD(today())}) 헌금</div><div class="v">${won(Fin.sum(Fin.incomes(sun, today())))}<small>원</small></div></div>
       <div class="stat fin"><div class="k">이번 달 수입</div><div class="v">${won(Fin.sum(Fin.incomes(mf, mt)))}<small>원</small></div></div>
       <div class="stat fin"><div class="k">이번 달 지출</div><div class="v">${won(Fin.sum(Fin.expenses(mf, mt)))}<small>원</small></div></div>
       <div class="stat fin"><div class="k">${FY.label(fy)} 현재 잔액</div><div class="v">${won((Number(s.carry[fy]) || 0) + yIn - yOut)}<small>원</small></div><div class="d">이월금 포함</div></div></div>`;
@@ -16131,7 +16131,7 @@ function weekOpts(p) {
 function periodBar(st, extra = '') {
   const p = periodSel(st);
   return `<label>기간 <input type="date" data-p="from" value="${st.from}"></label><span>~</span><input type="date" data-p="to" value="${st.to}">
-    <button class="btn sm" data-q="sun">${isCorp() ? '이번 주' : '최근 주일'}</button><button class="btn sm" data-q="month">이번 달</button><button class="btn sm" data-q="pmonth">지난 달</button><button class="btn sm" data-q="year">${FY.sm() === 1 ? '올해' : '이번 회계연도'}</button><button class="btn sm" data-q="pyear">${FY.sm() === 1 ? '작년' : '지난 회계연도'}</button>
+    <button class="btn sm" data-q="sun">이번 주</button><button class="btn sm" data-q="month">이번 달</button><button class="btn sm" data-q="pmonth">지난 달</button><button class="btn sm" data-q="year">${FY.sm() === 1 ? '올해' : '이번 회계연도'}</button><button class="btn sm" data-q="pyear">${FY.sm() === 1 ? '작년' : '지난 회계연도'}</button>
     <label class="yr-pick">📅 <select data-y title="${esc(I18N.t('한 해 단위로 지난 해 자료를 봅니다'))}">${opt('', '연도', p.y)}${yearList().map(y => opt(y, FY.label(y), p.y)).join('')}</select></label><select data-mo title="${esc(I18N.t('그 해의 한 달만 봅니다'))}">${opt('', '월', p.m)}${Array.from({ length: 12 }, (_, i) => opt(i, FY.mn(i) + '월', p.m)).join('')}</select><select data-wk title="${esc(I18N.t('그 달의 한 주만 봅니다'))}" ${p.m === '' ? 'disabled' : ''}>${weekOpts(p)}</select>${extra}`;
 }
 /* 휴대폰: 기간 줄을 접어 두고 '기간 바꾸기' 단추로 펼침 (.st-tb 안의 .st-per) */
@@ -16165,7 +16165,7 @@ function bindPeriod(root, st, redraw) {
   $$('[data-q="year"]', root).forEach(b => b.onclick = () => pick(...FY.range(FY.cur())));
   $$('[data-q]:not([data-q="pyear"]):not([data-q="year"])', root).forEach(b => b.onclick = () => {
     const y = curYear(), m = curMonth();
-    if (b.dataset.q === 'sun') { if (isCorp()) { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); st.from = ymd(d); st.to = today(); } else st.from = st.to = lastSunday(); }
+    if (b.dataset.q === 'sun') { if (isCorp()) { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); st.from = ymd(d); st.to = today(); } else { st.from = lastSunday(); st.to = today(); } }
     if (b.dataset.q === 'month') [st.from, st.to] = monthRange(y, m);
     if (b.dataset.q === 'pmonth') [st.from, st.to] = m === 1 ? monthRange(y - 1, 12) : monthRange(y, m - 1);
     sync(); redraw();
@@ -16179,7 +16179,8 @@ Views.fin = el => {
   const fy = Views.fin.fy, past = fy !== FY.cur();
   const [yf, yt] = FY.range(fy);
   const corp = isCorp(), [mf, mt] = monthRange(y, curMonth());
-  const sunIn = past ? Fin.incomes(yf, yt) : corp ? Fin.incomes(mf, mt) : Fin.incomes(sun, sun);
+  const sunIn = past ? Fin.incomes(yf, yt) : corp ? Fin.incomes(mf, mt) : Fin.incomes(sun, today()); // 이번 주: 지난 주일~오늘 (성탄절처럼 주중 예배 헌금도 포함)
+  const wkLbl = sun === today() ? `주일 ${fmtD(sun)}` : `${fmtD(sun)}~${fmtD(today())}`;
   const by = {}; sunIn.forEach(r => { by[r.itemId] = (by[r.itemId] || 0) + r.amount; });
   const carry = Number(s.carry[fy]) || 0;
   const yIn = Fin.sum(Fin.incomes(yf, yt)), yOut = Fin.sum(Fin.expenses(yf, yt));
@@ -16191,13 +16192,13 @@ Views.fin = el => {
   const recent = [...pick(s.incomes).map(r => ({ ...r, k: '수입' })), ...pick(s.expenses).map(r => ({ ...r, k: '지출' }))].sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).slice(0, 12);
   el.innerHTML = Appr.notice() + BCtl.notice() + finHead('재정 현황', `${FY.label(fy)} 회계 요약입니다. (전년도 이월금은 '예산' 화면에서 입력)`, `<label>회계연도 <select id="fnY">${FY.opts(fy)}</select></label><button class="btn fin" onclick="location.hash='#/income'">＋ 헌금 입력</button><button class="btn" onclick="location.hash='#/expense'">＋ 지출 입력</button>`) + (past ? `<p class="hint" style="margin:-4px 0 12px">📅 <span class="nv">${FY.label(fy)}</span> <span>자료를 보고 있습니다. 이 해의 헌금·지출을 넣으려면 수입·지출 기록 화면에서 연도를 이 해로 고르세요.</span></p>` : '') + `
     <div class="grid4" style="margin-bottom:14px">
-      ${past ? `<div class="stat fin"><div class="k">수입 건수</div><div class="v">${won(sunIn.length)}<small>건</small></div></div>` : `<div class="stat fin"><div class="k">${corp ? `이번 달(${curMonth()}월) 수입` : `최근 주일 ${fmtD(sun)} 헌금`}</div><div class="v">${won(Fin.sum(sunIn))}<small>원</small></div><div class="d">${sunIn.length}건</div></div>`}
+      ${past ? `<div class="stat fin"><div class="k">수입 건수</div><div class="v">${won(sunIn.length)}<small>건</small></div></div>` : `<div class="stat fin"><div class="k">${corp ? `이번 달(${curMonth()}월) 수입` : `이번 주 헌금 <span class="nv">${wkLbl}</span>`}</div><div class="v">${won(Fin.sum(sunIn))}<small>원</small></div><div class="d">${sunIn.length}건</div></div>`}
       <div class="stat fin"><div class="k">${FY.label(fy)} 수입 누계</div><div class="v">${won(yIn)}<small>원</small></div></div>
       <div class="stat"><div class="k">${FY.label(fy)} 지출 누계</div><div class="v">${won(yOut)}<small>원</small></div></div>
       <div class="stat fin"><div class="k">${past ? '연말 잔액' : '현재 잔액'}</div><div class="v">${won(carry + yIn - yOut)}<small>원</small></div><div class="d">이월금 ${won(carry)}원 포함</div></div></div>
     <div class="grid2">
-      <div class="card"><h3>${past ? `<span class="nv">${FY.label(fy)}</span> <span>항목별 수입</span>` : `${corp ? '이번 달 항목별 수입' : '최근 주일 항목별 헌금'} <span class="sub">${corp ? `${y}년 ${curMonth()}월` : fmtDate(sun)}</span>`}</h3>
-        ${tableHtml([C('항목', r => Fin.inName(r.id)), CT('금액', r => r.v)], Object.entries(by).map(([id, v]) => ({ id, v })).sort((a, b) => b.v - a.v), { cls: 'st-tbl st-fs', foot: ['합계', Fin.sum(sunIn)], empty: past ? '이 해의 수입 자료가 없습니다.' : corp ? '이번 달 수입이 없습니다.' : '최근 주일 헌금 입력이 없습니다.' })}
+      <div class="card"><h3>${past ? `<span class="nv">${FY.label(fy)}</span> <span>항목별 수입</span>` : `${corp ? '이번 달 항목별 수입' : '이번 주 항목별 헌금'} <span class="sub">${corp ? `${y}년 ${curMonth()}월` : (sun === today() ? fmtDate(sun) : `${fmtDate(sun)} ~ ${fmtDate(today())}`)}</span>`}</h3>
+        ${tableHtml([C('항목', r => Fin.inName(r.id)), CT('금액', r => r.v)], Object.entries(by).map(([id, v]) => ({ id, v })).sort((a, b) => b.v - a.v), { cls: 'st-tbl st-fs', foot: ['합계', Fin.sum(sunIn)], empty: past ? '이 해의 수입 자료가 없습니다.' : corp ? '이번 달 수입이 없습니다.' : '이번 주 헌금 입력이 없습니다.' })}
         <h3 style="margin-top:16px">${past ? '이 해의 마지막 입력 내역' : '최근 입력 내역'}</h3>
         ${tableHtml([C('날짜', r => fmtD(r.date), 'fr-d'), C('구분', 'k', 'c fr-k', r => `<span class="badge ${r.k === '수입' ? 'b-teal' : 'b-red'}">${esc(I18N.t(r.k))}</span>`), Object.assign(C('항목', r => r.k === '수입' ? Fin.inName(r.itemId) : Fin.outName(r.itemId), 'fr-i'), { head: true }), C('내용', r => r.k === '수입' ? Fin.donor(r) : (r.payee || r.memo || ''), 'fr-n'), C('금액', r => r.amount, 'num fr-a', r => `<span class="${r.k === '지출' ? 'fr-o' : ''}">${r.k === '지출' ? '−' : ''}${won(r.amount)}</span>`)], recent, { cls: 'fn-rec' })}</div>
       <div class="card"><h3>${FY.label(fy)} 월별 수입·지출${FY.span(fy) ? ` <span class="sub">${FY.span(fy)}</span>` : ''}</h3>${tableHtml(mcols, months, { cls: 'fn-mon', foot: ['합계', yIn, yOut, yIn - yOut, carry + yIn - yOut] }).replace(/<tr data-id="(\d+)"/g, (m, i) => (months[i].fut ? m + ' data-fut="1"' : m))}</div>
