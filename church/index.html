@@ -14970,6 +14970,27 @@ const FitFld = (() => {
   return { run };
 })();
 
+/* 윈도우 한글 입력기 한/영 유지
+ *  숫자 자판 힌트(inputmode=numeric·tel, type=tel)가 붙은 칸에 들어가면 윈도우 한글 입력기가 영문으로 바뀌고,
+ *  다음 칸(예: 헌금자 이름)으로 돌아와도 한글로 되돌아오지 않습니다. 휴대폰·패드처럼 터치가 주 입력인 기기가
+ *  아니면 이 힌트를 떼어, 사용자가 고른 한/영 상태가 계속 유지되게 합니다. (숫자 입력 자체는 그대로 됩니다) */
+const ImeKeep = (() => {
+  const touch = () => { try { return matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches; } catch (_) { return false; } };
+  const fix = root => {
+    if (!root || !root.querySelectorAll || touch()) return;
+    const list = root.matches && root.matches('input') ? [root] : root.querySelectorAll('input[inputmode], input[type=tel]');
+    list.forEach(i => { if (i.hasAttribute('inputmode')) i.removeAttribute('inputmode'); if (i.type === 'tel') i.type = 'text'; });
+  };
+  if (typeof MutationObserver !== 'undefined') {
+    const mo = new MutationObserver(ms => { for (const m of ms) { if (m.type === 'attributes') fix(m.target); else m.addedNodes.forEach(n => { if (n.nodeType === 1) fix(n); }); } });
+    const start = () => { fix(document.body); mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['inputmode', 'type'] }); };
+    if (document.body) start(); else addEventListener('DOMContentLoaded', start);
+  }
+  // 포커스 직전에도 한 번 더 (다른 코드가 늦게 붙인 경우)
+  addEventListener('focusin', e => { if (e.target && e.target.tagName === 'INPUT') fix(e.target); }, true);
+  return { fix, touch };
+})();
+
 </script>
 <script>
 'use strict';
